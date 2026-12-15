@@ -1,7 +1,7 @@
 "use strict";
 // Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
 // revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
-const ASSET_V="2026-12-15-2";
+const ASSET_V="2026-12-15-3";
 const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -83,7 +83,18 @@ const IC_PATHS={
  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
  unlock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.8-1.3"/>',
  link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
- clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 5.9A9.8 9.8 0 0 1 12 5.5c6.5 0 10 6.5 10 6.5a17.6 17.6 0 0 1-3.3 3.9M6.6 7.4A16.9 16.9 0 0 0 2 12s3.5 6.5 10 6.5c1.4 0 2.7-.3 3.9-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ flag:'<path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M8.5 11h7M8.5 14.5h4"/>',
+ route:'<circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="5" r="2.2"/><path d="M7 19h7a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8" stroke-dasharray="3.5 3"/>',
+ shield:'<path d="M12 3 5 5.8v5.4c0 4.6 3 7.9 7 9.8 4-1.9 7-5.2 7-9.8V5.8Z"/>',
+ swap:'<path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/>',
+ layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+ chev:'<path d="m6 9 6 6 6-6"/>',
+ up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>'};
 const ic=(n,cls="ic")=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC_PATHS[n]||""}</svg>`;
 
 // Preferências locais (configurações do cabeçalho).
@@ -330,7 +341,7 @@ entrada_principal:["→","#69c77d"],entrada_secundaria:["↗","#a6d8ff"],saida:[
 const layerOfTipo=t=>t.startsWith("kit")?"kits":t.startsWith("spawn")?"spawns":
 (t.includes("objetivo")||t.includes("checkpoint")||t.includes("payload")||t.includes("controle"))?"objectives":
 t==="callout"?"callouts":t==="cobertura"?"cover":t.startsWith("entrada")||t==="saida"?"entries":null;
-function info(title,lines){const el=$("#info-box");if(el)el.innerHTML=`<h3>${esc(title)}</h3>`+lines.filter(Boolean).map(l=>`<p class="muted">${esc(l)}</p>`).join("");}
+function info(title,lines){const el=$("#info-box");if(el){el.classList.add("detail-card");el.innerHTML=`<h3>${esc(title)}</h3>`+lines.filter(Boolean).map(l=>`<p class="muted">${esc(l)}</p>`).join("");}}
 window.__hg=i=>{const h=hgList()[i];info(h.nome||h.id,[`Parte: ${partOf(h)} · ${h.submapa_ou_etapa||""}`,
  h.nivel&&"Nível: "+h.nivel,h.acesso&&"Acesso: "+h.acesso,h.controle&&"Controle: "+h.controle,
  h.linhas_de_visao&&"Visão: "+h.linhas_de_visao,"Confiança: "+(h.confianca||"?"),h.rework_status&&"Rework: "+h.rework_status]);};
@@ -404,12 +415,26 @@ function layerCount(name){if(name==="hg")return hgList().length;
  const all=[...(DATA.pontos[cur.name]?.pontos||[]),...(DATA.callouts[cur.name]?.pontos||[])];
  if(name==="routes")return(DATA.callouts[cur.name]?.rotas||[]).length;
  return all.filter(p=>layerOfTipo(p.tipo)===name).length;}
-function hubCamadas(){return `<h3>Camadas do mapa</h3><p class="muted">Tudo já incluso, desligado por padrão. Ligue o olho do que quiser ver.</p>
- <div class="chips"><button id="lay-essencial">Essencial</button><button id="lay-tudo">Tudo</button><button id="lay-nada">Nada</button></div>
- ${LAYER_DEFS.map(([id,n])=>{const c=layerCount(id);return `<div class="layer-row ${layers[id]?"":"off"}">
- <span>${n}</span><small class="muted">${c?c+" incluso(s)":"a mapear"}</small>
- <button class="eye" data-eye="${id}" ${c?"":"disabled"}>${layers[id]?ic("eye"):"—"}</button></div>`;}).join("")}
- <section id="info-box"><h3>Detalhe</h3><p class="muted">Toque num high ground, kit ou callout.</p>
+const LAYER_META={hg:["tri","#F99E1A"],kits:["plus","#48C78E"],spawns:["flag","#35A7D8"],
+ objectives:["target","#E85D5D"],callouts:["chat","#A78BFA"],routes:["route","#35A7D8"],
+ cover:["shield","#48C78E"],entries:["swap","#F99E1A"]};
+function hubCamadas(){const onCount=LAYER_DEFS.filter(([id])=>layers[id]).length;
+ return `<div class="layers-head"><div><h3>Camadas do mapa</h3>
+ <p class="muted">Tudo já incluso, desligado por padrão. Ligue o olho do que quiser ver.</p></div>
+ <span class="layers-on-count" title="Camadas ligadas">${onCount}/${LAYER_DEFS.length}</span></div>
+ <div class="lay-seg" role="group" aria-label="Atalhos de camadas">
+ <button id="lay-essencial">Essencial</button><button id="lay-tudo">Tudo</button><button id="lay-nada">Nada</button></div>
+ <div class="layer-list">
+ ${LAYER_DEFS.map(([id,n])=>{const c=layerCount(id),[icn,col]=LAYER_META[id]||["layers","#35A7D8"];
+ return `<div class="layer-item ${layers[id]?"on":"off"} ${c?"":"empty"}" style="--lc:${col}">
+ <span class="layer-ic">${ic(icn)}</span>
+ <span class="layer-name" title="${esc(n)}">${esc(n)}</span>
+ <span class="layer-count" title="${c?c+" item(ns) neste mapa":"Sem itens mapeados neste mapa"}">${c||"—"}</span>
+ <button class="layer-eye" data-eye="${id}" ${c?"":"disabled"} aria-pressed="${!!layers[id]}"
+  aria-label="${layers[id]?"Desligar":"Ligar"} camada ${esc(n)}" title="${c?(layers[id]?"Desligar":"Ligar")+" "+esc(n):"A mapear neste mapa"}">${ic(layers[id]?"eye":"eyeoff")}</button>
+ </div>`;}).join("")}
+ </div>
+ <section id="info-box" class="detail-card"><h3>Detalhe</h3><p class="muted">Toque num high ground, kit ou callout.</p>
  ${hgAll().filter(h=>h.x==null).length?`<p class="muted">${hgAll().filter(h=>h.x==null).length} high ground(s) sem posição no mapa — aguarda captura (Scanner).</p>`:""}</section>`;}
 function hubLado(){const pts=DATA.pontos[cur.name]?.pontos||[],co=DATA.callouts[cur.name]||{};
  const spawns=pts.filter(p=>layerOfTipo(p.tipo)==="spawns");

@@ -61,23 +61,56 @@ function applyLayerStyles(){const ov=$("#overlay");if(!ov)return;
   const d=document.createElement("div");d.className="custom-pt";d.innerHTML=ic("pin");
   d.title=c.name;d.style.cssText=`position:absolute;left:${p.x*100}%;top:${p.y*100}%;color:${c.color};transform:translate(-50%,-50%);opacity:${layerCfg.custom.op};pointer-events:none;font-size:18px;text-shadow:0 0 4px #000`;
   $("#pins").appendChild(d);}));}
+let l25Open=false;
 function layersPanel(){if($("#l25"))return;const host=$("#hub-body");if(!host||!$("#lay-tudo"))return;
  const div=document.createElement("div");div.id="l25";
- div.innerHTML=`<h3>25 camadas · opacidade/ordem/bloqueio</h3>`+
- [...L25].sort((a,b)=>layerCfg[a[0]].ord-layerCfg[b[0]].ord).map(([id,n])=>`<div class="layer-row">
-  <span>${n}</span><input type="range" min="10" max="100" value="${layerCfg[id].op*100}" data-op="${id}" style="width:70px">
-  <button data-up="${id}" title="Subir ordem">↑</button><button data-lock="${id}">${layerCfg[id].lock?ic("lock"):ic("unlock")}</button></div>`).join("")+
- `<h3>Camada personalizada</h3><input id="cl-name" placeholder="Nome (ex.: meus ângulos)">
-  <input type="color" id="cl-color" value="#f5a623"><button id="cl-add">Criar e marcar no mapa</button>
-  <div>${customLayers.filter(c=>c.map===cur?.name).map((c,i)=>`<div class="layer-row"><span style="color:${c.color}">${esc(c.name)} (${c.points.length})</span>
-  <button data-cldel="${c.id}">Excluir</button></div>`).join("")}</div>
-  <p class="muted">Criar ativa o modo marcar: clique no mapa para adicionar pontos. Esc sai.</p>`;
+ const custom=customLayers.filter(c=>c.map===cur?.name);
+ div.innerHTML=`<details class="l25-details" ${l25Open?"open":""}>
+  <summary><span class="l25-sum-ic">${ic("layers")}</span>
+   <span class="l25-sum-tx"><b>Camadas avançadas</b><small>25 camadas · opacidade, ordem e bloqueio</small></span>
+   <span class="l25-chev">${ic("chev")}</span></summary>
+  <div class="l25-body">
+  ${[...L25].sort((a,b)=>layerCfg[a[0]].ord-layerCfg[b[0]].ord).map(([id,n])=>`<div class="l25-row ${layerCfg[id].lock?"locked":""}">
+   <div class="l25-top"><span class="l25-name" title="${esc(n)}">${esc(n)}</span>
+    <span class="l25-val" data-opval="${id}">${Math.round(layerCfg[id].op*100)}%</span>
+    <button class="l25-btn" data-up="${id}" title="Subir ordem de ${esc(n)}" aria-label="Subir ordem de ${esc(n)}">${ic("up")}</button>
+    <button class="l25-btn ${layerCfg[id].lock?"on":""}" data-lock="${id}" aria-pressed="${!!layerCfg[id].lock}"
+     title="${layerCfg[id].lock?"Desbloquear":"Bloquear"} ${esc(n)}" aria-label="${layerCfg[id].lock?"Desbloquear":"Bloquear"} ${esc(n)}">${ic(layerCfg[id].lock?"lock":"unlock")}</button>
+   </div>
+   <label class="l25-slider"><span class="sr-only">Opacidade de ${esc(n)}</span>
+    <input type="range" min="10" max="100" step="5" value="${layerCfg[id].op*100}" data-op="${id}"
+     aria-label="Opacidade de ${esc(n)}"></label>
+  </div>`).join("")}
+  <div class="cl-card">
+   <h4>Camada personalizada</h4>
+   <label class="cl-field"><span>Nome da camada</span>
+    <input id="cl-name" placeholder="Ex.: meus ângulos" autocomplete="off"></label>
+   <div class="cl-actions">
+    <label class="cl-color"><span>Cor</span><input type="color" id="cl-color" value="#f5a623" aria-label="Cor da camada personalizada"></label>
+    <button id="cl-add" class="primary">Criar e marcar no mapa</button>
+   </div>
+   <p class="muted cl-hint">Criar ativa o modo marcar: clique no mapa para adicionar pontos. Esc sai.</p>
+   ${custom.length?`<div class="cl-list">${custom.map(c=>`<div class="cl-row">
+     <span class="cl-dot" style="background:${c.color}"></span>
+     <span class="cl-name" title="${esc(c.name)}">${esc(c.name)}</span>
+     <span class="layer-count">${c.points.length}</span>
+     <button class="l25-btn danger" data-cldel="${c.id}" title="Excluir camada ${esc(c.name)}"
+      aria-label="Excluir camada ${esc(c.name)}">${ic("trash")}</button></div>`).join("")}</div>`
+    :`<p class="muted cl-empty">Nenhuma camada personalizada neste mapa ainda.</p>`}
+  </div>
+  </div></details>`;
  host.appendChild(div);
- $$("[data-op]").forEach(r=>r.oninput=()=>{layerCfg[r.dataset.op].op=r.value/100;saveCfg();applyLayerStyles();});
- $$("[data-lock]").forEach(b=>b.onclick=()=>{const id=b.dataset.lock;layerCfg[id].lock=!layerCfg[id].lock;saveCfg();applyLayerStyles();b.innerHTML=layerCfg[id].lock?ic("lock"):ic("unlock");});
- $$("[data-up]").forEach(b=>b.onclick=()=>{layerCfg[b.dataset.up].ord-=1.5;saveCfg();$("#l25").remove();layersPanel();applyLayerStyles();});
+ const det=div.querySelector(".l25-details");
+ det.addEventListener("toggle",()=>{l25Open=det.open;});
+ $$("[data-op]").forEach(r=>r.oninput=()=>{layerCfg[r.dataset.op].op=r.value/100;saveCfg();applyLayerStyles();
+  const v=$(`[data-opval="${r.dataset.op}"]`);if(v)v.textContent=r.value+"%";});
+ $$("[data-lock]").forEach(b=>b.onclick=()=>{const id=b.dataset.lock;layerCfg[id].lock=!layerCfg[id].lock;saveCfg();applyLayerStyles();
+  b.innerHTML=ic(layerCfg[id].lock?"lock":"unlock");b.classList.toggle("on",layerCfg[id].lock);
+  b.setAttribute("aria-pressed",String(layerCfg[id].lock));
+  b.closest(".l25-row")?.classList.toggle("locked",layerCfg[id].lock);});
+ $$("[data-up]").forEach(b=>b.onclick=()=>{layerCfg[b.dataset.up].ord-=1.5;saveCfg();l25Open=true;$("#l25").remove();layersPanel();applyLayerStyles();});
  $$("[data-cldel]").forEach(b=>b.onclick=()=>{customLayers=customLayers.filter(c=>c.id!==b.dataset.cldel);
-  localStorage.setItem("otc-custom",JSON.stringify(customLayers));$("#l25").remove();layersPanel();applyLayerStyles();});
+  localStorage.setItem("otc-custom",JSON.stringify(customLayers));l25Open=true;$("#l25").remove();layersPanel();applyLayerStyles();});
  $("#cl-add").onclick=()=>{const c={id:Date.now()+"",name:$("#cl-name").value||"Minha camada",
   color:$("#cl-color").value,map:cur.name,points:[]};customLayers.push(c);
   localStorage.setItem("otc-custom",JSON.stringify(customLayers));
