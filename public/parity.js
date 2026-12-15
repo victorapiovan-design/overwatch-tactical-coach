@@ -45,10 +45,14 @@ const L25=[["hg","High grounds"],["kits","Kits médicos"],["kits_grandes","Kits 
 ["coach","Marcadores do Coach"],["grid","Grade"],["guides","Guias"],["rulers","Réguas"],
 ["hg_areas","Áreas de high ground"],["ult","Marcadores de ult"],["custom","Camadas personalizadas"],
 ["labels","Rótulos"]];
-let layerCfg=JSON.parse(localStorage.getItem("otc-layers")||"{}");
-L25.forEach(([id],i)=>{layerCfg[id]=Object.assign({on:null,op:1,ord:i,lock:false},layerCfg[id]);});
+let layerCfg=storedJson("otc-layers",{},v=>v&&typeof v==="object"&&!Array.isArray(v));
+L25.forEach(([id],i)=>{const saved=layerCfg[id]&&typeof layerCfg[id]==="object"?layerCfg[id]:{};
+ layerCfg[id]=Object.assign({on:null,op:1,ord:i,lock:false},saved);
+ if(!Number.isFinite(layerCfg[id].op))layerCfg[id].op=1;
+ if(!Number.isFinite(layerCfg[id].ord))layerCfg[id].ord=i;});
 const saveCfg=()=>localStorage.setItem("otc-layers",JSON.stringify(layerCfg));
-let customLayers=JSON.parse(localStorage.getItem("otc-custom")||"[]");
+let customLayers=storedJson("otc-custom",[],Array.isArray)
+ .filter(c=>c&&typeof c==="object"&&Array.isArray(c.points));
 function applyLayerStyles(){const ov=$("#overlay");if(!ov)return;
  const set=(sel,id)=>$$(sel).forEach(el=>{el.style.opacity=layerCfg[id].op;
   el.style.pointerEvents=layerCfg[id].lock?"none":"";el.style.zIndex=layerCfg[id].ord;});
