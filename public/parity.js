@@ -37,14 +37,14 @@ renderPins=function(){_renderPins();if(!cropMode)return;
   const inside=p.x>=submap/3&&p.x<(submap+1)/3;el.style.display=inside?"":"none";
   if(inside)el.style.left=((p.x*3-submap)*100)+"%";});};
 // --- 25 camadas: opacidade, ordem, bloqueio, customizadas ---
-const L25=[["hg","▲ High grounds"],["kits","✚ Kits médicos"],["kits_grandes","✚ Kits grandes"],["spawns","⛺ Spawns"],
-["spawns_ataque","⛺ Spawn ataque"],["spawns_defesa","⛺ Spawn defesa"],["objectives","◎ Objetivos"],
-["checkpoints","◆ Checkpoints"],["callouts","✎ Callouts"],["callout_nomes","✎ Nomes dos callouts"],
-["routes","➤ Rotas"],["cover","▦ Coberturas"],["entries","→ Entradas"],["saidas","← Saídas"],
-["pins_ally","● Pins aliados"],["pins_enemy","● Pins inimigos"],["drawings","✏ Desenhos"],
-["coach","🧠 Marcadores do Coach"],["grid","▦ Grade"],["guides","✚ Guias"],["rulers","📏 Réguas"],
-["hg_areas","▲ Áreas de high ground"],["ult","⚡ Marcadores de ult"],["custom","★ Camadas personalizadas"],
-["labels","🏷 Rótulos"]];
+const L25=[["hg","High grounds"],["kits","Kits médicos"],["kits_grandes","Kits grandes"],["spawns","Spawns"],
+["spawns_ataque","Spawn ataque"],["spawns_defesa","Spawn defesa"],["objectives","Objetivos"],
+["checkpoints","Checkpoints"],["callouts","Callouts"],["callout_nomes","Nomes dos callouts"],
+["routes","Rotas"],["cover","Coberturas"],["entries","→ Entradas"],["saidas","← Saídas"],
+["pins_ally","Pins aliados"],["pins_enemy","Pins inimigos"],["drawings","Desenhos"],
+["coach","Marcadores do Coach"],["grid","Grade"],["guides","Guias"],["rulers","Réguas"],
+["hg_areas","Áreas de high ground"],["ult","Marcadores de ult"],["custom","Camadas personalizadas"],
+["labels","Rótulos"]];
 let layerCfg=JSON.parse(localStorage.getItem("otc-layers")||"{}");
 L25.forEach(([id],i)=>{layerCfg[id]=Object.assign({on:null,op:1,ord:i,lock:false},layerCfg[id]);});
 const saveCfg=()=>localStorage.setItem("otc-layers",JSON.stringify(layerCfg));
@@ -58,7 +58,7 @@ function applyLayerStyles(){const ov=$("#overlay");if(!ov)return;
  // custom points
  $$(".custom-pt").forEach(e=>e.remove());
  if(layerCfg.custom.on!==false)customLayers.filter(c=>c.map===cur?.name).forEach(c=>c.points.forEach(p=>{
-  const d=document.createElement("div");d.className="custom-pt";d.textContent="★";
+  const d=document.createElement("div");d.className="custom-pt";d.innerHTML=ic("pin");
   d.title=c.name;d.style.cssText=`position:absolute;left:${p.x*100}%;top:${p.y*100}%;color:${c.color};transform:translate(-50%,-50%);opacity:${layerCfg.custom.op};pointer-events:none;font-size:18px;text-shadow:0 0 4px #000`;
   $("#pins").appendChild(d);}));}
 function layersPanel(){if($("#l25"))return;const host=$("#hub-body");if(!host||!$("#lay-tudo"))return;
@@ -66,22 +66,22 @@ function layersPanel(){if($("#l25"))return;const host=$("#hub-body");if(!host||!
  div.innerHTML=`<h3>25 camadas · opacidade/ordem/bloqueio</h3>`+
  [...L25].sort((a,b)=>layerCfg[a[0]].ord-layerCfg[b[0]].ord).map(([id,n])=>`<div class="layer-row">
   <span>${n}</span><input type="range" min="10" max="100" value="${layerCfg[id].op*100}" data-op="${id}" style="width:70px">
-  <button data-up="${id}" title="Subir ordem">↑</button><button data-lock="${id}">${layerCfg[id].lock?"🔒":"🔓"}</button></div>`).join("")+
+  <button data-up="${id}" title="Subir ordem">↑</button><button data-lock="${id}">${layerCfg[id].lock?ic("lock"):ic("unlock")}</button></div>`).join("")+
  `<h3>Camada personalizada</h3><input id="cl-name" placeholder="Nome (ex.: meus ângulos)">
   <input type="color" id="cl-color" value="#f5a623"><button id="cl-add">Criar e marcar no mapa</button>
-  <div>${customLayers.filter(c=>c.map===cur?.name).map((c,i)=>`<div class="layer-row"><span style="color:${c.color}">★ ${esc(c.name)} (${c.points.length})</span>
+  <div>${customLayers.filter(c=>c.map===cur?.name).map((c,i)=>`<div class="layer-row"><span style="color:${c.color}">${esc(c.name)} (${c.points.length})</span>
   <button data-cldel="${c.id}">Excluir</button></div>`).join("")}</div>
-  <p class="muted">Criar ativa o modo marcar: clique no mapa para adicionar ★. Esc sai.</p>`;
+  <p class="muted">Criar ativa o modo marcar: clique no mapa para adicionar pontos. Esc sai.</p>`;
  host.appendChild(div);
  $$("[data-op]").forEach(r=>r.oninput=()=>{layerCfg[r.dataset.op].op=r.value/100;saveCfg();applyLayerStyles();});
- $$("[data-lock]").forEach(b=>b.onclick=()=>{const id=b.dataset.lock;layerCfg[id].lock=!layerCfg[id].lock;saveCfg();applyLayerStyles();b.textContent=layerCfg[id].lock?"🔒":"🔓";});
+ $$("[data-lock]").forEach(b=>b.onclick=()=>{const id=b.dataset.lock;layerCfg[id].lock=!layerCfg[id].lock;saveCfg();applyLayerStyles();b.innerHTML=layerCfg[id].lock?ic("lock"):ic("unlock");});
  $$("[data-up]").forEach(b=>b.onclick=()=>{layerCfg[b.dataset.up].ord-=1.5;saveCfg();$("#l25").remove();layersPanel();applyLayerStyles();});
  $$("[data-cldel]").forEach(b=>b.onclick=()=>{customLayers=customLayers.filter(c=>c.id!==b.dataset.cldel);
   localStorage.setItem("otc-custom",JSON.stringify(customLayers));$("#l25").remove();layersPanel();applyLayerStyles();});
  $("#cl-add").onclick=()=>{const c={id:Date.now()+"",name:$("#cl-name").value||"Minha camada",
   color:$("#cl-color").value,map:cur.name,points:[]};customLayers.push(c);
   localStorage.setItem("otc-custom",JSON.stringify(customLayers));
-  window.__markCustom=c;alert("Clique no mapa para marcar pontos ★ (Esc para sair).");};}
+  window.__markCustom=c;alert("Clique no mapa para marcar pontos (Esc para sair).");};}
 new MutationObserver(()=>layersPanel()).observe(document.body,{childList:true,subtree:true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")window.__markCustom=null;});
 document.addEventListener("click",e=>{const c=window.__markCustom;if(!c)return;
@@ -155,7 +155,7 @@ runCoach=function(){const mode=$("#coach-mode")?.value||"",q=$("#coach-q")?.valu
 const _renderReplays=renderReplays;
 renderReplays=async function(){await _renderReplays();
  $$("[data-moment-add]").forEach(b=>{if(b.dataset.pick)return;b.dataset.pick=1;
-  const btn=document.createElement("button");btn.textContent="📍 Marcar posição no mapa";
+  const btn=document.createElement("button");btn.textContent="Marcar posição no mapa";
   btn.onclick=()=>{const r=replaysCache.find(x=>x.id===b.dataset.momentAdd);
    window.__replayPick={r};openBoard(CATALOG.find(m=>m.name===r.map)||CATALOG[0]);
    alert("Clique no mapa onde o momento aconteceu.");};
@@ -265,7 +265,7 @@ renderScanner=function(){_renderScanner();const root=$("#scanner-root .panel");i
 const _loadStrategies=loadStrategies;
 loadStrategies=async function(){await _loadStrategies();
  $$("[data-open-strat]").forEach(b=>{if(b.dataset.share)return;b.dataset.share=1;
-  const s=document.createElement("button");s.textContent="🔗 Link público";
+  const s=document.createElement("button");s.innerHTML=ic("link")+" Link público";
   s.onclick=async()=>{const r=await api(`/api/strategies/${b.dataset.openStrat}/share`,"POST",{});
    const url=location.origin+"/s/"+r.token;
    try{await navigator.clipboard.writeText(url);}catch{}
@@ -288,7 +288,7 @@ openShared();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;
- const b=document.createElement("button");b.textContent="📲 Instalar app";
+ const b=document.createElement("button");b.textContent="Instalar app";
  b.onclick=async()=>{deferredInstall.prompt();};$("#main-nav")?.appendChild(b);});
 const _renderTeams=renderTeams;
 renderTeams=async function(){await _renderTeams();

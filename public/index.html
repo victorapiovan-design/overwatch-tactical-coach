@@ -1,25 +1,57 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0f1218"><meta name="description" content="Board tático de Overwatch: mapas, high grounds, kits, spawns, callouts, heróis e estratégias."><link rel="icon" href="/maps/kings-row-thumb.webp"></head>
+<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#101216"><meta name="description" content="Board tático de Overwatch: mapas, high grounds, kits, spawns, callouts, heróis e estratégias."><link rel="icon" href="/maps/kings-row-thumb.webp"></head>
 <body>
 <header><div class="logo">OVERWATCH <span>TACTICAL COACH</span></div>
-<nav id="main-nav">
+<nav id="main-nav" aria-label="Navegação principal">
 <button data-view="home" class="active">Início</button><button data-view="library">Mapas</button>
 <button data-view="heroes">Heróis</button><button data-view="academy">Academia</button>
 <button data-view="replays">Replays</button><button data-view="teams">Equipes</button>
 <button data-view="strategies">Estratégias</button><button data-view="scanner">Scanner</button>
-</nav></header>
+</nav>
+<div class="header-right">
+<span id="data-updated" class="data-updated" title="Data dos conjuntos de dados táticos e de heróis">Dados de 15/12/2026</span>
+<button id="profile-btn" class="icon-head" title="Perfil local e atividade recente" aria-label="Perfil local e atividade recente"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
+<button id="settings-btn" class="icon-head" title="Configurações e atalhos" aria-label="Configurações e atalhos" aria-haspopup="true" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg></button>
+<div id="settings-menu" class="settings-menu" hidden>
+<h3>Configurações</h3>
+<label class="set-row"><span>Densidade compacta</span><input type="checkbox" id="set-density"></label>
+<label class="set-row"><span>Reduzir animações</span><input type="checkbox" id="set-motion"></label>
+<label class="set-row"><span>Camadas ligadas ao abrir mapa</span><input type="checkbox" id="set-layers"></label>
+<p class="set-note">Por padrão as camadas vêm desligadas; ligue aqui se preferir abrir o mapa já com kits, spawns, objetivo e high grounds visíveis.</p>
+<h3>Atalhos do Board</h3>
+<ul class="shortcuts">
+<li><kbd>Arrastar</kbd> mover o mapa</li>
+<li><kbd>Scroll</kbd> zoom no cursor</li>
+<li><kbd>Shift</kbd> + arrastar: selecionar desenhos</li>
+<li><kbd>Ctrl</kbd>+<kbd>Z</kbd> desfazer · <kbd>Ctrl</kbd>+<kbd>Y</kbd> refazer</li>
+<li><kbd>Esc</kbd> sair do modo marcar</li>
+</ul>
+<button id="settings-close">Fechar</button>
+</div></div></header>
 
-<main id="view-home"><section class="hero"><div class="hero-copy">
-<p class="eyebrow">Board tático · Overwatch 2026</p><h1>Aprenda a se posicionar. Domine o mapa.</h1>
-<p>Kits, respawns, captura, callouts, rotas, coberturas e <b>372 high grounds</b> integrados em cada mapa — tudo desligado por padrão, você liga o que quer ver.</p>
+<main id="view-home">
+<div class="home-intro">
+<div>
+<h1>Central tática</h1>
+<p>Acesse mapas, consulte posições estratégicas e prepare suas partidas.</p>
+</div>
 <div class="hero-actions"><button class="primary" data-go-home="library">Explorar mapas</button>
-<button data-go-home="heroes">Ver heróis</button>
-<button data-go-home="board-hg">▲ High grounds</button></div></div>
-<div class="home-stats" id="home-stats"></div>
-<div class="section-head"><h2>Ferramentas</h2><p>Do estudo do mapa à revisão da partida, num lugar só.</p></div>
-<div class="home-cards" id="home-cards"></div></section></main>
+<button data-go-home="heroes">Ver heróis</button></div>
+</div>
+<div class="home-stats" id="home-stats" aria-label="Indicadores da base de dados"></div>
+
+<div class="section-head"><h2>Ferramentas principais</h2><p>Estudo de mapa, elenco e treinamento.</p></div>
+<div class="tools-primary" id="tools-primary"></div>
+
+<div class="section-head"><h2>Ferramentas complementares</h2><p>Revisão, organização e captura.</p></div>
+<div class="tools-secondary" id="tools-secondary"></div>
+
+<div class="section-head"><h2>Atividade recente</h2><p>Neste navegador e no servidor.</p>
+<button id="activity-clear" class="ghost-btn">Limpar histórico local</button></div>
+<div class="activity-grid" id="activity-grid"></div>
+</main>
 
 <main id="view-library" hidden><div class="page-head"><p class="eyebrow">Biblioteca</p><h2>Mapas</h2>
 <p class="page-sub">Núcleo competitivo, mapas novos e Stadium/Arcade/evento — com o selo de origem de cada imagem.</p></div>
@@ -31,12 +63,12 @@
 <span id="board-seal" class="tag dim"></span><div class="spacer"></div>
 <div id="submap-switch" class="chips"></div><div id="view-switch" class="chips"></div>
 <button id="zoom-out">−</button><span id="zoom-label" class="tag dim">100%</span><button id="zoom-fit">Ajustar</button><button id="zoom-in">+</button>
-<button id="fullscreen">⛶</button></div>
-<div class="quick"><button id="q-hg" class="quick-btn hg">▲ High grounds <b id="q-hg-count"></b></button>
+<button id="fullscreen" title="Tela cheia" aria-label="Tela cheia"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button></div>
+<div class="quick"><button id="q-hg" class="quick-btn hg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 22 20H2Z"/></svg> High grounds <b id="q-hg-count"></b></button>
 <span id="hg-parts" class="chips"></span>
-<button data-layer="kits" class="quick-btn">✚ Kits</button><button data-layer="spawns" class="quick-btn">⛺ Spawns</button>
-<button data-layer="objectives" class="quick-btn">◎ Objetivo</button><button data-layer="callouts" class="quick-btn">✎ Callouts</button>
-<button data-layer="routes" class="quick-btn">➤ Rotas</button><button data-layer="cover" class="quick-btn">▦ Coberturas</button>
+<button data-layer="kits" class="quick-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Kits</button><button data-layer="spawns" class="quick-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Spawns</button>
+<button data-layer="objectives" class="quick-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg> Objetivo</button><button data-layer="callouts" class="quick-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Callouts</button>
+<button data-layer="routes" class="quick-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6"/></svg> Rotas</button><button data-layer="cover" class="quick-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg> Coberturas</button>
 <span class="spacer"></span><span class="tag dim" title="Segure o botão esquerdo e arraste para mover o mapa; scroll para cima dá zoom, para baixo tira o zoom">Arrastar move · scroll zoom</span><span id="format-chip" class="tag"></span></div>
 <div class="board-wrap">
 <aside id="hub"><div class="hub-rail" id="hub-rail"></div><div class="hub-body" id="hub-body"></div></aside>

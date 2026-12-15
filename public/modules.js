@@ -5,8 +5,8 @@ const PARAMS=[["mobilidade","Mobilidade"],["dificuldade","Dificuldade"],["dano",
 const dots=v=>v==null?"—":`<span class="dots" aria-label="${v} de 5">${"●".repeat(v)}<i>${"●".repeat(5-v)}</i></span>`;
 const ROLE_PT={Tank:"Tanque",Damage:"Dano",Support:"Suporte"};
 const ROLE_CLASS={Tank:"role-tank",Damage:"role-damage",Support:"role-support"};
-const ABILITY_TYPE={weapon:["Arma","⌖"],movement:["Mobilidade","➤"],ability:["Habilidade","◆"],
-passive:["Passiva","◉"],"ultimate-pilot":["Ultimate da piloto","★"],ultimate:["Ultimate","★"]};
+const ABILITY_TYPE={weapon:["Arma","A"],movement:["Mobilidade","M"],ability:["Habilidade","H"],
+passive:["Passiva","P"],"ultimate-pilot":["Ultimate da piloto","Q"],ultimate:["Ultimate","Q"]};
 const initials=n=>String(n||"?").replace(/[^A-Za-zÀ-ÿ0-9 ]/g," ").split(/\s+/).filter(Boolean)
  .slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";
 let heroFilter={q:"",role:"",sub:"",params:{}},openHero=null;
@@ -87,6 +87,7 @@ function perkColumn(title,level,perks){return `<div class="perk-col"><div class=
 function patchDate(d){const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);
  return m?`${m[3]}/${m[2]}/${m[1]}`:esc(d||"sem data");}
 function heroDetail(key,scroll=true){const h=heroByKey(key);if(!h)return;openHero=key;
+ if(scroll)trackActivity("heroes",{name:h.name,key:h.key,sub:(ROLE_PT[h.role_official]||h.role_official)+(h.sub_role?" · "+h.sub_role:""),img:heroImg(h)});
  const hp=healthOf(h),patch=patchForMode(h),role=ROLE_PT[h.role_official]||h.role_official;
  $("#hero-detail").innerHTML=`<article class="hero-detail ${ROLE_CLASS[h.role_official]||""}">
  <header class="hero-detail-head">
@@ -126,9 +127,9 @@ function heroDetail(key,scroll=true){const h=heroByKey(key);if(!h)return;openHer
   ${h.perks?.nota?`<p class="detail-note">${esc(h.perks.nota)}</p>`:""}</section>
  ${(h.role_passive||h.subrole_passive)?`<section class="detail-section">${sectionHead("04","Passivas","Regras permanentes da função e da sub-role")}
   <div class="passive-grid">
-  ${h.role_passive?`<article class="passive-card"><span class="passive-icon" aria-hidden="true">◉</span>
+  ${h.role_passive?`<article class="passive-card"><span class="passive-icon" aria-hidden="true">P</span>
    <div><h4>Passiva de função · ${role}</h4><p>${esc(h.role_passive)}</p></div></article>`:""}
-  ${h.subrole_passive?`<article class="passive-card"><span class="passive-icon" aria-hidden="true">◎</span>
+  ${h.subrole_passive?`<article class="passive-card"><span class="passive-icon" aria-hidden="true">S</span>
    <div><h4>Passiva de sub-role${h.sub_role?" · "+esc(h.sub_role):""}</h4><p>${esc(h.subrole_passive)}</p></div></article>`:""}
   </div></section>`:""}
  <section class="detail-section">${sectionHead("05",`Mudanças de patch 2026 · ${modeKey()}`,"Somente mudanças publicadas para este modo (e as gerais)")}
@@ -170,8 +171,10 @@ function academyLessons(){const out=[];ACADEMY_TOPICS.forEach(([level,topics],li
    why:"Cobertura + altura + recuo mantêm você vivo e com informação; as outras opções expõem sem ganho."}});}));return out;}
 async function renderAcademy(){try{academyProgress=await api("/api/academy");}catch{}
  const lessons=academyLessons();const done=Object.keys(academyProgress.done||{}).length;
- $("#academy-root").innerHTML=`<h2>ACADEMIA TÁTICA</h2>
- <p class="muted">${done}/32 aulas concluídas</p><div class="progress"><i style="width:${done/32*100}%"></i></div>
+ $("#academy-root").innerHTML=`${pageHead("Treinamento","Academia",
+  "32 aulas em 4 níveis, com exercício no mapa e correção imediata.")}
+ <div class="panel progress-panel"><div class="panel-head"><h3>Progresso</h3>
+ <span class="muted">${done} de 32 aulas concluídas</span></div><div class="progress"><i style="width:${done/32*100}%"></i></div></div>
  ${ACADEMY_TOPICS.map(([level],li)=>`<h3>Nível ${li+1} · ${level}</h3><div class="cols">
  ${lessons.filter(l=>l.level===level).map(l=>`<div class="panel lesson ${academyProgress.done[l.id]?"done":""}">
  <b>${esc(l.title)}</b><p class="muted">${esc(l.objective)}</p>
@@ -200,7 +203,8 @@ function openLesson(id){const l=academyLessons().find(x=>x.id===id);
 // ---------- Replay Center ----------
 let replaysCache=[];
 async function renderReplays(){replaysCache=await api("/api/replays");
- $("#replays-root").innerHTML=`<h2>REPLAY CENTER</h2>
+ $("#replays-root").innerHTML=`${pageHead("Revisão de partida","Replays",
+  "Registre códigos e momentos, e revise cada um no Board com o Coach.")}
  <div class="panel"><h3>Guia do Replay Viewer oficial</h3>
  <p class="muted">No jogo: Carreira → Replays → código do replay. Câmera livre com WASD + Q/E (descer/subir), mouse gira, roda do mouse muda a velocidade, <b>N</b> esconde controles, <b>Ctrl+P</b> pausa, clique num jogador para observar. Roteiro de revisão: mortes, ults gastas, posicionamento antes da luta, rotações e comunicação. Não existe API pública oficial de replay — o registro aqui é manual, ligado ao Board e ao Coach. Caminho avançado opcional: Workshop Parsertime (Z0ASA) / Supatimer (M3FFX), créditos dos autores.</p></div>
  <div class="panel"><h3>Registrar replay</h3>
@@ -209,12 +213,13 @@ async function renderReplays(){replaysCache=await api("/api/replays");
  <select id="rp-result"><option>Vitória</option><option>Derrota</option><option>Empate</option></select>
  <button id="rp-add" class="primary">Adicionar</button></div>
  <div class="toolbar"><input id="rp-search" type="search" placeholder="Buscar replay, mapa, herói…"></div>
- <div id="rp-list">${replaysCache.map(r=>replayHtml(r)).join("")||"<p class='muted'>Nenhum replay registrado.</p>"}</div>`;
+ <div id="rp-list">${replaysCache.map(r=>replayHtml(r)).join("")||"<p class='muted empty-state'>Nenhum replay registrado. Adicione o código do replay acima para começar a revisão.</p>"}</div>`;
  $("#rp-search").oninput=e=>{const q=slug(e.target.value);
   $("#rp-list").innerHTML=replaysCache.filter(r=>!q||slug([r.code,r.map,r.hero,r.result].join(" ")).includes(q))
-  .map(r=>replayHtml(r)).join("")||"<p class='muted'>Nada encontrado.</p>";bindReplays();};
+  .map(r=>replayHtml(r)).join("")||"<p class='muted empty-state'>Nada encontrado para essa busca.</p>";bindReplays();};
  $("#rp-add").onclick=async()=>{await api("/api/replays","POST",{code:$("#rp-code").value,map:$("#rp-map").value,
-  hero:$("#rp-hero").value,date:$("#rp-date").value,mode:$("#rp-mode").value,result:$("#rp-result").value,moments:[]});renderReplays();};
+  hero:$("#rp-hero").value,date:$("#rp-date").value,mode:$("#rp-mode").value,result:$("#rp-result").value,moments:[]});
+  trackActivity("replays",{name:$("#rp-code").value||"Sem código",sub:$("#rp-map").value});renderReplays();};
  bindReplays();}
 function replayHtml(r){return `<div class="panel"><b>${esc(r.code||"sem código")}</b> <span class="tag">${esc(r.map)}</span>
  <span class="muted">${esc(r.hero||"")} · ${esc(r.result||"")}</span>
@@ -231,6 +236,7 @@ function bindReplays(){$$("[data-moment-add]").forEach(b=>b.onclick=async()=>{co
  $$("[data-replay-del]").forEach(b=>b.onclick=async()=>{await api("/api/replays/"+b.dataset.replayDel,"DELETE");renderReplays();});
  $$("[data-moment-board]").forEach(b=>b.onclick=()=>{const[id,i]=b.dataset.momentBoard.split(":");
   const r=replaysCache.find(x=>x.id===id),mo=r.moments[+i];
+  trackActivity("replays",{name:r.code||"Sem código",sub:r.map});
   openBoard(CATALOG.find(m=>m.name===r.map)||CATALOG[0],{pins:mo.pins||[]});
   renderHub("coach");setTimeout(()=>$("#coach-run")?.click(),300);});}
 // ---------- Team Center ----------
@@ -238,13 +244,13 @@ let teamsCache=[],actAs="Admin";
 const PERMS={Admin:["membros","biblioteca","treinos","editar"],Coach:["biblioteca","treinos","editar"],
 "Capitão":["treinos","editar"],Jogador:["visualizar"]};
 async function renderTeams(){teamsCache=await api("/api/teams");
- $("#teams-root").innerHTML=`<h2>TEAM CENTER</h2>
- <p class="muted">Sem multiusuário real nesta hospedagem: membros/permissões são modelados e aplicados na interface; compartilhamento via exportar/importar JSON.</p>
+ $("#teams-root").innerHTML=`${pageHead("Organização","Equipes",
+  "Roster, permissões, treinos e biblioteca. Sem multiusuário real nesta hospedagem: membros e permissões são modelados na interface; o compartilhamento é por exportar/importar JSON.")}
  <div class="panel"><h3>Criar equipe</h3><input id="tm-name" placeholder="Nome da equipe">
  <input id="tm-tag" placeholder="Tag" maxlength="5"> <input type="color" id="tm-color" value="#f5a623">
  <button id="tm-add" class="primary">Criar</button>
  <label>Agir como <select id="act-as">${Object.keys(PERMS).map(p=>`<option ${actAs===p?"selected":""}>${p}</option>`).join("")}</select></label></div>
- <div id="tm-list">${teamsCache.map(t=>teamHtml(t)).join("")||"<p class='muted'>Nenhuma equipe.</p>"}</div>`;
+ <div id="tm-list">${teamsCache.map(t=>teamHtml(t)).join("")||"<p class='muted empty-state'>Nenhuma equipe criada. Crie a primeira acima para montar roster e treinos.</p>"}</div>`;
  $("#tm-add").onclick=async()=>{await api("/api/teams","POST",{name:$("#tm-name").value,tag:$("#tm-tag").value,
   color:$("#tm-color").value,members:[],sessions:[],items:[]});renderTeams();};
  $("#act-as").onchange=e=>{actAs=e.target.value;renderTeams();};
@@ -292,7 +298,8 @@ function bindTeams(){const save=async t=>{await api("/api/teams/"+t.id,"PUT",t);
   catch(e){alert("Importação recusada: "+e.message);}});
  $$("[data-team-del]").forEach(b=>b.onclick=async()=>{await api("/api/teams/"+b.dataset.teamDel,"DELETE");renderTeams();});}
 // ---------- Scanner ----------
-function renderScanner(){$("#scanner-root").innerHTML=`<h2>TACTICAL MAP SCANNER</h2>
+function renderScanner(){$("#scanner-root").innerHTML=`${pageHead("Captura de mapas","Scanner",
+  "Planeje a grade de capturas e monte a vista aérea dos mapas que não têm uma publicada.")}
  <div class="panel"><h3>Produza a vista aérea que não existe na web</h3>
  <p>Prioridade de captura: Península Antártica pós-rework, Runasapi, Samoa, Aatlis, Neon Junction, Grímsvötn e pós-reworks.</p>
  <ol><li>Partida personalizada ou Replay Viewer, câmera livre (WASD move, Q/E desce/sobe).</li>
@@ -310,4 +317,4 @@ function renderScanner(){$("#scanner-root").innerHTML=`<h2>TACTICAL MAP SCANNER<
    cols.forEach(j=>out+=`${m}_chao_${i+1}x${j+1}.png\n`);}
   $("#sc-out").textContent=out;};}
 // ---------- Init ----------
-(async()=>{await loadData();homeStats();renderLibrary();renderHeroesPage();renderAcademy();renderReplays();renderTeams();renderScanner();})();
+(async()=>{await loadData();homeStats();renderRecent();renderLibrary();renderHeroesPage();renderAcademy();renderReplays();renderTeams();renderScanner();})();

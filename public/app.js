@@ -62,34 +62,123 @@ async function api(path,method="GET",body){const r=await fetch(path,{method,head
  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||r.status);return r.json();}
 async function loadData(){const[p,c,h,he]=await Promise.all(["pontos","callouts","high-grounds","herois"].map(n=>fetch(`/data/${n}.json`).then(r=>r.json())));
  DATA={pontos:p,callouts:c,hg:h,herois:he};}
+
+// Ícones SVG pequenos e consistentes (sem emoji na interface).
+const IC_PATHS={
+ map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>',
+ hero:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+ tri:'<path d="M12 4 22 20H2Z"/>',
+ pin:'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
+ scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M3 12h18"/>',
+ play:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+ eye:'<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ unlock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.8-1.3"/>',
+ link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const ic=(n,cls="ic")=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC_PATHS[n]||""}</svg>`;
+
+// Preferências locais (configurações do cabeçalho).
+const PREFS=JSON.parse(localStorage.getItem("otc-prefs")||"{}");
+function applyPrefs(){document.body.classList.toggle("density-compact",!!PREFS.density);
+ document.body.classList.toggle("reduce-motion",!!PREFS.motion);
+ const d=$("#set-density"),m=$("#set-motion"),l=$("#set-layers");
+ if(d)d.checked=!!PREFS.density;if(m)m.checked=!!PREFS.motion;if(l)l.checked=!!PREFS.layersOn;}
+function savePrefs(){localStorage.setItem("otc-prefs",JSON.stringify(PREFS));applyPrefs();}
+function bindSettings(){const menu=$("#settings-menu"),btn=$("#settings-btn");if(!menu||!btn)return;
+ const toggle=open=>{menu.hidden=open!=null?!open:!menu.hidden;
+  btn.setAttribute("aria-expanded",String(!menu.hidden));};
+ btn.onclick=e=>{e.stopPropagation();toggle();};
+ $("#settings-close").onclick=()=>toggle(false);
+ document.addEventListener("click",e=>{if(!menu.hidden&&!menu.contains(e.target))toggle(false);});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")toggle(false);});
+ $("#set-density").onchange=e=>{PREFS.density=e.target.checked;savePrefs();};
+ $("#set-motion").onchange=e=>{PREFS.motion=e.target.checked;savePrefs();};
+ $("#set-layers").onchange=e=>{PREFS.layersOn=e.target.checked;savePrefs();};
+ $("#profile-btn").onclick=()=>{show("home");
+  setTimeout(()=>$("#activity-grid")?.scrollIntoView({behavior:PREFS.motion?"auto":"smooth",block:"start"}),60);};
+ applyPrefs();}
+
+// Atividade recente real: consultas locais + registros do servidor.
+function activity(){try{return JSON.parse(localStorage.getItem("otc-activity")||"{}");}catch{return{};}}
+function trackActivity(type,item){if(!item?.name)return;const a=activity();
+ a[type]=[{...item,at:Date.now()},...(a[type]||[]).filter(x=>x.name!==item.name)].slice(0,5);
+ localStorage.setItem("otc-activity",JSON.stringify(a));}
+const relTime=ts=>{if(!ts)return"";const d=Date.now()-new Date(ts).getTime();
+ if(d<6e4)return"agora";if(d<36e5)return"há "+Math.max(1,Math.round(d/6e4))+" min";
+ if(d<864e5)return"há "+Math.round(d/36e5)+" h";
+ return new Date(ts).toLocaleDateString("pt-BR");};
+async function renderRecent(){const el=$("#activity-grid");if(!el)return;
+ const a=activity();let strats=[],replays=[];
+ try{[strats,replays]=await Promise.all([api("/api/strategies"),api("/api/replays")]);}catch{}
+ const stratItems=[...(a.strategies||[]),
+  ...strats.filter(x=>!(a.strategies||[]).some(y=>y.name===x.name))
+   .map(x=>({name:x.name,sub:x.map,at:x.createdAt,id:x.id}))].slice(0,5);
+ const replayItems=[...(a.replays||[]),
+  ...replays.filter(x=>!(a.replays||[]).some(y=>y.name===(x.code||"Sem código")))
+   .map(x=>({name:x.code||"Sem código",sub:[x.map,x.hero].filter(Boolean).join(" · "),at:x.createdAt}))].slice(0,5);
+ const col=(title,icon,items,empty,attr)=>`<section class="activity-col">
+  <h3>${ic(icon)} ${title}</h3>${items.length?items.map(x=>
+   `<button class="activity-item" ${attr}="${esc(x.key||x.name)}">
+     ${x.img?`<img src="${x.img}" alt="" loading="lazy">`:""}
+     <span class="activity-main"><b>${esc(x.name)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:""}</span>
+     <span class="activity-when">${relTime(x.at)}</span></button>`).join("")
+   :`<p class="activity-empty">${empty}</p>`}</section>`;
+ el.innerHTML=
+  col("Mapas consultados","map",a.maps||[],"Nenhum mapa aberto ainda. Abra um mapa na biblioteca e ele aparece aqui.","data-recent-map")+
+  col("Heróis analisados","hero",a.heroes||[],"Nenhuma ficha aberta ainda. Consulte um herói para registrar aqui.","data-recent-hero")+
+  col("Estratégias acessadas","folder",stratItems,"Nenhuma estratégia salva ou acessada ainda.","data-recent-strat")+
+  col("Replays registrados","play",replayItems,"Nenhum replay registrado ainda.","data-recent-replay");
+ $$("[data-recent-map]").forEach(b=>b.onclick=()=>{const m=CATALOG.find(x=>x.name===b.dataset.recentMap);if(m)openBoard(m);});
+ $$("[data-recent-hero]").forEach(b=>b.onclick=()=>{show("heroes");heroDetail(b.dataset.recentHero);});
+ $$("[data-recent-strat]").forEach(b=>b.onclick=()=>show("strategies"));
+ $$("[data-recent-replay]").forEach(b=>b.onclick=()=>show("replays"));
+ const clear=$("#activity-clear");
+ if(clear)clear.onclick=()=>{localStorage.removeItem("otc-activity");renderRecent();};}
+
 function show(view){["home","library","board","heroes","academy","replays","teams","strategies","scanner"].forEach(v=>$("#view-"+v).hidden=v!==view);
  $$("#main-nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
- if(view==="strategies")loadStrategies();window.scrollTo(0,0);}
+ if(view==="strategies")loadStrategies();if(view==="home")renderRecent();window.scrollTo(0,0);}
 $$("#main-nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
-const HOME=[["library","Mapas","66 mapas: núcleo competitivo, Stadium, Arcade e evento, no padrão visual OTC."],
-["board-hg","▲ High grounds","372 locais com área delimitada e filtro por parte do mapa."],
-["heroes","Heróis","55 heróis oficiais 2026, parâmetros de 5 bolinhas, formatos 5v5 e 6v6."],
-["academy","Academia","32 aulas em 4 níveis com exercícios corrigidos."],
-["board-coach","Coach IA","Análise da sua formação no Board com relatório em 9 itens."],
-["replays","Replays","Registre momentos e revise no mapa com o Coach."],
-["teams","Equipes","Roster, permissões, treinos e biblioteca da equipe."],
-["strategies","Estratégias","Estratégias, composições e análises salvas no servidor."],
-["scanner","Scanner","Capture mapas sem vista aérea e monte o mosaico."]];
+const TOOLS_PRIMARY=[
+ ["library","map","Mapas","66 mapas: núcleo competitivo, Stadium, Arcade e evento. Abra no Board com camadas táticas integradas."],
+ ["heroes","hero","Heróis","55 heróis oficiais de 2026, kit, perks, parâmetros e pool de vida por formato (5v5 e 6v6)."],
+ ["academy","book","Academia","32 aulas em 4 níveis, com exercício no mapa e correção imediata."]];
+const TOOLS_SECONDARY=[
+ ["board-hg","tri","High grounds","372 posições elevadas com área delimitada e filtro por parte do mapa."],
+ ["board-coach","target","Coach IA","Análise da formação no Board, com relatório em 9 itens."],
+ ["replays","play","Replays","Momentos registrados e revisão ligada ao mapa."],
+ ["strategies","folder","Estratégias","Estratégias, composições e análises salvas."],
+ ["teams","users","Equipes","Roster, permissões, treinos e biblioteca."],
+ ["scanner","scan","Scanner","Captura e mosaico de mapas sem vista aérea."]];
 function homeStats(){const el=$("#home-stats");if(!el)return;
  const pts=Object.values(DATA.pontos).reduce((a,v)=>a+(v.pontos?.length||0),0);
  const co=Object.values(DATA.callouts).reduce((a,v)=>a+(v.pontos?.length||0),0);
  const rotas=Object.values(DATA.callouts).reduce((a,v)=>a+(v.rotas?.length||0),0);
  const hg=Object.values(DATA.hg.mapas||{}).reduce((a,v)=>a+(v.high_grounds?.length||0),0);
- el.innerHTML=[[CATALOG.length,"mapas"],[DATA.herois.heroes.length,"heróis"],[hg,"high grounds"],[pts+co+rotas,"pontos e rotas integrados"]]
- .map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");}
-$("#home-cards").innerHTML=HOME.map(([v,t,d],i)=>`<button class="home-card" data-go="${v}">
- <span class="home-card-top"><span class="home-card-num">${String(i+1).padStart(2,"0")}</span><span class="home-card-arrow" aria-hidden="true">→</span></span>
- <b>${t}</b><p>${d}</p></button>`).join("");
+ const fmt=n=>n.toLocaleString("pt-BR");
+ el.innerHTML=[[CATALOG.length,"mapas cadastrados","map"],[DATA.herois.heroes.length,"heróis disponíveis","hero"],
+ [hg,"posições elevadas","tri"],[pts+co+rotas,"pontos e rotas","pin"]]
+ .map(([n,t,i])=>`<div class="stat">${ic(i)}<div><b>${fmt(n)}</b><span>${t}</span></div></div>`).join("");
+ const upd=$("#data-updated");
+ const dates=[DATA.hg?._meta?.data,DATA.herois?._meta?.coletado_em].filter(Boolean).sort();
+ if(upd&&dates.length){const d=new Date(dates[dates.length-1]+"T12:00:00");
+  upd.textContent="Dados de "+d.toLocaleDateString("pt-BR");}}
+const toolCard=([v,i,t,d],big)=>`<button class="tool-card${big?" big":""}" data-go="${v}">
+ <span class="tool-ic-wrap">${ic(i)}</span><span class="tool-main"><b>${t}</b><p>${d}</p></span>
+ <span class="tool-arrow" aria-hidden="true">→</span></button>`;
+$("#tools-primary").innerHTML=TOOLS_PRIMARY.map(x=>toolCard(x,true)).join("");
+$("#tools-secondary").innerHTML=TOOLS_SECONDARY.map(x=>toolCard(x,false)).join("");
 const goHome=v=>{if(v==="board-hg"){openBoard(CATALOG.find(m=>m.name==="Kings Row"));toggleLayer("hg",true);}
  else if(v==="board-coach"){openBoard(CATALOG.find(m=>m.name==="Kings Row"));renderHub("coach");}
  else show(v);};
-$$("#home-cards [data-go]").forEach(b=>b.onclick=()=>goHome(b.dataset.go));
+$$("[data-go]").forEach(b=>b.onclick=()=>goHome(b.dataset.go));
 $$("[data-go-home]").forEach(b=>b.onclick=()=>goHome(b.dataset.goHome));
+bindSettings();
 const SECTIONS=[["Núcleo competitivo",m=>["sb","ref"].includes(m.kind)&&!["Stadium","Arcade","Evento","Lúcioball","Treino","Workshop"].includes(m.mode)],
 ["Mapas novos e por seção",m=>m.kind==="foto"&&["Escolta","Híbrido","Push","Flashpoint","Controle"].includes(m.mode)],
 ["Stadium / Arcade / Evento",m=>["Stadium","Arcade","Evento","Lúcioball","Treino","Workshop"].includes(m.mode)]];
@@ -110,14 +199,14 @@ $("#mode-filters").innerHTML=["",...new Set(CATALOG.map(m=>m.mode))].map((m,i)=>
 $$("#mode-filters button").forEach(b=>b.onclick=()=>{$$("#mode-filters button").forEach(x=>x.classList.toggle("on",x===b));renderLibrary();});
 
 // ---------- Board ----------
-const LAYER_DEFS=[["hg","▲ High grounds"],["kits","✚ Kits médicos"],["spawns","⛺ Spawns"],["objectives","◎ Objetivos/captura"],["callouts","✎ Callouts"],["routes","➤ Rotas"],["cover","▦ Coberturas"],["entries","→ Entradas/saídas"]];
+const LAYER_DEFS=[["hg","High grounds"],["kits","Kits médicos"],["spawns","Spawns"],["objectives","Objetivos/captura"],["callouts","Callouts"],["routes","Rotas"],["cover","Coberturas"],["entries","→ Entradas/saídas"]];
 function hgAll(){return DATA.hg.mapas[cur?.name]?.high_grounds||[];}
 function hgList(){return hgAll().filter(h=>h.x!=null);}
 function partOf(h){const s=String(h.submapa_ou_etapa||h.part||"").toLowerCase();
  if(/final|\bc\b|\b3\b/.test(s))return"Parte 3";if(/\bb\b|\b2\b|meio/.test(s))return"Parte 2";
  if(/\ba\b|\b1\b|inicial/.test(s))return"Parte 1";return"Geral";}
-function openBoard(m,state){cur=m;submap=0;stageIdx=0;coachMarkers=[];
- layers={hg:false,kits:false,spawns:false,objectives:false,callouts:false,routes:false,cover:false,entries:false};
+function openBoard(m,state){cur=m;trackActivity("maps",{name:m.name,sub:m.mode,img:thumbOf(m)});submap=0;stageIdx=0;coachMarkers=[];
+ layers={hg:!!PREFS.layersOn,kits:!!PREFS.layersOn,spawns:!!PREFS.layersOn,objectives:!!PREFS.layersOn,callouts:false,routes:false,cover:false,entries:false};
  hgParts=new Set();spawnFilter="todos";pins=state?.pins||[];drawings=state?.drawings||[];stages=state?.stages||[];
  ultMarkers=state?.ultMarkers||[];format=state?.format||format;undoStack=[];redoStack=[];selected.clear();selPin=null;
  if(state?.layers)layers={...layers,...state.layers};
@@ -179,7 +268,7 @@ document.addEventListener("fullscreenchange",()=>requestAnimationFrame(applyZoom
 $("#back").onclick=()=>show("library");
 $("#fullscreen").onclick=()=>$("#view-board").requestFullscreen?.();
 function renderHgParts(){const parts=[...new Set(hgList().map(partOf))];
- $("#hg-parts").innerHTML=parts.length>1?`<span class="muted">▲ Partes</span>`+parts.map(p=>
+ $("#hg-parts").innerHTML=parts.length>1?`<span class="muted">Partes</span>`+parts.map(p=>
  `<button data-part="${p}" class="${hgParts.has(p)?"on":""}">${p} (${hgList().filter(h=>partOf(h)===p).length})</button>`).join(""):"";
  $$("#hg-parts button").forEach(b=>b.onclick=()=>{hgParts.has(b.dataset.part)?hgParts.delete(b.dataset.part):hgParts.add(b.dataset.part);
   renderHgParts();if(!layers.hg)toggleLayer("hg",true);else renderOverlay();});}
@@ -191,17 +280,17 @@ function toggleLayer(name,force){layers[name]=force!=null?force:!layers[name];sy
  if(hubTab==="camadas")renderHubBody();}
 $("#q-hg").onclick=()=>toggleLayer("hg");
 $$(".quick-btn[data-layer]").forEach(b=>b.onclick=()=>toggleLayer(b.dataset.layer));
-const ICON={kit_pequeno:["✚","#69c77d"],kit_grande:["✚","#2e9e4f"],kit_medico:["✚","#69c77d"],
-spawn_ataque:["A","#35b8d8"],spawn_defesa:["D","#d94a4a"],spawn:["⛺","#a6d8ff"],
+const ICON={kit_pequeno:["+","#69c77d"],kit_grande:["+","#2e9e4f"],kit_medico:["+","#69c77d"],
+spawn_ataque:["A","#35b8d8"],spawn_defesa:["D","#d94a4a"],spawn:["S","#a6d8ff"],
 objetivo_captura:["◎","#f5a623"],ponto_controle:["◎","#f5a623"],objetivo_controle:["◎","#f5a623"],
 checkpoint:["◆","#f5a623"],checkpoint_payload:["◆","#f5a623"],fim_payload:["⬣","#f5a623"],
-payload_inicio:["⬣","#35b8d8"],payload_fim:["⬣","#d94a4a"],callout:["✎","#e8eaf6"],cobertura:["▦","#9aa5bd"],
+payload_inicio:["⬣","#35b8d8"],payload_fim:["⬣","#d94a4a"],callout:["◆","#e8eaf6"],cobertura:["▦","#9aa5bd"],
 entrada_principal:["→","#69c77d"],entrada_secundaria:["↗","#a6d8ff"],saida:["←","#f5a623"]};
 const layerOfTipo=t=>t.startsWith("kit")?"kits":t.startsWith("spawn")?"spawns":
 (t.includes("objetivo")||t.includes("checkpoint")||t.includes("payload")||t.includes("controle"))?"objectives":
 t==="callout"?"callouts":t==="cobertura"?"cover":t.startsWith("entrada")||t==="saida"?"entries":null;
 function info(title,lines){const el=$("#info-box");if(el)el.innerHTML=`<h3>${esc(title)}</h3>`+lines.filter(Boolean).map(l=>`<p class="muted">${esc(l)}</p>`).join("");}
-window.__hg=i=>{const h=hgList()[i];info("▲ "+(h.nome||h.id),[`Parte: ${partOf(h)} · ${h.submapa_ou_etapa||""}`,
+window.__hg=i=>{const h=hgList()[i];info(h.nome||h.id,[`Parte: ${partOf(h)} · ${h.submapa_ou_etapa||""}`,
  h.nivel&&"Nível: "+h.nivel,h.acesso&&"Acesso: "+h.acesso,h.controle&&"Controle: "+h.controle,
  h.linhas_de_visao&&"Visão: "+h.linhas_de_visao,"Confiança: "+(h.confianca||"?"),h.rework_status&&"Rework: "+h.rework_status]);};
 window.__pt=(src,i)=>{const p=(src==="p"?DATA.pontos[cur.name]:DATA.callouts[cur.name]).pontos[i];
@@ -278,7 +367,7 @@ function hubCamadas(){return `<h3>Camadas do mapa</h3><p class="muted">Tudo já 
  <div class="chips"><button id="lay-essencial">Essencial</button><button id="lay-tudo">Tudo</button><button id="lay-nada">Nada</button></div>
  ${LAYER_DEFS.map(([id,n])=>{const c=layerCount(id);return `<div class="layer-row ${layers[id]?"":"off"}">
  <span>${n}</span><small class="muted">${c?c+" incluso(s)":"a mapear"}</small>
- <button class="eye" data-eye="${id}" ${c?"":"disabled"}>${layers[id]?"👁":"—"}</button></div>`;}).join("")}
+ <button class="eye" data-eye="${id}" ${c?"":"disabled"}>${layers[id]?ic("eye"):"—"}</button></div>`;}).join("")}
  <section id="info-box"><h3>Detalhe</h3><p class="muted">Toque num high ground, kit ou callout.</p>
  ${hgAll().filter(h=>h.x==null).length?`<p class="muted">${hgAll().filter(h=>h.x==null).length} high ground(s) sem posição no mapa — aguarda captura (Scanner).</p>`:""}</section>`;}
 function hubLado(){const pts=DATA.pontos[cur.name]?.pontos||[],co=DATA.callouts[cur.name]||{};
@@ -503,7 +592,7 @@ document.addEventListener("keydown",e=>{if($("#view-board").hidden)return;
 function renderPins(){$("#pins").innerHTML=pins.map((p,i)=>{const h=heroByKey(p.hero);if(!h)return"";
  return `<div class="pin ${p.team==="enemy"?"enemy":""} ${selPin===i?"sel":""}" data-pin="${i}"
  style="left:${p.x*100}%;top:${p.y*100}%;width:calc(${(p.size||44)*pinScale}px*var(--pin-k,1));height:calc(${(p.size||44)*pinScale}px*var(--pin-k,1));margin:calc(${-(p.size||44)*pinScale/2}px*var(--pin-k,1));border-color:${p.color||(p.team==="enemy"?"#d94a4a":"#35b8d8")};opacity:${p.opacity??1}">
- <img src="${heroImg(h)}" alt="${esc(h.name)}">${p.ult?'<span class="ult">⚡</span>':""}
+ <img src="${heroImg(h)}" alt="${esc(h.name)}">${p.ult?'<span class="ult">Q</span>':""}
  ${p.name?`<span class="pname">${esc(p.name)}</span>`:""}</div>`;}).join("");
  $$("#pins .pin").forEach(el=>{el.onpointerdown=ev=>{ev.stopPropagation();const i=+el.dataset.pin;selPin=i;
   if(hubTab!=="herois")renderHub("herois");else renderHubBody();
@@ -606,10 +695,10 @@ function gotoStage(i){if(!stages[i])return;stageIdx=i;
 let simTimer=null,simT=0,simSpeed=1;
 function renderTimeline(){const el=$("#timeline");if(!stages.length){el.hidden=true;return;}el.hidden=false;
  const max=Math.max(...stages.map(s=>s.time),1);
- el.innerHTML=`<div class="chips"><button id="sim-play">▶ Play</button><button id="sim-pause">⏸</button>
- <button id="sim-restart">⏮</button>${[.25,.5,1,2,4].map(s=>`<button data-speed="${s}" class="${simSpeed===s?"on":""}">${s}x</button>`).join("")}
+ el.innerHTML=`<div class="chips"><button id="sim-play">Reproduzir</button><button id="sim-pause">Pausar</button>
+ <button id="sim-restart">Reiniciar</button>${[.25,.5,1,2,4].map(s=>`<button data-speed="${s}" class="${simSpeed===s?"on":""}">${s}x</button>`).join("")}
  <span class="muted" id="sim-clock">${simT.toFixed(1)}s / ${max}s</span>
- ${ultMarkers.map(u=>`<span class="tag">⚡ ${esc(heroByKey(u.hero)?.name||u.hero)} ${u.time}s</span>`).join("")}</div>
+ ${ultMarkers.map(u=>`<span class="tag">Ult · ${esc(heroByKey(u.hero)?.name||u.hero)} · ${u.time}s</span>`).join("")}</div>
  <input type="range" id="sim-scrub" min="0" max="${max}" step="0.1" value="${simT}">
  <div class="chips">${stages.map((s,i)=>`<button data-tstage="${i}" class="${i===stageIdx?"on":""}">◆ ${esc(s.name)} ${s.time}s</button>`).join("")}</div>`;
  $("#sim-scrub").oninput=e=>{simT=+e.target.value;applySimTime();};
@@ -716,7 +805,7 @@ function compBuilderHtml(){const opts=sel=>DATA.herois.heroes.map(h=>
  const sa=compScore(compA),sb=compScore(compB);
  const valid=comp=>{const c={Tank:0,Damage:0,Support:0};comp.forEach(k=>{const h=heroByKey(k);if(h)c[h.role_official]++;});
   return Object.entries(c).map(([r,n])=>`${r} ${n}/${FORMATS[format].limits[r]}`).join(" · ")+
-  (Object.entries(c).some(([r,n])=>n>FORMATS[format].limits[r])?" ⚠ acima do limite":" ✓");};
+  (Object.entries(c).some(([r,n])=>n>FORMATS[format].limits[r])?" — acima do limite":" ✓");};
  const poolList=comp=>comp.filter(Boolean).map(k=>{const h=heroByKey(k);
   return h?`<div class="muted">${esc(h.name)}: ${esc(poolText(h))}</div>`:"";}).join("");
  const poolSum=comp=>{let s=0,n=0;comp.filter(Boolean).forEach(k=>{const h=heroByKey(k),hp=h&&healthOf(h);
@@ -745,7 +834,7 @@ async function loadStrategies(){const[list,comps,an]=await Promise.all([api("/ap
  <button data-open-strat="${s.id}">Abrir no Board</button><button data-del-strat="${s.id}">Excluir</button></div>`).join("")
  ||"<p class='muted'>Nenhuma estratégia salva.</p>";
  $$("[data-open-strat]").forEach(b=>b.onclick=async()=>{const s=await api("/api/strategies/"+b.dataset.openStrat);
-  openBoard(CATALOG.find(m=>m.name===s.map)||CATALOG[0],s.state);});
+  trackActivity("strategies",{name:s.name,sub:s.map});openBoard(CATALOG.find(m=>m.name===s.map)||CATALOG[0],s.state);});
  $$("[data-del-strat]").forEach(b=>b.onclick=async()=>{await api("/api/strategies/"+b.dataset.delStrat,"DELETE");loadStrategies();});
  $$("[data-del-comp]").forEach(b=>b.onclick=async()=>{await api("/api/compositions/"+b.dataset.delComp,"DELETE");loadStrategies();});
  $$("[data-open-analysis]").forEach(b=>b.onclick=()=>{const a=an.find(x=>x.id===b.dataset.openAnalysis);if(!a)return;
