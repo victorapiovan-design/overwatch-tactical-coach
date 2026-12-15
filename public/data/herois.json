@@ -14,7 +14,12 @@
   "atualizado_em": "2026-12-15",
   "health_by_format": "Pool BASE por modo (5v5 vs 6v6) do patch oficial Blizzard 08/12/2026; 6v6 fila aberta e 6v6 por função usam o mesmo balanceamento 6v6 publicado. Passiva Tank: +150 de vida base em modos Role Queue (patch oficial fev/2026), somado à parte na UI. null = Blizzard não publicou.",
   "auditoria_2026_12_15": "Fichas conferidas nas páginas oficiais Blizzard PT-BR/EN (perfil, história, habilidades, perks) + fontes secundárias citadas para nome real/afiliação/dificuldade legada/tecla/recarga e pools faltantes.",
-  "fandom_crosscheck": "Conferência complementar em 2026-12-15 contra overwatch.fandom.com/wiki/Heroes e páginas individuais dos 55 heróis (fonte secundária). Correções: teclas PC padrão, habilidades secundárias/passivas faltantes, duplicidades removidas, recargas D.Mon/Ramattra/Bastion e detalhes Sigma/Wrecking Ball/Torbjörn, perks Reinhardt/Illari, nome real e pool 5v5 do Hudson, pool Lifeweaver. Divergências com oficial mantido registradas em fandom_crosscheck.divergences. Limitação: infobox da Fandom não exposto na extração, pool/afiliação/história detalhada não verificáveis campo a campo por essa via."
+  "fandom_crosscheck": "Conferência complementar em 2026-12-15 contra overwatch.fandom.com/wiki/Heroes e páginas individuais dos 55 heróis (fonte secundária). Correções: teclas PC padrão, habilidades secundárias/passivas faltantes, duplicidades removidas, recargas D.Mon/Ramattra/Bastion e detalhes Sigma/Wrecking Ball/Torbjörn, perks Reinhardt/Illari, nome real e pool 5v5 do Hudson, pool Lifeweaver. Divergências com oficial mantido registradas em fandom_crosscheck.divergences. Limitação: infobox da Fandom não exposto na extração, pool/afiliação/história detalhada não verificáveis campo a campo por essa via.",
+  "teclas_pc": {
+   "atualizado_em": "2026-12-15",
+   "fonte_principal": "https://wiki.counterpick.app/abilities/",
+   "nota": "Tecla especifica por habilidade (clique esquerdo/direito, Shift, E, Q, Ctrl, Espaco, 1/2, R, V); passiva sem tecla fica sem selo. Complementos Fandom/guias: Doctrine, Sombra suporte, Mercy Flash Heal (R), Ramattra, Roadhog Trash Compactor (clique direito)."
+  }
  },
  "coletado_em": "2026-12-15",
  "criterios_parametros_1_a_5": {
@@ -120,11 +125,11 @@
      "name_pt": "Sabre de Plasma",
      "description_pt": "Arma de combate corpo a corpo de energia rápida.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/dmon/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Mon"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Fusion Repeater",
@@ -135,11 +140,11 @@
      "name_pt": "Repetidor de Fusão",
      "description_pt": "Ative uma metralhadora de disparo rápido.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 4,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/dmon/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Mon"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Portable Fusion Repeater",
@@ -150,11 +155,11 @@
      "name_pt": "Repetidor de Fusão Portátil",
      "description_pt": "Metralhadora pesada.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/dmon/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Mon"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Power Barrier",
@@ -165,11 +170,11 @@
      "name_pt": "Barreira de Poder",
      "description_pt": "Segure para ativar uma barreira de energia frontal.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": 5,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/dmon/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Mon"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Propulsors",
@@ -180,11 +185,11 @@
      "name_pt": "Propulsores",
      "description_pt": "Consome combustível para surgir em uma direção horizontal.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 1,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/dmon/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Mon"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Surging Strike",
@@ -195,11 +200,11 @@
      "name_pt": "Ataque Arrebatador",
      "description_pt": "Enquanto Barreira de Poder é implementada, ataca para frente, causando dano e empurrando inimigos para trás.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo (com Power Barrier)",
      "cooldown_seconds": 5,
-     "key_cooldown_source": "https://handstery.com/overwatch-2/guides/dmon",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Mon"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Eject!",
@@ -213,7 +218,6 @@
      "key_pc": null,
      "cooldown_seconds": null,
      "key_cooldown_source": "https://wiki.counterpick.app/heroes/dmon/",
-     "key_cooldown_source_type": "secondary",
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Mon"
     },
     {
@@ -225,11 +229,11 @@
      "name_pt": "Chamar Mecha",
      "description_pt": "Reestrutura o mecha.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Q",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/dmon/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Mon"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -508,11 +512,11 @@
      "name_pt": "Canhões de Fusão",
      "description_pt": "Armas difusas automáticas de curto alcance.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/dva/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Va"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Light Gun",
@@ -523,11 +527,11 @@
      "name_pt": "Pistola de Luz",
      "description_pt": "Arma automática.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/dva/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Va"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Boosters",
@@ -538,11 +542,11 @@
      "name_pt": "Propulsores",
      "description_pt": "Voa na direção em que você está indo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 4,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/dva/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Va"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Defense Matrix",
@@ -553,11 +557,11 @@
      "name_pt": "Matriz de Defesa",
      "description_pt": "Bloqueia projéteis em uma área na sua frente.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": 1,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/dva/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Va"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Micro Missiles",
@@ -568,11 +572,11 @@
      "name_pt": "Micromísseis",
      "description_pt": "Lança uma rajada de foguetes explosivos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 7,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/dva/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Va"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Eject!",
@@ -586,7 +590,6 @@
      "key_pc": null,
      "cooldown_seconds": null,
      "key_cooldown_source": "http://liquipedia.net/overwatch/D.Va",
-     "key_cooldown_source_type": "secondary",
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Va"
     },
     {
@@ -598,11 +601,11 @@
      "name_pt": "Chamar Mecha",
      "description_pt": "Chama um novo mecha.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Q",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/dva/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/D.Va"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -867,11 +870,11 @@
      "name_pt": "Magnum de Fótons",
      "description_pt": "Feixe de médio alcance que culmina em um tiro de alto impacto.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/domina/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Domina"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Barrier Array",
@@ -882,11 +885,11 @@
      "name_pt": "Matriz de Barreiras",
      "description_pt": "Constrói uma barreira segmentada.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "cooldown_seconds": 14,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/domina/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Domina"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Sonic Repulsors",
@@ -897,11 +900,11 @@
      "name_pt": "Repulsores Sônicos",
      "description_pt": "Empurra inimigos, atordoando-os se eles baterem em uma parede.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 7,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/domina/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Domina"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Crystal Charge",
@@ -912,20 +915,19 @@
      "name_pt": "Carga Cristalina",
      "description_pt": "Projeta um cristal explosivo e reativa para detoná-lo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 7,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/domina/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Domina"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Reconstruction",
      "description": "Passive: dealing damage with abilities restores shields.",
      "type": "passive",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": null,
      "cooldown_seconds": null,
      "key_cooldown_source": "https://www.exitlag.com/blog/domina-overwatch/",
-     "key_cooldown_source_type": "secondary",
      "name_en": "Reconstruction",
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Domina"
     }
@@ -1166,11 +1168,11 @@
      "name_pt": "Canhão de Mão",
      "description_pt": "Arma difusa de curto alcance. Recarrega automaticamente.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/doomfist/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Doomfist"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Rocket Punch",
@@ -1181,11 +1183,11 @@
      "name_pt": "Soco Foguete",
      "description_pt": "Segure para carregar e depois solte para realizar uma investida e empurrar um inimigo. O dano aumenta quando o inimigo acerta uma parede.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": 4,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/doomfist/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Doomfist"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Seismic Slam",
@@ -1196,11 +1198,11 @@
      "name_pt": "Abalo Sísmico",
      "description_pt": "Pula e bate no chão.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 6.5,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/doomfist/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Doomfist"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Power Block",
@@ -1211,19 +1213,18 @@
      "name_pt": "Bloqueio Energético",
      "description_pt": "Protege-se de ataques frontais. Bloquear dano elevado fortalece o Soco Foguete.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 7,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/doomfist/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Doomfist"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "The Best Defense",
      "description": "Passive: ability hits grant overhealth.",
      "type": "passive",
      "name_en": "The Best Defense",
-     "key_pc": "Shift / E (padrão)",
-     "key_cooldown_source_type": "secondary",
+     "key_pc": null,
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Doomfist"
     }
    ],
@@ -1516,11 +1517,11 @@
      "name_pt": "Ossada",
      "description_pt": "Dispara uma rajada de espinhos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/hazard/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hazard"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Spike Guard",
@@ -1531,11 +1532,11 @@
      "name_pt": "Defesa Ouriçada",
      "description_pt": "Protege-se de dano frontal, disparando espinhos nos inimigos próximos e regenerando a munição.",
      "source_type": "official",
-     "key_pc": "Clique direito",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Hazard",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hazard"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Violent Leap",
@@ -1546,11 +1547,11 @@
      "name_pt": "Salto Brutal",
      "description_pt": "Salta para frente. Ative novamente para golpear os inimigos, empurrando-os para trás.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 5.5,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/hazard/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hazard"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Jagged Wall",
@@ -1561,11 +1562,11 @@
      "name_pt": "Barreira Espinhosa",
      "description_pt": "Lança uma parede de espinhos que causa dano e repele os inimigos próximos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 12,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/hazard/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hazard"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Vault",
@@ -1576,11 +1577,11 @@
      "name_pt": "Escalada",
      "description_pt": "Escala paredes curtas e agarra bordas.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Espaço (segurar)",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/hazard/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hazard"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -1866,11 +1867,11 @@
      "name_pt": "Espingarda",
      "description_pt": "Espingarda de bombeamento.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/junker-queen/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Junker_Queen"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Jagged Blade",
@@ -1878,10 +1879,10 @@
      "type": "secondary",
      "key_pc": "Clique direito",
      "cooldown_seconds": 6,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Junker_Queen",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
      "name_en": "Jagged Blade",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Junker_Queen"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Commanding Shout",
@@ -1892,11 +1893,11 @@
      "name_pt": "Grito de Guerra",
      "description_pt": "Concede vida e velocidade de movimento temporária a si e aos aliados.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 10,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/junker-queen/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Junker_Queen"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Carnage",
@@ -1907,11 +1908,11 @@
      "name_pt": "Carnificina",
      "description_pt": "Fere todos os inimigos à frente, causando dano ao longo do tempo e reduzindo o tempo de recarga a cada inimigo atingido.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 7,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/junker-queen/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Junker_Queen"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Adrenaline Rush",
@@ -1922,10 +1923,9 @@
      "name_pt": "Surto de Adrenalina",
      "description_pt": "Cura de acordo com o dano ao longo do tempo causado por ferimentos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": null,
      "cooldown_seconds": null,
      "key_cooldown_source": "https://wiki.counterpick.app/heroes/junker-queen/",
-     "key_cooldown_source_type": "secondary",
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Junker_Queen"
     }
    ],
@@ -2177,12 +2177,12 @@
      "name": "Incendiary Chaingun",
      "description": "Arma automática que incendeia inimigos em impactos repetidos.",
      "type": "weapon",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Mauga",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
      "name_en": "Incendiary Chaingun",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mauga"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Volatile Chaingun",
@@ -2190,10 +2190,10 @@
      "type": "weapon",
      "key_pc": "Clique direito",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Mauga",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
      "name_en": "Volatile Chaingun",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mauga"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Overrun",
@@ -2204,11 +2204,11 @@
      "name_pt": "Encurralar",
      "description_pt": "Avança para frente e pisa no chão, arremessando os inimigos. Você é imparável durante a investida.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 6,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/mauga/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mauga"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Cardiac Overdrive",
@@ -2219,11 +2219,11 @@
      "name_pt": "Sobrecarga Cardíaca",
      "description_pt": "Ganha redução de dano e aliados próximos se curam ao causar dano.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 12,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/mauga/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mauga"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Berserker",
@@ -2234,10 +2234,9 @@
      "name_pt": "Furioso",
      "description_pt": "Ganha vida temporária ao causar dano crítico.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": null,
      "cooldown_seconds": null,
      "key_cooldown_source": "https://wiki.counterpick.app/heroes/mauga/",
-     "key_cooldown_source_type": "secondary",
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mauga"
     }
    ],
@@ -2495,11 +2494,11 @@
      "name_pt": "Metralhadora de Fusão Aprimorada",
      "description_pt": "Arma automática baseada em calor.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/orisa/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Orisa"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Energy Javelin",
@@ -2510,11 +2509,11 @@
      "name_pt": "Dardo Energético",
      "description_pt": "Lança o dardo em um inimigo para paralisá-lo e empurrá-lo. É mais eficiente quando o inimigo bate numa parede.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "cooldown_seconds": 7,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/orisa/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Orisa"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Fortify",
@@ -2525,11 +2524,11 @@
      "name_pt": "Fortificar",
      "description_pt": "Ganha vida temporária, reduzindo todo o dano recebido e tornando-se irrefreável.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 15.5,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/orisa/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Orisa"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Javelin Spin",
@@ -2540,11 +2539,11 @@
      "name_pt": "Giro do Dardo",
      "description_pt": "Gira o dardo para destruir projéteis e bloquear ataques corpo a corpo, além de empurrar inimigos e aumentar a velocidade de avanço.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 8,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/orisa/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Orisa"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -2835,9 +2834,10 @@
      "name_pt": "Acelerador do Vazio (Forma Ômnica)",
      "description_pt": "Dispara um fluxo de projéteis.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Ramattra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Void Barrier (Omnic Form)",
@@ -2849,20 +2849,21 @@
      "description_pt": "Cria uma barreira no local alvejado.",
      "source_type": "official",
      "cooldown_seconds": 12,
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Ramattra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Nemesis Form",
      "description": "Transforma-se, ganhando armadura bônus e acesso a Pummel/Block.",
      "type": "ability",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 8,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ramattra",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
      "name_en": "Nemesis Form",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Ramattra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Pummel (Nemesis Form)",
@@ -2873,9 +2874,10 @@
      "name_pt": "Agressão (Forma Nêmesis)",
      "description_pt": "Soca, criando uma onda de energia perfurante a cada golpe.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Ramattra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Ravenous Vortex",
@@ -2886,11 +2888,11 @@
      "name_pt": "Vórtice Devorador",
      "description_pt": "Dispara uma esfera de energia que detona no chão, desacelerando e puxando inimigos para baixo. Reativar detona a esfera mais cedo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 11,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/ramattra/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Ramattra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Block",
@@ -2902,10 +2904,11 @@
      "description_pt": "Na Forma Nêmesis, bloqueia para reduzir o dano frontal recebido.",
      "source_type": "secondary",
      "source_url": "https://overwatch.fandom.com/wiki/Ramattra",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": 0.5,
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Ramattra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -3187,11 +3190,11 @@
      "name_pt": "Martelo Propulsor",
      "description_pt": "Arma de combate corpo-a-corpo devastadora.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/reinhardt/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Reinhardt"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Charge",
@@ -3202,11 +3205,11 @@
      "name_pt": "Investida",
      "description_pt": "Avança para frente e esmaga um inimigo na parede.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 7,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/reinhardt/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Reinhardt"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Fire Strike",
@@ -3217,11 +3220,11 @@
      "name_pt": "Tiro Flamejante",
      "description_pt": "Lança um projétil de fogo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 6,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/reinhardt/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Reinhardt"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Barrier Field",
@@ -3234,9 +3237,9 @@
      "source_type": "official",
      "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": 5,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Reinhardt"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -3488,11 +3491,11 @@
      "name_pt": "Arma de Sucata",
      "description_pt": "Espingarda de curto alcance que dispara em duas rajadas.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://handstery.com/overwatch-2/guides/roadhog",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Roadhog"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Trash Compactor",
@@ -3503,11 +3506,11 @@
      "name_pt": "Compactador de Lixo",
      "description_pt": "Absorve projéteis inimigos, compactando-os em uma bola de sucata explosiva.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": 10,
-     "key_cooldown_source": "https://hardstuckanonymous.com/heroes/roadhog/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Roadhog"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Chain Hook",
@@ -3518,11 +3521,11 @@
      "name_pt": "Corrente de Gancho",
      "description_pt": "Puxa o inimigo atingido na sua direção.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 6,
-     "key_cooldown_source": "https://hardstuckanonymous.com/heroes/roadhog/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Roadhog"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Take a Breather",
@@ -3533,11 +3536,11 @@
      "name_pt": "Pegando Fôlego",
      "description_pt": "Cura-se e reduz o dano recebido.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 1.25,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/roadhog/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Roadhog"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -3809,11 +3812,11 @@
      "name_pt": "Hiperesferas",
      "description_pt": "Lança duas cargas que implodem após um curto período, causando dano em área.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/sigma/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sigma"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Kinetic Grasp",
@@ -3824,11 +3827,11 @@
      "name_pt": "Punho Cinético",
      "description_pt": "Absorve projéteis frontais e converte-os em vida adicional.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 12,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/sigma/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sigma"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Accretion",
@@ -3839,11 +3842,11 @@
      "name_pt": "Acreção",
      "description_pt": "Junta uma massa de escombros e atira em um inimigo para derrubá-lo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 10,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/sigma/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sigma"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Experimental Barrier",
@@ -3854,11 +3857,11 @@
      "name_pt": "Barreira Experimental",
      "description_pt": "Segure para lançar uma barreira flutuante e solte para parar. Aperte novamente para recolhê-la.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": "1 ao recolher / 5 se destruída",
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sigma"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -4116,11 +4119,11 @@
      "name_pt": "Canhão de Tesla",
      "description_pt": "Arma elétrica frontal com disparo em formato de cone.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo / Clique direito (carregado)",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/winston/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Winston"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Jump Pack",
@@ -4131,11 +4134,11 @@
      "name_pt": "Salto a Jato",
      "description_pt": "Salta para frente no ar. Aterrissar em um inimigo causará dano a ele.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 5,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/winston/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Winston"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Barrier Projector",
@@ -4146,11 +4149,11 @@
      "name_pt": "Projetor de Barreira",
      "description_pt": "Ativa uma redoma de energia protetora.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 11,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/winston/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Winston"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -4439,11 +4442,11 @@
      "name_pt": "Artilharia Quádrupla",
      "description_pt": "Armas de assalto automáticas.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/wrecking-ball/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Wrecking_Ball"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Grappling Claw",
@@ -4454,11 +4457,11 @@
      "name_pt": "Garra",
      "description_pt": "Dispara uma garra para se balançar rapidamente pela área. Permite colisões em alta velocidade, causando dano e repelindo os inimigos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": "5 após fireball / 1 sem fireball",
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Wrecking_Ball",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Wrecking_Ball"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Roll",
@@ -4469,11 +4472,11 @@
      "name_pt": "Rolagem",
      "description_pt": "Transforma-se em uma bola e aumenta a velocidade máxima de movimento.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 0.4,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Wrecking_Ball",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Wrecking_Ball"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Piledriver",
@@ -4486,9 +4489,9 @@
      "source_type": "official",
      "key_pc": "Ctrl (no ar)",
      "cooldown_seconds": 7,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/wrecking-ball/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Wrecking_Ball"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Adaptive Shield",
@@ -4499,11 +4502,11 @@
      "name_pt": "Escudo Adaptativo",
      "description_pt": "Cria vida adicional temporária que aumenta com mais inimigos próximos. Parte dessa vida pode ser transferida para aliados.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 15,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/wrecking-ball/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Wrecking_Ball"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -4763,11 +4766,11 @@
      "name_pt": "Canhão de Partículas",
      "description_pt": "Arma de raio linear de curto alcance.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo / Clique direito",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/zarya/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Zarya"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Particle Barrier",
@@ -4778,11 +4781,11 @@
      "name_pt": "Barreira de Partículas",
      "description_pt": "Cria uma barreira contra dano ao seu redor.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 12,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/zarya/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Zarya"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Projected Barrier",
@@ -4793,11 +4796,11 @@
      "name_pt": "Barreira Projetada",
      "description_pt": "Cria uma barreira contra dano ao redor de um aliado.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 9,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/zarya/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Zarya"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Energy",
@@ -4808,10 +4811,9 @@
      "name_pt": "Energia",
      "description_pt": "O dano bloqueado pelas barreiras aumenta o dano do Canhão de Partículas.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": null,
      "cooldown_seconds": null,
      "key_cooldown_source": "https://wiki.counterpick.app/heroes/zarya/",
-     "key_cooldown_source_type": "secondary",
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Zarya"
     }
    ],
@@ -5104,9 +5106,10 @@
      "name_pt": "Leques do Pássaro Vermelho",
      "description_pt": "Manuseia leques que disparam projéteis brutais.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Anran"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Fan the Flames",
@@ -5117,9 +5120,10 @@
      "name_pt": "Atiçar as Chamas",
      "description_pt": "Rajada de vento quente que amplifica o dano de queimadura.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Anran"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Inferno Rush",
@@ -5130,20 +5134,11 @@
      "name_pt": "Ímpeto Infernal",
      "description_pt": "Impulsiona você para frente, causando dano aos inimigos no impacto.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 8,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Anran"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Dancing Blaze",
@@ -5154,20 +5149,11 @@
      "name_pt": "Clarão Dançante",
      "description_pt": "Esquiva-se de todos os danos ao atacar inimigos próximos, curando-se a cada inimigo atingido.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 8,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Anran"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Ignition",
@@ -5178,8 +5164,7 @@
      "name_pt": "Ignição",
      "description_pt": "Acerta inimigos com ataques de fogo para queimá-los.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
-     "key_cooldown_source_type": "secondary",
+     "key_pc": null,
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Anran"
     }
    ],
@@ -5493,9 +5478,10 @@
      "name_pt": "Víbora",
      "description_pt": "Rifle semiautomático.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Ashe"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Coach Gun",
@@ -5506,20 +5492,11 @@
      "name_pt": "Escopeta",
      "description_pt": "Causa uma explosão nos inimigos à frente e manda você para trás.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 10,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Ashe"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Dynamite",
@@ -5530,20 +5507,11 @@
      "name_pt": "Dinamite",
      "description_pt": "Arremessa um explosivo que detona após um breve intervalo ou assim que é atingido por um tiro.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 12,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Ashe"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Take Aim",
@@ -5555,10 +5523,11 @@
      "description_pt": "Mira com a arma para um tiro mais preciso e de maior dano.",
      "source_type": "secondary",
      "source_url": "https://overwatch.fandom.com/wiki/Ashe",
-     "key_pc": "Clique direito",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": null,
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Ashe"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -5870,9 +5839,10 @@
      "name_pt": "Configuração: Reconhecimento",
      "description_pt": "Móvel com uma arma extremamente precisa e leve.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Bastion"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Reconfigure",
@@ -5880,9 +5850,10 @@
      "type": "ability",
      "name_en": "Reconfigure",
      "cooldown_seconds": 12,
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Bastion"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "A-36 Tactical Grenade",
@@ -5893,20 +5864,11 @@
      "name_pt": "Granada Tática A-36",
      "description_pt": "Dispara uma bomba que ricocheteia nas paredes e explode ao atingir um inimigo ou o chão.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "cooldown_seconds": 8,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Bastion"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Ironclad",
@@ -5920,7 +5882,6 @@
      "source_url": "https://overwatch.fandom.com/wiki/Bastion",
      "key_pc": null,
      "cooldown_seconds": null,
-     "key_cooldown_source_type": "secondary",
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Bastion"
     }
    ],
@@ -6188,9 +6149,10 @@
      "name_pt": "Pacificador",
      "description_pt": "Revólver preciso e poderoso.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Cassidy"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Combat Roll",
@@ -6201,20 +6163,11 @@
      "name_pt": "Rolamento",
      "description_pt": "Rola na direção em que você está indo, sofre dano reduzido e recarrega.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 5,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Cassidy"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Flashbang",
@@ -6225,24 +6178,11 @@
      "name_pt": "Clarão",
      "description_pt": "Detém os inimigos em sua frente, desacelerando-os e impedindo que usem habilidades de movimentação.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 12,
-     "key_cooldown_source": [
-      {
-       "url": "https://handstery.com/overwatch-2/guides/cassidy",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://wiki.counterpick.app/heroes/cassidy/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Cassidy"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Fan the Hammer",
@@ -6257,7 +6197,8 @@
      "key_pc": "Clique direito",
      "cooldown_seconds": null,
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Cassidy"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -6535,9 +6476,10 @@
      "name_pt": "Tiro Triplo",
      "description_pt": "Dispara três tiros ao mesmo tempo em um padrão triangular.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Echo"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Sticky Bombs",
@@ -6548,20 +6490,11 @@
      "name_pt": "Bombas Aderentes",
      "description_pt": "Dispara uma saraivada de bombas aderentes que explodem após um tempo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "cooldown_seconds": 6,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Echo"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Flight",
@@ -6574,18 +6507,9 @@
      "source_type": "official",
      "key_pc": "Shift",
      "cooldown_seconds": 6,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Echo"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Focusing Beam",
@@ -6596,20 +6520,11 @@
      "name_pt": "Feixe Concentrado",
      "description_pt": "Canaliza um raio por alguns segundos, causando muito dano a alvos com menos da metade da vida.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 8,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Echo"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Glide",
@@ -6620,9 +6535,10 @@
      "name_pt": "Planar",
      "description_pt": "Segure o botão de salto para planar enquanto cai.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Espaço (segurar)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Echo"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -6890,29 +6806,21 @@
      "name_pt": "Rifle de Rajada Sintética",
      "description_pt": "Arma que dispara rajadas de três tiros.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Emre"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Siphon Blaster",
      "description": "Temporarily wield a semi-automatic pistol with life-stealing explosive rounds; move faster and jump higher.",
      "type": "ability",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 11,
-     "key_cooldown_source": [
-      {
-       "url": "https://mobalytics.gg/overwatch/heroes/emre-guide",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
      "name_en": "Siphon Blaster",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Emre"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Cyber Frag",
@@ -6923,20 +6831,11 @@
      "name_pt": "Cibergranada",
      "description_pt": "Arremessa uma granada que explode logo após ricochetear.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 9,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Emre"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Altered Vitals",
@@ -6947,8 +6846,7 @@
      "name_pt": "Sinais Vitais Alterados",
      "description_pt": "A regeneração de vida passiva é ativada antes e restaura imediatamente 30 de vida quando ativada.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
-     "key_cooldown_source_type": "secondary",
+     "key_pc": null,
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Emre"
     },
     {
@@ -6961,10 +6859,11 @@
      "description_pt": "Mira com o Rifle de Rajada Sintético.",
      "source_type": "secondary",
      "source_url": "https://overwatch.fandom.com/wiki/Emre",
-     "key_pc": "Clique direito",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": null,
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Emre"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -7275,9 +7174,10 @@
      "description": "Rapidly fire automatic bolts.",
      "type": "primary",
      "name_en": "Revdraw Crossbow",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Freja"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Take Aim",
@@ -7288,20 +7188,11 @@
      "name_pt": "Preparar e Apontar",
      "description_pt": "Desacelera seu movimento para mirar com um virote explosivo de alta velocidade. Investida Ágil recarrega Preparar e Apontar.",
      "source_type": "official",
-     "key_pc": "Clique direito",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": null,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Freja"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Quick Dash",
@@ -7312,20 +7203,11 @@
      "name_pt": "Investida Ágil",
      "description_pt": "Dá uma investida na direção em que está se movendo e recarrega Preparar e Apontar.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 4.5,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Freja"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Updraft",
@@ -7336,28 +7218,18 @@
      "name_pt": "Lufada aos Céus",
      "description_pt": "Lança-se para cima com uma rajada de vento.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 10,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Freja"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Bounty Hunting",
      "description": "Passive: final blows grant bonus ultimate charge.",
      "type": "passive",
      "name_en": "Bounty Hunting",
-     "key_pc": "Shift / E (padrão)",
-     "key_cooldown_source_type": "secondary",
+     "key_pc": null,
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Freja"
     }
    ],
@@ -7709,9 +7581,10 @@
      "name_pt": "Shuriken",
      "description_pt": "Lança uma rajada precisa de três projéteis",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Genji"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Swift Strike",
@@ -7722,20 +7595,11 @@
      "name_pt": "Golpe Veloz",
      "description_pt": "Avança para frente rapidamente e inflige dano aos inimigos. Eliminações reiniciam o tempo de recarga.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 8,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Genji"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Deflect",
@@ -7746,20 +7610,11 @@
      "name_pt": "Desviar",
      "description_pt": "Desvia os projéteis disparados contra você na direção da sua mira e evita ataques corpo a corpo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 8,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Genji"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Cyber-Agility",
@@ -7770,9 +7625,10 @@
      "name_pt": "Ciberagilidade",
      "description_pt": "Escala paredes e realiza um pulo duplo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Espaço",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Genji"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Fan of Blades",
@@ -7787,7 +7643,8 @@
      "key_pc": "Clique direito",
      "cooldown_seconds": null,
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Genji"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -8070,9 +7927,10 @@
      "name_pt": "Arco da Tempestade",
      "description_pt": "Segure para carregar e então solte para lançar as flechas mais longe.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo (segurar)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hanzo"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Storm Arrows",
@@ -8083,20 +7941,11 @@
      "name_pt": "Flechas da Tempestade",
      "description_pt": "As próximas 5 flechas ricocheteiam e são disparadas instantaneamente com dano reduzido.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 8,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hanzo"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Sonic Arrow",
@@ -8107,20 +7956,11 @@
      "name_pt": "Flecha Sônica",
      "description_pt": "Revela inimigos ao impactar por um curto período.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 12,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hanzo"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Lunge",
@@ -8131,20 +7971,11 @@
      "name_pt": "Salto",
      "description_pt": "Salto duplo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Espaço",
      "cooldown_seconds": 4,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hanzo"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Wall Climb",
@@ -8155,9 +7986,10 @@
      "name_pt": "Escalar",
      "description_pt": "Pule em paredes para escalá-las.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Espaço (segurar)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hanzo"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -8462,9 +8294,10 @@
      "name_pt": "Interrogador",
      "description_pt": "Pistola que dispara quatro projéteis simultâneos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hudson"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Weatherproof",
@@ -8475,20 +8308,11 @@
      "name_pt": "Impermeável",
      "description_pt": "Abre o seu guarda-chuva indestrutível para repelir inimigos e bloquear dano contra você.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "cooldown_seconds": 8,
-     "key_cooldown_source": [
-      {
-       "url": "https://www.gamesnews.gg/guides/overwatch-hudson-guide-abilities-perks-counters-tips",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://esports.gg/interviews/overwatch/overwatch-reveals-details-on-hudsons-abilities-ultimate-passives-and-perks/",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hudson"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "High Line",
@@ -8499,20 +8323,11 @@
      "name_pt": "Arpéu de Mão",
      "description_pt": "Lança uma mão com gancho que se fixa ao terreno, puxando você para frente.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 6,
-     "key_cooldown_source": [
-      {
-       "url": "https://www.gamesnews.gg/guides/overwatch-hudson-guide-abilities-perks-counters-tips",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://esports.gg/interviews/overwatch/overwatch-reveals-details-on-hudsons-abilities-ultimate-passives-and-perks/",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hudson"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Roughhouse",
@@ -8523,20 +8338,11 @@
      "name_pt": "Truculência",
      "description_pt": "Avança e ataca os inimigos, reduzindo a velocidade de movimento deles.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 6,
-     "key_cooldown_source": [
-      {
-       "url": "https://www.gamesnews.gg/guides/overwatch-hudson-guide-abilities-perks-counters-tips",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://esports.gg/interviews/overwatch/overwatch-reveals-details-on-hudsons-abilities-ultimate-passives-and-perks/",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hudson"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Stakeout",
@@ -8547,8 +8353,7 @@
      "name_pt": "Tocaia",
      "description_pt": "Inimigos que estão capturando ou contestando o objetivo são revelados para você.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
-     "key_cooldown_source_type": "secondary",
+     "key_pc": null,
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Hudson"
     }
    ],
@@ -8852,9 +8657,10 @@
      "name_pt": "Lançador de Granadas",
      "description_pt": "Arma de projétil explosivo que ricocheteia.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Junkrat"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Concussion Mine",
@@ -8865,20 +8671,11 @@
      "name_pt": "Mina de Concussão",
      "description_pt": "Lance uma mina explosiva com SHIFT ESQ. e detone com HABILIDADE 1.",
      "source_type": "official",
-     "key_pc": "Shift / clique direito detona",
+     "key_pc": "Shift (detona com Shift)",
      "cooldown_seconds": 7,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Junkrat"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Steel Trap",
@@ -8889,20 +8686,11 @@
      "name_pt": "Armadilha de Aço",
      "description_pt": "Prepara uma armadilha imobilizadora.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 10,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Junkrat"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Total Mayhem",
@@ -8913,8 +8701,7 @@
      "name_pt": "Caos Total",
      "description_pt": "Não sofre dano com seus próprios explosivos. Deixa bombas ao morrer.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
-     "key_cooldown_source_type": "secondary",
+     "key_pc": null,
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Junkrat"
     }
    ],
@@ -9212,9 +8999,10 @@
      "name_pt": "Aniquilador Endotérmico",
      "description_pt": "Arma de spray de curto alcance que desacelera inimigos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mei"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Cryo-Freeze",
@@ -9225,20 +9013,11 @@
      "name_pt": "Congelamento Criogênico",
      "description_pt": "Torne-se invulnerável e cure a si mesmo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 12,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mei"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Ice Wall",
@@ -9249,20 +9028,11 @@
      "name_pt": "Muralha de Gelo",
      "description_pt": "Cria uma parede na sua frente.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 12,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mei"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Icicle",
@@ -9277,7 +9047,8 @@
      "key_pc": "Clique direito",
      "cooldown_seconds": null,
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mei"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -9574,9 +9345,10 @@
      "name_pt": "Lançador de Foguetes",
      "description_pt": "Arma de projétil explosivo de longo alcance.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Pharah"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Jet Dash",
@@ -9587,20 +9359,11 @@
      "name_pt": "Disparada a Jato",
      "description_pt": "Avança na horizontal.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "cooldown_seconds": 9,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Pharah"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Jump Jet",
@@ -9611,20 +9374,11 @@
      "name_pt": "Salto Foguete",
      "description_pt": "Voa rapidamente para cima. Concede um pouco de combustível.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 14,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Pharah"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Concussive Blast",
@@ -9635,20 +9389,11 @@
      "name_pt": "Explosão Concussiva",
      "description_pt": "Lança uma onda explosiva que joga os inimigos para trás.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 8,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Pharah"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Hover Jets",
@@ -9659,9 +9404,10 @@
      "name_pt": "Suspensão a Jato",
      "description_pt": "Segure para flutuar. A queda desacelera quando o combustível acaba. O combustível só regenera enquanto estiver no chão.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Espaço (segurar)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Pharah"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -9964,9 +9710,10 @@
      "name_pt": "Espingardas Infernais",
      "description_pt": "Armas difusas de curto alcance.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Reaper"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Dire Triggers",
@@ -9974,19 +9721,10 @@
      "type": "ability",
      "key_pc": "Clique direito",
      "cooldown_seconds": 6,
-     "key_cooldown_source": [
-      {
-       "url": "https://overwatch.fandom.com/wiki/Reaper",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
      "name_en": "Dire Triggers",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Reaper"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Shadow Step",
@@ -9997,20 +9735,11 @@
      "name_pt": "Passos das Sombras",
      "description_pt": "Teleporta para uma localização selecionada.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 10,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Reaper"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Wraith Form",
@@ -10021,20 +9750,11 @@
      "name_pt": "Forma Fantasma",
      "description_pt": "Torne-se mais rápido e invulnerável, porém incapaz de atirar.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 8,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Reaper"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "The Reaping",
@@ -10045,8 +9765,7 @@
      "name_pt": "A Ceifa",
      "description_pt": "Causar dano cura você.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
-     "key_cooldown_source_type": "secondary",
+     "key_pc": null,
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Reaper"
     }
    ],
@@ -10335,9 +10054,10 @@
      "name_pt": "Pistolas Kira",
      "description_pt": "Pistolas de ânima de disparo rápido.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Shion"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Execution",
@@ -10348,20 +10068,11 @@
      "name_pt": "Execução",
      "description_pt": "Dispara uma saraivada em X. Segure para reduzir a dispersão.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "cooldown_seconds": 5,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Shion"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Evade",
@@ -10372,20 +10083,11 @@
      "name_pt": "Evasão",
      "description_pt": "Dá uma investida e ganha vida extra por pouco tempo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 6,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Shion"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Joyride",
@@ -10396,20 +10098,11 @@
      "name_pt": "Rolê Radical",
      "description_pt": "Acelera o motor. Reative para desmontar e lançar sua moto para a frente.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 15,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Shion"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -10743,9 +10436,10 @@
      "name_pt": "Rifle Hélix",
      "description_pt": "Arma de ataque automática. Dispara em um padrão espiral, aumentando a precisão com disparos constantes.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sierra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Tracking Shot",
@@ -10756,20 +10450,11 @@
      "name_pt": "Disparo Perseguidor",
      "description_pt": "Marca um inimigo. Disparos com o Rifle Hélix perseguem inimigos marcados automaticamente.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "cooldown_seconds": 10,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sierra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Anchor Drone",
@@ -10780,20 +10465,11 @@
      "name_pt": "Drone Âncora",
      "description_pt": "Lança um Drone Âncora. Reative para usar o arpéu nele.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 11,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sierra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Tremor Charge",
@@ -10804,20 +10480,11 @@
      "name_pt": "Carga de Tremor",
      "description_pt": "Lança uma carga que cria uma onda de choque no impacto.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 7,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sierra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -11098,9 +10765,10 @@
      "name_pt": "Canhão Elétrico",
      "description_pt": "Disparo rápido de projéteis que geram energia ao atingir.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sojourn"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Power Slide",
@@ -11111,20 +10779,11 @@
      "name_pt": "Deslizada Enérgica",
      "description_pt": "Deslizamento pelo chão que se converte em salto elevado.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 7,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sojourn"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Disruptor Shot",
@@ -11135,20 +10794,11 @@
      "name_pt": "Disparo Disruptivo",
      "description_pt": "Lança uma explosão de energia que causa dano aos inimigos nela.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 15,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sojourn"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Charged Shot",
@@ -11163,7 +10813,8 @@
      "key_pc": "Clique direito",
      "cooldown_seconds": null,
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sojourn"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -11487,9 +11138,10 @@
      "name_pt": "Rifle de Pulso Pesado",
      "description_pt": "Arma de ataque automática.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Soldier_76"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Sprint",
@@ -11500,20 +11152,11 @@
      "name_pt": "Disparada",
      "description_pt": "Corre mais rápido enquanto se move para frente.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": null,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Soldier_76"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Biotic Field",
@@ -11524,20 +11167,11 @@
      "name_pt": "Campo Biótico",
      "description_pt": "Ativa um campo que cura você e seus aliados.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 15,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Soldier_76"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Helix Rockets",
@@ -11548,20 +11182,11 @@
      "name_pt": "Foguetes Hélix",
      "description_pt": "Lança uma rajada de foguetes explosivos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "cooldown_seconds": 6,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Soldier_76"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -11823,9 +11448,10 @@
      "name_pt": "Projetor de Fótons",
      "description_pt": "Raio de curto alcance com dano crescente.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Symmetra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Sentry Turret",
@@ -11836,20 +11462,11 @@
      "name_pt": "Torre de Sentinela",
      "description_pt": "Constrói uma pequena torre que causa dano e reduz a velocidade dos inimigos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 10,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Symmetra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Teleporter",
@@ -11860,20 +11477,11 @@
      "name_pt": "Teletransportador",
      "description_pt": "Cria dois teletransportadores temporários que possibilitam a viagem instantânea de um para o outro.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 12,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Symmetra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Photon Projector (secondary)",
@@ -11885,10 +11493,11 @@
      "description_pt": "Carrega e lança uma esfera de energia.",
      "source_type": "secondary",
      "source_url": "https://overwatch.fandom.com/wiki/Symmetra",
-     "key_pc": "Clique direito",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": null,
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Symmetra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -12154,9 +11763,10 @@
      "name_pt": "Pistola de Rebite",
      "description_pt": "Arma de longo alcance e disparo lento.",
      "source_type": "official",
-     "key_pc": "1",
+     "key_pc": "1 · Clique esquerdo / Clique direito",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Torbjörn"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Forge Hammer",
@@ -12167,9 +11777,10 @@
      "name_pt": "Martelo de Forja",
      "description_pt": "Use-o para consertar sua torre ou causar dano a um inimigo.",
      "source_type": "official",
-     "key_pc": "2",
+     "key_pc": "2 · Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Torbjörn"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Deploy Turret",
@@ -12180,20 +11791,11 @@
      "name_pt": "Posicionar Torre",
      "description_pt": "Gera uma torre que se autoconstrói.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": "5 (12 em combate)",
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Torbjörn"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Overload",
@@ -12204,20 +11806,11 @@
      "name_pt": "Sobrecarga",
      "description_pt": "Concede vida a mais, além de uma melhoria no ataque e nas velocidades de movimento e recarregamento.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 10,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Torbjörn"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -12497,9 +12090,10 @@
      "name_pt": "Pistolas Eletromagnéticas",
      "description_pt": "Armas automáticas de curto alcance.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Tracer"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Blink",
@@ -12510,20 +12104,11 @@
      "name_pt": "Teleportar",
      "description_pt": "Teleporta na direção em que você está indo.",
      "source_type": "official",
-     "key_pc": "Shift / clique direito",
+     "key_pc": "Shift / Clique direito",
      "cooldown_seconds": 3,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Tracer"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Recall",
@@ -12534,20 +12119,11 @@
      "name_pt": "Recordação",
      "description_pt": "Volta no tempo para sua localização e vida anteriores.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 12,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Tracer"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -12874,9 +12450,10 @@
      "name_pt": "Presa Palatina",
      "description_pt": "Montante de luz sólida. Desfere uma sequência de cortes e encerra com um golpe elevado devastador.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Vendetta"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Warding Stance",
@@ -12887,20 +12464,11 @@
      "name_pt": "Postura de Proteção",
      "description_pt": "Defende com a espada, reduzindo o dano frontal e aparando ataques corpo a corpo. Defender dano reduz a energia.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": 0.5,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Vendetta"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Whirlwind Dash",
@@ -12911,20 +12479,11 @@
      "name_pt": "Investida Turbilhão",
      "description_pt": "Faz uma investida com um talho circular.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 10,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Vendetta"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Soaring Slice",
@@ -12935,20 +12494,11 @@
      "name_pt": "Talho Voador",
      "description_pt": "Arremessa a espada para frente e depois voa até ela.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 7,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Vendetta"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Projected Edge",
@@ -12959,20 +12509,11 @@
      "name_pt": "Gume Projetado",
      "description_pt": "Disponível durante a Postura de Proteção. Consuma energia para disparar um projétil amplo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo (com Warding Stance)",
      "cooldown_seconds": null,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Vendetta"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Onslaught",
@@ -12986,7 +12527,6 @@
      "source_url": "https://overwatch.fandom.com/wiki/Vendetta",
      "key_pc": null,
      "cooldown_seconds": null,
-     "key_cooldown_source_type": "secondary",
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Vendetta"
     }
    ],
@@ -13284,9 +12824,10 @@
      "name_pt": "Escavadeira Inteligente",
      "description_pt": "Dispara uma carga sísmica que explode após uma curta distância.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Venture"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Drill Dash",
@@ -13297,20 +12838,11 @@
      "name_pt": "Disparada Perfurante",
      "description_pt": "Investe à frente na superfície ou no subterrâneo, empurrando inimigos para trás. O tempo de recarga é acelerado enquanto Entocar estiver ativo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "cooldown_seconds": 8,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Venture"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Burrow",
@@ -13321,20 +12853,11 @@
      "name_pt": "Entocar",
      "description_pt": "Move-se pelo subterrâneo e torna-se invulnerável. Pressione ou segure SHIFT ESQ. para emergir e causar dano aos inimigos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 8,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Venture"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Clobber",
@@ -13346,10 +12869,11 @@
      "description_pt": "O corpo a corpo rápido causa dano extra.",
      "source_type": "secondary",
      "source_url": "https://overwatch.fandom.com/wiki/Venture",
-     "key_pc": null,
+     "key_pc": "V",
      "cooldown_seconds": null,
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Venture"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Explorer's Resolve",
@@ -13363,7 +12887,6 @@
      "source_url": "https://overwatch.fandom.com/wiki/Venture",
      "key_pc": null,
      "cooldown_seconds": null,
-     "key_cooldown_source_type": "secondary",
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Venture"
     }
    ],
@@ -13637,9 +13160,10 @@
      "name_pt": "Beijo da Viúva",
      "description_pt": "Arma de ataque automática.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Widowmaker"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Grappling Hook",
@@ -13650,20 +13174,11 @@
      "name_pt": "Arpéu",
      "description_pt": "Lança um gancho que puxa em direção a uma borda.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 10,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Widowmaker"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Venom Mine",
@@ -13674,20 +13189,11 @@
      "name_pt": "Mina Venenosa",
      "description_pt": "Lança uma armadilha venenosa.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 15,
-     "key_cooldown_source": [
-      {
-       "url": "https://wiki.counterpick.app/abilities/",
-       "source_type": "secondary"
-      },
-      {
-       "url": "https://overwatch.fandom.com/wiki/Ability",
-       "source_type": "secondary"
-      }
-     ],
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Widowmaker"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Widow's Kiss (scope)",
@@ -13699,10 +13205,11 @@
      "description_pt": "Usa a mira para um tiro carregado de longo alcance.",
      "source_type": "secondary",
      "source_url": "https://overwatch.fandom.com/wiki/Widowmaker",
-     "key_pc": "Clique direito",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": null,
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Widowmaker"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -14031,9 +13538,10 @@
      "name_pt": "Rifle Biótico",
      "description_pt": "Rifle de longo alcance que cura aliados e causa dano aos inimigos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo / Clique direito (segurar) (mira)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Ana"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Sleep Dart",
@@ -14044,11 +13552,11 @@
      "name_pt": "Dardo Sonífero",
      "description_pt": "Dispara um dardo que faz o inimigo dormir.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 14,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Ana"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Biotic Grenade",
@@ -14059,11 +13567,11 @@
      "name_pt": "Granada Biótica",
      "description_pt": "Lança uma granada que cura e aumenta a capacidade de cura em aliados, enquanto causa dano e impede que inimigos sejam curados.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 12,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Ana"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -14315,9 +13823,10 @@
      "name_pt": "Lançador Biótico",
      "description_pt": "Arma que dispara rajadas de três tiros.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo / Clique direito (cura)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Baptiste"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Regenerative Burst",
@@ -14328,11 +13837,11 @@
      "name_pt": "Pulso Regenerador",
      "description_pt": "Ative para conceder a si e aos aliados uma cura instantânea, com mais cura ao longo do tempo. A cura imediata dobra em alvos com menos da metade da vida.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 12,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Baptiste"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Immortality Field",
@@ -14343,11 +13852,11 @@
      "name_pt": "Campo de Imortalidade",
      "description_pt": "Lança um dispositivo que impede a morte de aliados e pode ser destruído.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 20,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Baptiste"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Exo Boots",
@@ -14358,9 +13867,10 @@
      "name_pt": "Exobotas",
      "description_pt": "Segure \"agachar\" para pular mais alto.",
      "source_type": "official",
-     "key_pc": "Espaço (segurar)",
+     "key_pc": "Ctrl (segurar)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Baptiste"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -14647,9 +14157,10 @@
      "name_pt": "Mangual a Jato",
      "description_pt": "Arma corpo a corpo com alcance ampliado.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Brigitte"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Repair Pack",
@@ -14660,11 +14171,11 @@
      "name_pt": "Kit de Reparos",
      "description_pt": "Cura um aliado por um curto período.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": "6, 3 charges",
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Brigitte"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Whip Shot",
@@ -14675,11 +14186,11 @@
      "name_pt": "Disparo Açoitador",
      "description_pt": "Golpeia com o mangual à frente para empurrar um inimigo para longe.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 4,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Brigitte"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Barrier Shield",
@@ -14690,11 +14201,11 @@
      "name_pt": "Barreira de Escudo",
      "description_pt": "Segure para ativar uma barreira de energia frontal.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": "5 if destroyed",
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Brigitte"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Shield Bash",
@@ -14705,11 +14216,11 @@
      "name_pt": "Golpe de Escudo",
      "description_pt": "Disponível quando a Barreira de Escudo está acionada. Investe à frente, empurrando e atordoando um inimigo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo (com Barrier Shield)",
      "cooldown_seconds": 5,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/brigitte/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Brigitte"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Inspire",
@@ -14720,8 +14231,7 @@
      "name_pt": "Inspirar",
      "description_pt": "Causar dano a inimigos cura aliados próximos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
-     "key_cooldown_source_type": "secondary",
+     "key_pc": null,
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Brigitte"
     }
    ],
@@ -14960,9 +14470,10 @@
      "name_pt": "Cetro Eterno",
      "description_pt": "Arma de médio alcance que cura aliados e causa dano aos inimigos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Doctrine"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Infuse",
@@ -14973,12 +14484,12 @@
      "name_pt": "Infusão",
      "description_pt": "Adiciona um efeito poderoso à sua próxima habilidade.",
      "source_type": "official",
-     "key_pc": "Clique direito",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": "9, 2 charges",
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/doctrine/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
      "kind": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Doctrine"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Invigorating Drones",
@@ -14989,11 +14500,11 @@
      "name_pt": "Drones Revigorantes",
      "description_pt": "Implanta drones para um aliado, concedendo velocidade de ataque e cura.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 14,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/doctrine/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Doctrine"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Shrouded Momentum",
@@ -15004,11 +14515,11 @@
      "name_pt": "Impulso Oculto",
      "description_pt": "Avanço horizontal com redução de dano.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 8,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/doctrine/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Doctrine"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -15292,9 +14803,10 @@
      "name_pt": "Rifle Solar",
      "description_pt": "Rifle de longa distância que recarrega automaticamente.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo / Clique direito (segurar) (cura)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Illari"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Healing Pylon",
@@ -15305,11 +14817,11 @@
      "name_pt": "Obelisco de Cura",
      "description_pt": "Implanta um obelisco que cura os aliados.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": "7 default; 14 if destroyed under attack",
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Illari"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Outburst",
@@ -15320,11 +14832,11 @@
      "name_pt": "Explosão",
      "description_pt": "Arremessa você na direção do seu movimento, empurrando inimigos. Segure o pulo para alcançar alturas maiores.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 8,
-     "key_cooldown_source": "https://www.polygon.com/23826193/overwatch-2-illari-new-ow-hero-abilities-kit-ultimate-skins",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Illari"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -15602,9 +15114,10 @@
      "name_pt": "Projéteis Miauravilhosos",
      "description_pt": "Projétil de curta distância com dispersão que cura aliados e causa dano aos inimigos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Jetpack_Cat"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Frenetic Flight",
@@ -15615,11 +15128,11 @@
      "name_pt": "Voo Veloz",
      "description_pt": "Acelera em sua direção de movimento. Velocidade de recuperação de combustível reduzida enquanto carrega outro jogador.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://handstery.com/overwatch-2/guides/jetpack-cat-guia-principiantes",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Jetpack_Cat"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Lifeline",
@@ -15630,11 +15143,11 @@
      "name_pt": "Cabo de Resgate",
      "description_pt": "Entra ou sai do modo transporte, permitindo que um aliado seja carregado. Aumenta a velocidade de movimento e cura seu aliado.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 2,
-     "key_cooldown_source": "https://handstery.com/overwatch-2/guides/jetpack-cat-guia-principiantes",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Jetpack_Cat"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Purr",
@@ -15645,19 +15158,18 @@
      "name_pt": "Ronrom",
      "description_pt": "Cura em área pulsante que aumenta de frequência com o tempo. Repele inimigos próximos quando ativada.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 12,
-     "key_cooldown_source": "https://handstery.com/overwatch-2/guides/jetpack-cat-guia-principiantes",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Jetpack_Cat"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Jetpack",
      "description": "Passive: permanent flight.",
      "type": "passive",
      "name_en": "Jetpack",
-     "key_pc": "Shift / E (padrão)",
-     "key_cooldown_source_type": "secondary",
+     "key_pc": null,
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Jetpack_Cat"
     }
    ],
@@ -15908,9 +15420,10 @@
      "name_pt": "Medibláster",
      "description_pt": "Arma de rajada que cura aliados e causa dano aos inimigos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Juno"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Pulsar Torpedoes",
@@ -15921,11 +15434,11 @@
      "name_pt": "Torpedos de Pulsar",
      "description_pt": "Pressione",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito (trava) / Clique esquerdo (dispara)",
      "cooldown_seconds": "10 if locked on; 2 if no lock-on",
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Juno"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Glide Boost",
@@ -15936,11 +15449,11 @@
      "name_pt": "Impulso de Planar",
      "description_pt": "Desliza na horizontal com a velocidade de movimento aumentada.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 6,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Juno?file=Juno-control2.jpg",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Juno"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Hyper Ring",
@@ -15951,11 +15464,11 @@
      "name_pt": "Aro Turbo",
      "description_pt": "Implanta um aro que aumenta a velocidade de movimento dos aliados que passam por ele.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 14,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Juno?file=Juno-control2.jpg",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Juno"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Martian Overboots",
@@ -15966,9 +15479,10 @@
      "name_pt": "Botas Marcianas",
      "description_pt": "Enquanto estiver no ar, pressione ESPAÇO para dar um salto duplo e segure ESPAÇO para planar.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Espaço",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Juno"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -16237,9 +15751,10 @@
      "name_pt": "Ofuda de Cura",
      "description_pt": "Canaliza uma explosão de talismãs de cura que buscam alvos aliados.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Kiriko"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Kunai",
@@ -16252,7 +15767,8 @@
      "source_type": "official",
      "key_pc": "Clique direito",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Kiriko"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Swift Step",
@@ -16263,11 +15779,11 @@
      "name_pt": "Passo Rápido",
      "description_pt": "Teletransporta-se até um aliado.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 7,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/kiriko/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Kiriko"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Protection Suzu",
@@ -16278,20 +15794,21 @@
      "name_pt": "Suzu de Proteção",
      "description_pt": "Lança um amuleto protetor que deixa os aliados invulneráveis temporariamente e neutraliza a maioria dos efeitos negativos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 14,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/kiriko/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Kiriko"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Wall Climb",
      "description": "Escala paredes.",
      "type": "passive",
      "name_en": "Wall Climb",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Espaço (segurar)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Kiriko"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -16564,9 +16081,10 @@
      "name_pt": "Desabrochar Curativo",
      "description_pt": "Segure para carregar uma explosão de cura. Solte para curar o aliado alvejado.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo (segurar)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Lifeweaver"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Thorn Volley",
@@ -16579,7 +16097,8 @@
      "source_type": "official",
      "key_pc": "Clique direito",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Lifeweaver"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Petal Platform",
@@ -16590,11 +16109,11 @@
      "name_pt": "Plataforma de Pétalas",
      "description_pt": "Lança uma plataforma que propulsiona para cima quando utilizada. Recarrega enquanto não estiver em uso.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 12,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Lifeweaver?file=Lifeweaver-wanted.jpg",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Lifeweaver"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Rejuvenating Dash",
@@ -16605,11 +16124,11 @@
      "name_pt": "Investida Rejuvenescedora",
      "description_pt": "Dispara na direção desejada e cura um pouco da própria vida.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Espaço (no ar)",
      "cooldown_seconds": 5,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Lifeweaver?file=Lifeweaver-wanted.jpg",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Lifeweaver"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Life Grip",
@@ -16620,11 +16139,11 @@
      "name_pt": "Abraço Vital",
      "description_pt": "Puxa um aliado para perto de você, protegendo-o durante o trajeto.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 18,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Lifeweaver?file=Lifeweaver-wanted.jpg",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Lifeweaver"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -16899,9 +16418,10 @@
      "name_pt": "Amplificador Sônico",
      "description_pt": "Lançador de projéteis sônicos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Lúcio"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Crossfade",
@@ -16912,11 +16432,11 @@
      "name_pt": "Transição",
      "description_pt": "Troca entre duas músicas. Impulso de Cura cura os aliados próximos e Impulso de Velocidade faz os aliados ficarem mais rápidos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://mobalytics.gg/overwatch/heroes/lucio-guide",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Lúcio"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Amp It Up",
@@ -16927,11 +16447,11 @@
      "name_pt": "Solta o Som",
      "description_pt": "Aumenta a efetividade de sua música atual.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 12,
-     "key_cooldown_source": "https://mobalytics.gg/overwatch/heroes/lucio-guide",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Lúcio"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Soundwave",
@@ -16942,11 +16462,11 @@
      "name_pt": "Onda Sonora",
      "description_pt": "Cria um impulso de curto alcance que joga os inimigos para longe de você.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "cooldown_seconds": 5,
-     "key_cooldown_source": "https://www.pcgamesn.com/overwatch/best-overwatch-characters",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Lúcio"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Wall Ride",
@@ -16957,9 +16477,10 @@
      "name_pt": "Corrida na Parede",
      "description_pt": "Pule em uma parede para patinar nela.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Espaço (segurar)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Lúcio"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -17207,9 +16728,10 @@
      "name_pt": "Bastão de Caduceu",
      "description_pt": "Segure para curar um aliado.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "1 · Clique esquerdo (cura) / Clique direito (dano)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mercy"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Caduceus Blaster",
@@ -17220,9 +16742,10 @@
      "name_pt": "Desintegrador de Caduceu",
      "description_pt": "Arma automática.",
      "source_type": "official",
-     "key_pc": "2",
+     "key_pc": "2 · Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mercy"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Guardian Angel",
@@ -17233,11 +16756,11 @@
      "name_pt": "Anjo da Guarda",
      "description_pt": "Voa na direção de um aliado. Durante o voo, Pular lança você para a frente e Agachar lança você para cima.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 1.5,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mercy"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Resurrect",
@@ -17248,22 +16771,22 @@
      "name_pt": "Ressurreição",
      "description_pt": "Revive um aliado morto.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 30,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mercy"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Flash Heal",
      "description": "Cura instantânea em rajada no aliado alvo do cajado; era perk e foi integrada ao kit base na Season 2 de 2026 (Director's Take oficial). Não aparece na lista de habilidades extraída da página oficial; valores atuais não capturados de fonte oficial.",
      "type": "ability",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "R",
      "cooldown_seconds": 12,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
      "name_en": "Flash Heal",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mercy"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Angelic Descent",
@@ -17274,17 +16797,17 @@
      "name_pt": "Descenso Angelical",
      "description_pt": "Cair lentamente.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Espaço / Ctrl (segurar)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mercy"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Swift Recovery",
      "description": "Regeneração de vida começa mais cedo; substituiu Sympathetic Recovery em fev/2026.",
      "type": "passive",
      "name_en": "Swift Recovery",
-     "key_pc": "Shift / E (padrão)",
-     "key_cooldown_source_type": "secondary",
+     "key_pc": null,
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mercy"
     }
    ],
@@ -17536,9 +17059,10 @@
      "name_pt": "Glaive Espiritual",
      "description_pt": "Projétil que ricocheteia e causa dano a inimigos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mizuki"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Healing Kasa",
@@ -17549,11 +17073,11 @@
      "name_pt": "Kasa Medicinal",
      "description_pt": "Lança seu chapéu que ricocheteia entre aliados, curando-os.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "cooldown_seconds": "6, 2 charges",
-     "key_cooldown_source": "https://handstery.com/overwatch-2/guides/mizuki-guia-habilidades",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mizuki"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Katashiro Return",
@@ -17564,11 +17088,11 @@
      "name_pt": "Retorno ao Katashiro",
      "description_pt": "Salta para frente, aumentando a velocidade de movimento. Reative para se teletransportar de volta.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 12,
-     "key_cooldown_source": "https://handstery.com/overwatch-2/guides/mizuki-guia-habilidades",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mizuki"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Binding Chain",
@@ -17579,11 +17103,11 @@
      "name_pt": "Corrente Paralisante",
      "description_pt": "Lança sua corrente contra o inimigo, detendo a movimentação dele.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 12,
-     "key_cooldown_source": "https://handstery.com/overwatch-2/guides/mizuki-guia-habilidades",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mizuki"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Remedy Aura",
@@ -17594,8 +17118,7 @@
      "name_pt": "Aura Medicinal",
      "description_pt": "Cura aliados próximos. Fica mais forte ao causar dano e curar outros.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
-     "key_cooldown_source_type": "secondary",
+     "key_pc": null,
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Mizuki"
     }
    ],
@@ -17866,9 +17389,10 @@
      "name_pt": "Punho Biótico",
      "description_pt": "Segure para curar todos os aliados a sua frente. Consome energia biótica.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo (cura) / Clique direito (dano)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Moira"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Biotic Orb",
@@ -17879,11 +17403,11 @@
      "name_pt": "Orbe Biótico",
      "description_pt": "Dispara uma esfera que ricocheteia podendo curar aliados ou causar dano a inimigos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 8,
-     "key_cooldown_source": "https://overwatch.fandom.com/wiki/Ability",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Moira"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Fade",
@@ -17894,11 +17418,11 @@
      "name_pt": "Desvanecer",
      "description_pt": "Desapareça, mova-se mais rápido e fique invulnerável, porém incapaz de atirar.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 7,
-     "key_cooldown_source": "https://www.sporcle.com:443/games/Astral001/names-of-overwatch-abilities/results",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Moira"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -18158,9 +17682,10 @@
      "name_pt": "Pistola Automática",
      "description_pt": "Arma automática de curto alcance.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sombra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Hotfix",
@@ -18171,11 +17696,11 @@
      "name_pt": "Ajuste",
      "description_pt": "Cura uma determinada quantidade de vida de um aliado ao longo do tempo. Também pode hackear kits médicos e implantáveis inimigos livremente.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito (segurar)",
      "cooldown_seconds": "8, 2 charges; separate 6s hack cooldown for health packs/deployables",
-     "key_cooldown_source": "https://handstery.com/overwatch-2/guides/sombra",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sombra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Cyberspace",
@@ -18186,11 +17711,11 @@
      "name_pt": "Ciberespaço",
      "description_pt": "Dispara um projétil que explode com o impacto, criando uma área que enfraquece inimigos e cura aliados.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 13,
-     "key_cooldown_source": "https://handstery.com/overwatch-2/guides/sombra",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sombra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Translocator",
@@ -18201,19 +17726,18 @@
      "name_pt": "Translocador",
      "description_pt": "Arremessa um dispositivo e se teleporta até ele. Após teleportar-se, fica em furtividade por um pequeno período.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 7.5,
-     "key_cooldown_source": "https://handstery.com/overwatch-2/guides/sombra",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sombra"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Conspirator",
      "description": "Passiva: ultimates inimigas totalmente carregadas são reveladas.",
      "type": "passive",
      "name_en": "Conspirator",
-     "key_pc": "Shift / E (padrão)",
-     "key_cooldown_source_type": "secondary",
+     "key_pc": null,
      "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Sombra"
     }
    ],
@@ -18484,9 +18008,10 @@
      "name_pt": "Bastão Xuanwu",
      "description_pt": "Dispara um orbe de água que causa dano. Segure para controlar a trajetória e potencializar a explosão.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Wuyang"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Restorative Stream",
@@ -18497,11 +18022,11 @@
      "name_pt": "Correnteza Revigorante",
      "description_pt": "Coloca um fluxo de cura passiva em um aliado. Segure o alvo para curar manualmente em uma taxa aprimorada, consumindo recursos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique direito",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/wuyang/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Wuyang"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Guardian Wave",
@@ -18512,11 +18037,11 @@
      "name_pt": "Maré Alta",
      "description_pt": "Envia uma onda de água que aumenta a quantidade de cura recebida pelos aliados e empurra os inimigos.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": 14,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/wuyang/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Wuyang"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Rushing Torrent",
@@ -18527,11 +18052,11 @@
      "name_pt": "Fluxo Torrencial",
      "description_pt": "Anda na água para se mover mais rápido e pular mais alto.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": 8,
-     "key_cooldown_source": "https://wiki.counterpick.app/heroes/wuyang/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Wuyang"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
@@ -18824,9 +18349,10 @@
      "name_pt": "Orbe da Destruição",
      "description_pt": "Arma de projéteis de energia.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Clique esquerdo / Clique direito (segurar) (carregado)",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Zenyatta"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Orb of Discord",
@@ -18837,11 +18363,11 @@
      "name_pt": "Orbe da Discórdia",
      "description_pt": "Lance esse orbe em um inimigo para aumentar seu dano recebido.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "E",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://www.sporcle.com:443/games/Astral001/names-of-overwatch-abilities/results",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Zenyatta"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Orb of Harmony",
@@ -18852,11 +18378,11 @@
      "name_pt": "Orbe da Harmonia",
      "description_pt": "Lance esse orbe em um aliado para curá-lo.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "Shift",
      "cooldown_seconds": null,
-     "key_cooldown_source": "https://www.sporcle.com:443/games/Astral001/names-of-overwatch-abilities/results",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Zenyatta"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/"
     },
     {
      "name": "Snap Kick",
@@ -18867,9 +18393,10 @@
      "name_pt": "Chute Rápido",
      "description_pt": "O dano do ataque corpo a corpo rápido aumenta em 50%, e a repulsão aumenta consideravelmente.",
      "source_type": "official",
-     "key_pc": "Shift / E (padrão)",
+     "key_pc": "V",
      "key_cooldown_source_type": "secondary",
-     "key_cooldown_source_url": "https://overwatch.fandom.com/wiki/Zenyatta"
+     "key_cooldown_source_url": "https://wiki.counterpick.app/abilities/",
+     "key_cooldown_source": "https://wiki.counterpick.app/abilities/"
     }
    ],
    "ultimate": {
