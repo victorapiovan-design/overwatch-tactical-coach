@@ -10,7 +10,9 @@
    "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call",
    "https://overwatch.blizzard.com/en-us/rates/"
   ],
-  "aviso": "Dados de kit/perks/patch são oficiais Blizzard; parâmetros 1-5 são avaliação do Coach com critério documentado."
+  "aviso": "Dados de kit/perks/patch são oficiais Blizzard; parâmetros 1-5 são avaliação do Coach com critério documentado.",
+  "atualizado_em": "2026-12-15",
+  "health_by_format": "Pool BASE por modo (5v5 vs 6v6) do patch oficial Blizzard 08/12/2026; 6v6 fila aberta e 6v6 por função usam o mesmo balanceamento 6v6 publicado. Passiva Tank: +150 de vida base em modos Role Queue (patch oficial fev/2026), somado à parte na UI. null = Blizzard não publicou."
  },
  "coletado_em": "2026-12-15",
  "criterios_parametros_1_a_5": {
@@ -34,7 +36,8 @@
     "support": 2,
     "tank": 1
    },
-   "status": "Formato padrão/principal (Quick Play e Competitive)."
+   "status": "Formato padrão/principal (Quick Play e Competitive).",
+   "tank_passive": "+150 de vida base para Tanks (passiva Tank em Role Queue)."
   },
   "6v6_open_queue": {
    "ajustes": "Mesmo balanceamento 6v6 do patch de 8 dez 2026: pools de vida menores na maioria dos heróis, redução de cura em combate de 30% para 10%, Quick Melee dano 40→30 sem knockback, dano/cura reduzidos em vários heróis. Hotfix 16 nov 2026: largura máxima de grupo com Champion reduzida de 4 para 3 no 6v6 Open Queue.",
@@ -44,7 +47,8 @@
     "support": null,
     "tank": null
    },
-   "status": "Fila aberta permanente (Quick Play e Competitive), sem funções fixas."
+   "status": "Fila aberta permanente (Quick Play e Competitive), sem funções fixas.",
+   "tank_passive": "Sem bônus Role Queue na fila aberta."
   },
   "6v6_role_queue_2_2_2": {
    "ajustes": "Mesmo balanceamento 6v6 da fila aberta. Tanques com pools menores que no 5v5 (ex.: D.Va mech 350 vida + 250 armadura; Reinhardt Rocket Hammer 90 de dano; Mauga armadura 125). Fase de bans 15s, fase de herói preferido 5s, voto negativo em herói preferido de aliado -5.",
@@ -54,7 +58,8 @@
     "support": 2,
     "tank": 2
    },
-   "status": "Mini-temporada competitiva de teste por 4 semanas: 8 dez 2026 a 4 jan 2027 (patch notes oficiais de 8 dez 2026)."
+   "status": "Mini-temporada competitiva de teste por 4 semanas: 8 dez 2026 a 4 jan 2027 (patch notes oficiais de 8 dez 2026).",
+   "tank_passive": "+150 de vida base para Tanks (passiva Tank em Role Queue)."
   }
  },
  "hero_statistics_oficial": {
@@ -134,9 +139,14 @@
      "type": "ability"
     },
     {
-     "name": "Eject! / Call Mech",
-     "description": "Ejeta quando o mech é destruído; ultimate da piloto remonta o mech.",
+     "name": "Eject!",
+     "description": "Ejeta da piloto ao perder o mech.",
      "type": "passive"
+    },
+    {
+     "name": "Call Mech",
+     "description": "Ultimate da piloto: chama um mech novo.",
+     "type": "ultimate-pilot"
     }
    ],
    "ultimate": {
@@ -233,7 +243,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-august-11-2026/1032368",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://overwatch.blizzard.com/en-us/news/24243646/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": null,
+     "armor": null,
+     "shields": 0,
+     "nota": "Patch dez/2026 (6v6): armadura do mech 250->200 e vida da piloto 175->150; vida do mech e pool 5v5 não publicados nos trechos oficiais lidos.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": null,
+     "armor": 200,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Patch dez/2026 (6v6): armadura do mech 250->200 e vida da piloto 175->150; vida do mech e pool 5v5 não publicados nos trechos oficiais lidos.",
+     "pilot_health": 150
+    }
+   }
   },
   {
    "key": "dva",
@@ -241,11 +269,12 @@
    "role_official": "Tank",
    "sub_role": "Initiator",
    "health": {
-    "total": 650,
-    "health": 325,
+    "total": 525,
+    "health": 200,
     "armor": 325,
     "shields": 0,
-    "nota": "5v5 pós-fev/2026: total 650, base 325 (armadura inferida 325 pelo total oficial). 6v6 dez/2026: mech 350 vida + 250 armadura, piloto 150."
+    "pilot_health": 175,
+    "nota": "Pool BASE do mech (sem bônus Role Queue): vida 200 (patch oficial 08/09/2026: 175→200 no 5v5; o '325/total 650' de fev/2026 já incluía o bônus +150 da passiva Tank) + armadura 325 (aritmética sobre o total oficial 650 de fev/2026) = 525. Em Role Queue (5v5 1-2-2 e 6v6 2-2-2) some +150 de vida da passiva Tank. Piloto: 175."
    },
    "abilities": [
     {
@@ -274,9 +303,14 @@
      "type": "ability"
     },
     {
-     "name": "Eject! / Call Mech",
-     "description": "Ejeta ao perder o mech; chama mech novo como ultimate da piloto.",
+     "name": "Eject!",
+     "description": "Ejeta da piloto ao perder o mech.",
      "type": "passive"
+    },
+    {
+     "name": "Call Mech",
+     "description": "Ultimate da piloto: chama um mech novo.",
+     "type": "ultimate-pilot"
     }
    ],
    "ultimate": {
@@ -323,6 +357,11 @@
      "date": "2026-10-06",
      "mode": "5v5/6v6",
      "change": "Micro Missiles cadência 11->14 tiros/s."
+    },
+    {
+     "date": "2026-09-08",
+     "mode": "5v5",
+     "change": "Mech base health 175→200 (5v5)."
     },
     {
      "date": "2026-12-08",
@@ -379,7 +418,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-october-6-2026/1041373",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://overwatch.blizzard.com/en-us/news/24243646/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 525,
+     "health": 200,
+     "armor": 325,
+     "shields": 0,
+     "pilot_health": 175,
+     "nota": "Pool BASE do mech (sem bônus Role Queue): vida 200 (patch oficial 08/09/2026: 175→200 no 5v5; o '325/total 650' de fev/2026 já incluía o bônus +150 da passiva Tank) + armadura 325 (aritmética sobre o total oficial 650 de fev/2026) = 525. Em Role Queue (5v5 1-2-2 e 6v6 2-2-2) some +150 de vida da passiva Tank. Piloto: 175."
+    },
+    "6v6": {
+     "total": 600,
+     "health": 350,
+     "armor": 250,
+     "shields": 0,
+     "pilot_health": 150,
+     "nota": "6v6 oficial (08/12/2026): mech 350 vida + 250 armadura = 600; piloto 150. Em 6v6 por função some +150 da passiva Tank (total 750)."
+    }
+   }
   },
   {
    "key": "domina",
@@ -401,7 +458,7 @@
     },
     {
      "name": "Barrier Array",
-     "description": "Construct a segmented barrier; each segment must be individually destroyed.",
+     "description": "Construct a segmented barrier.",
      "type": "ability"
     },
     {
@@ -508,7 +565,25 @@
     "https://overwatch.blizzard.com/en-us/news/24246206/",
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": null,
+     "armor": null,
+     "shields": 375,
+     "nota": "Escudo base 375 publicado no patch 8/12/2026 (reduzido p/ 325 no 6v6); vida/armadura/total não publicados nas fontes oficiais consultadas.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": null,
+     "armor": null,
+     "shields": 325,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Escudo base 375 publicado no patch 8/12/2026 (reduzido p/ 325 no 6v6); vida/armadura/total não publicados nas fontes oficiais consultadas.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "doomfist",
@@ -648,7 +723,25 @@
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": 425,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 425 publicada no patch 8/12/2026 (400 no 6v6); armadura/escudo/total com bônus Role Queue não publicados nas fontes consultadas.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": 400,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 425 publicada no patch 8/12/2026 (400 no 6v6); armadura/escudo/total com bônus Role Queue não publicados nas fontes consultadas.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "hazard",
@@ -788,7 +881,25 @@
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": null,
+     "armor": 225,
+     "shields": null,
+     "nota": "Armadura base 225 publicada no patch 8/12/2026 (175 no 6v6); vida/total não publicados nas fontes consultadas.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": null,
+     "armor": 175,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Armadura base 225 publicada no patch 8/12/2026 (175 no 6v6); vida/total não publicados nas fontes consultadas.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "junker-queen",
@@ -923,7 +1034,25 @@
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": 425,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 375→425 em 03/11/2026 (500 no 6v6, depois 450 em 08/12/2026); total com bônus Role Queue não publicado.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": 450,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 375→425 em 03/11/2026 (500 no 6v6, depois 450 em 08/12/2026); total com bônus Role Queue não publicado.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "mauga",
@@ -935,7 +1064,7 @@
     "health": 450,
     "armor": 125,
     "shields": null,
-    "nota": "Valores base do patch oficial de 8 dez 2026 (armadura 150 para 125, health 425 para 450); a passiva de Tank adiciona +150 de vida base em modos Role Queue, totalizando 725 nesses modos. Sem escudo publicado."
+    "nota": "Pool BASE 5v5 do patch oficial 08/12/2026: 450 vida + 125 armadura = 575. Em Role Queue some +150 de vida da passiva Tank (total 725; o patch cita '575→600 em Role Queue' para o componente de vida 425+150→450+150)."
    },
    "abilities": [
     {
@@ -1061,7 +1190,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-november-3-2026/1046033",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 575,
+     "health": 450,
+     "armor": 125,
+     "shields": null,
+     "nota": "Pool BASE 5v5 do patch oficial 08/12/2026: 450 vida + 125 armadura = 575. Em Role Queue some +150 de vida da passiva Tank (total 725; o patch cita '575→600 em Role Queue' para o componente de vida 425+150→450+150).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 550,
+     "health": 425,
+     "armor": 125,
+     "shields": null,
+     "nota": "6v6 oficial (08/12/2026): 425 vida + 125 armadura = 550 — no 6v6 só a armadura caiu (150→125); o aumento de vida 425→450 foi só no 5v5. Em 6v6 por função some +150 da passiva Tank (total 700).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "orisa",
@@ -1182,7 +1329,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-august-11-2026/1032368",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": null,
+     "armor": 300,
+     "shields": null,
+     "nota": "Total e health não confirmados em fonte oficial de 2026 consultada; armadura 300 publicada oficialmente em jul/2025 (325 para 300), podendo estar desatualizada. A passiva de Tank adiciona +150 de vida base em modos Role Queue. Não inventado o restante.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": null,
+     "armor": 300,
+     "shields": null,
+     "nota": "Sem diferença de pool publicada para o 6v6 no patch oficial de 08/12/2026; mantido o valor 5v5 publicado. Total e health não confirmados em fonte oficial de 2026 consultada; armadura 300 publicada oficialmente em jul/2025 (325 para 300), podendo estar desatualizada. A passiva de Tank adiciona +150 de vida base em modos Role Queue. Não inventado o restante.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "ramattra",
@@ -1316,7 +1481,25 @@
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/03/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-april-14-2026/1013448",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": 350,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 350 publicada como valor anterior à redução 6v6 350→300 (08/12/2026); armadura/escudo base não confirmados em fonte oficial lida — null.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": 300,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 350 publicada como valor anterior à redução 6v6 350→300 (08/12/2026); armadura/escudo base não confirmados em fonte oficial lida — null.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "reinhardt",
@@ -1450,7 +1633,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-april-14-2026/1013448",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-october-6-2026/1041373",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": null,
+     "armor": null,
+     "shields": null,
+     "nota": "Pool total/armadura não publicados nas fontes oficiais lidas (página do herói não traz vida) — null, sem inventar.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": null,
+     "armor": null,
+     "shields": null,
+     "nota": "Sem diferença de pool publicada para o 6v6 no patch oficial de 08/12/2026; mantido o valor 5v5 publicado. Pool total/armadura não publicados nas fontes oficiais lidas (página do herói não traz vida) — null, sem inventar.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "roadhog",
@@ -1589,7 +1790,25 @@
     "https://overwatch.blizzard.com/en-us/news/24303008/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-october-6-2026/1041373",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 650,
+     "health": 650,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 650 publicada como valor anterior à redução 6v6 650→600 (08/12/2026); armadura não confirmada — null.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 600,
+     "health": 600,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 650 publicada como valor anterior à redução 6v6 650→600 (08/12/2026); armadura não confirmada — null.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "sigma",
@@ -1722,7 +1941,25 @@
     "http://overwatch.blizzard.com/heroes/sigma",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-april-14-2026/1013448",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": 325,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 325 publicada como valor anterior à redução 6v6 325→300 (08/12/2026); escudos base não confirmados em fonte oficial lida — null.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": 300,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 325 publicada como valor anterior à redução 6v6 325→300 (08/12/2026); escudos base não confirmados em fonte oficial lida — null.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "winston",
@@ -1852,7 +2089,25 @@
     "http://overwatch.blizzard.com/en-gb/heroes/",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": 325,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 325 é o valor pré-redução 6v6 de 8 dez 2026 (325→300 no 6v6); armadura não publicada nas fontes consultadas (bônus de Role Queue +150 da passiva de tanque não somado), total null.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": 300,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 325 é o valor pré-redução 6v6 de 8 dez 2026 (325→300 no 6v6); armadura não publicada nas fontes consultadas (bônus de Role Queue +150 da passiva de tanque não somado), total null.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "wrecking-ball",
@@ -1941,7 +2196,7 @@
     {
      "date": "2026-12-08",
      "mode": "6v6",
-     "change": "Adaptive Shield duração 7→6s; Roll impacto 60→50; Piledriver cooldown 10→8s; Steamroller major com bônus vs tanques 100%→80%; Pack Rat minor adicionado."
+     "change": "Adaptive Barrier (major) removido; Steamroller vira major (bônus vs tanques 100%→80% no 6v6); Pack Rat volta como minor (+100 em health pack)."
     }
    ],
    "parameters": {
@@ -1987,7 +2242,25 @@
     "http://overwatch.blizzard.com/en-gb/heroes/",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": null,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida/armadura/escudo não publicados nas fontes oficiais consultadas nesta coleta; null sem inventar (bônus Role Queue +150 da passiva de tanque à parte).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": null,
+     "armor": null,
+     "shields": null,
+     "nota": "Sem diferença de pool publicada para o 6v6 no patch oficial de 08/12/2026; mantido o valor 5v5 publicado. Vida/armadura/escudo não publicados nas fontes oficiais consultadas nesta coleta; null sem inventar (bônus Role Queue +150 da passiva de tanque à parte).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "zarya",
@@ -2014,7 +2287,7 @@
     },
     {
      "name": "Projected Barrier",
-     "description": "Barreira em aliado (descrição truncada no snippet oficial).",
+     "description": "Create a damage barrier around an ally.",
      "type": "ability"
     },
     {
@@ -2037,7 +2310,7 @@
      },
      {
       "name": "Spotter",
-      "description": "Projected Barrier activates ally health regeneration and increases movement speed (20% na página; 15% pós-8 dez 2026).",
+      "description": "Projected Barrier activates ally health regeneration and increases movement speed by 15% (reduzido de 20% em 08/12/2026).",
       "type": "minor perk"
      }
     ],
@@ -2122,7 +2395,25 @@
     "http://overwatch.blizzard.com/en-gb/heroes/",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 450,
+     "health": 225,
+     "armor": 0,
+     "shields": 225,
+     "nota": "Componentes pré-redução 6v6 de 8 dez 2026 (vida 225→200 e escudo 225→200 no 6v6); bônus Role Queue +150 não somado.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 400,
+     "health": 200,
+     "armor": 0,
+     "shields": 200,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Componentes pré-redução 6v6 de 8 dez 2026 (vida 225→200 e escudo 225→200 no 6v6); bônus Role Queue +150 não somado.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "anran",
@@ -2258,7 +2549,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://overwatch.blizzard.com/en-us/news/24243646/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": 0,
+     "shields": 0,
+     "nota": "5v5: base 250 (6v6 reduz para 200 em 8 dez 2026).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: base 250 (6v6 reduz para 200 em 8 dez 2026).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "ashe",
@@ -2378,7 +2687,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://overwatch.blizzard.com/en-us/news/24243646/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": 0,
+     "shields": 0,
+     "nota": "5v5: base 250 (6v6: 200).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: base 250 (6v6: 200).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "bastion",
@@ -2387,10 +2714,10 @@
    "sub_role": "Specialist",
    "health": {
     "total": null,
-    "health": 225,
+    "health": 250,
     "armor": null,
     "shields": 0,
-    "nota": "5v5: vida base 225 (6v6: 200, patch dez/2026); armadura não publicada nos trechos oficiais lidos, total não inventado."
+    "nota": "5v5: vida base 250 (valor do qual parte a redução 6v6 250→200 do patch oficial de 08/12/2026); armadura/total não publicados nos trechos oficiais lidos."
    },
    "abilities": [
     {
@@ -2447,7 +2774,7 @@
     {
      "date": "2026-12-08",
      "mode": "6v6",
-     "change": "Vida base 225->200; A-36 explosão 100->90; Artillery explosão 250->200; Lindholm explosão 90->80 e impacto 50->40. Sem mudança 5v5 listada."
+     "change": "Vida base 250->200; A-36 explosão 100->90; Artillery explosão 250->200; Lindholm explosão 90->80 e impacto 50->40. Sem mudança 5v5 listada."
     }
    ],
    "parameters": {
@@ -2493,7 +2820,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-october-6-2026/1041373",
     "https://overwatch.blizzard.com/en-us/news/24243646/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": 250,
+     "armor": null,
+     "shields": 0,
+     "nota": "5v5: vida base 250 (valor do qual parte a redução 6v6 250→200 do patch oficial de 08/12/2026); armadura/total não publicados nos trechos oficiais lidos.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": 200,
+     "armor": null,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: vida base 250 (valor do qual parte a redução 6v6 250→200 do patch oficial de 08/12/2026); armadura/total não publicados nos trechos oficiais lidos.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "cassidy",
@@ -2526,7 +2871,7 @@
    ],
    "ultimate": {
     "name": "Deadeye",
-    "description": "Trava mira nos inimigos e dispara ao confirmar (patch out/2026 cita como High Noon)."
+    "description": "Trava mira nos inimigos e dispara ao confirmar."
    },
    "perks": {
     "minor": [
@@ -2619,7 +2964,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-october-6-2026/1041373",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://overwatch.blizzard.com/en-us/news/24243646/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": 0,
+     "shields": 0,
+     "nota": "5v5: base 250 (6v6: 200).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: base 250 (6v6: 200).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "echo",
@@ -2668,7 +3031,7 @@
     "minor": [
      {
       "name": "Aerial Munitions",
-      "description": "Infinite ammo during Flight; desde 03/11/2026 também recarrega munição ao usar.",
+      "description": "Echo has infinite ammo during Flight.",
       "type": "minor"
      },
      {
@@ -2754,7 +3117,25 @@
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": 150,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 150 publicada no patch 8/12/2026 (125 no 6v6); escudo/total não publicados nas fontes consultadas.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": 125,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 150 publicada no patch 8/12/2026 (125 no 6v6); escudo/total não publicados nas fontes consultadas.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "emre",
@@ -2792,7 +3173,7 @@
    ],
    "ultimate": {
     "name": "Override Protocol",
-    "description": "Transform into a living weapon firing rapid explosive blasts or charged mega-shots."
+    "description": "An override initiates, transforming you into a living weapon."
    },
    "perks": {
     "minor": [
@@ -2889,7 +3270,25 @@
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 250 publicada no patch 8/12/2026 (200 no 6v6); sem armadura/escudo publicados.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 250 publicada no patch 8/12/2026 (200 no 6v6); sem armadura/escudo publicados.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "freja",
@@ -3034,7 +3433,25 @@
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 225,
+     "health": 225,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 225 publicada no patch 8/12/2026 (200 no 6v6).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 225 publicada no patch 8/12/2026 (200 no 6v6).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "genji",
@@ -3164,7 +3581,25 @@
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 250 publicada no patch 8/12/2026 (200 no 6v6).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 250 publicada no patch 8/12/2026 (200 no 6v6).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "hanzo",
@@ -3295,7 +3730,25 @@
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 250 publicada no patch 8/12/2026 (200 no 6v6).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 250 publicada no patch 8/12/2026 (200 no 6v6).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "hudson",
@@ -3414,7 +3867,25 @@
     "http://overwatch.blizzard.com/en-us/heroes/hudson/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://overwatch.blizzard.com/en-us/news/24243646/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": null,
+     "armor": null,
+     "shields": null,
+     "nota": "Blizzard não publicou pool de vida nos patch notes de lançamento (8 dez 2026) nem no texto extraído da página oficial; não inventado.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": null,
+     "armor": null,
+     "shields": null,
+     "nota": "Sem diferença de pool publicada para o 6v6 no patch oficial de 08/12/2026; mantido o valor 5v5 publicado. Blizzard não publicou pool de vida nos patch notes de lançamento (8 dez 2026) nem no texto extraído da página oficial; não inventado.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "junkrat",
@@ -3534,7 +4005,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 250 no 5v5 inferida do patch oficial de 8 dez 2026 (6v6: 250 para 200); sem armadura/escudo publicados oficialmente.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 250 no 5v5 inferida do patch oficial de 8 dez 2026 (6v6: 250 para 200); sem armadura/escudo publicados oficialmente.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "mei",
@@ -3649,7 +4138,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 300,
+     "health": 300,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 300 no 5v5 inferida do patch oficial de 8 dez 2026 (6v6: 300 para 250); sem armadura/escudo publicados.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 250,
+     "health": 250,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 300 no 5v5 inferida do patch oficial de 8 dez 2026 (6v6: 300 para 250); sem armadura/escudo publicados.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "pharah",
@@ -3784,7 +4291,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-april-14-2026/1013448",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/",
     "https://overwatch.blizzard.com/en-us/news/24243646/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 225,
+     "health": 225,
+     "armor": 0,
+     "shields": 0,
+     "nota": "5v5: 225 (valor anterior à redução 6v6 de 225→200 em 08/12/2026); armadura/escudo não publicados separadamente, tratados como 0.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: 225 (valor anterior à redução 6v6 de 225→200 em 08/12/2026); armadura/escudo não publicados separadamente, tratados como 0.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "reaper",
@@ -3923,7 +4448,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-april-14-2026/1013448",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-november-3-2026/1046033",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 300,
+     "health": 300,
+     "armor": 0,
+     "shields": 0,
+     "nota": "5v5: 300 (aumentado de 275→300 em 03/11/2026; 6v6 reduz 300→250 em 08/12/2026).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 250,
+     "health": 250,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: 300 (aumentado de 275→300 em 03/11/2026; 6v6 reduz 300→250 em 08/12/2026).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "shion",
@@ -4069,7 +4612,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-october-6-2026/1041373",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-november-3-2026/1046033",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": 0,
+     "shields": 0,
+     "nota": "5v5: 250 (valor anterior à redução 6v6 250→200 em 08/12/2026).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: 250 (valor anterior à redução 6v6 250→200 em 08/12/2026).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "sierra",
@@ -4203,7 +4764,25 @@
     "https://overwatch.blizzard.com/en-us/news/24266793/#new_tab",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/?blzcmp%3Dapp",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": 0,
+     "shields": 0,
+     "nota": "5v5: 250 (valor anterior à redução 6v6 250→200 em 08/12/2026).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: 250 (valor anterior à redução 6v6 250→200 em 08/12/2026).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "sojourn",
@@ -4332,7 +4911,25 @@
     "https://overwatch.blizzard.com/en-us/news/24243646/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-october-6-2026/1041373",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 225,
+     "health": 225,
+     "armor": 0,
+     "shields": 0,
+     "nota": "5v5: 225 (valor anterior à redução 6v6 225→200 em 08/12/2026).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: 225 (valor anterior à redução 6v6 225→200 em 08/12/2026).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "soldier-76",
@@ -4460,7 +5057,25 @@
     "http://overwatch.blizzard.com/heroes/soldier-76",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-april-14-2026/1013448",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": 0,
+     "shields": 0,
+     "nota": "5v5: 250 (valor anterior à redução 6v6 250→200 em 08/12/2026).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: 250 (valor anterior à redução 6v6 250→200 em 08/12/2026).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "symmetra",
@@ -4580,7 +5195,25 @@
     "http://overwatch.blizzard.com/en-gb/heroes/",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 275,
+     "health": 125,
+     "armor": 0,
+     "shields": 150,
+     "nota": "Componentes inferidos do valor pré-redução 6v6 de 8 dez 2026 (vida 125→100, escudo 150→125 no 6v6); armadura não citada, assumida 0 apenas para soma — confirmar no Advanced Info Panel.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 225,
+     "health": 100,
+     "armor": 0,
+     "shields": 125,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Componentes inferidos do valor pré-redução 6v6 de 8 dez 2026 (vida 125→100, escudo 150→125 no 6v6); armadura não citada, assumida 0 apenas para soma — confirmar no Advanced Info Panel.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "torbjorn",
@@ -4710,7 +5343,25 @@
     "http://overwatch.blizzard.com/en-gb/heroes/",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": null,
+     "health": 225,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 225 é o valor pré-redução 6v6 de 8 dez 2026 (225→175 no 6v6); armadura/escudo não publicados nas fontes oficiais consultadas, total null.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": null,
+     "health": 175,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 225 é o valor pré-redução 6v6 de 8 dez 2026 (225→175 no 6v6); armadura/escudo não publicados nas fontes oficiais consultadas, total null.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "tracer",
@@ -4835,7 +5486,25 @@
     "http://overwatch.blizzard.com/en-gb/heroes/",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 175,
+     "health": 175,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Vida base 175 é o valor pré-redução 6v6 de 8 dez 2026 (175→150 no 6v6); armadura/escudo não citados.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 150,
+     "health": 150,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 175 é o valor pré-redução 6v6 de 8 dez 2026 (175→150 no 6v6); armadura/escudo não citados.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "vendetta",
@@ -4843,11 +5512,11 @@
    "role_official": "Damage",
    "sub_role": "Flanker",
    "health": {
-    "total": 275,
-    "health": 175,
+    "total": 300,
+    "health": 200,
     "armor": 100,
     "shields": 0,
-    "nota": "Fev/2026: vida 150→175 e armadura 125→100 (total 275). Em 8 dez 2026 o 6v6 reduz 'base health' 200→175 — terminologia divergente; confirmar composição atual no Advanced Info Panel."
+    "nota": "5v5: 200 vida + 100 armadura = 300 (armadura 100 do patch oficial fev/2026; vida 200 é o valor do qual parte a redução 6v6 200→175 de 08/12/2026)."
    },
    "abilities": [
     {
@@ -4975,7 +5644,25 @@
     "http://overwatch.blizzard.com/en-gb/heroes/",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 300,
+     "health": 200,
+     "armor": 100,
+     "shields": 0,
+     "nota": "5v5: 200 vida + 100 armadura = 300 (armadura 100 do patch oficial fev/2026; vida 200 é o valor do qual parte a redução 6v6 200→175 de 08/12/2026).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 275,
+     "health": 175,
+     "armor": 100,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: 200 vida + 100 armadura = 300 (armadura 100 do patch oficial fev/2026; vida 200 é o valor do qual parte a redução 6v6 200→175 de 08/12/2026).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "venture",
@@ -5105,7 +5792,25 @@
     "http://overwatch.blizzard.com/en-gb/heroes/",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Vida base 250 é o valor pré-redução 6v6 de 8 dez 2026 (250→200 no 6v6).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 250 é o valor pré-redução 6v6 de 8 dez 2026 (250→200 no 6v6).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "widowmaker",
@@ -5213,7 +5918,25 @@
     "http://overwatch.blizzard.com/en-gb/heroes/",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 225,
+     "health": 225,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Vida base 225 é o valor pré-redução 6v6 de 8 dez 2026 (225→200 no 6v6).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 225 é o valor pré-redução 6v6 de 8 dez 2026 (225→200 no 6v6).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "ana",
@@ -5333,7 +6056,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-october-6-2026/1041373",
     "https://overwatch.blizzard.com/en-us/news/24243646/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": 0,
+     "shields": 0,
+     "nota": "5v5: base 250 (patch 8 dez 2026 reduz 250->200 só no 6v6). Armadura/escudo não citados; assumidos 0 por ausência em patch notes.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: base 250 (patch 8 dez 2026 reduz 250->200 só no 6v6). Armadura/escudo não citados; assumidos 0 por ausência em patch notes.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "baptiste",
@@ -5453,7 +6194,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://overwatch.blizzard.com/en-us/news/24243646/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": 0,
+     "shields": 0,
+     "nota": "5v5: base 250 (6v6: 200).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: base 250 (6v6: 200).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "brigitte",
@@ -5461,11 +6220,11 @@
    "role_official": "Support",
    "sub_role": "Survivor",
    "health": {
-    "total": null,
+    "total": 250,
     "health": 175,
-    "armor": null,
+    "armor": 75,
     "shields": 0,
-    "nota": "5v5: vida base 175 (6v6: 150); armadura não publicada nos trechos oficiais lidos, total não inventado. Barrier Shield 300 (250 no 6v6)."
+    "nota": "5v5: 175 vida + 75 armadura = 250 (patch oficial set/2026: vida 200→175, armadura 50→75). Barrier Shield 300 (250 no 6v6)."
    },
    "abilities": [
     {
@@ -5582,7 +6341,25 @@
     "http://overwatch.blizzard.com/heroes/brigitte",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://overwatch.blizzard.com/en-us/news/24243646/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 175,
+     "armor": 75,
+     "shields": 0,
+     "nota": "5v5: 175 vida + 75 armadura = 250 (patch oficial set/2026: vida 200→175, armadura 50→75). Barrier Shield 300 (250 no 6v6).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 225,
+     "health": 150,
+     "armor": 75,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: 175 vida + 75 armadura = 250 (patch oficial set/2026: vida 200→175, armadura 50→75). Barrier Shield 300 (250 no 6v6).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "doctrine",
@@ -5707,7 +6484,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-october-6-2026/1041373",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://overwatch.blizzard.com/en-us/news/24243646/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": 0,
+     "shields": 0,
+     "nota": "5v5: base 250 (6v6: 200).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: base 250 (6v6: 200).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "illari",
@@ -5832,7 +6627,25 @@
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 250 publicada no patch 8/12/2026 (200 no 6v6).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 250 publicada no patch 8/12/2026 (200 no 6v6).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "jetpack-cat",
@@ -5972,7 +6785,25 @@
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 200,
+     "health": 200,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base reduzida 225→200 em 03/11/2026; 175 no 6v6 (08/12/2026).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 175,
+     "health": 175,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base reduzida 225→200 em 03/11/2026; 175 no 6v6 (08/12/2026).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "juno",
@@ -6111,7 +6942,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-october-6-2026/1041373",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 225,
+     "health": 75,
+     "armor": null,
+     "shields": 150,
+     "nota": "Total 225 publicado oficialmente (base reduzida de 250 para 225 em ago/2024); escudo 150 publicado no patch de 8 dez 2026 (6v6: 150 para 125); health 75 é subtração aritmética dos números oficiais, não publicado isoladamente.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 75,
+     "armor": null,
+     "shields": 125,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Total 225 publicado oficialmente (base reduzida de 250 para 225 em ago/2024); escudo 150 publicado no patch de 8 dez 2026 (6v6: 150 para 125); health 75 é subtração aritmética dos números oficiais, não publicado isoladamente.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "kiriko",
@@ -6254,7 +7103,25 @@
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2025/08/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base aumentada de 225 para 250 no hotfix oficial de 13 out 2026; no 6v6 de dez/2026 reduzida de 250 para 200. Sem armadura/escudo publicados.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base aumentada de 225 para 250 no hotfix oficial de 13 out 2026; no 6v6 de dez/2026 reduzida de 250 para 200. Sem armadura/escudo publicados.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "lifeweaver",
@@ -6391,7 +7258,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-august-11-2026/1032368",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 200,
+     "health": null,
+     "armor": null,
+     "shields": null,
+     "nota": "Total 200 no 5v5 publicado no patch de 8 dez 2026 (6v6: 200 para 150); divisão health/armadura/escudo não publicada nos patch notes oficiais de 2026 consultados, por isso null.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 150,
+     "health": null,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Total 200 no 5v5 publicado no patch de 8 dez 2026 (6v6: 200 para 150); divisão health/armadura/escudo não publicada nos patch notes oficiais de 2026 consultados, por isso null.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "lucio",
@@ -6517,7 +7402,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 225,
+     "health": 225,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 225 no 5v5 inferida do patch oficial de 8 dez 2026 (6v6: 225 para 200); sem armadura/escudo publicados.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 225 no 5v5 inferida do patch oficial de 8 dez 2026 (6v6: 225 para 200); sem armadura/escudo publicados.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "mercy",
@@ -6664,7 +7567,25 @@
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 225,
+     "health": 225,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 225 no 5v5 inferida do patch oficial de 8 dez 2026 (6v6: 225 para 200); sem armadura/escudo publicados.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 225 no 5v5 inferida do patch oficial de 8 dez 2026 (6v6: 225 para 200); sem armadura/escudo publicados.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "mizuki",
@@ -6812,7 +7733,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-august-11-2026/1032368",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 250 no 5v5 inferida do patch oficial de 8 dez 2026 (6v6: 250 para 200); sem armadura/escudo publicados. Lançado em 10 fev 2026 (Season 1: Conquest).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 250 no 5v5 inferida do patch oficial de 8 dez 2026 (6v6: 250 para 200); sem armadura/escudo publicados. Lançado em 10 fev 2026 (Season 1: Conquest).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "moira",
@@ -6932,7 +7871,25 @@
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986",
     "https://news.blizzard.com/en-us/article/24243646/weekly-recall-sub-role-call"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 250,
+     "armor": null,
+     "shields": null,
+     "nota": "Vida base 250 no 5v5 inferida do patch oficial de 8 dez 2026 (6v6: 250 para 200); sem armadura/escudo publicados.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": null,
+     "shields": null,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 250 no 5v5 inferida do patch oficial de 8 dez 2026 (6v6: 250 para 200); sem armadura/escudo publicados.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "sombra",
@@ -7073,7 +8030,25 @@
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-october-6-2026/1041373",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-november-3-2026/1046033",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/p/"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 225,
+     "health": 225,
+     "armor": 0,
+     "shields": 0,
+     "nota": "5v5: 225 (valor anterior à redução 6v6 225→200 em 08/12/2026). Confirmado Support/Tactician no patch oficial de 06/10/2026 e news Season 5; galeria oficial lista Sombra no elenco.",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: 5v5: 225 (valor anterior à redução 6v6 225→200 em 08/12/2026). Confirmado Support/Tactician no patch oficial de 06/10/2026 e news Season 5; galeria oficial lista Sombra no elenco.",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "wuyang",
@@ -7203,7 +8178,25 @@
     "http://overwatch.blizzard.com/en-gb/heroes/",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 225,
+     "health": 225,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Vida base 225 é o valor pré-redução 6v6 de 8 dez 2026 (225→200 no 6v6).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 200,
+     "armor": 0,
+     "shields": 0,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Vida base 225 é o valor pré-redução 6v6 de 8 dez 2026 (225→200 no 6v6).",
+     "pilot_health": null
+    }
+   }
   },
   {
    "key": "zenyatta",
@@ -7328,7 +8321,29 @@
     "http://overwatch.blizzard.com/en-gb/heroes/",
     "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/02/",
     "https://us.forums.blizzard.com/en/overwatch/t/overwatch-retail-patch-notes-%E2%80%93-december-8-2026/1048986"
-   ]
+   ],
+   "health_by_format": {
+    "5v5": {
+     "total": 250,
+     "health": 75,
+     "armor": 0,
+     "shields": 175,
+     "nota": "Componentes pré-redução 6v6 de 8 dez 2026 (vida 75→50 e escudo 175→150 no 6v6).",
+     "pilot_health": null
+    },
+    "6v6": {
+     "total": 200,
+     "health": 50,
+     "armor": 0,
+     "shields": 150,
+     "nota": "Valores 6v6 do patch oficial de 08/12/2026 (Season 6). Referência 5v5: Componentes pré-redução 6v6 de 8 dez 2026 (vida 75→50 e escudo 175→150 no 6v6).",
+     "pilot_health": null
+    }
+   }
   }
- ]
+ ],
+ "regras_gerais_modo": {
+  "5v5": "Quick Melee sem knockback (patch 08/12/2026).",
+  "6v6": "Redução de cura em combate 30%→10%; Quick Melee dano 40→30 sem knockback; pools de vida menores na maioria dos heróis (patch 08/12/2026). Fila aberta e por função compartilham este balanceamento; por função soma o bônus Tank de Role Queue."
+ }
 }
