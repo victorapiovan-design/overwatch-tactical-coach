@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#101216"><meta name="description" content="Board tático de Overwatch: mapas, high grounds, kits, spawns, callouts, heróis e estratégias."><link rel="icon" href="/maps/kings-row-thumb.webp"></head>
+<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#11151D"><meta name="description" content="Board tático de Overwatch: mapas, high grounds, kits, spawns, callouts, heróis e estratégias."><link rel="icon" href="/maps/kings-row-thumb.webp"></head>
 <body>
 <header><div class="logo">OVERWATCH <span>TACTICAL COACH</span></div>
 <nav id="main-nav" aria-label="Navegação principal">
@@ -32,18 +32,24 @@
 </div></div></header>
 
 <main id="view-home">
-<div class="home-intro">
-<div>
+<section class="home-banner" aria-label="Central tática">
+<div class="banner-copy">
+<p class="banner-eyebrow">Overwatch Tactical Coach</p>
 <h1>Central tática</h1>
-<p>Acesse mapas, consulte posições estratégicas e prepare suas partidas.</p>
-</div>
+<p>Acesse mapas, consulte posições estratégicas e prepare suas partidas com dados reais do jogo.</p>
 <div class="hero-actions"><button class="primary" data-go-home="library">Explorar mapas</button>
-<button data-go-home="heroes">Ver heróis</button></div>
+<button class="banner-secondary" data-go-home="heroes">Ver heróis</button></div>
 </div>
+<div class="banner-art" aria-hidden="true"><img src="/maps/kings-row-thumb.webp" alt="">
+<div class="banner-heroes"><img src="/heroes/tracer.webp" alt=""><img src="/heroes/d-va.webp" alt=""><img src="/heroes/ana.webp" alt=""></div></div>
+</section>
 <div class="home-stats" id="home-stats" aria-label="Indicadores da base de dados"></div>
 
 <div class="section-head"><h2>Ferramentas principais</h2><p>Estudo de mapa, elenco e treinamento.</p></div>
 <div class="tools-primary" id="tools-primary"></div>
+
+<div class="section-head"><h2>Campo de batalha em destaque</h2><p>Mapas do núcleo com posições cadastradas.</p></div>
+<section class="featured-map" id="featured-map" aria-label="Campo de batalha em destaque"></section>
 
 <div class="section-head"><h2>Ferramentas complementares</h2><p>Revisão, organização e captura.</p></div>
 <div class="tools-secondary" id="tools-secondary"></div>

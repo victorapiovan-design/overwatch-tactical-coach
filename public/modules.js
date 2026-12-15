@@ -317,4 +317,4 @@ function renderScanner(){$("#scanner-root").innerHTML=`${pageHead("Captura de ma
    cols.forEach(j=>out+=`${m}_chao_${i+1}x${j+1}.png\n`);}
   $("#sc-out").textContent=out;};}
 // ---------- Init ----------
-(async()=>{await loadData();homeStats();renderRecent();renderLibrary();renderHeroesPage();renderAcademy();renderReplays();renderTeams();renderScanner();})();
+(async()=>{await loadData();homeStats();renderFeatured();restartFeatured();renderRecent();renderLibrary();renderHeroesPage();renderAcademy();renderReplays();renderTeams();renderScanner();})();

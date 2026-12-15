@@ -145,32 +145,36 @@ function show(view){["home","library","board","heroes","academy","replays","team
  if(view==="strategies")loadStrategies();if(view==="home")renderRecent();window.scrollTo(0,0);}
 $$("#main-nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
 const TOOLS_PRIMARY=[
- ["library","map","Mapas","66 mapas: núcleo competitivo, Stadium, Arcade e evento. Abra no Board com camadas táticas integradas."],
- ["heroes","hero","Heróis","55 heróis oficiais de 2026, kit, perks, parâmetros e pool de vida por formato (5v5 e 6v6)."],
- ["academy","book","Academia","32 aulas em 4 níveis, com exercício no mapa e correção imediata."]];
+ ["library","map","Mapas","Explore os campos de batalha, identifique rotas, coberturas e posições estratégicas.","Exploração","blue","66 mapas disponíveis","/maps/kings-row-thumb.webp"],
+ ["heroes","hero","Heróis","Consulte habilidades, atributos, kits, perks e parâmetros competitivos.","Elenco","orange","55 heróis cadastrados",""],
+ ["academy","book","Academia","Aprenda fundamentos, posicionamento, movimentação e tomada de decisão.","Treinamento","green","32 aulas disponíveis","/maps/hollywood-thumb.webp"]];
 const TOOLS_SECONDARY=[
- ["board-hg","tri","High grounds","372 posições elevadas com área delimitada e filtro por parte do mapa."],
- ["board-coach","target","Coach IA","Análise da formação no Board, com relatório em 9 itens."],
- ["replays","play","Replays","Momentos registrados e revisão ligada ao mapa."],
- ["strategies","folder","Estratégias","Estratégias, composições e análises salvas."],
- ["teams","users","Equipes","Roster, permissões, treinos e biblioteca."],
- ["scanner","scan","Scanner","Captura e mosaico de mapas sem vista aérea."]];
+ ["board-hg","tri","High grounds","372 posições elevadas com área delimitada e filtro por parte do mapa.","Posições","orange","372 posições"],
+ ["board-coach","target","Coach IA","Análise da formação no Board, com relatório em 9 itens.","Análise","purple","Relatório em 9 itens"],
+ ["replays","play","Replays","Momentos registrados e revisão ligada ao mapa.","Revisão","blue","Momentos no mapa"],
+ ["strategies","folder","Estratégias","Estratégias, composições e análises salvas.","Planejamento","purple","Salvas no servidor"],
+ ["teams","users","Equipes","Roster, permissões, treinos e biblioteca.","Organização","green","Roster e treinos"],
+ ["scanner","scan","Scanner","Captura e mosaico de mapas sem vista aérea.","Captura","red","Mosaico de capturas"]];
 function homeStats(){const el=$("#home-stats");if(!el)return;
  const pts=Object.values(DATA.pontos).reduce((a,v)=>a+(v.pontos?.length||0),0);
  const co=Object.values(DATA.callouts).reduce((a,v)=>a+(v.pontos?.length||0),0);
  const rotas=Object.values(DATA.callouts).reduce((a,v)=>a+(v.rotas?.length||0),0);
  const hg=Object.values(DATA.hg.mapas||{}).reduce((a,v)=>a+(v.high_grounds?.length||0),0);
  const fmt=n=>n.toLocaleString("pt-BR");
- el.innerHTML=[[CATALOG.length,"mapas cadastrados","map"],[DATA.herois.heroes.length,"heróis disponíveis","hero"],
- [hg,"posições elevadas","tri"],[pts+co+rotas,"pontos e rotas","pin"]]
- .map(([n,t,i])=>`<div class="stat">${ic(i)}<div><b>${fmt(n)}</b><span>${t}</span></div></div>`).join("");
+ el.innerHTML=[[CATALOG.length,"mapas cadastrados","map","blue"],[DATA.herois.heroes.length,"heróis disponíveis","hero","orange"],
+ [hg,"posições elevadas","tri","green"],[pts+co+rotas,"pontos e rotas","pin","purple"]]
+ .map(([n,t,i,c])=>`<div class="stat cat-${c}"><span class="stat-ic">${ic(i)}</span><div><b>${fmt(n)}</b><span>${t}</span></div></div>`).join("");
  const upd=$("#data-updated");
  const dates=[DATA.hg?._meta?.data,DATA.herois?._meta?.coletado_em].filter(Boolean).sort();
  if(upd&&dates.length){const d=new Date(dates[dates.length-1]+"T12:00:00");
   upd.textContent="Dados de "+d.toLocaleDateString("pt-BR");}}
-const toolCard=([v,i,t,d],big)=>`<button class="tool-card${big?" big":""}" data-go="${v}">
- <span class="tool-ic-wrap">${ic(i)}</span><span class="tool-main"><b>${t}</b><p>${d}</p></span>
- <span class="tool-arrow" aria-hidden="true">→</span></button>`;
+const toolCard=([v,i,t,d,cat,color,meta,img],big)=>{
+ const media=big?(img?`<span class="tool-media"><img src="${img}" alt="" loading="lazy"></span>`
+  :`<span class="tool-media tool-media-heroes"><img src="/heroes/tracer.webp" alt="" loading="lazy"><img src="/heroes/d-va.webp" alt="" loading="lazy"><img src="/heroes/ana.webp" alt="" loading="lazy"></span>`):"";
+ return `<button class="tool-card${big?" big":""} cat-${color}" data-go="${v}">${media}
+ <span class="tool-body"><span class="tool-cat">${cat}</span>
+ <span class="tool-title-row"><span class="tool-ic-wrap">${ic(i)}</span><b>${t}</b><span class="tool-arrow" aria-hidden="true">→</span></span>
+ <span class="tool-desc">${d}</span><span class="tool-meta">${meta}</span></span></button>`;};
 $("#tools-primary").innerHTML=TOOLS_PRIMARY.map(x=>toolCard(x,true)).join("");
 $("#tools-secondary").innerHTML=TOOLS_SECONDARY.map(x=>toolCard(x,false)).join("");
 const goHome=v=>{if(v==="board-hg"){openBoard(CATALOG.find(m=>m.name==="Kings Row"));toggleLayer("hg",true);}
@@ -179,6 +183,39 @@ const goHome=v=>{if(v==="board-hg"){openBoard(CATALOG.find(m=>m.name==="Kings Ro
 $$("[data-go]").forEach(b=>b.onclick=()=>goHome(b.dataset.go));
 $$("[data-go-home]").forEach(b=>b.onclick=()=>goHome(b.dataset.goHome));
 bindSettings();
+
+// Campo de batalha em destaque: alterna mapas do núcleo com contagem real
+// de posições (pontos + callouts/rotas + high grounds dos datasets).
+let featuredIdx=0,featuredTimer=null,featuredPaused=false;
+function positionsOf(m){return (DATA.pontos[m.name]?.pontos?.length||0)
+ +(DATA.callouts[m.name]?.pontos?.length||0)+(DATA.callouts[m.name]?.rotas?.length||0)
+ +(DATA.hg.mapas?.[m.name]?.high_grounds?.length||0);}
+function featuredMaps(){const names=["Kings Row","Dorado","Eichenwalde","Hollywood","Numbani","Rialto","Route 66","Havana"];
+ return names.map(n=>CATALOG.find(m=>m.name===n)).filter(m=>m&&positionsOf(m)>0);}
+function renderFeatured(){const el=$("#featured-map");if(!el)return;
+ const list=featuredMaps();if(!list.length){el.innerHTML="";return;}
+ featuredIdx=((featuredIdx%list.length)+list.length)%list.length;
+ const m=list[featuredIdx],n=positionsOf(m),hg=DATA.hg.mapas?.[m.name]?.high_grounds?.length||0;
+ el.innerHTML=`<div class="featured-media"><img src="${thumbOf(m)}" alt="Mapa ${esc(m.name)}" loading="lazy">
+  <span class="featured-mode">${esc(m.mode)}</span></div>
+  <div class="featured-copy"><p class="banner-eyebrow">Campo de batalha</p>
+  <h3>${esc(m.name)}</h3>
+  <p class="featured-stats"><b>${n.toLocaleString("pt-BR")}</b> posições cadastradas${hg?` · <b>${hg}</b> high grounds`:""} · ${esc(m.mode)}</p>
+  <div class="featured-actions"><button class="primary" id="featured-open">Explorar ${esc(m.name)}</button>
+  <span class="featured-nav"><button id="featured-prev" aria-label="Mapa anterior">←</button>
+  <span class="featured-dots">${list.map((x,i)=>`<button data-featured="${i}" class="${i===featuredIdx?"on":""}" aria-label="Destacar ${esc(x.name)}"></button>`).join("")}</span>
+  <button id="featured-next" aria-label="Próximo mapa">→</button></span></div></div>`;
+ $("#featured-open").onclick=()=>openBoard(m);
+ $("#featured-prev").onclick=()=>{featuredIdx--;renderFeatured();restartFeatured();};
+ $("#featured-next").onclick=()=>{featuredIdx++;renderFeatured();restartFeatured();};
+ $$("[data-featured]").forEach(b=>b.onclick=()=>{featuredIdx=+b.dataset.featured;renderFeatured();restartFeatured();});
+ el.onmouseenter=()=>featuredPaused=true;el.onmouseleave=()=>featuredPaused=false;
+ el.onfocusin=()=>featuredPaused=true;el.onfocusout=()=>featuredPaused=false;}
+function restartFeatured(){clearInterval(featuredTimer);
+ if(PREFS.motion||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
+ featuredTimer=setInterval(()=>{if(featuredPaused||document.hidden||$("#view-home")?.hidden)return;
+  featuredIdx++;renderFeatured();},7000);
+ featuredTimer?.unref?.();}
 const SECTIONS=[["Núcleo competitivo",m=>["sb","ref"].includes(m.kind)&&!["Stadium","Arcade","Evento","Lúcioball","Treino","Workshop"].includes(m.mode)],
 ["Mapas novos e por seção",m=>m.kind==="foto"&&["Escolta","Híbrido","Push","Flashpoint","Controle"].includes(m.mode)],
 ["Stadium / Arcade / Evento",m=>["Stadium","Arcade","Evento","Lúcioball","Treino","Workshop"].includes(m.mode)]];
