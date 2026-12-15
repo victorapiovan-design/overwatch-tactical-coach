@@ -66,3 +66,9 @@ keyframes, Academia, Coach IA, Replay Center, Team Center, editor
 completo (formas/texto/rotas tipadas), comparador de composições,
 exportar PDF/GIF e seletor de submapa Mapa 1/2/3 com recorte
 (aqui o mapa de Controle abre na imagem composta).
+
+## Ferramenta completa (paridade com o espaço Muse)
+Board com hub Ver/Montar/Analisar (Camadas, Lado, Heróis, Editor, Simular, Comparar, Coach, Exportar),
+Mapa 1/2/3, filtro de high grounds por parte, editor completo, simulador com timeline/keyframes,
+Academia (32 aulas), Coach IA, Replay Center, Team Center, Scanner e exportações PNG/PDF/GIF/JSON.
+Persistência JSON no volume `/data` (estratégias, composições, análises, replays, equipes, progresso).
