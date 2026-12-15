@@ -7074,8 +7074,8 @@
   "pontos": [
    {
     "tipo": "spawn_ataque",
-    "x": 0.13,
-    "y": 0.35,
+    "x": 0.1536,
+    "y": 0.305,
     "rotulo": "Spawn de ataque (cassino, esquerda)",
     "etapa_ou_lado": "trecho 1",
     "confianca": "media",
@@ -7083,8 +7083,8 @@
    },
    {
     "tipo": "checkpoint",
-    "x": 0.78,
-    "y": 0.52,
+    "x": 0.5357,
+    "y": 0.505,
     "rotulo": "Checkpoint 1 (após a curva em U, junto ao outdoor)",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -7092,8 +7092,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.35,
-    "y": 0.45,
+    "x": 0.5357,
+    "y": 0.38,
     "rotulo": "High ground do terraço/varanda sobre a curva",
     "etapa_ou_lado": "trecho 1",
     "confianca": "media",
@@ -7101,8 +7101,8 @@
    },
    {
     "tipo": "kit_medico",
-    "x": 0.2,
-    "y": 0.55,
+    "x": 0.2286,
+    "y": 0.38,
     "rotulo": "Kit 8 Game8 — prédio à direita do spawn de ataque (1º andar)",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -7110,8 +7110,8 @@
    },
    {
     "tipo": "spawn_defesa",
-    "x": 0.45,
-    "y": 0.4,
+    "x": 0.9089,
+    "y": 0.805,
     "rotulo": "Área do spawn de defesa / hotel (interior)",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -7119,8 +7119,8 @@
    },
    {
     "tipo": "objetivo_captura",
-    "x": 0.47,
-    "y": 0.68,
+    "x": 0.8143,
+    "y": 0.805,
     "rotulo": "Destino final da carga (saguão do hotel)",
     "etapa_ou_lado": "trecho final",
     "confianca": "media",
@@ -7128,14 +7128,15 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.25,
-    "y": 0.45,
+    "x": 0.7857,
+    "y": 0.74,
     "rotulo": "Varanda/balcão sobre o saguão final",
     "etapa_ou_lado": "trecho final",
     "confianca": "media",
     "imagem_do_ponto": "internacional/circuit-royal-kamigame-3.jpg"
    }
-  ]
+  ],
+  "nota_coordenadas": "Coordenadas remapeadas de forma APROXIMADA para a planta esquemática tática (sem escala fiel) em 15/12/2026."
  },
  "Midtown": {
   "imagem_referencia": "internacional/midtown-kamigame-1/2/3.jpg (por seção)",
@@ -7143,8 +7144,8 @@
   "pontos": [
    {
     "tipo": "high_ground",
-    "x": 0.55,
-    "y": 0.35,
+    "x": 0.5714,
+    "y": 0.575,
     "rotulo": "High ground da entrada do túnel / trilhos elevados",
     "etapa_ou_lado": "trecho 1",
     "confianca": "media",
@@ -7152,8 +7153,8 @@
    },
    {
     "tipo": "objetivo_captura",
-    "x": 0.5,
-    "y": 0.62,
+    "x": 0.4464,
+    "y": 0.525,
     "rotulo": "Ponto de captura A (saguão da estação)",
     "etapa_ou_lado": "A",
     "confianca": "alta",
@@ -7161,8 +7162,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.5,
-    "y": 0.28,
+    "x": 0.4464,
+    "y": 0.43,
     "rotulo": "Mezanino/varanda sobre o ponto A",
     "etapa_ou_lado": "A",
     "confianca": "media",
@@ -7170,8 +7171,8 @@
    },
    {
     "tipo": "checkpoint",
-    "x": 0.63,
-    "y": 0.68,
+    "x": 0.9357,
+    "y": 0.525,
     "rotulo": "Destino/checkpoint final (círculo da estação)",
     "etapa_ou_lado": "trecho final",
     "confianca": "media",
@@ -7179,14 +7180,15 @@
    },
    {
     "tipo": "spawn_defesa",
-    "x": 0.85,
-    "y": 0.55,
+    "x": 0.9036,
+    "y": 0.41,
     "rotulo": "Lado do spawn de defesa final",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
     "imagem_do_ponto": "internacional/midtown-kamigame-3.jpg"
    }
-  ]
+  ],
+  "nota_coordenadas": "Coordenadas remapeadas de forma APROXIMADA para a planta esquemática tática (sem escala fiel) em 15/12/2026."
  },
  "Paraíso": {
   "imagem_referencia": "internacional/paraiso-kamigame-1/2.jpg (por seção, pré-rework ago/2026)",
@@ -7194,8 +7196,8 @@
   "pontos": [
    {
     "tipo": "objetivo_captura",
-    "x": 0.07,
-    "y": 0.55,
+    "x": 0.375,
+    "y": 0.51,
     "rotulo": "Praça do ponto de captura A (esquerda)",
     "etapa_ou_lado": "A",
     "confianca": "media",
@@ -7203,8 +7205,8 @@
    },
    {
     "tipo": "spawn_ataque",
-    "x": 0.78,
-    "y": 0.78,
+    "x": 0.1821,
+    "y": 0.76,
     "rotulo": "Lado do spawn de ataque (praia, baixo-direita)",
     "etapa_ou_lado": "ataque",
     "confianca": "baixa",
@@ -7212,7 +7214,7 @@
    },
    {
     "tipo": "kit_grande",
-    "x": 0.7,
+    "x": 0.2,
     "y": 0.7,
     "rotulo": "Kit grande à esquerda ao sair do spawn de ataque (cobertura natural)",
     "etapa_ou_lado": "ataque",
@@ -7221,8 +7223,8 @@
    },
    {
     "tipo": "kit_pequeno",
-    "x": 0.82,
-    "y": 0.62,
+    "x": 0.2321,
+    "y": 0.675,
     "rotulo": "Kit pequeno na esquina perto da praia",
     "etapa_ou_lado": "ataque",
     "confianca": "baixa",
@@ -7230,8 +7232,8 @@
    },
    {
     "tipo": "objetivo_captura",
-    "x": 0.5,
-    "y": 0.38,
+    "x": 0.8821,
+    "y": 0.64,
     "rotulo": "Destino final — Clube Sinestesia (palco/DJ)",
     "etapa_ou_lado": "trecho final",
     "confianca": "media",
@@ -7239,8 +7241,8 @@
    },
    {
     "tipo": "kit_pequeno",
-    "x": 0.85,
-    "y": 0.35,
+    "x": 0.9286,
+    "y": 0.725,
     "rotulo": "Kit pequeno à direita dentro do clube, nível inferior (quadra)",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -7248,14 +7250,15 @@
    },
    {
     "tipo": "kit_grande",
-    "x": 0.15,
-    "y": 0.35,
+    "x": 0.8286,
+    "y": 0.725,
     "rotulo": "Kit grande na escadaria esquerda do clube",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
     "imagem_do_ponto": "internacional/paraiso-kamigame-2.jpg"
    }
-  ]
+  ],
+  "nota_coordenadas": "Coordenadas remapeadas de forma APROXIMADA para a planta esquemática tática (sem escala fiel) em 15/12/2026."
  },
  "Busan (Kamigame — submapas)": {
   "imagem_referencia": "internacional/busan-kamigame-1/2/3.jpg (por submapa: 1=MEKA Base, 2=Sanctuary, 3=Downtown)",
