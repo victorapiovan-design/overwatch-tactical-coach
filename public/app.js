@@ -1,4 +1,8 @@
 "use strict";
+// Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
+// revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
+const ASSET_V="2026-12-15-2";
+const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const slug=s=>String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -12,10 +16,10 @@ const CATALOG=[
 ].map(([name,mode,kind])=>({name,mode,kind,slug:slug(name)}));
 const REF_IMG={"Suravasa":"ref-suravasa-topdown","New Junk City":"ref-new-junk-city-topdown","Hanaoka":"ref-hanaoka-topdown","Throne of Anubis":"ref-throne-of-anubis-topdown","Esperança":"ref-esperanca-topdown","New Queen Street":"ref-new-queen-street-topdown","Colosseo":"ref-colosseo-topdown","Shambali Monastery":"ref-shambali-monastery-topdown"};
 const SUBMAPS={"Busan":["Downtown","Sanctuary","MEKA Base"],"Ilios":["Lighthouse","Well","Ruins"],"Lijiang Tower":["Night Market","Garden","Control Center"],"Nepal":["Village","Shrine","Sanctum"],"Oasis":["City Center","Gardens","University"],"Antarctic Peninsula":["Labs","Icebreaker","Sublevel"],"Samoa":["Downtown","Beach","Volcano"]};
-const thumbOf=m=>`/maps/${m.slug}-thumb.webp`;
-const viewsOf=m=>m.kind==="sb"?[["High",`/maps/${m.slug}-high.webp`],["Annotated",`/maps/${m.slug}-annotated.webp`]]
+const thumbOf=m=>vUrl(`/maps/${m.slug}-thumb.webp`);
+const viewsOf=m=>(m.kind==="sb"?[["High",`/maps/${m.slug}-high.webp`],["Annotated",`/maps/${m.slug}-annotated.webp`]]
 :m.kind==="ref"?[["Mapa",`/maps/${REF_IMG[m.name]}.webp`],["Capa OTC",`/maps/${m.slug}-principal.webp`]]
-:[["Principal",`/maps/${m.slug}-principal.webp`]];
+:[["Principal",`/maps/${m.slug}-principal.webp`]]).map(([n,u])=>[n,vUrl(u)]);
 let DATA={pontos:{},callouts:{},hg:{mapas:{}},herois:{heroes:[]}};
 let cur=null,layers={},hgParts=new Set(),spawnFilter="todos",pins=[],drawings=[],stages=[],ultMarkers=[];
 let tool="move",team="ally",selHero=null,zoom=1,submap=0,side="ataque",stageIdx=0;
@@ -57,10 +61,10 @@ function patchForMode(h){const mk=modeKey();
  return (h.patch_changes_2026||[])
   .filter(c=>!c.mode||c.mode==="geral"||String(c.mode).includes(mk))
   .slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));}
-const heroImg=h=>`/heroes/${slug(h.name)}.webp`;
+const heroImg=h=>vUrl(`/heroes/${slug(h.name)}.webp`);
 async function api(path,method="GET",body){const r=await fetch(path,{method,headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||r.status);return r.json();}
-async function loadData(){const[p,c,h,he]=await Promise.all(["pontos","callouts","high-grounds","herois"].map(n=>fetch(`/data/${n}.json`).then(r=>r.json())));
+async function loadData(){const[p,c,h,he]=await Promise.all(["pontos","callouts","high-grounds","herois"].map(n=>fetch(vUrl(`/data/${n}.json`)).then(r=>r.json())));
  DATA={pontos:p,callouts:c,hg:h,herois:he};}
 
 // Ícones SVG pequenos e consistentes (sem emoji na interface).
@@ -124,7 +128,7 @@ async function renderRecent(){const el=$("#activity-grid");if(!el)return;
  const col=(title,icon,items,empty,attr)=>`<section class="activity-col">
   <h3>${ic(icon)} ${title}</h3>${items.length?items.map(x=>
    `<button class="activity-item" ${attr}="${esc(x.key||x.name)}">
-     ${x.img?`<img src="${x.img}" alt="" loading="lazy">`:""}
+     ${x.img?`<img src="${vUrl(x.img)}" alt="" loading="lazy">`:""}
      <span class="activity-main"><b>${esc(x.name)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:""}</span>
      <span class="activity-when">${relTime(x.at)}</span></button>`).join("")
    :`<p class="activity-empty">${empty}</p>`}</section>`;
@@ -169,8 +173,8 @@ function homeStats(){const el=$("#home-stats");if(!el)return;
  if(upd&&dates.length){const d=new Date(dates[dates.length-1]+"T12:00:00");
   upd.textContent="Dados de "+d.toLocaleDateString("pt-BR");}}
 const toolCard=([v,i,t,d,cat,color,meta,img],big)=>{
- const media=big?(img?`<span class="tool-media"><img src="${img}" alt="" loading="lazy"></span>`
-  :`<span class="tool-media tool-media-heroes"><img src="/heroes/tracer.webp" alt="" loading="lazy"><img src="/heroes/d-va.webp" alt="" loading="lazy"><img src="/heroes/ana.webp" alt="" loading="lazy"></span>`):"";
+ const media=big?(img?`<span class="tool-media"><img src="${vUrl(img)}" alt="" loading="lazy"></span>`
+  :`<span class="tool-media tool-media-heroes"><img src="/heroes/tracer.webp?v=${ASSET_V}" alt="" loading="lazy"><img src="/heroes/d-va.webp?v=${ASSET_V}" alt="" loading="lazy"><img src="/heroes/ana.webp?v=${ASSET_V}" alt="" loading="lazy"></span>`):"";
  return `<button class="tool-card${big?" big":""} cat-${color}" data-go="${v}">${media}
  <span class="tool-body"><span class="tool-cat">${cat}</span>
  <span class="tool-title-row"><span class="tool-ic-wrap">${ic(i)}</span><b>${t}</b><span class="tool-arrow" aria-hidden="true">→</span></span>

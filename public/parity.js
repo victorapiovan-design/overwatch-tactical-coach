@@ -1,15 +1,15 @@
 // ===== PARIDADE COMPLETA com o mostruário (carregado depois de app.js/modules.js) =====
 (function(){
 "use strict";
-let GAL={}; fetch("/data/galerias.json").then(r=>r.json()).then(g=>GAL=g).catch(()=>{});
+let GAL={}; fetch(vUrl("/data/galerias.json")).then(r=>r.json()).then(g=>GAL=g).catch(()=>{});
 const SB_CONTROL=["Busan","Ilios","Lijiang Tower","Nepal","Oasis"];
 let cropMode=false;
 // --- Versões Low + galeria por seção + recorte real de submapa ---
 const _openBoard=openBoard;
 openBoard=function(m,state){cropMode=false;_openBoard(m,state);
  const views=viewsOf(m).slice();
- if(m.kind==="sb")views.push(["Low",`/maps/${m.slug}-low.webp`]);
- (GAL[m.name]||[]).forEach((src,i)=>views.push([`Seção ${i+1}`,src]));
+ if(m.kind==="sb")views.push(["Low",vUrl(`/maps/${m.slug}-low.webp`)]);
+ (GAL[m.name]||[]).forEach((src,i)=>views.push([`Seção ${i+1}`,vUrl(src)]));
  if(views.length>viewsOf(m).length){
   $("#view-switch").innerHTML=views.map(([n],i)=>`<button data-i="${i}" class="${i===0?"on":""}">${n}</button>`).join("");
   $$("#view-switch button").forEach(b=>b.onclick=()=>{$$("#view-switch button").forEach(x=>x.classList.toggle("on",x===b));
@@ -23,7 +23,7 @@ openBoard=function(m,state){cropMode=false;_openBoard(m,state);
 };
 function setSubmapCrop(i){submap=i;cropMode=true;
  $$("#submap-switch button").forEach((b,j)=>b.classList.toggle("on",j===i));
- const img=$("#map-img");img.src=`/maps/${cur.slug}-sub${i+1}.webp`;
+ const img=$("#map-img");img.src=vUrl(`/maps/${cur.slug}-sub${i+1}.webp`);
  img.onload=()=>{zoom=1;applyZoom();panX=0;panY=0;clampPan();applyTransform();renderOverlay();renderPins();};}
 const _applyZoom=applyZoom;
 applyZoom=function(){_applyZoom();if(cropMode){const sc=$("#stage-scroll");
@@ -285,7 +285,16 @@ async function openShared(){const m=location.pathname.match(/^\/s\/([\w-]+)$/);i
  }catch(e){alert("Link compartilhado não encontrado.");}}
 openShared();
 // --- PWA instalável + limite multiusuário declarado ---
-if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+if("serviceWorker" in navigator){
+ const tinhaController=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"})
+  .then(reg=>reg.update()).catch(()=>{});
+ // SW novo assumiu (deploy novo): recarrega uma vez para a pagina ja aberta
+ // trocar JS/imagens antigos pelos novos, sem o usuario limpar cache.
+ let recarregou=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(!tinhaController||recarregou)return;recarregou=true;location.reload();});
+}
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;
  const b=document.createElement("button");b.textContent="Instalar app";
