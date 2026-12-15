@@ -1,104 +1,49 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
+<html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OVERWATCH TACTICAL COACH</title>
-<link rel="stylesheet" href="/style.css">
-</head>
+<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css"></head>
 <body>
-<header>
-  <div class="logo">OVERWATCH <span>TACTICAL COACH</span></div>
-  <nav>
-    <button data-view="library" class="active">Mapas</button>
-    <button data-view="heroes">Heróis</button>
-    <button data-view="strategies">Estratégias</button>
-  </nav>
-</header>
+<header><div class="logo">OVERWATCH <span>TACTICAL COACH</span></div>
+<nav id="main-nav">
+<button data-view="home" class="active">Início</button><button data-view="library">Mapas</button>
+<button data-view="heroes">Heróis</button><button data-view="academy">Academia</button>
+<button data-view="replays">Replays</button><button data-view="teams">Equipes</button>
+<button data-view="strategies">Estratégias</button><button data-view="scanner">Scanner</button>
+</nav></header>
 
-<main id="view-library">
-  <div class="toolbar">
-    <input id="search" type="search" placeholder="Buscar mapa…">
-    <div id="mode-filters" class="chips"></div>
-  </div>
-  <div id="map-grid" class="grid"></div>
-</main>
+<main id="view-home"><section class="hero"><h1>Aprenda a se posicionar. Domine o mapa.</h1>
+<p>Board tático com kits, respawns, captura, callouts, rotas, coberturas e <b>372 high grounds</b> integrados — tudo desligado por padrão, você liga o que quer ver.</p>
+<div class="home-cards" id="home-cards"></div></section></main>
+
+<main id="view-library" hidden><div class="toolbar"><input id="search" type="search" placeholder="Buscar mapa…">
+<div id="mode-filters" class="chips"></div></div><div id="map-grid" class="grid"></div></main>
 
 <main id="view-board" hidden>
-  <div class="board-top">
-    <button id="back">← Mapas</button>
-    <h2 id="board-title"></h2>
-    <span id="board-mode" class="tag"></span>
-    <div class="spacer"></div>
-    <div id="view-switch" class="chips"></div>
-    <button id="zoom-out">−</button><button id="zoom-fit">Ajustar</button><button id="zoom-in">+</button>
-  </div>
-  <div class="quick">
-    <button id="q-hg" class="quick-btn">▲ High grounds <b id="q-hg-count"></b></button>
-    <span id="hg-parts" class="chips"></span>
-    <button data-layer="kits" class="quick-btn">✚ Kits</button>
-    <button data-layer="spawns" class="quick-btn">⛺ Spawns</button>
-    <button data-layer="objectives" class="quick-btn">◎ Objetivo</button>
-    <button data-layer="callouts" class="quick-btn">✎ Callouts</button>
-    <button data-layer="routes" class="quick-btn">➤ Rotas</button>
-    <button data-layer="cover" class="quick-btn">▦ Coberturas</button>
-  </div>
-  <div class="board-wrap">
-    <aside id="side">
-      <section>
-        <h3>Heróis — toque e toque no mapa</h3>
-        <div class="chips" id="team-switch">
-          <button data-team="ally" class="on">Aliado</button>
-          <button data-team="enemy">Inimigo</button>
-        </div>
-        <input id="hero-search" type="search" placeholder="Buscar herói…">
-        <div id="hero-palette"></div>
-      </section>
-      <section>
-        <h3>Desenhar</h3>
-        <div class="chips" id="draw-tools">
-          <button data-tool="move" class="on">Mover</button>
-          <button data-tool="pen">Caneta</button>
-          <button data-tool="arrow">Seta</button>
-          <button data-tool="eraser">Borracha</button>
-        </div>
-        <input type="color" id="draw-color" value="#f5a623">
-        <button id="undo">Desfazer</button>
-        <button id="clear-draw">Limpar desenho</button>
-        <button id="clear-pins">Limpar pins</button>
-      </section>
-      <section>
-        <h3>Estratégia</h3>
-        <input id="strat-name" placeholder="Nome da estratégia">
-        <button id="save-strat" class="primary">Salvar no servidor</button>
-        <button id="export-png">Exportar PNG</button>
-        <button id="export-json">Exportar JSON</button>
-        <label class="file-btn">Importar JSON<input type="file" id="import-json" accept=".json" hidden></label>
-        <p id="save-msg" class="msg"></p>
-      </section>
-      <section id="info-box"><h3>Detalhe</h3><p class="muted">Toque num high ground, kit ou callout para ver os dados.</p></section>
-    </aside>
-    <div id="stage-scroll"><div id="stage">
-      <img id="map-img" alt="">
-      <svg id="overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
-      <div id="pins"></div>
-    </div></div>
-  </div>
-</main>
+<div class="board-top"><button id="back">← Mapas</button><h2 id="board-title"></h2><span id="board-mode" class="tag"></span>
+<span id="board-seal" class="tag dim"></span><div class="spacer"></div>
+<div id="submap-switch" class="chips"></div><div id="view-switch" class="chips"></div>
+<button id="zoom-out">−</button><button id="zoom-fit">Ajustar</button><button id="zoom-in">+</button>
+<button id="fullscreen">⛶</button></div>
+<div class="quick"><button id="q-hg" class="quick-btn hg">▲ High grounds <b id="q-hg-count"></b></button>
+<span id="hg-parts" class="chips"></span>
+<button data-layer="kits" class="quick-btn">✚ Kits</button><button data-layer="spawns" class="quick-btn">⛺ Spawns</button>
+<button data-layer="objectives" class="quick-btn">◎ Objetivo</button><button data-layer="callouts" class="quick-btn">✎ Callouts</button>
+<button data-layer="routes" class="quick-btn">➤ Rotas</button><button data-layer="cover" class="quick-btn">▦ Coberturas</button>
+<span class="spacer"></span><span id="format-chip" class="tag"></span></div>
+<div class="board-wrap">
+<aside id="hub"><div class="hub-rail" id="hub-rail"></div><div class="hub-body" id="hub-body"></div></aside>
+<div class="stage-col"><div id="stage-scroll"><div id="stage">
+<img id="map-img" alt=""><svg id="overlay" preserveAspectRatio="none"></svg><div id="pins"></div>
+</div></div><div id="timeline" hidden></div></div>
+</div></main>
 
-<main id="view-heroes" hidden>
-  <div class="toolbar"><input id="hero-page-search" type="search" placeholder="Buscar herói…">
-  <div class="chips" id="role-filters"></div></div>
-  <div id="hero-grid" class="grid heroes"></div>
-  <div id="hero-detail"></div>
-</main>
-
-<main id="view-strategies" hidden>
-  <h2>Estratégias salvas</h2>
-  <div id="strat-list"></div>
-</main>
-
-<footer>Projeto de fã, sem afiliação com a Blizzard. Imagens: StatBanana, Kamigame, wiki da comunidade e press oficial — créditos nos dados. Posições táticas aproximadas.</footer>
-<script src="/app.js"></script>
-</body>
-</html>
+<main id="view-heroes" hidden><div id="heroes-root"></div></main>
+<main id="view-academy" hidden><div id="academy-root"></div></main>
+<main id="view-replays" hidden><div id="replays-root"></div></main>
+<main id="view-teams" hidden><div id="teams-root"></div></main>
+<main id="view-strategies" hidden><h2>Estratégias salvas</h2><div id="strat-list"></div>
+<h2>Composições salvas</h2><div id="comp-list"></div><h2>Análises do Coach</h2><div id="analysis-list"></div></main>
+<main id="view-scanner" hidden><div id="scanner-root"></div></main>
+<footer>Projeto de fã, sem afiliação com a Blizzard. Imagens: StatBanana, Kamigame, wiki da comunidade e press oficial. Posições táticas aproximadas, com confiança indicada.</footer>
+<script src="/app.js"></script><script src="/modules.js"></script>
+</body></html>
