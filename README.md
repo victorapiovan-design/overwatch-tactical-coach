@@ -1,1 +1,68 @@
-# overwatch-tactical-coach
+# OVERWATCH TACTICAL COACH — versão Railway
+
+Board tático de Overwatch hospedável fora do Muse: biblioteca de mapas,
+camadas táticas (kits, spawns, objetivos, callouts, rotas, coberturas e
+**high grounds com área e filtro por parte**), paleta dos 55 heróis,
+desenho, estratégias salvas no servidor e exportação PNG/JSON.
+
+Stack: **Node puro, zero dependências** + imagens WebP otimizadas.
+Custo típico no Railway Hobby: só o consumo real (site leve, sem banco pago).
+
+## Deploy no Railway (sem interferir no Vanguarda RPG)
+
+O Vanguarda é outro serviço/projeto — este entra **separado**, com domínio,
+variáveis e volume próprios. Um não derruba nem altera o outro; só dividem
+a fatura da conta.
+
+1. Suba esta pasta para um repositório GitHub novo (ex.: `overwatch-tactical-coach`).
+   ```bash
+   cd overwatch-tactical-coach-railway
+   git init && git add . && git commit -m "Tactical Coach v1"
+   git remote add origin https://github.com/SEU-USUARIO/overwatch-tactical-coach.git
+   git push -u origin main
+   ```
+2. No Railway: **New Project → Deploy from GitHub repo** → escolha o repo.
+   (Não adicione dentro do projeto do Vanguarda; projeto novo = isolamento total.)
+3. O Railway detecta o `Dockerfile`/`railway.json` sozinho. Aguarde o build.
+4. **Volume para as estratégias** (senão apagam a cada deploy):
+   serviço → **Settings → Volumes → Add Volume**, mount path: `/data`.
+5. **Variáveis** (serviço → Variables):
+   - `DATA_DIR=/data`
+   - `ADMIN_TOKEN=` (opcional; se definir, apagar estratégia exige o token)
+   - Não defina `PORT` — o Railway injeta.
+6. **Domínio**: serviço → Settings → Networking → **Generate Domain**.
+   Pronto: o link público abre a ferramenta para qualquer pessoa.
+7. Healthcheck já configurado em `/healthz` (railway.json).
+
+Atualizar depois: `git push` → o Railway redeploya sozinho.
+As estratégias ficam no volume `/data/strategies.json` e sobrevivem ao deploy.
+
+## Rodar local
+
+```bash
+node server.js          # http://localhost:3000
+DATA_DIR=./data node server.js
+```
+
+## Estrutura
+
+- `server.js` — servidor HTTP + API de estratégias (`/api/strategies`)
+- `public/` — interface (index.html, app.js, style.css), `maps/` e `heroes/`
+  em WebP, `data/` com os JSON táticos e de heróis
+- `scripts/build-assets.py` — regenera os assets a partir dos originais
+  (só roda na máquina de origem; no Railway os assets já vão prontos)
+
+## O que esta versão tem / o que falta portar do espaço Muse
+
+Tem: biblioteca completa (clássicos SB High/Annotated, mapas novos,
+Stadium/Arcade/evento), camadas desligadas por padrão com acesso rápido,
+high grounds com área + filtro por parte, pins de heróis aliado/inimigo,
+desenho (caneta/seta/borracha/undo), estratégias salvas no servidor,
+exportar PNG/JSON e importar JSON, fichas dos 55 heróis com parâmetros
+de 5 bolinhas e dados oficiais Blizzard 2026.
+
+Falta portar (existe no Muse, não nesta v1): simulador com timeline/
+keyframes, Academia, Coach IA, Replay Center, Team Center, editor
+completo (formas/texto/rotas tipadas), comparador de composições,
+exportar PDF/GIF e seletor de submapa Mapa 1/2/3 com recorte
+(aqui o mapa de Controle abre na imagem composta).
