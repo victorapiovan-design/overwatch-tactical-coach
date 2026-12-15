@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css"></head>
+<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#101426"><link rel="icon" href="/maps/kings-row-thumb.webp"></head>
 <body>
 <header><div class="logo">OVERWATCH <span>TACTICAL COACH</span></div>
 <nav id="main-nav">
@@ -13,7 +13,7 @@
 
 <main id="view-home"><section class="hero"><h1>Aprenda a se posicionar. Domine o mapa.</h1>
 <p>Board tático com kits, respawns, captura, callouts, rotas, coberturas e <b>372 high grounds</b> integrados — tudo desligado por padrão, você liga o que quer ver.</p>
-<div class="home-cards" id="home-cards"></div></section></main>
+<div class="home-stats" id="home-stats"></div><div class="home-cards" id="home-cards"></div></section></main>
 
 <main id="view-library" hidden><div class="toolbar"><input id="search" type="search" placeholder="Buscar mapa…">
 <div id="mode-filters" class="chips"></div></div><div id="map-grid" class="grid"></div></main>
@@ -22,19 +22,19 @@
 <div class="board-top"><button id="back">← Mapas</button><h2 id="board-title"></h2><span id="board-mode" class="tag"></span>
 <span id="board-seal" class="tag dim"></span><div class="spacer"></div>
 <div id="submap-switch" class="chips"></div><div id="view-switch" class="chips"></div>
-<button id="zoom-out">−</button><button id="zoom-fit">Ajustar</button><button id="zoom-in">+</button>
+<button id="zoom-out">−</button><span id="zoom-label" class="tag dim">100%</span><button id="zoom-fit">Ajustar</button><button id="zoom-in">+</button>
 <button id="fullscreen">⛶</button></div>
 <div class="quick"><button id="q-hg" class="quick-btn hg">▲ High grounds <b id="q-hg-count"></b></button>
 <span id="hg-parts" class="chips"></span>
 <button data-layer="kits" class="quick-btn">✚ Kits</button><button data-layer="spawns" class="quick-btn">⛺ Spawns</button>
 <button data-layer="objectives" class="quick-btn">◎ Objetivo</button><button data-layer="callouts" class="quick-btn">✎ Callouts</button>
 <button data-layer="routes" class="quick-btn">➤ Rotas</button><button data-layer="cover" class="quick-btn">▦ Coberturas</button>
-<span class="spacer"></span><span id="format-chip" class="tag"></span></div>
+<span class="spacer"></span><span class="tag dim" title="Segure o botão esquerdo e arraste para mover o mapa; scroll para cima dá zoom, para baixo tira o zoom">🖱 arrastar move · scroll zoom</span><span id="format-chip" class="tag"></span></div>
 <div class="board-wrap">
 <aside id="hub"><div class="hub-rail" id="hub-rail"></div><div class="hub-body" id="hub-body"></div></aside>
 <div class="stage-col"><div id="stage-scroll"><div id="stage">
 <img id="map-img" alt=""><svg id="overlay" preserveAspectRatio="none"></svg><div id="pins"></div>
-</div></div><div id="timeline" hidden></div></div>
+</div><div id="pin-size-ctl" title="Tamanho do ícone dos heróis no mapa"><span>🦸 Ícone</span><button id="pin-size-minus" aria-label="Diminuir ícone dos heróis">−</button><input id="pin-size-range" type="range" min="50" max="200" step="10" value="100" aria-label="Tamanho do ícone dos heróis"><button id="pin-size-plus" aria-label="Aumentar ícone dos heróis">+</button><b id="pin-size-label">100%</b></div></div><div id="timeline" hidden></div></div>
 </div></main>
 
 <main id="view-heroes" hidden><div id="heroes-root"></div></main>
@@ -45,5 +45,5 @@
 <h2>Composições salvas</h2><div id="comp-list"></div><h2>Análises do Coach</h2><div id="analysis-list"></div></main>
 <main id="view-scanner" hidden><div id="scanner-root"></div></main>
 <footer>Projeto de fã, sem afiliação com a Blizzard. Imagens: StatBanana, Kamigame, wiki da comunidade e press oficial. Posições táticas aproximadas, com confiança indicada.</footer>
-<script src="/app.js"></script><script src="/modules.js"></script>
+<script src="/app.js"></script><script src="/modules.js"></script><script src="/parity.js"></script>
 </body></html>

@@ -17,10 +17,20 @@ const viewsOf=m=>m.kind==="sb"?[["High",`/maps/${m.slug}-high.webp`],["Annotated
 :m.kind==="ref"?[["Mapa",`/maps/${REF_IMG[m.name]}.webp`],["Capa OTC",`/maps/${m.slug}-principal.webp`]]
 :[["Principal",`/maps/${m.slug}-principal.webp`]];
 let DATA={pontos:{},callouts:{},hg:{mapas:{}},herois:{heroes:[]}};
-let cur=null,layers={},hgParts=new Set(),pins=[],drawings=[],stages=[],ultMarkers=[];
+let cur=null,layers={},hgParts=new Set(),spawnFilter="todos",pins=[],drawings=[],stages=[],ultMarkers=[];
 let tool="move",team="ally",selHero=null,zoom=1,submap=0,side="ataque",stageIdx=0;
 let undoStack=[],redoStack=[],selected=new Set(),selPin=null,format="5v5",coachMarkers=[];
 let drawStyle={color:"#f5a623",width:4,opacity:1,fill:false,routeType:"principal"};
+let editorOpts={grid:false,guides:false,snap:false};
+// Tamanho global do ícone dos heróis (pins): escala 0.5–2 sobre o tamanho
+// base de cada pin, persistida; margin negativa mantém o pin centrado no ponto.
+let pinScale=Math.min(2,Math.max(.5,parseFloat(localStorage.getItem("otc-pin-scale"))||1));
+function setPinScale(v){pinScale=Math.min(2,Math.max(.5,Math.round(v*10)/10));
+ localStorage.setItem("otc-pin-scale",pinScale);
+ const r=$("#pin-size-range"),l=$("#pin-size-label");
+ if(r)r.value=Math.round(pinScale*100);if(l)l.textContent=Math.round(pinScale*100)+"%";
+ if(cur)renderPins();}
+
 const FORMATS={"5v5":{label:"5v5 · 1-2-2",limits:{Tank:1,Damage:2,Support:2},total:5},
 "6v6-aberta":{label:"6v6 fila aberta",limits:{Tank:6,Damage:6,Support:6},total:6},
 "6v6-222":{label:"6v6 · 2-2-2",limits:{Tank:2,Damage:2,Support:2},total:6}};
@@ -35,19 +45,36 @@ function show(view){["home","library","board","heroes","academy","replays","team
  if(view==="strategies")loadStrategies();window.scrollTo(0,0);}
 $$("#main-nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
 const HOME=[["library","🗺 Mapas","66 mapas: núcleo competitivo, Stadium, Arcade e evento, no padrão visual OTC."],
-["library","▲ High grounds","372 locais com área delimitada e filtro por parte do mapa."],
+["board-hg","▲ High grounds","372 locais com área delimitada e filtro por parte do mapa."],
 ["heroes","🦸 Heróis","55 heróis oficiais 2026, parâmetros de 5 bolinhas, formatos 5v5 e 6v6."],
 ["academy","🎓 Academia","32 aulas em 4 níveis com exercícios corrigidos."],
-["library","🧠 Coach IA","Análise da sua formação no Board com relatório em 9 itens."],
+["board-coach","🧠 Coach IA","Análise da sua formação no Board com relatório em 9 itens."],
 ["replays","🎬 Replays","Registre momentos e revise no mapa com o Coach."],
 ["teams","👥 Equipes","Roster, permissões, treinos e biblioteca da equipe."],
+["strategies","💾 Estratégias","Estratégias, composições e análises salvas no servidor."],
 ["scanner","📷 Scanner","Capture mapas sem vista aérea e monte o mosaico."]];
+function homeStats(){const el=$("#home-stats");if(!el)return;
+ const pts=Object.values(DATA.pontos).reduce((a,v)=>a+(v.pontos?.length||0),0);
+ const co=Object.values(DATA.callouts).reduce((a,v)=>a+(v.pontos?.length||0),0);
+ const rotas=Object.values(DATA.callouts).reduce((a,v)=>a+(v.rotas?.length||0),0);
+ const hg=Object.values(DATA.hg.mapas||{}).reduce((a,v)=>a+(v.high_grounds?.length||0),0);
+ el.innerHTML=[[CATALOG.length,"mapas"],[DATA.herois.heroes.length,"heróis"],[hg,"high grounds"],[pts+co+rotas,"pontos e rotas integrados"]]
+ .map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");}
 $("#home-cards").innerHTML=HOME.map(([v,t,d])=>`<button class="home-card" data-go="${v}"><b>${t}</b><p>${d}</p></button>`).join("");
-$$("#home-cards [data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+$$("#home-cards [data-go]").forEach(b=>b.onclick=()=>{const v=b.dataset.go;
+ if(v==="board-hg"){openBoard(CATALOG.find(m=>m.name==="Kings Row"));toggleLayer("hg",true);}
+ else if(v==="board-coach"){openBoard(CATALOG.find(m=>m.name==="Kings Row"));renderHub("coach");}
+ else show(v);});
+const SECTIONS=[["Núcleo competitivo",m=>["sb","ref"].includes(m.kind)&&!["Stadium","Arcade","Evento","Lúcioball","Treino","Workshop"].includes(m.mode)],
+["Mapas novos e por seção",m=>m.kind==="foto"&&["Escolta","Híbrido","Push","Flashpoint","Controle"].includes(m.mode)],
+["Stadium / Arcade / Evento",m=>["Stadium","Arcade","Evento","Lúcioball","Treino","Workshop"].includes(m.mode)]];
+const sealOf=m=>m.kind==="sb"?"clássico SB":m.kind==="ref"?"overhead wiki":"foto/composite";
 function renderLibrary(){const q=slug($("#search").value),mode=$("#mode-filters .on")?.dataset.mode||"";
- $("#map-grid").innerHTML=CATALOG.filter(m=>(!mode||m.mode===mode)&&(!q||slug(m.name).includes(q)))
- .map(m=>`<button class="card" data-map="${esc(m.name)}"><img loading="lazy" src="${thumbOf(m)}" alt="">
- <div class="meta"><b>${esc(m.name)}</b><small>${m.mode}</small></div></button>`).join("");
+ const list=CATALOG.filter(m=>(!mode||m.mode===mode)&&(!q||slug(m.name).includes(q)));
+ const card=m=>`<button class="card" data-map="${esc(m.name)}"><img loading="lazy" src="${thumbOf(m)}" alt="">
+ <div class="meta"><b>${esc(m.name)}</b><small>${m.mode} · ${sealOf(m)}</small></div></button>`;
+ $("#map-grid").innerHTML=`<p class="muted lib-count">${list.length} mapa(s)</p>`+(mode||q?list.map(card).join(""):
+ SECTIONS.map(([t,f])=>{const s=list.filter(f);return s.length?`<h3 class="lib-section">${t} <span>${s.length}</span></h3>`+s.map(card).join(""):"";}).join(""));
  $$("#map-grid .card").forEach(c=>c.onclick=()=>openBoard(CATALOG.find(m=>m.name===c.dataset.map)));}
 $("#search").oninput=renderLibrary;
 $("#mode-filters").innerHTML=["",...new Set(CATALOG.map(m=>m.mode))].map((m,i)=>`<button data-mode="${m}" class="${i===0?"on":""}">${m||"Todos"}</button>`).join("");
@@ -62,7 +89,7 @@ function partOf(h){const s=String(h.submapa_ou_etapa||h.part||"").toLowerCase();
  if(/\ba\b|\b1\b|inicial/.test(s))return"Parte 1";return"Geral";}
 function openBoard(m,state){cur=m;submap=0;stageIdx=0;coachMarkers=[];
  layers={hg:false,kits:false,spawns:false,objectives:false,callouts:false,routes:false,cover:false,entries:false};
- hgParts=new Set();pins=state?.pins||[];drawings=state?.drawings||[];stages=state?.stages||[];
+ hgParts=new Set();spawnFilter="todos";pins=state?.pins||[];drawings=state?.drawings||[];stages=state?.stages||[];
  ultMarkers=state?.ultMarkers||[];format=state?.format||format;undoStack=[];redoStack=[];selected.clear();selPin=null;
  if(state?.layers)layers={...layers,...state.layers};
  $("#board-title").textContent=m.name;$("#board-mode").textContent=m.mode;
@@ -74,15 +101,52 @@ function openBoard(m,state){cur=m;submap=0;stageIdx=0;coachMarkers=[];
  $("#submap-switch").innerHTML=subs?subs.map((n,i)=>`<button data-i="${i}" class="${i===0?"on":""}">Mapa ${i+1} · ${n}</button>`).join(""):"";
  $$("#submap-switch button").forEach(b=>b.onclick=()=>setSubmap(+b.dataset.i));
  setMapImg(views[0][1]);renderHgParts();syncQuick();renderHub("camadas");renderPins();renderTimeline();show("board");}
-function setSubmap(i){submap=i;$$("#submap-switch button").forEach((b,j)=>b.classList.toggle("on",j===i));applyZoom();renderOverlay();}
+function setSubmap(i){submap=i;$$("#submap-switch button").forEach((b,j)=>b.classList.toggle("on",j===i));
+ applyZoom();const stage=$("#stage");panX=-(stage.offsetWidth/3)*submap*zoom;panY=0;clampPan();applyTransform();renderOverlay();}
 function setMapImg(src){const img=$("#map-img");img.src=src;img.onload=()=>{fitZoom();renderOverlay();};}
-function fitZoom(){zoom=1;applyZoom();}
-function applyZoom(){const w=$("#stage-scroll").clientWidth-4;const subs=SUBMAPS[cur?.name];
- const stageW=subs?w*3*zoom:w*zoom;$("#stage").style.width=stageW+"px";
- $("#stage-scroll").scrollLeft=subs?submap*w*zoom:0;}
+function toggleCompare(on){let o=$("#map-img2");const views=viewsOf(cur);
+ if(!on){o?.remove();return;}
+ if(views.length<2){alert("Este mapa só tem uma versão de imagem.");return;}
+ if(!o){o=document.createElement("img");o.id="map-img2";o.alt="";$("#stage").insertBefore(o,$("#overlay"));}
+ o.src=views[1][1];o.style.opacity=($("#cmp-range")?.value||50)/100;}
+// Pan/zoom do Board: arrastar com o botão esquerdo (ou 1 dedo) move o mapa;
+// scroll/pinça dá zoom no ponto do cursor. Transformação no #stage mantém
+// pins/desenhos alinhados (coordenadas 0–1 lidas via getBoundingClientRect).
+const ZOOM_MIN=.4,ZOOM_MAX=4;let panX=0,panY=0;
+function applyTransform(){$("#stage").style.transform=`translate(${panX}px,${panY}px) scale(${zoom})`;}
+function clampPan(){const sc=$("#stage-scroll"),stage=$("#stage");
+ const vw=sc.clientWidth,vh=sc.clientHeight,w=stage.offsetWidth*zoom,h=stage.offsetHeight*zoom;
+ // Margem além das bordas: dá para arrastar mesmo com o mapa ajustado à tela,
+ // sem deixar o mapa sumir (limite de pan).
+ const mx=Math.min(vw,vh)*.2,my=mx;
+ panX=Math.min(Math.max(panX,Math.min(0,vw-w)-mx),Math.max(0,vw-w)+mx);
+ panY=Math.min(Math.max(panY,Math.min(0,vh-h)-my),Math.max(0,vh-h)+my);}
+function applyZoom(){const zl=$("#zoom-label");if(zl)zl.textContent=Math.round(zoom*100)+"%";
+ const sc=$("#stage-scroll"),stage=$("#stage");if(!sc.clientWidth)return;
+ const subs=SUBMAPS[cur?.name];
+ stage.style.width=(subs?sc.clientWidth*3:sc.clientWidth)+"px";
+ stage.style.setProperty("--pin-k",1/zoom);clampPan();applyTransform();}
+function fitZoom(){zoom=1;applyZoom();const sc=$("#stage-scroll"),stage=$("#stage");
+ const subs=SUBMAPS[cur?.name],w=stage.offsetWidth,h=stage.offsetHeight;
+ panX=subs?-(w/3)*submap:Math.max(0,(sc.clientWidth-w)/2);
+ panY=h<sc.clientHeight?(sc.clientHeight-h)/2:0;clampPan();applyTransform();}
+function zoomAt(clientX,clientY,factor){const nz=Math.min(ZOOM_MAX,Math.max(ZOOM_MIN,zoom*factor));
+ if(nz===zoom)return;const sc=$("#stage-scroll"),stage=$("#stage"),r=stage.getBoundingClientRect();
+ const fx=r.width?(clientX-r.left)/r.width:.5,fy=r.height?(clientY-r.top)/r.height:.5;
+ zoom=nz;applyZoom();const sr=sc.getBoundingClientRect();
+ panX=clientX-sr.left-fx*stage.offsetWidth*zoom;
+ panY=clientY-sr.top-fy*stage.offsetHeight*zoom;clampPan();applyTransform();}
+function zoomCenter(factor){const r=$("#stage-scroll").getBoundingClientRect();
+ zoomAt(r.left+r.width/2,r.top+r.height/2,factor);}
 $("#zoom-fit").onclick=fitZoom;
-$("#zoom-in").onclick=()=>{zoom=Math.min(4,zoom*1.25);applyZoom();};
-$("#zoom-out").onclick=()=>{zoom=Math.max(.4,zoom/1.25);applyZoom();};
+$("#pin-size-minus").onclick=()=>setPinScale(pinScale-.1);
+$("#pin-size-plus").onclick=()=>setPinScale(pinScale+.1);
+$("#pin-size-range").oninput=e=>setPinScale(e.target.value/100);
+setPinScale(pinScale);
+$("#zoom-in").onclick=()=>zoomCenter(1.25);
+$("#zoom-out").onclick=()=>zoomCenter(1/1.25);
+addEventListener("resize",()=>{if(!$("#view-board").hidden)applyZoom();});
+document.addEventListener("fullscreenchange",()=>requestAnimationFrame(applyZoom));
 $("#back").onclick=()=>show("library");
 $("#fullscreen").onclick=()=>$("#view-board").requestFullscreen?.();
 function renderHgParts(){const parts=[...new Set(hgList().map(partOf))];
@@ -120,13 +184,21 @@ function renderOverlay(){if(!cur)return;const H=1000*stageAR();$("#overlay").set
   if(h.poligono?.length>2)s+=`<polygon points="${h.poligono.map(p=>X(p.x)+","+Y(p.y)).join(" ")}" fill="rgba(245,166,35,.35)" stroke="#f5a623" stroke-width="2" class="pt" onclick="__hg(${i})"/>`;
   s+=`<g class="pt" onclick="__hg(${i})"><circle cx="${X(h.x)}" cy="${Y(h.y)}" r="13" fill="#f5a623" stroke="#14100a" stroke-width="2"/><text x="${X(h.x)}" y="${Y(h.y)+5}" text-anchor="middle" font-size="15" font-weight="bold" fill="#14100a">▲</text></g>`;});
  const drawPts=(list,src)=>(list||[]).forEach((p,i)=>{const lay=layerOfTipo(p.tipo);
-  if(!lay||!layers[lay]||p.x==null)return;const[ic,cor]=ICON[p.tipo]||["•","#fff"];
+  if(!lay||!layers[lay]||p.x==null)return;
+  if(lay==="spawns"&&spawnFilter!=="todos"){const t=(p.tipo+" "+(p.etapa_ou_lado||"")+" "+(p.rotulo||"")).toLowerCase();
+   if(spawnFilter==="ataque"&&!t.includes("ataque"))return;
+   if(spawnFilter==="defesa"&&!t.includes("defesa"))return;
+   if(spawnFilter==="inicial"&&!/inicial|\ba\b|1/.test(t))return;
+   if(spawnFilter==="intermediario"&&!/intermedi|\bb\b|2/.test(t))return;
+   if(spawnFilter==="final"&&!/final|\bc\b|3/.test(t))return;}const[ic,cor]=ICON[p.tipo]||["•","#fff"];
   s+=`<g class="pt" onclick="__pt('${src}',${i})"><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="12" fill="${cor}" stroke="#14100a" stroke-width="2"/><text x="${X(p.x)}" y="${Y(p.y)+5}" text-anchor="middle" font-size="13" font-weight="bold" fill="#14100a">${ic}</text></g>`;
   if(p.tipo==="callout")s+=`<text x="${X(p.x)+15}" y="${Y(p.y)+4}" font-size="14" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${esc(p.rotulo||"")}</text>`;});
  drawPts(DATA.pontos[cur.name]?.pontos,"p");drawPts(DATA.callouts[cur.name]?.pontos,"c");
  if(layers.routes)(DATA.callouts[cur.name]?.rotas||[]).forEach(r=>{
   const cor=r.tipo.includes("ataque")?"#35b8d8":r.tipo.includes("defesa")?"#d94a4a":"#9664d9";
   s+=`<polyline points="${r.pontos.map(p=>X(p.x)+","+Y(p.y)).join(" ")}" fill="none" stroke="${cor}" stroke-width="4" stroke-dasharray="10 6" opacity=".85"><title>${esc(r.rotulo||r.tipo)}</title></polyline>`;});
+ if(editorOpts.grid){for(let i=1;i<10;i++){s+=`<line x1="${i*100}" y1="0" x2="${i*100}" y2="${H}" stroke="rgba(255,255,255,.18)"/><line x1="0" y1="${i*H/10}" x2="1000" y2="${i*H/10}" stroke="rgba(255,255,255,.18)"/>`;}}
+ if(editorOpts.guides){s+=`<line x1="500" y1="0" x2="500" y2="${H}" stroke="#35b8d8" stroke-dasharray="8 6"/><line x1="0" y1="${H/2}" x2="1000" y2="${H/2}" stroke="#35b8d8" stroke-dasharray="8 6"/>`;}
  s+=drawingsSvg(X,Y);
  coachMarkers.forEach(mk=>{s+=`<g><circle cx="${X(mk.x)}" cy="${Y(mk.y)}" r="16" fill="none" stroke="${mk.color||"#d94a4a"}" stroke-width="3"/><text x="${X(mk.x)}" y="${Y(mk.y)-20}" text-anchor="middle" font-size="13" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${esc(mk.label||"")}</text></g>`;});
  $("#overlay").innerHTML=s;syncQuick();}
@@ -168,7 +240,7 @@ function renderHub(tab){hubTab=tab||hubTab;
 function renderHubBody(){const el=$("#hub-body");if(!cur){el.innerHTML="";return;}
  const fn={camadas:hubCamadas,lado:hubLado,herois:hubHerois,editor:hubEditor,simular:hubSimular,
  comparar:hubComparar,coach:hubCoach,exportar:hubExportar}[hubTab];
- el.innerHTML=fn?fn():"";bindHub();}
+ el.innerHTML=fn?fn():"";bindHub();updateStageCursor();}
 function layerCount(name){if(name==="hg")return hgList().length;
  const all=[...(DATA.pontos[cur.name]?.pontos||[]),...(DATA.callouts[cur.name]?.pontos||[])];
  if(name==="routes")return(DATA.callouts[cur.name]?.rotas||[]).length;
@@ -180,13 +252,23 @@ function hubCamadas(){return `<h3>Camadas do mapa</h3><p class="muted">Tudo já 
  <button class="eye" data-eye="${id}" ${c?"":"disabled"}>${layers[id]?"👁":"—"}</button></div>`;}).join("")}
  <section id="info-box"><h3>Detalhe</h3><p class="muted">Toque num high ground, kit ou callout.</p>
  ${hgAll().filter(h=>h.x==null).length?`<p class="muted">${hgAll().filter(h=>h.x==null).length} high ground(s) sem posição no mapa — aguarda captura (Scanner).</p>`:""}</section>`;}
-function hubLado(){return `<h3>Lado e etapa</h3>
+function hubLado(){const pts=DATA.pontos[cur.name]?.pontos||[],co=DATA.callouts[cur.name]||{};
+ const spawns=pts.filter(p=>layerOfTipo(p.tipo)==="spawns");
+ return `<h3>Lado e etapa</h3>
  <div class="chips"><button data-side="ataque" class="${side==="ataque"?"on":""}">Ataque</button>
  <button data-side="defesa" class="${side==="defesa"?"on":""}">Defesa</button></div>
  <p class="muted">Etapa atual: ${stages[stageIdx]?.name||"— (crie etapas no Simular)"}</p>
- <p class="muted">Spawns por parte: use os chips ▲ Partes e a camada Spawns; nos mapas de carga, filtre os high grounds por Parte 1/2/3.</p>
- <section><h3>Ficha do mapa</h3><p class="muted">${esc(cur.name)} · ${cur.mode}<br>
- Kits/spawns/objetivos: ${(DATA.pontos[cur.name]?.pontos||[]).length} pontos · Callouts: ${(DATA.callouts[cur.name]?.pontos||[]).length} · Rotas: ${(DATA.callouts[cur.name]?.rotas||[]).length} · High grounds: ${hgAll().length}</p></section>`;}
+ <h3>Spawns por parte</h3><div class="chips" id="spawn-filter">
+ ${[["todos","Todos"],["ataque","Ataque"],["defesa","Defesa"],["inicial","Inicial/A"],["intermediario","Intermediário/B"],["final","Final/C"]]
+ .map(([v,n])=>`<button data-spawn="${v}" class="${spawnFilter===v?"on":""}">${n}</button>`).join("")}</div>
+ <p class="muted">${spawns.length} spawn(s) mapeado(s) neste mapa. Escolher um filtro liga a camada Spawns.</p>
+ <h3>Comparar versões</h3><div class="chips"><button id="cmp-overlay">Overlay High × Annotated</button>
+ <button id="cmp-off">Desligar</button></div>
+ <label>Transparência da sobreposição <input type="range" id="cmp-range" min="0" max="100" value="50"></label>
+ <section><h3>Ficha do mapa</h3><p class="muted">${esc(cur.name)} · ${cur.mode} · ${sealOf(cur)}<br>
+ Kits/spawns/objetivos: ${pts.length} pontos · Callouts: ${(co.pontos||[]).length} · Rotas: ${(co.rotas||[]).length}<br>
+ High grounds: ${hgAll().length} (${hgList().length} com posição${hgAll().length-hgList().length?", "+(hgAll().length-hgList().length)+" aguardando captura":""})</p>
+ ${hgAll().filter(h=>h.x==null).map(h=>`<p class="muted">▲ ${esc(h.nome||h.id)} — sem posição, aguarda captura.</p>`).join("")}</section>`;}
 function formatSelect(id){return `<label>Formato</label><select id="${id}">${Object.entries(FORMATS).map(([k,f])=>
  `<option value="${k}" ${format===k?"selected":""}>${f.label}</option>`).join("")}</select>`;}
 function teamCounts(){const c={Tank:0,Damage:0,Support:0};
@@ -200,17 +282,27 @@ function hubHerois(){const c=teamCounts(),f=FORMATS[format];
  <div class="chips"><button data-team="ally" class="${team==="ally"?"on":""}">Aliado</button>
  <button data-team="enemy" class="${team==="enemy"?"on":""}">Inimigo</button></div>
  <input id="pal-search" type="search" placeholder="Buscar herói…">
+ <div class="chips" id="pal-roles">${["","Tank","Damage","Support"].map(r=>`<button data-palrole="${r}" class="${palFilter.role===r?"on":""}">${r||"Todos"}</button>`).join("")}</div>
+ <select id="pal-sub"><option value="">Sub-role: todas</option>${[...new Set(DATA.herois.heroes.map(h=>h.sub_role).filter(Boolean))].map(s=>`<option ${palFilter.sub===s?"selected":""}>${esc(s)}</option>`).join("")}</select>
+ <label>Parâmetro <select id="pal-param">${[["mobilidade","Mobilidade"],["dificuldade","Dificuldade"],["dano","Dano"],["cura","Cura"],["utilidade","Utilidade"],["sobrevivencia","Sobrevivência"],["alcance","Alcance"],["exigencia_mira","Mira"],["impacto_ult","Ult"]].map(([k,n])=>`<option value="${k}" ${palFilter.param===k?"selected":""}>${n}</option>`).join("")}</select></label>
+ <label>Mínimo (bolinhas) <select id="pal-min">${[0,1,2,3,4,5].map(v=>`<option value="${v}" ${palFilter.min===v?"selected":""}>${v||"—"}</option>`).join("")}</select></label>
  <div class="palette" id="palette">${paletteHtml("")}</div>
  <p class="muted">Toque no herói e depois no mapa. Arraste pins; clique num pin para editar nome/ult.</p>
  <div id="pin-editor">${selPin!=null&&pins[selPin]?pinEditorHtml():""}</div>
  <button id="clear-pins">Limpar pins</button>`;}
-function paletteHtml(q){return DATA.herois.heroes.filter(h=>!q||slug(h.name).includes(slug(q)))
+let palFilter={role:"",sub:"",param:"mobilidade",min:0};
+function paletteHtml(q){return DATA.herois.heroes.filter(h=>(!q||slug(h.name).includes(slug(q)))&&
+ (!palFilter.role||h.role_official===palFilter.role)&&(!palFilter.sub||h.sub_role===palFilter.sub)&&
+ (!palFilter.min||(h.parameters?.[palFilter.param]?.valor??0)>=palFilter.min))
  .map(h=>`<button data-hero="${h.key}" title="${esc(h.name)} · ${h.role_official}" class="${selHero===h.key?"sel":""}"><img src="${heroImg(h)}" alt="${esc(h.name)}"></button>`).join("");}
 function pinEditorHtml(){const p=pins[selPin],h=heroByKey(p.hero);
  return `<section><h3>${esc(h?.name||p.hero)}</h3>
  <input id="pin-name" placeholder="Nome do jogador" value="${esc(p.name||"")}">
  <label><input type="checkbox" id="pin-ult" ${p.ult?"checked":""} style="width:auto"> Ultimate disponível</label>
  <input id="pin-note" placeholder="Objetivo/observação" value="${esc(p.note||"")}">
+ <label>Cor do pin <input type="color" id="pin-color" value="${p.color||(p.team==="enemy"?"#d94a4a":"#35b8d8")}"></label>
+ <label>Opacidade <input type="range" id="pin-opacity" min="20" max="100" value="${(p.opacity??1)*100}"></label>
+ <label>Tamanho <input type="range" id="pin-size" min="28" max="72" value="${p.size||44}"></label>
  <button id="pin-del">Excluir pin</button></section>`;}
 const TOOLS=[["move","Mover"],["select","Selecionar"],["pen","Caneta"],["pencil","Lápis"],["marker","Marcador"],
 ["eraser","Borracha"],["line","Linha"],["arrow","Seta"],["curved","Seta curva"],["rect","Retângulo"],
@@ -226,13 +318,17 @@ function hubEditor(){return `<h3>Editor</h3><div class="chips" id="tools">
  <div class="chips"><button id="undo">↩ Desfazer</button><button id="redo">↪ Refazer</button></div>
  <div class="chips"><button id="d-dup">Duplicar</button><button id="d-group">Agrupar</button>
  <button id="d-lock">Bloquear</button><button id="d-hide">Ocultar</button><button id="d-del">Excluir</button></div>
+ <div class="chips"><button id="d-grid" class="${editorOpts.grid?"on":""}">Grade</button>
+ <button id="d-guides" class="${editorOpts.guides?"on":""}">Guias</button>
+ <button id="d-snap" class="${editorOpts.snap?"on":""}">Snap</button>
+ <button id="d-ungroup">Desagrupar</button></div>
  <p class="muted">Selecionar: arraste uma caixa. Atalhos: Ctrl+Z, Ctrl+Shift+Z, Ctrl+C/V, Delete, Esc, 1–3 submapa.</p>
  <section id="info-box"><h3>Detalhe</h3><p class="muted">${selected.size} desenho(s) selecionado(s).</p></section>`;}
 function hubSimular(){return `<h3>Simulador</h3>
  <div class="chips"><button id="st-add">+ Etapa (captura pins/desenhos)</button></div>
  <div id="stage-list">${stages.map((s,i)=>`<div class="layer-row ${i===stageIdx?"":"off"}">
  <button data-stage="${i}">${i+1}. ${esc(s.name)}</button><small class="muted">${s.time||0}s</small>
- <button data-stage-del="${i}">✕</button></div>`).join("")||'<p class="muted">Nenhuma etapa. Monte a formação e capture.</p>'}</div>
+ <button data-stage-up="${i}">↑</button><button data-stage-down="${i}">↓</button><button data-stage-dup="${i}">⧉</button><button data-stage-del="${i}">✕</button></div>`).join("")||'<p class="muted">Nenhuma etapa. Monte a formação e capture.</p>'}</div>
  <label>Nome da etapa <input id="st-name" placeholder="Ex.: Setup ponto A"></label>
  <label>Tempo (s) <input id="st-time" type="number" value="${stages.length*10}" min="0"></label>
  <button id="ult-add">+ Marcador de ultimate (pin selecionado)</button>
@@ -260,16 +356,28 @@ function bindHub(){
  const ess=$("#lay-essencial");if(ess)ess.onclick=()=>{["hg","kits","spawns","objectives"].forEach(l=>layers[l]=true);syncQuick();renderOverlay();renderHubBody();};
  const tudo=$("#lay-tudo");if(tudo)tudo.onclick=()=>{LAYER_DEFS.forEach(([l])=>layers[l]=true);syncQuick();renderOverlay();renderHubBody();};
  const nada=$("#lay-nada");if(nada)nada.onclick=()=>{LAYER_DEFS.forEach(([l])=>layers[l]=false);syncQuick();renderOverlay();renderHubBody();};
- $$("[data-side]").forEach(b=>b.onclick=()=>{side=b.dataset.side;renderHubBody();});
+ $$("[data-side]").forEach(b=>b.onclick=()=>{side=b.dataset.side;spawnFilter=side;layers.spawns=true;syncQuick();renderOverlay();renderHubBody();});
+ $$("[data-spawn]").forEach(b=>b.onclick=()=>{spawnFilter=b.dataset.spawn;layers.spawns=true;syncQuick();renderOverlay();renderHubBody();});
+ const cmp=$("#cmp-overlay");if(cmp)cmp.onclick=()=>toggleCompare(true);
+ const cmpo=$("#cmp-off");if(cmpo)cmpo.onclick=()=>toggleCompare(false);
+ const cmpr=$("#cmp-range");if(cmpr)cmpr.oninput=()=>{const o=$("#map-img2");if(o)o.style.opacity=cmpr.value/100;};
  $$("[data-team]").forEach(b=>b.onclick=()=>{team=b.dataset.team;renderHubBody();});
  const fmt=$("#fmt-sel")||$("#fmt-sel2");
  if(fmt)fmt.onchange=()=>{format=fmt.value;syncQuick();renderHubBody();};
- const ps=$("#pal-search");if(ps)ps.oninput=()=>{$("#palette").innerHTML=paletteHtml(ps.value);bindPalette();};
+ const ps=$("#pal-search");const refreshPal=()=>{const p=$("#palette");if(p){p.innerHTML=paletteHtml(ps?.value||"");bindPalette();}};
+ if(ps)ps.oninput=refreshPal;
+ $$("[data-palrole]").forEach(b=>b.onclick=()=>{palFilter.role=b.dataset.palrole;renderHubBody();});
+ const psub=$("#pal-sub");if(psub)psub.onchange=()=>{palFilter.sub=psub.value;refreshPal();};
+ const ppar=$("#pal-param");if(ppar)ppar.onchange=()=>{palFilter.param=ppar.value;refreshPal();};
+ const pmin=$("#pal-min");if(pmin)pmin.onchange=()=>{palFilter.min=+pmin.value;refreshPal();};
  bindPalette();
  const cp=$("#clear-pins");if(cp)cp.onclick=()=>{pushUndo();pins=[];selPin=null;renderPins();renderHubBody();};
  const pn=$("#pin-name");if(pn)pn.oninput=()=>{pins[selPin].name=pn.value;renderPins();};
  const pu=$("#pin-ult");if(pu)pu.onchange=()=>{pins[selPin].ult=pu.checked;renderPins();};
  const pnote=$("#pin-note");if(pnote)pnote.oninput=()=>{pins[selPin].note=pnote.value;};
+ const pc=$("#pin-color");if(pc)pc.oninput=()=>{pins[selPin].color=pc.value;renderPins();};
+ const po=$("#pin-opacity");if(po)po.oninput=()=>{pins[selPin].opacity=po.value/100;renderPins();};
+ const pz=$("#pin-size");if(pz)pz.oninput=()=>{pins[selPin].size=+pz.value;renderPins();};
  const pd=$("#pin-del");if(pd)pd.onclick=()=>{pushUndo();pins.splice(selPin,1);selPin=null;renderPins();renderHubBody();};
  $$("#tools [data-tool]").forEach(b=>b.onclick=()=>{tool=b.dataset.tool;renderHubBody();});
  const dc=$("#d-color");if(dc)dc.oninput=()=>{drawStyle.color=dc.value;applyStyleSel();};
@@ -277,6 +385,8 @@ function bindHub(){
  const dop=$("#d-opacity");if(dop)dop.oninput=()=>{drawStyle.opacity=dop.value/100;applyStyleSel();};
  const df=$("#d-fill");if(df)df.onchange=()=>{drawStyle.fill=df.checked;applyStyleSel();};
  const dr=$("#d-route");if(dr)dr.onchange=()=>drawStyle.routeType=dr.value;
+ ["grid","guides","snap"].forEach(k=>{const b=$("#d-"+k);if(b)b.onclick=()=>{editorOpts[k]=!editorOpts[k];renderOverlay();renderHubBody();};});
+ const ug=$("#d-ungroup");if(ug)ug.onclick=()=>{selected.forEach(i=>delete drawings[i].group);info("Desagrupado",[selected.size+" desenho(s)."]);};
  const un=$("#undo");if(un)un.onclick=undo;const re=$("#redo");if(re)re.onclick=redo;
  const dup=$("#d-dup");if(dup)dup.onclick=()=>{pushUndo();const news=[...selected].map(i=>JSON.parse(JSON.stringify(drawings[i])));
   news.forEach(d=>{d.pts=d.pts.map(p=>({x:Math.min(1,p.x+.02),y:Math.min(1,p.y+.02)}));drawings.push(d);});renderOverlay();};
@@ -287,6 +397,12 @@ function bindHub(){
  const sa=$("#st-add");if(sa)sa.onclick=addStage;
  $$("[data-stage]").forEach(b=>b.onclick=()=>gotoStage(+b.dataset.stage));
  $$("[data-stage-del]").forEach(b=>b.onclick=()=>{stages.splice(+b.dataset.stageDel,1);renderHubBody();renderTimeline();});
+ const moveStage=(i,d)=>{const j=i+d;if(j<0||j>=stages.length)return;[stages[i],stages[j]]=[stages[j],stages[i]];
+  const t=stages[i].time;stages[i].time=stages[j].time;stages[j].time=t;stageIdx=j;renderHubBody();renderTimeline();};
+ $$("[data-stage-up]").forEach(b=>b.onclick=()=>moveStage(+b.dataset.stageUp,-1));
+ $$("[data-stage-down]").forEach(b=>b.onclick=()=>moveStage(+b.dataset.stageDown,1));
+ $$("[data-stage-dup]").forEach(b=>b.onclick=()=>{const s=JSON.parse(JSON.stringify(stages[+b.dataset.stageDup]));
+  s.name+=" (cópia)";s.time+=5;stages.push(s);stages.sort((a,b2)=>a.time-b2.time);renderHubBody();renderTimeline();});
  const ua=$("#ult-add");if(ua)ua.onclick=()=>{if(selPin==null||!pins[selPin])return alert("Selecione um pin primeiro.");
   const p=pins[selPin];ultMarkers.push({hero:p.hero,x:p.x,y:p.y,time:stages[stageIdx]?.time||0});
   renderTimeline();alert("Marcador de ultimate registrado.");};
@@ -299,7 +415,7 @@ function bindHub(){
  const ij=$("#imp-json");if(ij)ij.onchange=importJSON;
  bindCompBuilder();
 }
-function bindPalette(){$$("#palette [data-hero]").forEach(b=>b.onclick=()=>{selHero=b.dataset.hero;bindPaletteRefresh();});}
+function bindPalette(){$$("#palette [data-hero]").forEach(b=>b.onclick=()=>{selHero=b.dataset.hero;bindPaletteRefresh();updateStageCursor();});}
 function bindPaletteRefresh(){$$("#palette [data-hero]").forEach(b=>b.classList.toggle("sel",b.dataset.hero===selHero));}
 function applyStyleSel(){if(!selected.size)return;pushUndo();
  selected.forEach(i=>{Object.assign(drawings[i],{color:drawStyle.color,width:drawStyle.width,opacity:drawStyle.opacity,fill:drawStyle.fill});});
@@ -313,7 +429,7 @@ document.addEventListener("keydown",e=>{if($("#view-board").hidden)return;
  if(e.key==="1"||e.key==="2"||e.key==="3"){if(SUBMAPS[cur?.name])setSubmap(+e.key-1);}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo();}
  if(e.key==="Delete"&&selected.size){pushUndo();drawings=drawings.filter((d,i)=>!selected.has(i)||d.locked);selected.clear();renderOverlay();}
- if(e.key==="Escape"){selected.clear();selHero=null;renderOverlay();}
+ if(e.key==="Escape"){selected.clear();selHero=null;renderOverlay();updateStageCursor();}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="c"&&selected.size)
   localStorage.setItem("otc-clip",JSON.stringify([...selected].map(i=>drawings[i])));
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="v"){try{pushUndo();
@@ -322,7 +438,7 @@ document.addEventListener("keydown",e=>{if($("#view-board").hidden)return;
 // ---------- Pins e desenho no palco ----------
 function renderPins(){$("#pins").innerHTML=pins.map((p,i)=>{const h=heroByKey(p.hero);if(!h)return"";
  return `<div class="pin ${p.team==="enemy"?"enemy":""} ${selPin===i?"sel":""}" data-pin="${i}"
- style="left:${p.x*100}%;top:${p.y*100}%;border-color:${p.color||(p.team==="enemy"?"#d94a4a":"#35b8d8")};opacity:${p.opacity??1}">
+ style="left:${p.x*100}%;top:${p.y*100}%;width:calc(${(p.size||44)*pinScale}px*var(--pin-k,1));height:calc(${(p.size||44)*pinScale}px*var(--pin-k,1));margin:calc(${-(p.size||44)*pinScale/2}px*var(--pin-k,1));border-color:${p.color||(p.team==="enemy"?"#d94a4a":"#35b8d8")};opacity:${p.opacity??1}">
  <img src="${heroImg(h)}" alt="${esc(h.name)}">${p.ult?'<span class="ult">⚡</span>':""}
  ${p.name?`<span class="pname">${esc(p.name)}</span>`:""}</div>`;}).join("");
  $$("#pins .pin").forEach(el=>{el.onpointerdown=ev=>{ev.stopPropagation();const i=+el.dataset.pin;selPin=i;
@@ -334,21 +450,22 @@ function renderPins(){$("#pins").innerHTML=pins.map((p,i)=>{const h=heroByKey(p.
   addEventListener("pointermove",mv);addEventListener("pointerup",up);renderPins();};});}
 let drawingNow=null,numberSeq=1;
 function stagePos(e){const r=$("#stage").getBoundingClientRect();
- return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};}
+ let x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+ if(editorOpts.snap){x=Math.round(x*50)/50;y=Math.round(y*50)/50;}return{x,y};}
+let pendingPlace=null;
 $("#stage").addEventListener("pointerdown",e=>{
- if(e.target.closest(".pin")||e.target.closest(".pt"))return;
+ if(e.target.closest(".pin"))return;
  const pos=stagePos(e);
- if(selHero&&hubTab==="herois"){const h=heroByKey(selHero);
-  if(!canAddPin(h,team)){alert(`Limite do formato ${FORMATS[format].label} atingido para ${h.role_official}.`);return;}
-  pushUndo();pins.push({hero:selHero,team,x:pos.x,y:pos.y,ult:false});selPin=pins.length-1;
-  renderPins();renderHubBody();return;}
- if(hubTab!=="editor")return;
+ if(selHero&&hubTab==="herois"&&!e.target.closest(".pt")){
+  // Colocar herói é clique sem arrastar; arrastar continua sendo pan do mapa.
+  pendingPlace={x:e.clientX,y:e.clientY};return;}
+ if(e.target.closest(".pt"))return;
+ if(hubTab!=="editor"||tool==="move")return; // fora do desenho: pan (abaixo)
  pushUndo();
  if(tool==="select"){drawingNow={kind:"__box",pts:[pos,pos]};return;}
  if(tool==="text"){const t=prompt("Texto:");if(t){drawings.push({kind:"text",pts:[pos],text:t,size:22,...drawStyle});renderOverlay();}return;}
  if(tool==="number"){drawings.push({kind:"number",pts:[pos],num:numberSeq++,...drawStyle});renderOverlay();return;}
  if(tool==="eraser"){drawingNow={kind:"__erase",pts:[pos]};eraseAt(pos);return;}
- if(tool==="move")return;
  const kind=tool==="route"?"route":tool;
  drawingNow={kind,pts:[pos],...drawStyle,name:tool==="route"?drawStyle.routeType:""};
  drawings.push(drawingNow);renderOverlay();});
@@ -366,6 +483,50 @@ addEventListener("pointerup",()=>{if(!drawingNow)return;
  if(drawingNow.kind==="polygon"&&drawingNow.pts.length<3)drawings.pop();
  drawingNow=null;});
 $("#stage").addEventListener("dblclick",e=>{if(tool==="polygon"&&drawingNow){drawingNow=null;renderOverlay();}});
+// ---------- Pan (arrastar) e zoom (scroll/pinça) ----------
+const panPointers=new Map();let panMoved=false,suppressClickAt=0,panStart=null;
+function canPan(e){if(e.target.closest(".pin"))return false;
+ if(e.pointerType==="mouse"&&e.button!==0&&e.button!==1)return false;
+ if(hubTab==="editor"&&tool!=="move")return false; // desenho/seleção têm prioridade
+ return true;}
+const stageScroll=$("#stage-scroll");
+stageScroll.addEventListener("pointerdown",e=>{if(!canPan(e))return;
+ panPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(panPointers.size===1){panMoved=false;panStart={x:e.clientX,y:e.clientY};}
+ stageScroll.setPointerCapture?.(e.pointerId);
+ stageScroll.classList.add("panning");if(e.pointerType==="mouse")e.preventDefault();});
+stageScroll.addEventListener("pointermove",e=>{const prev=panPointers.get(e.pointerId);if(!prev)return;
+ const pts=[...panPointers.values()];
+ if(panPointers.size===2){ // pinça: zoom no meio + pan pelo deslocamento do meio
+  const other=pts.find(p=>p!==prev);
+  const d0=Math.hypot(prev.x-other.x,prev.y-other.y),mx0=(prev.x+other.x)/2,my0=(prev.y+other.y)/2;
+  panPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const d1=Math.hypot(e.clientX-other.x,e.clientY-other.y),mx1=(e.clientX+other.x)/2,my1=(e.clientY+other.y)/2;
+  panX+=mx1-mx0;panY+=my1-my0;panMoved=true;clampPan();applyTransform();
+  if(d0>0)zoomAt(mx1,my1,d1/d0);return;}
+ const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+ panPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(panStart&&Math.hypot(e.clientX-panStart.x,e.clientY-panStart.y)>5)panMoved=true;
+ if(!pendingPlace||panMoved){panX+=dx;panY+=dy;clampPan();applyTransform();}});
+function endPan(e){if(!panPointers.has(e.pointerId))return;
+ panPointers.delete(e.pointerId);
+ if(!panPointers.size){stageScroll.classList.remove("panning");
+  if(panMoved)suppressClickAt=Date.now();
+  if(pendingPlace&&!panMoved&&selHero&&hubTab==="herois"){const h=heroByKey(selHero),pos=stagePos(e);
+   if(!canAddPin(h,team))alert(`Limite do formato ${FORMATS[format].label} atingido para ${h.role_official}.`);
+   else{pushUndo();pins.push({hero:selHero,team,x:pos.x,y:pos.y,ult:false});selPin=pins.length-1;
+    renderPins();renderHubBody();}}
+  pendingPlace=null;panMoved=false;}}
+stageScroll.addEventListener("pointerup",endPan);
+stageScroll.addEventListener("pointercancel",endPan);
+stageScroll.addEventListener("click",e=>{ // clique logo após arrastar não abre marcador
+ if(Date.now()-suppressClickAt<350){suppressClickAt=0;e.preventDefault();e.stopPropagation();}},true);
+stageScroll.addEventListener("wheel",e=>{e.preventDefault();
+ const unit=e.deltaMode===1?33:e.deltaMode===2?stageScroll.clientHeight:1;
+ zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*unit*.0015));},{passive:false});
+function updateStageCursor(){$("#stage").style.cursor=
+ hubTab==="editor"&&tool!=="move"?"crosshair":
+ selHero&&hubTab==="herois"?"copy":"grab";}
 function eraseAt(pos){const before=drawings.length;
  drawings=drawings.filter(d=>d.locked||!d.pts?.some(p=>Math.hypot(p.x-pos.x,p.y-pos.y)<.03));
  if(drawings.length!==before)renderOverlay();}
@@ -517,10 +678,17 @@ async function loadStrategies(){const[list,comps,an]=await Promise.all([api("/ap
  $$("[data-open-strat]").forEach(b=>b.onclick=async()=>{const s=await api("/api/strategies/"+b.dataset.openStrat);
   openBoard(CATALOG.find(m=>m.name===s.map)||CATALOG[0],s.state);});
  $$("[data-del-strat]").forEach(b=>b.onclick=async()=>{await api("/api/strategies/"+b.dataset.delStrat,"DELETE");loadStrategies();});
+ $$("[data-del-comp]").forEach(b=>b.onclick=async()=>{await api("/api/compositions/"+b.dataset.delComp,"DELETE");loadStrategies();});
+ $$("[data-open-analysis]").forEach(b=>b.onclick=()=>{const a=an.find(x=>x.id===b.dataset.openAnalysis);if(!a)return;
+  openBoard(CATALOG.find(m=>m.name===a.map)||CATALOG[0]);coachMarkers=a.markers||[];renderHub("coach");renderOverlay();
+  setTimeout(()=>{const out=$("#coach-out");if(out)out.innerHTML=`<h4>Análise salva · ${esc(a.mode)}</h4><p>${esc(a.report?.situation||"")}</p>
+  <p>Confiança: ${a.report?.conf}%</p><ul>${[...(a.report?.prob||[]),...(a.report?.vuln||[])].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;},200);});
  $("#comp-list").innerHTML=comps.map(c=>`<div class="strat"><b>${esc(c.name)}</b><span class="tag">${esc(c.format)}</span>
- <span>${(c.heroes||[]).map(k=>esc(heroByKey(k)?.name||k)).join(", ")}</span></div>`).join("")||"<p class='muted'>Nenhuma composição salva.</p>";
+ <span>${(c.heroes||[]).map(k=>esc(heroByKey(k)?.name||k)).join(", ")}</span>
+ <span class="spacer"></span><button data-del-comp="${c.id}">Excluir</button></div>`).join("")||"<p class='muted'>Nenhuma composição salva.</p>";
  $("#analysis-list").innerHTML=an.map(a=>`<div class="strat"><b>${esc(a.map)}</b><span class="tag">${esc(a.mode)}</span>
- <small class="muted">confiança ${a.report?.conf}% · ${new Date(a.createdAt).toLocaleString("pt-BR")}</small></div>`).join("")
+ <small class="muted">confiança ${a.report?.conf}% · ${new Date(a.createdAt).toLocaleString("pt-BR")}</small>
+ <span class="spacer"></span><button data-open-analysis="${a.id}">Reabrir no Board</button></div>`).join("")
  ||"<p class='muted'>Nenhuma análise salva.</p>";}
 function download(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
@@ -531,13 +699,25 @@ async function boardCanvas(scale=1){const img=$("#map-img");const c=document.cre
   if(h.poligono?.length>2){ctx.beginPath();h.poligono.forEach((p,i)=>i?ctx.lineTo(X(p.x),Y(p.y)):ctx.moveTo(X(p.x),Y(p.y)));
    ctx.closePath();ctx.fillStyle="rgba(245,166,35,.35)";ctx.fill();ctx.strokeStyle="#f5a623";ctx.stroke();}
   ctx.beginPath();ctx.arc(X(h.x),Y(h.y),14*scale,0,7);ctx.fillStyle="#f5a623";ctx.fill();});
+ const drawLayerPts=(list)=>{(list||[]).forEach(p=>{const lay=layerOfTipo(p.tipo);
+  if(!lay||!layers[lay]||p.x==null)return;const[ic,cor]=ICON[p.tipo]||["•","#fff"];
+  ctx.beginPath();ctx.arc(X(p.x),Y(p.y),13*scale,0,7);ctx.fillStyle=cor;ctx.fill();
+  ctx.fillStyle="#14100a";ctx.font=`bold ${15*scale}px sans-serif`;ctx.textAlign="center";
+  ctx.fillText(ic,X(p.x),Y(p.y)+5*scale);
+  if(p.tipo==="callout"){ctx.fillStyle="#fff";ctx.textAlign="left";ctx.font=`${15*scale}px sans-serif`;
+   ctx.fillText(p.rotulo||"",X(p.x)+16*scale,Y(p.y));}});};
+ drawLayerPts(DATA.pontos[cur.name]?.pontos);drawLayerPts(DATA.callouts[cur.name]?.pontos);
+ if(layers.routes)(DATA.callouts[cur.name]?.rotas||[]).forEach(r=>{ctx.beginPath();
+  r.pontos.forEach((p,i)=>i?ctx.lineTo(X(p.x),Y(p.y)):ctx.moveTo(X(p.x),Y(p.y)));
+  ctx.strokeStyle=r.tipo.includes("ataque")?"#35b8d8":r.tipo.includes("defesa")?"#d94a4a":"#9664d9";
+  ctx.lineWidth=4*scale;ctx.setLineDash([10*scale,6*scale]);ctx.stroke();ctx.setLineDash([]);});
  drawings.forEach(d=>{if(d.hidden||!d.pts?.length)return;ctx.strokeStyle=d.color;ctx.lineWidth=(d.width||4)*scale*2;
   ctx.globalAlpha=d.opacity??1;ctx.beginPath();d.pts.forEach((p,i)=>i?ctx.lineTo(X(p.x),Y(p.y)):ctx.moveTo(X(p.x),Y(p.y)));
   if(d.kind==="rect"&&d.pts[1])ctx.rect(X(d.pts[0].x),Y(d.pts[0].y),X(d.pts[1].x)-X(d.pts[0].x),Y(d.pts[1].y)-Y(d.pts[0].y));
   ctx.stroke();ctx.globalAlpha=1;
   if(d.kind==="text"){ctx.fillStyle=d.color;ctx.font=`bold ${28*scale}px sans-serif`;ctx.fillText(d.text||"",X(d.pts[0].x),Y(d.pts[0].y));}});
  for(const p of pins){const h=heroByKey(p.hero);if(!h)continue;const im=new Image();im.src=heroImg(h);
-  await im.decode().catch(()=>{});const r=26*scale;ctx.save();ctx.beginPath();ctx.arc(X(p.x),Y(p.y),r,0,7);ctx.clip();
+  await im.decode().catch(()=>{});const r=((p.size||44)*pinScale/2+4)*scale;ctx.save();ctx.beginPath();ctx.arc(X(p.x),Y(p.y),r,0,7);ctx.clip();
   ctx.drawImage(im,X(p.x)-r,Y(p.y)-r,r*2,r*2);ctx.restore();
   ctx.beginPath();ctx.arc(X(p.x),Y(p.y),r,0,7);ctx.strokeStyle=p.team==="enemy"?"#d94a4a":"#35b8d8";ctx.lineWidth=5*scale;ctx.stroke();}
  return c;}

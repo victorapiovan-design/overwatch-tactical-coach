@@ -110,11 +110,16 @@ async function renderReplays(){replaysCache=await api("/api/replays");
  <p class="muted">No jogo: Carreira → Replays → código do replay. Câmera livre com WASD + Q/E (descer/subir), mouse gira, roda do mouse muda a velocidade, <b>N</b> esconde controles, <b>Ctrl+P</b> pausa, clique num jogador para observar. Roteiro de revisão: mortes, ults gastas, posicionamento antes da luta, rotações e comunicação. Não existe API pública oficial de replay — o registro aqui é manual, ligado ao Board e ao Coach. Caminho avançado opcional: Workshop Parsertime (Z0ASA) / Supatimer (M3FFX), créditos dos autores.</p></div>
  <div class="panel"><h3>Registrar replay</h3>
  <input id="rp-code" placeholder="Código do replay"> <select id="rp-map">${CATALOG.map(m=>`<option>${esc(m.name)}</option>`).join("")}</select>
- <input id="rp-hero" placeholder="Herói"> <select id="rp-result"><option>Vitória</option><option>Derrota</option><option>Empate</option></select>
+ <input id="rp-hero" placeholder="Herói"> <input id="rp-date" type="date"> <input id="rp-mode" placeholder="Modo (ex.: Competitivo)">
+ <select id="rp-result"><option>Vitória</option><option>Derrota</option><option>Empate</option></select>
  <button id="rp-add" class="primary">Adicionar</button></div>
+ <div class="toolbar"><input id="rp-search" type="search" placeholder="Buscar replay, mapa, herói…"></div>
  <div id="rp-list">${replaysCache.map(r=>replayHtml(r)).join("")||"<p class='muted'>Nenhum replay registrado.</p>"}</div>`;
+ $("#rp-search").oninput=e=>{const q=slug(e.target.value);
+  $("#rp-list").innerHTML=replaysCache.filter(r=>!q||slug([r.code,r.map,r.hero,r.result].join(" ")).includes(q))
+  .map(r=>replayHtml(r)).join("")||"<p class='muted'>Nada encontrado.</p>";bindReplays();};
  $("#rp-add").onclick=async()=>{await api("/api/replays","POST",{code:$("#rp-code").value,map:$("#rp-map").value,
-  hero:$("#rp-hero").value,result:$("#rp-result").value,moments:[]});renderReplays();};
+  hero:$("#rp-hero").value,date:$("#rp-date").value,mode:$("#rp-mode").value,result:$("#rp-result").value,moments:[]});renderReplays();};
  bindReplays();}
 function replayHtml(r){return `<div class="panel"><b>${esc(r.code||"sem código")}</b> <span class="tag">${esc(r.map)}</span>
  <span class="muted">${esc(r.hero||"")} · ${esc(r.result||"")}</span>
@@ -210,4 +215,4 @@ function renderScanner(){$("#scanner-root").innerHTML=`<h2>TACTICAL MAP SCANNER<
    cols.forEach(j=>out+=`${m}_chao_${i+1}x${j+1}.png\n`);}
   $("#sc-out").textContent=out;};}
 // ---------- Init ----------
-(async()=>{await loadData();renderLibrary();renderHeroesPage();renderAcademy();renderReplays();renderTeams();renderScanner();})();
+(async()=>{await loadData();homeStats();renderLibrary();renderHeroesPage();renderAcademy();renderReplays();renderTeams();renderScanner();})();
