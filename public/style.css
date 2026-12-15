@@ -126,3 +126,22 @@ button{transition:border-color .12s,background .12s}
 #pin-size-ctl input[type=range]{width:110px;accent-color:var(--orange,#f5a623);cursor:pointer}
 #pin-size-label{min-width:44px;text-align:center;color:var(--orange,#f5a623)}
 @media(max-width:900px){#pin-size-ctl{right:8px;bottom:8px;padding:5px 8px}#pin-size-ctl input[type=range]{width:80px}#pin-size-ctl span{display:none}}
+
+/* Editor: ferramentas e ações por ícone SVG (tooltip + rótulo acessível) */
+.tool-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 2px}
+.tool-grid.actions{grid-template-columns:repeat(6,1fr);margin-top:10px}
+.hub-body .icon-btn{margin:0;padding:0;aspect-ratio:1;display:grid;place-items:center;border-radius:10px;background:var(--panel2,#1e2638)}
+.hub-body .icon-btn:hover{border-color:var(--orange,#f5a623);transform:translateY(-1px)}
+.hub-body .icon-btn.on{background:var(--orange,#f5a623);color:#14100a;border-color:var(--orange,#f5a623);box-shadow:0 0 12px rgba(245,166,35,.4)}
+.tool-ic{width:21px;height:21px;display:block;pointer-events:none}
+.tool-grid.actions .tool-ic{width:19px;height:19px}
+.tool-current{margin:4px 0 8px}.tool-current b{color:var(--orange,#f5a623)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(max-width:900px){.tool-grid{grid-template-columns:repeat(8,1fr)}.tool-grid.actions{grid-template-columns:repeat(11,1fr)}}
+@media(max-width:560px){.tool-grid{grid-template-columns:repeat(5,1fr)}.tool-grid.actions{grid-template-columns:repeat(6,1fr)}}
+
+/* Pool de vida por modo (5v5 / 6v6) na ficha, paleta, pin e montador */
+.mode-pool{border-color:var(--orange,#f5a623);background:rgba(245,166,35,.06)}
+.mode-pool .chips{align-items:center;gap:6px}
+.pool-line{font-size:17px;font-weight:700;color:var(--orange,#f5a623);margin:8px 0 4px}
+.mode-note b{color:var(--orange,#f5a623)}

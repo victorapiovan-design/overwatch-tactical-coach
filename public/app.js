@@ -35,6 +35,28 @@ const FORMATS={"5v5":{label:"5v5 · 1-2-2",limits:{Tank:1,Damage:2,Support:2},to
 "6v6-aberta":{label:"6v6 fila aberta",limits:{Tank:6,Damage:6,Support:6},total:6},
 "6v6-222":{label:"6v6 · 2-2-2",limits:{Tank:2,Damage:2,Support:2},total:6}};
 const heroByKey=k=>DATA.herois.heroes.find(h=>h.key===k);
+// Balanceamento por modo: 5v5 tem pool próprio; 6v6 fila aberta e 6v6 por
+// função compartilham o balanceamento 6v6 oficial (patch 08/12/2026), e os
+// modos Role Queue somam +150 de vida da passiva Tank.
+const modeKey=()=>format==="5v5"?"5v5":"6v6";
+const isRoleQueue=()=>format!=="6v6-aberta";
+function healthOf(h){return h?.health_by_format?.[modeKey()]||h?.health||{};}
+function poolText(h){const hp=healthOf(h),parts=[];
+ if(hp.health!=null)parts.push(hp.health+" vida");
+ if(hp.armor)parts.push(hp.armor+" armadura");
+ if(hp.shields)parts.push(hp.shields+" escudo");
+ let s=hp.total!=null?hp.total+" total"+(parts.length?" · "+parts.join(" · "):"")
+  :parts.length?parts.join(" · ")+" (total não publicado oficialmente)"
+  :"vida não publicada oficialmente";
+ if(hp.pilot_health!=null)s+=" · piloto "+hp.pilot_health;
+ if(h.role_official==="Tank"&&isRoleQueue()&&hp.total!=null)
+  s+=` · com passiva Tank (Role Queue +150): ${hp.total+150}`;
+ return s;}
+function modeRulesText(){return DATA.herois?.regras_gerais_modo?.[modeKey()]||"";}
+function patchForMode(h){const mk=modeKey();
+ return (h.patch_changes_2026||[])
+  .filter(c=>!c.mode||c.mode==="geral"||String(c.mode).includes(mk))
+  .slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));}
 const heroImg=h=>`/heroes/${slug(h.name)}.webp`;
 async function api(path,method="GET",body){const r=await fetch(path,{method,headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||r.status);return r.json();}
@@ -278,6 +300,7 @@ function canAddPin(hero,tm){if(tm==="enemy")return pins.filter(p=>p.team==="enem
  pins.filter(p=>p.team==="ally").length<FORMATS[format].total;}
 function hubHerois(){const c=teamCounts(),f=FORMATS[format];
  return `<h3>Heróis</h3>${formatSelect("fmt-sel")}
+ <p class="muted mode-note"><b>${FORMATS[format].label}</b> — ${esc(modeRulesText())}</p>
  <p class="muted">Aliados: Tank ${c.Tank}/${f.limits.Tank} · Dano ${c.Damage}/${f.limits.Damage} · Suporte ${c.Support}/${f.limits.Support}</p>
  <div class="chips"><button data-team="ally" class="${team==="ally"?"on":""}">Aliado</button>
  <button data-team="enemy" class="${team==="enemy"?"on":""}">Inimigo</button></div>
@@ -294,9 +317,10 @@ let palFilter={role:"",sub:"",param:"mobilidade",min:0};
 function paletteHtml(q){return DATA.herois.heroes.filter(h=>(!q||slug(h.name).includes(slug(q)))&&
  (!palFilter.role||h.role_official===palFilter.role)&&(!palFilter.sub||h.sub_role===palFilter.sub)&&
  (!palFilter.min||(h.parameters?.[palFilter.param]?.valor??0)>=palFilter.min))
- .map(h=>`<button data-hero="${h.key}" title="${esc(h.name)} · ${h.role_official}" class="${selHero===h.key?"sel":""}"><img src="${heroImg(h)}" alt="${esc(h.name)}"></button>`).join("");}
+ .map(h=>`<button data-hero="${h.key}" title="${esc(h.name)} · ${h.role_official} · ${esc(poolText(h))} (${FORMATS[format].label})" class="${selHero===h.key?"sel":""}"><img src="${heroImg(h)}" alt="${esc(h.name)}"></button>`).join("");}
 function pinEditorHtml(){const p=pins[selPin],h=heroByKey(p.hero);
  return `<section><h3>${esc(h?.name||p.hero)}</h3>
+ ${h?`<p class="muted mode-note"><b>${FORMATS[format].label}</b> — ${esc(poolText(h))}</p>`:""}
  <input id="pin-name" placeholder="Nome do jogador" value="${esc(p.name||"")}">
  <label><input type="checkbox" id="pin-ult" ${p.ult?"checked":""} style="width:auto"> Ultimate disponível</label>
  <input id="pin-note" placeholder="Objetivo/observação" value="${esc(p.note||"")}">
@@ -307,21 +331,54 @@ function pinEditorHtml(){const p=pins[selPin],h=heroByKey(p.hero);
 const TOOLS=[["move","Mover"],["select","Selecionar"],["pen","Caneta"],["pencil","Lápis"],["marker","Marcador"],
 ["eraser","Borracha"],["line","Linha"],["arrow","Seta"],["curved","Seta curva"],["rect","Retângulo"],
 ["circle","Círculo"],["polygon","Polígono"],["text","Texto"],["number","Numeração"],["route","Rota"]];
-function hubEditor(){return `<h3>Editor</h3><div class="chips" id="tools">
- ${TOOLS.map(([id,n])=>`<button data-tool="${id}" class="${tool===id?"on":""}">${n}</button>`).join("")}</div>
+// Ícones SVG inline (traço currentColor) — cada ferramenta/ação do Editor.
+const ICONS={
+move:'<path d="M12 3v18M3 12h18M12 3l-3 3m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3M3 12l3 3M21 12l-3-3m3 3-3 3"/>',
+select:'<rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="4 3"/><path d="m14 14 6 6M14 20v-6h6"/>',
+pen:'<path d="m14 5 5 5L8 21H3v-5L14 5z"/><path d="m12 7 5 5"/>',
+pencil:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="m14.5 6.5 3 3"/>',
+marker:'<path d="m13 4 7 7-8 8H5v-7l8-8z"/><path d="m11 6 7 7M3 21h18"/>',
+eraser:'<path d="m7 20-3.5-3.5a2 2 0 0 1 0-2.8L13 4.2a2 2 0 0 1 2.8 0l3.5 3.5a2 2 0 0 1 0 2.8L12 18"/><path d="M7 20h13M9 18l-2 2"/>',
+line:'<path d="M5 19 19 5"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="5" r="1.6"/>',
+arrow:'<path d="M4 20 19 5M10 5h9v9"/>',
+curved:'<path d="M4 20C4 10 10 5 19 5M13 3l6 2-2 6"/>',
+rect:'<rect x="4" y="6" width="16" height="12" rx="1"/>',
+circle:'<circle cx="12" cy="12" r="8"/>',
+polygon:'<path d="M12 3l8 6-3 10H7L4 9l8-6z"/>',
+text:'<path d="M5 5h14M12 5v14M9 19h6"/>',
+number:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5h2.5V16M10 16h4"/>',
+route:'<circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="5" r="2.2"/><path d="M7 19h7a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8" stroke-dasharray="3.5 3"/>',
+undo:'<path d="M8 5 4 9l4 4"/><path d="M4 9h9a6 6 0 0 1 0 12h-3"/>',
+redo:'<path d="m16 5 4 4-4 4"/><path d="M20 9h-9a6 6 0 0 0 0 12h3"/>',
+dup:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+group:'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/><path d="M13 7h6a2 2 0 0 1 2 2v2M11 17H5a2 2 0 0 1-2-2v-2"/>',
+ungroup:'<rect x="3" y="3" width="8" height="8" rx="1" stroke-dasharray="3 2"/><rect x="13" y="13" width="8" height="8" rx="1" stroke-dasharray="3 2"/><path d="m16 4 4 4M20 4l-4 4"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/>',
+hide:'<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="3"/><path d="m4 4 16 16"/>',
+del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+grid:'<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>',
+guides:'<path d="M12 3v18M3 12h18" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="2.4"/>',
+snap:'<path d="M6 3v7a6 6 0 0 0 12 0V3"/><path d="M6 3h4v5H6zM14 3h4v5h-4z"/>'};
+const icon=(id,label)=>`<svg class="tool-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id]||""}</svg><span class="sr-only">${label}</span>`;
+const iconBtn=(attrs,id,label,cls="")=>`<button ${attrs} class="icon-btn ${cls}" title="${label}" aria-label="${label}">${icon(id,label)}</button>`;
+function hubEditor(){const curTool=TOOLS.find(([id])=>id===tool)?.[1]||tool;
+ return `<h3>Editor</h3><div class="tool-grid" id="tools" role="toolbar" aria-label="Ferramentas de desenho">
+ ${TOOLS.map(([id,n])=>iconBtn(`data-tool="${id}" aria-pressed="${tool===id}"`,id,n,tool===id?"on":"")).join("")}</div>
+ <p class="muted tool-current">Ferramenta: <b>${esc(curTool)}</b></p>
  <label>Cor <input type="color" id="d-color" value="${drawStyle.color}"></label>
  <label>Espessura <input type="range" id="d-width" min="1" max="14" value="${drawStyle.width}"></label>
  <label>Opacidade <input type="range" id="d-opacity" min="10" max="100" value="${drawStyle.opacity*100}"></label>
  <label><input type="checkbox" id="d-fill" ${drawStyle.fill?"checked":""} style="width:auto"> Preenchimento</label>
  <label>Tipo de rota</label><select id="d-route">${["principal","alternativa","flanco","retirada","rotação","avanço","defesa","recuo","retake"]
  .map(t=>`<option ${drawStyle.routeType===t?"selected":""}>${t}</option>`).join("")}</select>
- <div class="chips"><button id="undo">↩ Desfazer</button><button id="redo">↪ Refazer</button></div>
- <div class="chips"><button id="d-dup">Duplicar</button><button id="d-group">Agrupar</button>
- <button id="d-lock">Bloquear</button><button id="d-hide">Ocultar</button><button id="d-del">Excluir</button></div>
- <div class="chips"><button id="d-grid" class="${editorOpts.grid?"on":""}">Grade</button>
- <button id="d-guides" class="${editorOpts.guides?"on":""}">Guias</button>
- <button id="d-snap" class="${editorOpts.snap?"on":""}">Snap</button>
- <button id="d-ungroup">Desagrupar</button></div>
+ <div class="tool-grid actions" role="toolbar" aria-label="Ações do editor">
+ ${iconBtn('id="undo"',"undo","Desfazer")}${iconBtn('id="redo"',"redo","Refazer")}
+ ${iconBtn('id="d-dup"',"dup","Duplicar")}${iconBtn('id="d-group"',"group","Agrupar")}
+ ${iconBtn('id="d-ungroup"',"ungroup","Desagrupar")}${iconBtn('id="d-lock"',"lock","Bloquear")}
+ ${iconBtn('id="d-hide"',"hide","Ocultar")}${iconBtn('id="d-del"',"del","Excluir")}
+ ${iconBtn(`id="d-grid" aria-pressed="${editorOpts.grid}"`,"grid","Grade",editorOpts.grid?"on":"")}
+ ${iconBtn(`id="d-guides" aria-pressed="${editorOpts.guides}"`,"guides","Guias",editorOpts.guides?"on":"")}
+ ${iconBtn(`id="d-snap" aria-pressed="${editorOpts.snap}"`,"snap","Snap (encaixar)",editorOpts.snap?"on":"")}</div>
  <p class="muted">Selecionar: arraste uma caixa. Atalhos: Ctrl+Z, Ctrl+Shift+Z, Ctrl+C/V, Delete, Esc, 1–3 submapa.</p>
  <section id="info-box"><h3>Detalhe</h3><p class="muted">${selected.size} desenho(s) selecionado(s).</p></section>`;}
 function hubSimular(){return `<h3>Simulador</h3>
@@ -653,8 +710,13 @@ function compBuilderHtml(){const opts=sel=>DATA.herois.heroes.map(h=>
  const valid=comp=>{const c={Tank:0,Damage:0,Support:0};comp.forEach(k=>{const h=heroByKey(k);if(h)c[h.role_official]++;});
   return Object.entries(c).map(([r,n])=>`${r} ${n}/${FORMATS[format].limits[r]}`).join(" · ")+
   (Object.entries(c).some(([r,n])=>n>FORMATS[format].limits[r])?" ⚠ acima do limite":" ✓");};
- return `<p class="muted">${FORMATS[format].label}</p><h4>Composição A</h4>${slots(compA,"A")}
- <p class="muted">${valid(compA)}</p><h4>Composição B</h4>${slots(compB,"B")}<p class="muted">${valid(compB)}</p>
+ const poolList=comp=>comp.filter(Boolean).map(k=>{const h=heroByKey(k);
+  return h?`<div class="muted">${esc(h.name)}: ${esc(poolText(h))}</div>`:"";}).join("");
+ const poolSum=comp=>{let s=0,n=0;comp.filter(Boolean).forEach(k=>{const h=heroByKey(k),hp=h&&healthOf(h);
+   if(hp?.total!=null){s+=hp.total+(h.role_official==="Tank"&&isRoleQueue()?150:0);n++;}});
+  return n?`<div class="muted"><b>Pool total conhecido (${FORMATS[format].label}): ${s}</b></div>`:"";};
+ return `<p class="muted"><b>${FORMATS[format].label}</b> — ${esc(modeRulesText())}</p><h4>Composição A</h4>${slots(compA,"A")}
+ <p class="muted">${valid(compA)}</p>${poolList(compA)}${poolSum(compA)}<h4>Composição B</h4>${slots(compB,"B")}<p class="muted">${valid(compB)}</p>${poolList(compB)}${poolSum(compB)}
  ${sa&&sb?`<table><tr><th>Critério</th><th>A</th><th>B</th></tr>${Object.keys(sa).map(k=>
  `<tr><td>${k}</td><td>${sa[k].toFixed(1)}</td><td>${sb[k].toFixed(1)}</td></tr>`).join("")}</table>
  <p class="muted">Metodologia: média dos parâmetros 1–5 dos heróis (avaliação do Coach sobre dados oficiais). Não é win-rate.</p>`:""}
