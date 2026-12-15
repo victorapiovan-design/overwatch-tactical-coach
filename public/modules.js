@@ -66,7 +66,7 @@ function poolBarHtml(h){const hp=healthOf(h);
  const denom=hp.total!=null?hp.total+bonus:segs.reduce((a,[,v])=>a+v,0);
  if(!denom)return `<div class="pool-empty"><b>Pool não publicado oficialmente</b>
   <span>A Blizzard não divulgou os valores deste herói neste modo — nada foi inventado.</span></div>`;
- const bar=segs.map(([n,v,c])=>`<span class="pool-seg ${c}" style="flex:${v}" title="${n}: ${v}"><span>${v}</span></span>`).join("");
+ const bar=segs.map(([n,v,c])=>`<span class="pool-seg ${c}" style="flex:${v}" title="${n}: ${v}"></span>`).join("");
  const legend=segs.map(([n,v,c])=>`<span class="pool-legend-item"><i class="pool-swatch ${c}"></i>${n} <b>${v}</b></span>`).join("");
  const pilot=hp.pilot_health!=null?`<div class="pilot-pool"><span>Fora do mech · piloto</span>
   <span class="pilot-bar"><i style="width:${Math.min(100,hp.pilot_health/denom*100)}%"></i></span><b>${hp.pilot_health}</b></div>`:"";
@@ -77,14 +77,24 @@ function poolBarHtml(h){const hp=healthOf(h);
 function sectionHead(num,title,sub){return `<div class="detail-section-head"><span class="section-num">${num}</span>
  <div><h3>${title}</h3>${sub?`<p>${sub}</p>`:""}</div></div>`;}
 function abilityCard(a){const[type,icon]=ABILITY_TYPE[a.type]||["Habilidade","◆"];
+ const chips=[a.key_pc?`<span class="type-tag">Tecla ${esc(a.key_pc)}</span>`:"",a.cooldown_seconds!=null?`<span class="type-tag">Recarga ${esc(a.cooldown_seconds)}s</span>`:"",a.key_cooldown_source_type?`<span class="type-tag dim">tecla/recarga: fonte secundária</span>`:""].join("");
  return `<article class="ability-card type-${esc(a.type||"ability")}">
- <span class="ability-icon" aria-hidden="true">${icon}<small>${esc(initials(a.name))}</small></span>
- <div class="ability-body"><div class="ability-top"><h4>${esc(a.name)}</h4><span class="type-tag">${type}</span></div>
- <p>${esc(a.description||"Descrição não publicada oficialmente.")}</p></div></article>`;}
+ <span class="ability-icon" aria-hidden="true">${icon}<small>${esc(initials(a.name_pt||a.name))}</small></span>
+ <div class="ability-body"><div class="ability-top"><h4>${esc(a.name_pt||a.name)}</h4><span class="type-tag">${type}</span>${chips}</div>
+ ${a.name_pt&&a.name_en?`<p class="muted">${esc(a.name_en)}</p>`:""}
+ <p>${esc(a.description_pt||a.description||"Descrição não publicada oficialmente.")}</p></div></article>`;}
+function heroProfileHtml(h){const o=h.official_profile||{},sp=h.secondary_profile||{};
+ const v=x=>x&&typeof x==="object"?x.value:x;
+ const rows=[["Nome real",v(sp.real_name),"fonte secundária"],["Afiliação",v(sp.affiliation),"fonte secundária"],["Local oficial",o.location_pt,"Blizzard"],["Aniversário / idade",o.birthday_age_pt,"Blizzard"],["Dificuldade legada",v(sp.difficulty_legacy)!=null?v(sp.difficulty_legacy)+"★":"Não publicada","fonte secundária"]];
+ return `<section class="detail-section">${sectionHead("00","Perfil e história","Resumo e história da página oficial da Blizzard; nome real/afiliação de fonte secundária citada")}
+ <div class="profile-grid">${rows.map(([n,val,src])=>`<article class="param-card"><div class="param-top"><h4>${n}</h4><span class="type-tag dim">${src}</span></div><p><b>${esc(val??"Não publicado")}</b></p></article>`).join("")}</div>
+ ${o.intro_pt?`<article class="passive-card" style="margin-top:12px"><div><h4>Resumo oficial</h4><p>${esc(o.intro_pt)}</p><p>${esc(o.story_summary_pt||"")}</p></div></article>`:""}
+ ${(o.story_chapters_pt||[]).map(c=>`<details class="pool-note" style="margin-top:10px"><summary>${esc(c.title)}</summary><p>${esc(c.body)}</p></details>`).join("")}
+ <p class="detail-note">Fonte oficial: <a href="${esc(o.source_url_pt||"#")}" target="_blank" rel="noopener">página do herói na Blizzard</a></p></section>`;}
 function perkColumn(title,level,perks){return `<div class="perk-col"><div class="perk-col-head">
  <h4>${title}</h4><span>${level}</span></div>
  ${(perks||[]).length?perks.map(p=>`<article class="perk-card"><span class="perk-icon" aria-hidden="true">${esc(initials(p.name))}</span>
- <div><h5>${esc(p.name)}</h5><p>${esc(p.description||"Descrição não publicada oficialmente.")}</p></div></article>`).join("")
+ <div><h5>${esc(p.name_pt||p.name)}</h5>${p.name_pt&&p.name_en?`<p class="muted">${esc(p.name_en)}</p>`:""}<p>${esc(p.description_pt||p.description||"Descrição não publicada oficialmente.")}</p></div></article>`).join("")
  :`<article class="perk-card missing"><div><h5>Não publicado oficialmente</h5>
  <p>A fonte oficial consultada não lista perk neste nível para este herói.</p></div></article>`}</div>`;}
 function patchDate(d){const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -114,6 +124,7 @@ function heroDetail(key,scroll=true){const h=heroByKey(key);if(!h)return;openHer
    ${hp.nota?`<details class="pool-note"><summary>Fonte e observação do pool</summary><p>${esc(hp.nota)}</p></details>`:""}
   </aside>
  </header>
+ ${heroProfileHtml(h)}
  <section class="detail-section">${sectionHead("01","Parâmetros","Escala de 5 bolinhas · avaliação do Coach sobre o kit oficial")}
   <div class="param-grid">${PARAMS.map(([k,n])=>{const p=h.parameters?.[k];
    return `<article class="param-card ${p?.valor==null?"na":""}"><div class="param-top"><h4>${n}</h4>
@@ -122,8 +133,8 @@ function heroDetail(key,scroll=true){const h=heroByKey(key);if(!h)return;openHer
  <section class="detail-section">${sectionHead("02","Kit de habilidades","Arma, mobilidade, habilidades e passivas do kit oficial")}
   <div class="ability-grid">${(h.abilities||[]).map(abilityCard).join("")||`<p class="muted empty-state">Habilidades não publicadas oficialmente.</p>`}</div>
   <article class="ultimate-card"><span class="ult-key" aria-hidden="true">Q</span>
-   <div><p class="eyebrow">Ultimate</p><h4>${esc(h.ultimate?.name||"Não publicado oficialmente")}</h4>
-   <p>${esc(h.ultimate?.description||"Descrição não publicada oficialmente.")}</p></div>
+   <div><p class="eyebrow">Ultimate</p><h4>${esc(h.ultimate?.name_pt||h.ultimate?.name||"Não publicado oficialmente")}</h4>
+   <p>${esc(h.ultimate?.description_pt||h.ultimate?.description||"Descrição não publicada oficialmente.")}</p></div>
    <span class="ult-impact">Impacto ${dots(h.parameters?.impacto_ult?.valor)}</span></article></section>
  <section class="detail-section">${sectionHead("03","Perks","Escolhas durante a partida · minor no nível 2, major no nível 3")}
   <div class="perk-grid">${perkColumn("Minor","Nível 2",h.perks?.minor)}${perkColumn("Major","Nível 3",h.perks?.major)}</div>
