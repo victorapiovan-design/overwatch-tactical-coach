@@ -248,7 +248,7 @@ function openBoard(m,state){cur=m;trackActivity("maps",{name:m.name,sub:m.mode,i
  ultMarkers=state?.ultMarkers||[];format=state?.format||format;undoStack=[];redoStack=[];selected.clear();selPin=null;
  if(state?.layers)layers={...layers,...state.layers};
  $("#board-title").textContent=m.name;$("#board-mode").textContent=m.mode;
- $("#board-seal").textContent=m.kind==="sb"?"era clássica · StatBanana":m.kind==="ref"?"overhead wiki":"foto/composite · não é top-down completo";
+ $("#board-seal").textContent=m.kind==="sb"?"era clássica · StatBanana":m.kind==="ref"?"overhead wiki":"reconstrução vista de cima · sem escala fiel";
  const views=viewsOf(m);
  $("#view-switch").innerHTML=views.map(([n],i)=>`<button data-i="${i}" class="${i===0?"on":""}">${n}</button>`).join("");
  $$("#view-switch button").forEach(b=>b.onclick=()=>{$$("#view-switch button").forEach(x=>x.classList.toggle("on",x===b));setMapImg(views[+b.dataset.i][1]);});
