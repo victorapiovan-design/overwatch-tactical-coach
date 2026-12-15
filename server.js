@@ -17,7 +17,26 @@ try { const legacy = JSON.parse(fs.readFileSync(path.join(DATA_DIR,"strategies.j
   if (legacy.strategies?.length && !db.strategies.length) db.strategies = legacy.strategies; } catch {}
 function saveDb(){ const t=DB_FILE+".tmp"; fs.writeFileSync(t, JSON.stringify(db)); fs.renameSync(t, DB_FILE); }
 const MIME = {".html":"text/html; charset=utf-8",".js":"text/javascript",".css":"text/css",".json":"application/json",".webp":"image/webp",".png":"image/png",".jpg":"image/jpeg",".svg":"image/svg+xml",".ico":"image/x-icon",".webmanifest":"application/manifest+json"};
-function send(res,code,body,type="application/json"){res.writeHead(code,{"Content-Type":type,"Cache-Control":type.includes("image")?"public, max-age=86400":"no-cache"});res.end(body);}
+function send(res,code,body,type="application/json",extra={}){
+ res.writeHead(code,{"Content-Type":type,"Cache-Control":"no-store",...extra});res.end(body);}
+// Cache: HTML/sw.js/manifest nunca guardados (deploy novo aparece na hora);
+// JS/CSS/JSON revalidam via ETag; imagem COM ?v= e imutavel por 1 ano (a URL
+// muda a cada revisao); imagem SEM versao revalida sempre, nunca segura copia
+// antiga por 1 dia como antes.
+function serveStatic(req,res,file,url){
+ const st=fs.statSync(file),type=MIME[path.extname(file)]||"application/octet-stream";
+ const etag=`"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`;
+ const base=path.basename(file);
+ let cc;
+ if(base==="index.html"||base==="sw.js"||base.endsWith(".webmanifest"))
+  cc="no-cache, no-store, must-revalidate";
+ else if(type.startsWith("image/")&&url.searchParams.has("v"))
+  cc="public, max-age=31536000, immutable";
+ else cc="no-cache";
+ const headers={"Content-Type":type,"Cache-Control":cc,"ETag":etag};
+ if(req.headers["if-none-match"]===etag&&cc!=="no-cache, no-store, must-revalidate"){
+  res.writeHead(304,headers);return res.end();}
+ res.writeHead(200,headers);res.end(fs.readFileSync(file));}
 const json=(res,code,obj)=>send(res,code,JSON.stringify(obj));
 function readBody(req){return new Promise((resolve,reject)=>{let size=0;const chunks=[];
  req.on("data",c=>{size+=c.length;if(size>8e6){reject(new Error("grande demais"));req.destroy();}else chunks.push(c);});
@@ -54,7 +73,7 @@ const server=http.createServer(async(req,res)=>{
   let file=path.join(PUBLIC,p==="/"?"index.html":p);
   if(!file.startsWith(PUBLIC)) return send(res,403,"proibido","text/plain");
   if(!fs.existsSync(file)||fs.statSync(file).isDirectory()) file=path.join(PUBLIC,"index.html");
-  send(res,200,fs.readFileSync(file),MIME[path.extname(file)]||"application/octet-stream");
+  serveStatic(req,res,file,url);
  }catch(e){json(res,500,{error:String(e.message||e)});}
 });
 server.listen(PORT,()=>console.log(`Tactical Coach em http://localhost:${PORT} (dados em ${DATA_DIR})`));
