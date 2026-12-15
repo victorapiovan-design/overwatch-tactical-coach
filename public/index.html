@@ -11,11 +11,19 @@
 <button data-view="strategies">Estratégias</button><button data-view="scanner">Scanner</button>
 </nav></header>
 
-<main id="view-home"><section class="hero"><p class="eyebrow">Overwatch Tactical Coach</p><h1>Aprenda a se posicionar. Domine o mapa.</h1>
-<p>Board tático com kits, respawns, captura, callouts, rotas, coberturas e <b>372 high grounds</b> integrados — tudo desligado por padrão, você liga o que quer ver.</p>
-<div class="home-stats" id="home-stats"></div><div class="home-cards" id="home-cards"></div></section></main>
+<main id="view-home"><section class="hero"><div class="hero-copy">
+<p class="eyebrow">Board tático · Overwatch 2026</p><h1>Aprenda a se posicionar. Domine o mapa.</h1>
+<p>Kits, respawns, captura, callouts, rotas, coberturas e <b>372 high grounds</b> integrados em cada mapa — tudo desligado por padrão, você liga o que quer ver.</p>
+<div class="hero-actions"><button class="primary" data-go-home="library">Explorar mapas</button>
+<button data-go-home="heroes">Ver heróis</button>
+<button data-go-home="board-hg">▲ High grounds</button></div></div>
+<div class="home-stats" id="home-stats"></div>
+<div class="section-head"><h2>Ferramentas</h2><p>Do estudo do mapa à revisão da partida, num lugar só.</p></div>
+<div class="home-cards" id="home-cards"></div></section></main>
 
-<main id="view-library" hidden><div class="toolbar"><input id="search" type="search" placeholder="Buscar mapa…">
+<main id="view-library" hidden><div class="page-head"><p class="eyebrow">Biblioteca</p><h2>Mapas</h2>
+<p class="page-sub">Núcleo competitivo, mapas novos e Stadium/Arcade/evento — com o selo de origem de cada imagem.</p></div>
+<div class="toolbar library-toolbar"><input id="search" type="search" placeholder="Buscar mapa…" aria-label="Buscar mapa">
 <div id="mode-filters" class="chips"></div></div><div id="map-grid" class="grid"></div></main>
 
 <main id="view-board" hidden>
@@ -29,20 +37,23 @@
 <button data-layer="kits" class="quick-btn">✚ Kits</button><button data-layer="spawns" class="quick-btn">⛺ Spawns</button>
 <button data-layer="objectives" class="quick-btn">◎ Objetivo</button><button data-layer="callouts" class="quick-btn">✎ Callouts</button>
 <button data-layer="routes" class="quick-btn">➤ Rotas</button><button data-layer="cover" class="quick-btn">▦ Coberturas</button>
-<span class="spacer"></span><span class="tag dim" title="Segure o botão esquerdo e arraste para mover o mapa; scroll para cima dá zoom, para baixo tira o zoom">🖱 arrastar move · scroll zoom</span><span id="format-chip" class="tag"></span></div>
+<span class="spacer"></span><span class="tag dim" title="Segure o botão esquerdo e arraste para mover o mapa; scroll para cima dá zoom, para baixo tira o zoom">Arrastar move · scroll zoom</span><span id="format-chip" class="tag"></span></div>
 <div class="board-wrap">
 <aside id="hub"><div class="hub-rail" id="hub-rail"></div><div class="hub-body" id="hub-body"></div></aside>
 <div class="stage-col"><div id="stage-scroll"><div id="stage">
 <img id="map-img" alt=""><svg id="overlay" preserveAspectRatio="none"></svg><div id="pins"></div>
-</div><div id="pin-size-ctl" title="Tamanho do ícone dos heróis no mapa"><span>🦸 Ícone</span><button id="pin-size-minus" aria-label="Diminuir ícone dos heróis">−</button><input id="pin-size-range" type="range" min="50" max="200" step="10" value="100" aria-label="Tamanho do ícone dos heróis"><button id="pin-size-plus" aria-label="Aumentar ícone dos heróis">+</button><b id="pin-size-label">100%</b></div></div><div id="timeline" hidden></div></div>
+</div><div id="pin-size-ctl" title="Tamanho do ícone dos heróis no mapa"><span>Ícone</span><button id="pin-size-minus" aria-label="Diminuir ícone dos heróis">−</button><input id="pin-size-range" type="range" min="50" max="200" step="10" value="100" aria-label="Tamanho do ícone dos heróis"><button id="pin-size-plus" aria-label="Aumentar ícone dos heróis">+</button><b id="pin-size-label">100%</b></div></div><div id="timeline" hidden></div></div>
 </div></main>
 
 <main id="view-heroes" hidden><div id="heroes-root"></div></main>
 <main id="view-academy" hidden><div id="academy-root"></div></main>
 <main id="view-replays" hidden><div id="replays-root"></div></main>
 <main id="view-teams" hidden><div id="teams-root"></div></main>
-<main id="view-strategies" hidden><h2>Estratégias salvas</h2><div id="strat-list"></div>
-<h2>Composições salvas</h2><div id="comp-list"></div><h2>Análises do Coach</h2><div id="analysis-list"></div></main>
+<main id="view-strategies" hidden><div class="page-head"><p class="eyebrow">Biblioteca pessoal</p><h2>Estratégias</h2>
+<p class="page-sub">Estratégias, composições e análises salvas no servidor.</p></div>
+<div class="section-head"><h2>Estratégias salvas</h2></div><div id="strat-list"></div>
+<div class="section-head"><h2>Composições salvas</h2></div><div id="comp-list"></div>
+<div class="section-head"><h2>Análises do Coach</h2></div><div id="analysis-list"></div></main>
 <main id="view-scanner" hidden><div id="scanner-root"></div></main>
 <footer>Projeto de fã, sem afiliação com a Blizzard. Imagens: StatBanana, Kamigame, wiki da comunidade e press oficial. Posições táticas aproximadas, com confiança indicada.</footer>
 <script src="/app.js"></script><script src="/modules.js"></script><script src="/parity.js"></script>

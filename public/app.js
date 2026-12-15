@@ -66,15 +66,15 @@ function show(view){["home","library","board","heroes","academy","replays","team
  $$("#main-nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
  if(view==="strategies")loadStrategies();window.scrollTo(0,0);}
 $$("#main-nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
-const HOME=[["library","🗺 Mapas","66 mapas: núcleo competitivo, Stadium, Arcade e evento, no padrão visual OTC."],
+const HOME=[["library","Mapas","66 mapas: núcleo competitivo, Stadium, Arcade e evento, no padrão visual OTC."],
 ["board-hg","▲ High grounds","372 locais com área delimitada e filtro por parte do mapa."],
-["heroes","🦸 Heróis","55 heróis oficiais 2026, parâmetros de 5 bolinhas, formatos 5v5 e 6v6."],
-["academy","🎓 Academia","32 aulas em 4 níveis com exercícios corrigidos."],
-["board-coach","🧠 Coach IA","Análise da sua formação no Board com relatório em 9 itens."],
-["replays","🎬 Replays","Registre momentos e revise no mapa com o Coach."],
-["teams","👥 Equipes","Roster, permissões, treinos e biblioteca da equipe."],
-["strategies","💾 Estratégias","Estratégias, composições e análises salvas no servidor."],
-["scanner","📷 Scanner","Capture mapas sem vista aérea e monte o mosaico."]];
+["heroes","Heróis","55 heróis oficiais 2026, parâmetros de 5 bolinhas, formatos 5v5 e 6v6."],
+["academy","Academia","32 aulas em 4 níveis com exercícios corrigidos."],
+["board-coach","Coach IA","Análise da sua formação no Board com relatório em 9 itens."],
+["replays","Replays","Registre momentos e revise no mapa com o Coach."],
+["teams","Equipes","Roster, permissões, treinos e biblioteca da equipe."],
+["strategies","Estratégias","Estratégias, composições e análises salvas no servidor."],
+["scanner","Scanner","Capture mapas sem vista aérea e monte o mosaico."]];
 function homeStats(){const el=$("#home-stats");if(!el)return;
  const pts=Object.values(DATA.pontos).reduce((a,v)=>a+(v.pontos?.length||0),0);
  const co=Object.values(DATA.callouts).reduce((a,v)=>a+(v.pontos?.length||0),0);
@@ -82,21 +82,28 @@ function homeStats(){const el=$("#home-stats");if(!el)return;
  const hg=Object.values(DATA.hg.mapas||{}).reduce((a,v)=>a+(v.high_grounds?.length||0),0);
  el.innerHTML=[[CATALOG.length,"mapas"],[DATA.herois.heroes.length,"heróis"],[hg,"high grounds"],[pts+co+rotas,"pontos e rotas integrados"]]
  .map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");}
-$("#home-cards").innerHTML=HOME.map(([v,t,d])=>`<button class="home-card" data-go="${v}"><b>${t}</b><p>${d}</p></button>`).join("");
-$$("#home-cards [data-go]").forEach(b=>b.onclick=()=>{const v=b.dataset.go;
- if(v==="board-hg"){openBoard(CATALOG.find(m=>m.name==="Kings Row"));toggleLayer("hg",true);}
+$("#home-cards").innerHTML=HOME.map(([v,t,d],i)=>`<button class="home-card" data-go="${v}">
+ <span class="home-card-top"><span class="home-card-num">${String(i+1).padStart(2,"0")}</span><span class="home-card-arrow" aria-hidden="true">→</span></span>
+ <b>${t}</b><p>${d}</p></button>`).join("");
+const goHome=v=>{if(v==="board-hg"){openBoard(CATALOG.find(m=>m.name==="Kings Row"));toggleLayer("hg",true);}
  else if(v==="board-coach"){openBoard(CATALOG.find(m=>m.name==="Kings Row"));renderHub("coach");}
- else show(v);});
+ else show(v);};
+$$("#home-cards [data-go]").forEach(b=>b.onclick=()=>goHome(b.dataset.go));
+$$("[data-go-home]").forEach(b=>b.onclick=()=>goHome(b.dataset.goHome));
 const SECTIONS=[["Núcleo competitivo",m=>["sb","ref"].includes(m.kind)&&!["Stadium","Arcade","Evento","Lúcioball","Treino","Workshop"].includes(m.mode)],
 ["Mapas novos e por seção",m=>m.kind==="foto"&&["Escolta","Híbrido","Push","Flashpoint","Controle"].includes(m.mode)],
 ["Stadium / Arcade / Evento",m=>["Stadium","Arcade","Evento","Lúcioball","Treino","Workshop"].includes(m.mode)]];
 const sealOf=m=>m.kind==="sb"?"clássico SB":m.kind==="ref"?"overhead wiki":"foto/composite";
 function renderLibrary(){const q=slug($("#search").value),mode=$("#mode-filters .on")?.dataset.mode||"";
  const list=CATALOG.filter(m=>(!mode||m.mode===mode)&&(!q||slug(m.name).includes(q)));
- const card=m=>`<button class="card" data-map="${esc(m.name)}"><img loading="lazy" src="${thumbOf(m)}" alt="">
- <div class="meta"><b>${esc(m.name)}</b><small>${m.mode} · ${sealOf(m)}</small></div></button>`;
- $("#map-grid").innerHTML=`<p class="muted lib-count">${list.length} mapa(s)</p>`+(mode||q?list.map(card).join(""):
- SECTIONS.map(([t,f])=>{const s=list.filter(f);return s.length?`<h3 class="lib-section">${t} <span>${s.length}</span></h3>`+s.map(card).join(""):"";}).join(""));
+ const card=m=>{const hg=(DATA.hg.mapas?.[m.name]?.high_grounds||[]).filter(x=>x.x!=null).length;
+  return `<button class="card map-card" data-map="${esc(m.name)}" aria-label="Abrir ${esc(m.name)} no Board">
+ <span class="map-card-media"><img loading="lazy" src="${thumbOf(m)}" alt="">
+ <span class="map-mode-tag">${esc(m.mode)}</span>${hg?`<span class="map-hg-tag">▲ ${hg}</span>`:""}</span>
+ <span class="meta"><b>${esc(m.name)}</b><small>${sealOf(m)}${hg?` · ${hg} high grounds`:""}</small></span></button>`;};
+ $("#map-grid").innerHTML=`<p class="muted lib-count">${list.length} mapa(s)${mode?" · "+esc(mode):""}</p>`+(list.length?(mode||q?list.map(card).join(""):
+ SECTIONS.map(([t,f])=>{const s=list.filter(f);return s.length?`<h3 class="lib-section">${t} <span>${s.length} mapas</span></h3>`+s.map(card).join(""):"";}).join(""))
+ :`<p class="muted empty-state">Nenhum mapa encontrado. Ajuste a busca ou o filtro de modo.</p>`);
  $$("#map-grid .card").forEach(c=>c.onclick=()=>openBoard(CATALOG.find(m=>m.name===c.dataset.map)));}
 $("#search").oninput=renderLibrary;
 $("#mode-filters").innerHTML=["",...new Set(CATALOG.map(m=>m.mode))].map((m,i)=>`<button data-mode="${m}" class="${i===0?"on":""}">${m||"Todos"}</button>`).join("");

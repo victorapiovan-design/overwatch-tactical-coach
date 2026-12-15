@@ -2,68 +2,152 @@
 // ---------- Heróis (biblioteca, filtros, ficha, montador) ----------
 const PARAMS=[["mobilidade","Mobilidade"],["dificuldade","Dificuldade"],["dano","Dano"],["cura","Cura (suporte)"],
 ["utilidade","Utilidade"],["sobrevivencia","Sobrevivência"],["alcance","Alcance"],["exigencia_mira","Mira"],["impacto_ult","Impacto de ult"]];
-const dots=v=>v==null?"—":`<span class="dots">${"●".repeat(v)}<i>${"●".repeat(5-v)}</i></span>`;
+const dots=v=>v==null?"—":`<span class="dots" aria-label="${v} de 5">${"●".repeat(v)}<i>${"●".repeat(5-v)}</i></span>`;
+const ROLE_PT={Tank:"Tanque",Damage:"Dano",Support:"Suporte"};
+const ROLE_CLASS={Tank:"role-tank",Damage:"role-damage",Support:"role-support"};
+const ABILITY_TYPE={weapon:["Arma","⌖"],movement:["Mobilidade","➤"],ability:["Habilidade","◆"],
+passive:["Passiva","◉"],"ultimate-pilot":["Ultimate da piloto","★"],ultimate:["Ultimate","★"]};
+const initials=n=>String(n||"?").replace(/[^A-Za-zÀ-ÿ0-9 ]/g," ").split(/\s+/).filter(Boolean)
+ .slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";
 let heroFilter={q:"",role:"",sub:"",params:{}},openHero=null;
+function pageHead(eyebrow,title,sub){return `<div class="page-head"><p class="eyebrow">${eyebrow}</p>
+ <h2>${title}</h2>${sub?`<p class="page-sub">${sub}</p>`:""}</div>`;}
 function renderHeroesPage(){const root=$("#heroes-root");
  const subs=[...new Set(DATA.herois.heroes.map(h=>h.sub_role).filter(Boolean))];
- root.innerHTML=`<h2>HERÓIS</h2><p class="muted">55 heróis oficiais 2026 · parâmetros em escala de <b>5 bolinhas</b> (avaliação do Coach sobre dados oficiais Blizzard).</p>
- <div class="panel"><h3>Formato e montador</h3>${formatSelect("fmt-heroes")}<div id="heroes-comp">${compBuilderHtml()}</div></div>
- <div class="toolbar"><input id="hp-search" type="search" placeholder="Buscar herói…" value="${esc(heroFilter.q)}">
+ root.innerHTML=`${pageHead("Elenco oficial · 2026","Heróis",
+  `55 heróis com kit, perks e pool de vida dos dados oficiais da Blizzard. Parâmetros em escala de <b>5 bolinhas</b> — avaliação do Coach sobre o kit oficial.`)}
+ <div class="panel comp-panel"><div class="panel-head"><h3>Formato e montador</h3>
+ <span class="muted">O formato muda pool, limites e balanceamento exibidos em toda a página.</span></div>
+ <div class="comp-controls">${formatSelect("fmt-heroes")}</div><div id="heroes-comp">${compBuilderHtml()}</div></div>
+ <div class="toolbar hero-toolbar"><input id="hp-search" type="search" placeholder="Buscar herói…" value="${esc(heroFilter.q)}" aria-label="Buscar herói">
  <div class="chips" id="hp-roles">${["","Tank","Damage","Support"].map(r=>
- `<button data-role="${r}" class="${heroFilter.role===r?"on":""}">${r||"Todos"} (${r?DATA.herois.heroes.filter(h=>h.role_official===r).length:55})</button>`).join("")}</div>
- <select id="hp-sub"><option value="">Sub-role: todas</option>${subs.map(s=>
+ `<button data-role="${r}" class="${heroFilter.role===r?"on":""}">${r?ROLE_PT[r]:"Todos"} <span class="chip-count">${r?DATA.herois.heroes.filter(h=>h.role_official===r).length:55}</span></button>`).join("")}</div>
+ <select id="hp-sub" aria-label="Filtrar por sub-role"><option value="">Sub-role: todas</option>${subs.map(s=>
  `<option ${heroFilter.sub===s?"selected":""}>${esc(s)}</option>`).join("")}</select></div>
- <div class="panel"><b>PARÂMETROS · 5 BOLINHAS</b> <span class="chips">${PARAMS.map(([k,n])=>
- `<label>${n} ≥ <select data-param="${k}"><option value="">—</option>${[1,2,3,4,5].map(v=>
- `<option value="${v}" ${heroFilter.params[k]==v?"selected":""}>${v}</option>`).join("")}</select></label>`).join("")}</span></div>
+ <details class="panel param-filter"><summary>Filtrar por parâmetro <span class="muted">· mínimo em bolinhas</span></summary>
+ <div class="param-filter-grid">${PARAMS.map(([k,n])=>
+ `<label>${n}<select data-param="${k}"><option value="">—</option>${[1,2,3,4,5].map(v=>
+ `<option value="${v}" ${heroFilter.params[k]==v?"selected":""}>${v}+</option>`).join("")}</select></label>`).join("")}</div></details>
  <div id="hp-grid" class="grid heroes"></div><div id="hero-detail"></div>`;
  $("#hp-search").oninput=e=>{heroFilter.q=e.target.value;renderHeroGrid();};
- $$("#hp-roles button").forEach(b=>b.onclick=()=>{heroFilter.role=b.dataset.role;renderHeroesPage();});
+ $$("#hp-roles button").forEach(b=>b.onclick=()=>{heroFilter.role=b.dataset.role;renderHeroesPage();
+  if(openHero)heroDetail(openHero,false);});
  $("#hp-sub").onchange=e=>{heroFilter.sub=e.target.value;renderHeroGrid();};
  $$("[data-param]").forEach(s=>s.onchange=()=>{heroFilter.params[s.dataset.param]=s.value?+s.value:null;renderHeroGrid();});
  const fmt=$("#fmt-heroes");fmt.onchange=()=>{format=fmt.value;syncQuick();renderHeroesPage();
   if(openHero)heroDetail(openHero,false);};
  bindCompBuilder();renderHeroGrid();}
+function poolChip(h){const hp=healthOf(h);
+ const eff=hp.total!=null?hp.total+(h.role_official==="Tank"&&isRoleQueue()?150:0):null;
+ return eff!=null?`<span class="pool-chip" title="${esc(poolText(h))}"><b>${eff}</b> pool</span>`
+  :`<span class="pool-chip dim" title="${esc(poolText(h))}">pool n/p</span>`;}
 function renderHeroGrid(){const list=DATA.herois.heroes.filter(h=>
  (!heroFilter.q||slug(h.name).includes(slug(heroFilter.q)))&&
  (!heroFilter.role||h.role_official===heroFilter.role)&&
  (!heroFilter.sub||h.sub_role===heroFilter.sub)&&
  PARAMS.every(([k])=>!heroFilter.params[k]||(h.parameters?.[k]?.valor??0)>=heroFilter.params[k]));
- $("#hp-grid").innerHTML=list.map(h=>`<button class="card hero-card" data-hero-page="${h.key}">
- <img loading="lazy" src="${heroImg(h)}" alt=""><div class="meta"><b>${esc(h.name)}</b>
- <small>${h.role_official} · ${esc(h.sub_role||"")}</small>
- <div class="muted">${esc(poolText(h))}</div>
- <div class="muted">Mobilidade ${dots(h.parameters?.mobilidade?.valor)}</div>
- <div class="muted">Dificuldade ${dots(h.parameters?.dificuldade?.valor)}</div></div></button>`).join("")
- ||"<p class='muted'>Nenhum herói no filtro.</p>";
+ $("#hp-grid").innerHTML=(list.length?`<p class="muted lib-count">${list.length} herói(s) · ${FORMATS[format].label}</p>`:"")
+ +list.map(h=>`<button class="card hero-card ${ROLE_CLASS[h.role_official]||""} ${openHero===h.key?"selected":""}" data-hero-page="${h.key}" aria-label="Abrir ficha de ${esc(h.name)}">
+ <span class="hero-card-media"><img loading="lazy" src="${heroImg(h)}" alt="">${poolChip(h)}</span>
+ <span class="meta"><b>${esc(h.name)}</b>
+ <small>${ROLE_PT[h.role_official]||h.role_official}${h.sub_role?" · "+esc(h.sub_role):""}</small>
+ <span class="hero-card-params"><span>Mobilidade ${dots(h.parameters?.mobilidade?.valor)}</span>
+ <span>Dificuldade ${dots(h.parameters?.dificuldade?.valor)}</span></span></span></button>`).join("")
+ ||"<p class='muted empty-state'>Nenhum herói no filtro. Limpe a busca ou reduza os parâmetros mínimos.</p>";
  $$("[data-hero-page]").forEach(b=>b.onclick=()=>heroDetail(b.dataset.heroPage));}
+function poolBarHtml(h){const hp=healthOf(h);
+ const bonus=h.role_official==="Tank"&&isRoleQueue()&&hp.total!=null?150:0;
+ const segs=[["health","Vida","seg-health"],["armor","Armadura","seg-armor"],["shields","Escudo","seg-shield"]]
+  .map(([k,n,c])=>[n,hp[k],c]).filter(([,v])=>v!=null&&v>0);
+ if(bonus)segs.push(["Passiva Tank +150",bonus,"seg-bonus"]);
+ const denom=hp.total!=null?hp.total+bonus:segs.reduce((a,[,v])=>a+v,0);
+ if(!denom)return `<div class="pool-empty"><b>Pool não publicado oficialmente</b>
+  <span>A Blizzard não divulgou os valores deste herói neste modo — nada foi inventado.</span></div>`;
+ const bar=segs.map(([n,v,c])=>`<span class="pool-seg ${c}" style="flex:${v}" title="${n}: ${v}"><span>${v}</span></span>`).join("");
+ const legend=segs.map(([n,v,c])=>`<span class="pool-legend-item"><i class="pool-swatch ${c}"></i>${n} <b>${v}</b></span>`).join("");
+ const pilot=hp.pilot_health!=null?`<div class="pilot-pool"><span>Fora do mech · piloto</span>
+  <span class="pilot-bar"><i style="width:${Math.min(100,hp.pilot_health/denom*100)}%"></i></span><b>${hp.pilot_health}</b></div>`:"";
+ return `<div class="pool-total"><span>Pool total${bonus?" em Role Queue":""}</span><strong>${denom}</strong>
+  ${bonus?`<small>${hp.total} base + 150 da passiva Tank</small>`:`<small>base do modo ${modeKey()}</small>`}</div>
+ <div class="pool-bar" role="img" aria-label="${esc(poolText(h))}">${bar}</div>
+ <div class="pool-legend">${legend}</div>${pilot}`;}
+function sectionHead(num,title,sub){return `<div class="detail-section-head"><span class="section-num">${num}</span>
+ <div><h3>${title}</h3>${sub?`<p>${sub}</p>`:""}</div></div>`;}
+function abilityCard(a){const[type,icon]=ABILITY_TYPE[a.type]||["Habilidade","◆"];
+ return `<article class="ability-card type-${esc(a.type||"ability")}">
+ <span class="ability-icon" aria-hidden="true">${icon}<small>${esc(initials(a.name))}</small></span>
+ <div class="ability-body"><div class="ability-top"><h4>${esc(a.name)}</h4><span class="type-tag">${type}</span></div>
+ <p>${esc(a.description||"Descrição não publicada oficialmente.")}</p></div></article>`;}
+function perkColumn(title,level,perks){return `<div class="perk-col"><div class="perk-col-head">
+ <h4>${title}</h4><span>${level}</span></div>
+ ${(perks||[]).length?perks.map(p=>`<article class="perk-card"><span class="perk-icon" aria-hidden="true">${esc(initials(p.name))}</span>
+ <div><h5>${esc(p.name)}</h5><p>${esc(p.description||"Descrição não publicada oficialmente.")}</p></div></article>`).join("")
+ :`<article class="perk-card missing"><div><h5>Não publicado oficialmente</h5>
+ <p>A fonte oficial consultada não lista perk neste nível para este herói.</p></div></article>`}</div>`;}
+function patchDate(d){const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);
+ return m?`${m[3]}/${m[2]}/${m[1]}`:esc(d||"sem data");}
 function heroDetail(key,scroll=true){const h=heroByKey(key);if(!h)return;openHero=key;
- const hp=healthOf(h),patch=patchForMode(h);
- $("#hero-detail").innerHTML=`<div class="panel"><h2>${esc(h.name)}</h2>
- <p><span class="tag">${h.role_official}</span> <span class="tag dim">${esc(h.sub_role||"")}</span></p>
- <div class="panel mode-pool"><div class="chips"><b>${FORMATS[format].label}</b>
- ${Object.entries(FORMATS).map(([k,f])=>`<button data-fmt-detail="${k}" class="${format===k?"on":""}">${f.label}</button>`).join("")}</div>
- <p class="pool-line">${esc(poolText(h))}</p>
- ${hp.nota?`<p class="muted">${esc(hp.nota)}</p>`:""}
- <p class="muted">${esc(modeRulesText())}</p></div>
- <h3>Parâmetros · 5 bolinhas</h3><table>${PARAMS.map(([k,n])=>{const p=h.parameters?.[k];
-  return `<tr><td>${n}</td><td>${dots(p?.valor)}</td><td class="muted">${esc(p?.justificativa||"")}</td></tr>`;}).join("")}</table>
- <h3>Habilidades</h3><ul>${(h.abilities||[]).map(a=>`<li><b>${esc(a.name)}</b> — ${esc(a.description||"")}</li>`).join("")}</ul>
- <h3>Ultimate</h3><p><b>${esc(h.ultimate?.name||"")}</b> — ${esc(h.ultimate?.description||"")}</p>
- <h3>Perks</h3><p><b>Minor:</b> ${(h.perks?.minor||[]).map(p=>esc(p.name)).join(", ")||"não publicado oficialmente"}<br>
- <b>Major:</b> ${(h.perks?.major||[]).map(p=>esc(p.name)).join(", ")||"não publicado oficialmente"}</p>
- ${h.perks?.nota?`<p class="muted">${esc(h.perks.nota)}</p>`:""}
- ${h.role_passive?`<p class="muted">Passiva de função: ${esc(h.role_passive)}</p>`:""}
- ${h.subrole_passive?`<p class="muted">Passiva de sub-role: ${esc(h.subrole_passive)}</p>`:""}
- <h3>Mudanças de patch 2026 · ${modeKey()}</h3>
- ${patch.length?`<ul>${patch.map(c=>`<li><b>${esc(c.date||"")}</b> (${esc(c.mode||"geral")}) ${esc(c.change||"")}</li>`).join("")}</ul>`
-  :`<p class="muted">Sem mudança publicada para este modo.</p>`}
- <button class="primary" id="hero-to-board">Colocar pin no mapa</button></div>`;
+ const hp=healthOf(h),patch=patchForMode(h),role=ROLE_PT[h.role_official]||h.role_official;
+ $("#hero-detail").innerHTML=`<article class="hero-detail ${ROLE_CLASS[h.role_official]||""}">
+ <header class="hero-detail-head">
+  <div class="hero-portrait"><img src="${heroImg(h)}" alt="Retrato de ${esc(h.name)}">
+   <span class="hero-role-badge">${role}</span></div>
+  <div class="hero-head-main">
+   <p class="eyebrow">Ficha do herói · dados oficiais Blizzard</p>
+   <div class="hero-title-row"><h2>${esc(h.name)}</h2>
+    <button class="icon-close" id="hero-detail-close" aria-label="Fechar ficha" title="Fechar ficha">×</button></div>
+   <div class="hero-tags"><span class="tag role-tag">${role}</span>
+    ${h.sub_role?`<span class="tag dim">Sub-role · ${esc(h.sub_role)}</span>`:""}
+    <span class="tag dim">${(h.abilities||[]).length} habilidades · ${(h.perks?.minor||[]).length+(h.perks?.major||[]).length} perks</span></div>
+   <div class="format-switch" role="group" aria-label="Formato de balanceamento">
+    ${Object.entries(FORMATS).map(([k,f])=>`<button data-fmt-detail="${k}" class="${format===k?"on":""}" aria-pressed="${format===k}">${f.label}</button>`).join("")}
+   </div>
+   <p class="mode-rule"><b>${FORMATS[format].label}.</b> ${esc(modeRulesText())}</p>
+  </div>
+  <aside class="hero-pool-card" aria-label="Pool de vida">
+   <div class="pool-card-head"><span>Pool de vida</span><span>${modeKey()}</span></div>
+   ${poolBarHtml(h)}
+   ${hp.nota?`<details class="pool-note"><summary>Fonte e observação do pool</summary><p>${esc(hp.nota)}</p></details>`:""}
+  </aside>
+ </header>
+ <section class="detail-section">${sectionHead("01","Parâmetros","Escala de 5 bolinhas · avaliação do Coach sobre o kit oficial")}
+  <div class="param-grid">${PARAMS.map(([k,n])=>{const p=h.parameters?.[k];
+   return `<article class="param-card ${p?.valor==null?"na":""}"><div class="param-top"><h4>${n}</h4>
+    <span class="param-value">${p?.valor??"—"}<small>/5</small></span></div>${dots(p?.valor)}
+    <p>${esc(p?.justificativa||"Sem justificativa registrada.")}</p></article>`;}).join("")}</div></section>
+ <section class="detail-section">${sectionHead("02","Kit de habilidades","Arma, mobilidade, habilidades e passivas do kit oficial")}
+  <div class="ability-grid">${(h.abilities||[]).map(abilityCard).join("")||`<p class="muted empty-state">Habilidades não publicadas oficialmente.</p>`}</div>
+  <article class="ultimate-card"><span class="ult-key" aria-hidden="true">Q</span>
+   <div><p class="eyebrow">Ultimate</p><h4>${esc(h.ultimate?.name||"Não publicado oficialmente")}</h4>
+   <p>${esc(h.ultimate?.description||"Descrição não publicada oficialmente.")}</p></div>
+   <span class="ult-impact">Impacto ${dots(h.parameters?.impacto_ult?.valor)}</span></article></section>
+ <section class="detail-section">${sectionHead("03","Perks","Escolhas durante a partida · minor no nível 2, major no nível 3")}
+  <div class="perk-grid">${perkColumn("Minor","Nível 2",h.perks?.minor)}${perkColumn("Major","Nível 3",h.perks?.major)}</div>
+  ${h.perks?.nota?`<p class="detail-note">${esc(h.perks.nota)}</p>`:""}</section>
+ ${(h.role_passive||h.subrole_passive)?`<section class="detail-section">${sectionHead("04","Passivas","Regras permanentes da função e da sub-role")}
+  <div class="passive-grid">
+  ${h.role_passive?`<article class="passive-card"><span class="passive-icon" aria-hidden="true">◉</span>
+   <div><h4>Passiva de função · ${role}</h4><p>${esc(h.role_passive)}</p></div></article>`:""}
+  ${h.subrole_passive?`<article class="passive-card"><span class="passive-icon" aria-hidden="true">◎</span>
+   <div><h4>Passiva de sub-role${h.sub_role?" · "+esc(h.sub_role):""}</h4><p>${esc(h.subrole_passive)}</p></div></article>`:""}
+  </div></section>`:""}
+ <section class="detail-section">${sectionHead("05",`Mudanças de patch 2026 · ${modeKey()}`,"Somente mudanças publicadas para este modo (e as gerais)")}
+  ${patch.length?`<ol class="patch-timeline">${patch.map(c=>`<li>
+   <span class="patch-dot" aria-hidden="true"></span>
+   <div class="patch-meta"><time>${patchDate(c.date)}</time><span class="tag dim">${esc(c.mode||"geral")}</span></div>
+   <p>${esc(c.change||"")}</p></li>`).join("")}</ol>`
+  :`<p class="muted empty-state">Sem mudança publicada para este modo em 2026.</p>`}</section>
+ <footer class="hero-detail-foot"><div><b>Levar para o Board</b>
+  <span>Coloque o pin de ${esc(h.name)} no mapa e monte a formação no formato ${FORMATS[format].label}.</span></div>
+  <button class="primary" id="hero-to-board">Colocar pin no mapa →</button></footer>
+ </article>`;
  $$("[data-fmt-detail]").forEach(b=>b.onclick=()=>{format=b.dataset.fmtDetail;syncQuick();
   renderHeroesPage();heroDetail(key,false);});
+ $("#hero-detail-close").onclick=()=>{openHero=null;$("#hero-detail").innerHTML="";renderHeroGrid();};
  $("#hero-to-board").onclick=()=>{selHero=key;if(!cur)openBoard(CATALOG.find(m=>m.name==="Kings Row"));
   show("board");renderHub("herois");};
- if(scroll)$("#hero-detail")?.scrollIntoView?.({behavior:"smooth"});}
+ renderHeroGrid();
+ if(scroll)$("#hero-detail")?.scrollIntoView?.({behavior:"smooth",block:"start"});}
 // ---------- Academia ----------
 const ACADEMY_TOPICS=[
 ["Fundamentos",["Ler o mapa e os callouts","Posicionamento básico e cobertura","High ground: por que altura vence","Controle de espaço e chokes","Rotas: principal, flanco e recuo","Objetivos e tempo de captura","Health packs e sobrevivência","Spawn e tempo de retorno"]],
