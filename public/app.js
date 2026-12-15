@@ -1,9 +1,16 @@
 "use strict";
 // Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
 // revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
-const ASSET_V="2026-12-15-8";
+const ASSET_V="2026-12-15-9";
 const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// localStorage pode conter valor antigo/corrompido: nunca deixe um JSON
+// inválido derrubar a renderização de uma página inteira.
+function storedJson(key,fallback,validate){
+ try{const raw=localStorage.getItem(key);if(raw==null)return fallback;
+  const value=JSON.parse(raw);
+  return(!validate||validate(value))?value:fallback;
+ }catch{return fallback;}}
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const slug=s=>String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const CATALOG=[
@@ -64,8 +71,12 @@ function patchForMode(h){const mk=modeKey();
 const heroImg=h=>vUrl(`/heroes/${slug(h.name)}.webp`);
 async function api(path,method="GET",body){const r=await fetch(path,{method,headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||r.status);return r.json();}
-async function loadData(){const[p,c,h,he]=await Promise.all(["pontos","callouts","high-grounds","herois"].map(n=>fetch(vUrl(`/data/${n}.json`)).then(r=>r.json())));
- DATA={pontos:p,callouts:c,hg:h,herois:he};}
+async function loadData(){const[p,c,h,he]=await Promise.all(["pontos","callouts","high-grounds","herois"].map(async n=>{
+  const r=await fetch(vUrl(`/data/${n}.json`));
+  if(!r.ok)throw new Error(`Falha ao carregar ${n}.json (${r.status})`);
+  return r.json();}));
+ if(!Array.isArray(he?.heroes)||!he.heroes.length)throw new Error("Dataset de heróis vazio ou inválido");
+ DATA={pontos:p||{},callouts:c||{},hg:h||{mapas:{}},herois:he};}
 
 // Ícones SVG pequenos e consistentes (sem emoji na interface).
 const IC_PATHS={
@@ -98,7 +109,7 @@ const IC_PATHS={
 const ic=(n,cls="ic")=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC_PATHS[n]||""}</svg>`;
 
 // Preferências locais (configurações do cabeçalho).
-const PREFS=JSON.parse(localStorage.getItem("otc-prefs")||"{}");
+const PREFS=storedJson("otc-prefs",{},v=>v&&typeof v==="object"&&!Array.isArray(v));
 function applyPrefs(){document.body.classList.toggle("density-compact",!!PREFS.density);
  document.body.classList.toggle("reduce-motion",!!PREFS.motion);
  const d=$("#set-density"),m=$("#set-motion"),l=$("#set-layers");
@@ -119,7 +130,9 @@ function bindSettings(){const menu=$("#settings-menu"),btn=$("#settings-btn");if
  applyPrefs();}
 
 // Atividade recente real: consultas locais + registros do servidor.
-function activity(){try{return JSON.parse(localStorage.getItem("otc-activity")||"{}");}catch{return{};}}
+function activity(){const a=storedJson("otc-activity",{},v=>v&&typeof v==="object"&&!Array.isArray(v));
+ for(const k of["maps","heroes","strategies","replays"])if(!Array.isArray(a[k]))a[k]=[];
+ return a;}
 function trackActivity(type,item){if(!item?.name)return;const a=activity();
  a[type]=[{...item,at:Date.now()},...(a[type]||[]).filter(x=>x.name!==item.name)].slice(0,5);
  localStorage.setItem("otc-activity",JSON.stringify(a));}
@@ -155,9 +168,54 @@ async function renderRecent(){const el=$("#activity-grid");if(!el)return;
  const clear=$("#activity-clear");
  if(clear)clear.onclick=()=>{localStorage.removeItem("otc-activity");renderRecent();};}
 
+let tacticsLoadPromise=null;
+function compsFallback(title,text,retry=true){
+ const root=$("#comps-root");if(!root)return;
+ root.innerHTML=`<section class="panel comps-state" role="status">
+  <p class="eyebrow">Guia de estilos</p><h2>Composições</h2>
+  <h3>${esc(title)}</h3><p class="muted">${esc(text)}</p>
+  ${retry?'<button type="button" class="primary" id="comps-retry">Tentar novamente</button>':""}
+ </section>`;
+ const btn=$("#comps-retry");
+ if(btn)btn.onclick=()=>ensureCompsRendered(0,true);}
+function loadTacticsModule(){
+ if(typeof renderComps==="function")return Promise.resolve();
+ if(tacticsLoadPromise)return tacticsLoadPromise;
+ tacticsLoadPromise=new Promise((resolve,reject)=>{
+  const s=document.createElement("script");
+  s.src=vUrl("/tactics.js")+"&retry="+Date.now();
+  s.onload=()=>typeof renderComps==="function"?resolve():reject(new Error("Módulo tático carregou sem renderComps"));
+  s.onerror=()=>reject(new Error("Não foi possível carregar o módulo tático"));
+  const host=document.body?.appendChild?document.body:document.documentElement;
+  if(!host?.appendChild)throw new Error("Documento sem ponto de inserção para o módulo tático");
+  host.appendChild(s);})
+  .catch(err=>{tacticsLoadPromise=null;throw err;});
+ return tacticsLoadPromise;}
+async function ensureCompsRendered(attempt=0,force=false){
+ const root=$("#comps-root");if(!root)return;
+ if(!DATA.herois?.heroes?.length){
+  compsFallback("Carregando composições…","Buscando heróis, mapas e parâmetros para montar os arquétipos.",false);
+  if(attempt<40)setTimeout(()=>ensureCompsRendered(attempt+1,force),250);
+  else compsFallback("Dados ainda não carregaram","A base de heróis não respondeu. Tente novamente em instantes.");
+  return;}
+ try{
+  if(typeof renderComps!=="function"&&document.readyState==="loading"){
+   // Os scripts clássicos ainda estão sendo executados em ordem. Esperar o
+   // parser evita carregar tactics.js duas vezes (const ARCH duplicada).
+   compsFallback("Carregando composições…","Buscando heróis, mapas e parâmetros para montar os arquétipos.",false);
+   await new Promise(resolve=>document.addEventListener("DOMContentLoaded",resolve,{once:true}));}
+  if(typeof renderComps!=="function"){
+   compsFallback("Carregando composições…","Recuperando o módulo de arquétipos e plano de jogo.",false);
+   await loadTacticsModule();}
+  renderComps();
+  if(!root.innerHTML.trim())throw new Error("A página de composições renderizou vazia");
+ }catch(err){
+  console.error("Falha ao renderizar Composições",err);
+  compsFallback("Não foi possível abrir as composições",
+   "O módulo tático não carregou corretamente. Toque em tentar novamente; se persistir, recarregue a página para trocar o cache antigo.");}}
 function show(view){["home","library","board","heroes","comps","academy","replays","teams","strategies","scanner"].forEach(v=>$("#view-"+v).hidden=v!==view);
  $$("#main-nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
- if(view==="strategies")loadStrategies();if(view==="comps"&&typeof renderComps==="function")renderComps();if(view==="home")renderRecent();window.scrollTo(0,0);}
+ if(view==="strategies")loadStrategies();if(view==="comps")ensureCompsRendered();if(view==="home")renderRecent();window.scrollTo(0,0);}
 $$("#main-nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
 const TOOLS_PRIMARY=[
  ["library","map","Mapas","Explore os campos de batalha, identifique rotas, coberturas e posições estratégicas.","Exploração","blue","66 mapas disponíveis","/maps/kings-row-thumb.webp"],

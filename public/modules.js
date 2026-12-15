@@ -19,6 +19,7 @@ function renderHeroesPage(){const root=$("#heroes-root");
  <div class="panel comp-panel"><div class="panel-head"><h3>Formato e montador</h3>
  <span class="muted">O formato muda pool, limites e balanceamento exibidos em toda a página.</span></div>
  <div class="comp-controls">${formatSelect("fmt-heroes")}</div><div id="heroes-comp">${compBuilderHtml()}</div></div>
+ <div id="pool-panel"></div>
  <div class="toolbar hero-toolbar"><input id="hp-search" type="search" placeholder="Buscar herói…" value="${esc(heroFilter.q)}" aria-label="Buscar herói">
  <div class="chips" id="hp-roles">${["","Tank","Damage","Support"].map(r=>
  `<button data-role="${r}" class="${heroFilter.role===r?"on":""}">${r?ROLE_PT[r]:"Todos"} <span class="chip-count">${r?DATA.herois.heroes.filter(h=>h.role_official===r).length:55}</span></button>`).join("")}</div>
@@ -36,7 +37,7 @@ function renderHeroesPage(){const root=$("#heroes-root");
  $$("[data-param]").forEach(s=>s.onchange=()=>{heroFilter.params[s.dataset.param]=s.value?+s.value:null;renderHeroGrid();});
  const fmt=$("#fmt-heroes");fmt.onchange=()=>{format=fmt.value;syncQuick();renderHeroesPage();
   if(openHero)heroDetail(openHero,false);};
- bindCompBuilder();renderHeroGrid();}
+ bindCompBuilder();renderHeroGrid();if(typeof renderPoolPanel==="function")renderPoolPanel();}
 function poolChip(h){const hp=healthOf(h);
  const eff=hp.total!=null?hp.total+(h.role_official==="Tank"&&isRoleQueue()?150:0):null;
  return eff!=null?`<span class="pool-chip" title="${esc(poolText(h))}"><b>${eff}</b> pool</span>`
@@ -51,10 +52,12 @@ function renderHeroGrid(){const list=DATA.herois.heroes.filter(h=>
  <span class="hero-card-media"><img loading="lazy" src="${heroImg(h)}" alt="">${poolChip(h)}</span>
  <span class="meta"><b>${esc(h.name)}</b>
  <small>${ROLE_PT[h.role_official]||h.role_official}${h.sub_role?" · "+esc(h.sub_role):""}</small>
+ <span class="hero-pool-row"><span class="pool-state" data-pool-state="${h.key}"></span></span>
  <span class="hero-card-params"><span>Mobilidade ${dots(h.parameters?.mobilidade?.valor)}</span>
  <span>Dificuldade ${dots(h.parameters?.dificuldade?.valor)}</span></span></span></button>`).join("")
  ||"<p class='muted empty-state'>Nenhum herói no filtro. Limpe a busca ou reduza os parâmetros mínimos.</p>";
- $$("[data-hero-page]").forEach(b=>b.onclick=()=>heroDetail(b.dataset.heroPage));}
+ $$("[data-hero-page]").forEach(b=>b.onclick=()=>heroDetail(b.dataset.heroPage));
+ if(typeof syncPoolBadges==="function")syncPoolBadges();}
 function poolBarHtml(h){const hp=healthOf(h);
  const bonus=h.role_official==="Tank"&&isRoleQueue()&&hp.total!=null?150:0;
  const segs=[["health","Vida","seg-health"],["armor","Armadura","seg-armor"],["shields","Escudo","seg-shield"]]
@@ -179,8 +182,10 @@ async function renderAcademy(){try{academyProgress=await api("/api/academy");}ca
  ${lessons.filter(l=>l.level===level).map(l=>`<div class="panel lesson ${academyProgress.done[l.id]?"done":""}">
  <b>${esc(l.title)}</b><p class="muted">${esc(l.objective)}</p>
  <button data-lesson="${l.id}">Abrir aula</button> ${academyProgress.done[l.id]?"✓ concluída":""}</div>`).join("")}</div>`).join("")}
+ ${typeof quizPanelHtml==="function"?quizPanelHtml():""}
  <div id="lesson-detail"></div><button id="academy-reset">Recomeçar do zero</button>`;
  $$("[data-lesson]").forEach(b=>b.onclick=()=>openLesson(b.dataset.lesson));
+ if(typeof bindQuiz==="function")bindQuiz();
  $("#academy-reset").onclick=async()=>{academyProgress={done:{},attempts:{}};
   await api("/api/academy","PUT",academyProgress);renderAcademy();};}
 function openLesson(id){const l=academyLessons().find(x=>x.id===id);
@@ -317,4 +322,19 @@ function renderScanner(){$("#scanner-root").innerHTML=`${pageHead("Captura de ma
    cols.forEach(j=>out+=`${m}_chao_${i+1}x${j+1}.png\n`);}
   $("#sc-out").textContent=out;};}
 // ---------- Init ----------
-(async()=>{await loadData();homeStats();renderFeatured();restartFeatured();renderRecent();renderLibrary();renderHeroesPage();renderAcademy();renderReplays();renderTeams();renderScanner();})();
+(async()=>{
+ try{await loadData();}
+ catch(err){console.error("Falha ao carregar dados",err);
+  const comps=$("#comps-root"),heroes=$("#heroes-root");
+  if(comps)comps.innerHTML=`<section class="panel comps-state" role="alert">
+   <p class="eyebrow">Guia de estilos</p><h2>Composições</h2>
+   <h3>Dados não carregaram</h3><p class="muted">Não foi possível buscar a base de heróis e mapas.</p>
+   <button type="button" class="primary" onclick="location.reload()">Recarregar</button></section>`;
+  if(heroes)heroes.innerHTML=`<section class="panel comps-state" role="alert">
+   <h2>Heróis</h2><p class="muted">Dados não carregaram. Recarregue a página para tentar novamente.</p>
+   <button type="button" class="primary" onclick="location.reload()">Recarregar</button></section>`;
+  return;}
+ homeStats();renderFeatured();restartFeatured();renderRecent();renderLibrary();renderHeroesPage();
+ renderAcademy();renderReplays();renderTeams();renderScanner();
+ if(typeof ensureCompsRendered==="function")ensureCompsRendered();
+})();
