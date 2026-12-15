@@ -1357,3 +1357,9 @@ body.reduce-motion .tool-card:hover,body.reduce-motion .card:hover{transform:non
  .matchup-matrix{gap:3px}
  .mm-head{font-size:.62rem}
 }
+/* Pool limpo: sem número dentro do segmento, legenda em chips legíveis */
+.pool-bar{height:16px!important;border-radius:8px}
+.pool-seg{min-width:4px}
+.pool-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pool-legend-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px 11px;font-size:13px}
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}

@@ -177,3 +177,5 @@ window.OTC_I18N = {
 };
 applyMeta(); syncSelector(); translateTree(document.body); observe();
 })();
+
+Object.assign(window.OTC_I18N?.dict||{}, {"Perfil e história":{en:"Profile and story",es:"Perfil e historia"},"Nome real":{en:"Real name",es:"Nombre real"},"Afiliação":{en:"Affiliation",es:"Afiliación"},"Local oficial":{en:"Official location",es:"Ubicación oficial"},"Aniversário / idade":{en:"Birthday / age",es:"Cumpleaños / edad"},"Dificuldade legada":{en:"Legacy difficulty",es:"Dificultad heredada"},"Resumo oficial":{en:"Official summary",es:"Resumen oficial"},"fonte secundária":{en:"secondary source",es:"fuente secundaria"},"Tecla":{en:"Key",es:"Tecla"},"Recarga":{en:"Cooldown",es:"Enfriamiento"}});
