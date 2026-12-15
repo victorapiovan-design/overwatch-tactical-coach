@@ -99,6 +99,14 @@ function perkColumn(title,level,perks){return `<div class="perk-col"><div class=
  <p>A fonte oficial consultada não lista perk neste nível para este herói.</p></div></article>`}</div>`;}
 function patchDate(d){const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);
  return m?new Date(`${m[1]}-${m[2]}-${m[3]}T12:00:00`).toLocaleDateString(window.OTC_I18N?.locale||"pt-BR"):esc(d||"sem data");}
+function stadiumSectionHtml(h){const st=h.stadium||{};
+ if(!st.in_stadium)return `<section class="detail-section">${sectionHead("04","Poderes do Estádio","Elenco do modo Estádio")}
+  <p class="muted empty-state">Fora do Estádio — este herói não está no elenco jogável do modo e não tem Poderes do Estádio publicados.</p></section>`;
+ return `<section class="detail-section">${sectionHead("04","Poderes do Estádio","12 poderes únicos obtidos no Arsenal · página oficial da Blizzard")}
+  <div class="stadium-grid">${(st.powers||[]).map((p,i)=>`<article class="perk-card stadium-card">
+   <span class="perk-icon" aria-hidden="true">${i+1}</span>
+   <div><h5>${esc(p.name_pt)}</h5><p>${esc(p.description_pt)}</p></div></article>`).join("")}</div>
+  <p class="detail-note">Fonte oficial: <a href="${esc(st.source_url||"#")}" target="_blank" rel="noopener">Poderes Estádio na página do herói na Blizzard</a></p></section>`;}
 function heroDetail(key,scroll=true){const h=heroByKey(key);if(!h)return;openHero=key;
  if(scroll)trackActivity("heroes",{name:h.name,key:h.key,sub:(ROLE_PT[h.role_official]||h.role_official)+(h.sub_role?" · "+h.sub_role:""),img:heroImg(h)});
  const hp=healthOf(h),patch=patchForMode(h),role=ROLE_PT[h.role_official]||h.role_official;
@@ -112,7 +120,8 @@ function heroDetail(key,scroll=true){const h=heroByKey(key);if(!h)return;openHer
     <button class="icon-close" id="hero-detail-close" aria-label="Fechar ficha" title="Fechar ficha">×</button></div>
    <div class="hero-tags"><span class="tag role-tag">${role}</span>
     ${h.sub_role?`<span class="tag dim">Sub-role · ${esc(h.sub_role)}</span>`:""}
-    <span class="tag dim">${(h.abilities||[]).length} habilidades · ${(h.perks?.minor||[]).length+(h.perks?.major||[]).length} perks</span></div>
+    <span class="tag dim">${(h.abilities||[]).length} habilidades · ${(h.perks?.minor||[]).length+(h.perks?.major||[]).length} perks</span>
+    <span class="tag dim">${h.stadium?.in_stadium?"12 poderes do Estádio":"Fora do Estádio"}</span></div>
    <div class="format-switch" role="group" aria-label="Formato de balanceamento">
     ${Object.entries(FORMATS).map(([k,f])=>`<button data-fmt-detail="${k}" class="${format===k?"on":""}" aria-pressed="${format===k}">${f.label}</button>`).join("")}
    </div>
@@ -139,14 +148,15 @@ function heroDetail(key,scroll=true){const h=heroByKey(key);if(!h)return;openHer
  <section class="detail-section">${sectionHead("03","Perks","Escolhas durante a partida · minor no nível 2, major no nível 3")}
   <div class="perk-grid">${perkColumn("Minor","Nível 2",h.perks?.minor)}${perkColumn("Major","Nível 3",h.perks?.major)}</div>
   ${h.perks?.nota?`<p class="detail-note">${esc(h.perks.nota)}</p>`:""}</section>
- ${(h.role_passive||h.subrole_passive)?`<section class="detail-section">${sectionHead("04","Passivas","Regras permanentes da função e da sub-role")}
+ ${stadiumSectionHtml(h)}
+ ${(h.role_passive||h.subrole_passive)?`<section class="detail-section">${sectionHead("05","Passivas","Regras permanentes da função e da sub-role")}
   <div class="passive-grid">
   ${h.role_passive?`<article class="passive-card"><span class="passive-icon" aria-hidden="true">P</span>
    <div><h4>Passiva de função · ${role}</h4><p>${esc(h.role_passive)}</p></div></article>`:""}
   ${h.subrole_passive?`<article class="passive-card"><span class="passive-icon" aria-hidden="true">S</span>
    <div><h4>Passiva de sub-role${h.sub_role?" · "+esc(h.sub_role):""}</h4><p>${esc(h.subrole_passive)}</p></div></article>`:""}
   </div></section>`:""}
- <section class="detail-section">${sectionHead("05",`Mudanças de patch 2026 · ${modeKey()}`,"Somente mudanças publicadas para este modo (e as gerais)")}
+ <section class="detail-section">${sectionHead("06",`Mudanças de patch 2026 · ${modeKey()}`,"Somente mudanças publicadas para este modo (e as gerais)")}
   ${patch.length?`<ol class="patch-timeline">${patch.map(c=>`<li>
    <span class="patch-dot" aria-hidden="true"></span>
    <div class="patch-meta"><time>${patchDate(c.date)}</time><span class="tag dim">${esc(c.mode||"geral")}</span></div>
