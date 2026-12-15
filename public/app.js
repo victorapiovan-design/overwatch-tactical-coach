@@ -1,7 +1,7 @@
 "use strict";
 // Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
 // revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
-const ASSET_V="2026-12-15-6";
+const ASSET_V="2026-12-15-8";
 const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -155,9 +155,9 @@ async function renderRecent(){const el=$("#activity-grid");if(!el)return;
  const clear=$("#activity-clear");
  if(clear)clear.onclick=()=>{localStorage.removeItem("otc-activity");renderRecent();};}
 
-function show(view){["home","library","board","heroes","academy","replays","teams","strategies","scanner"].forEach(v=>$("#view-"+v).hidden=v!==view);
+function show(view){["home","library","board","heroes","comps","academy","replays","teams","strategies","scanner"].forEach(v=>$("#view-"+v).hidden=v!==view);
  $$("#main-nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
- if(view==="strategies")loadStrategies();if(view==="home")renderRecent();window.scrollTo(0,0);}
+ if(view==="strategies")loadStrategies();if(view==="comps"&&typeof renderComps==="function")renderComps();if(view==="home")renderRecent();window.scrollTo(0,0);}
 $$("#main-nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
 const TOOLS_PRIMARY=[
  ["library","map","Mapas","Explore os campos de batalha, identifique rotas, coberturas e posições estratégicas.","Exploração","blue","66 mapas disponíveis","/maps/kings-row-thumb.webp"],
@@ -169,6 +169,7 @@ const TOOLS_SECONDARY=[
  ["replays","play","Replays","Momentos registrados e revisão ligada ao mapa.","Revisão","blue","Momentos no mapa"],
  ["strategies","folder","Estratégias","Estratégias, composições e análises salvas.","Planejamento","purple","Salvas no servidor"],
  ["teams","users","Equipes","Roster, permissões, treinos e biblioteca.","Organização","green","Roster e treinos"],
+ ["comps","users","Composições","Arquétipos, confrontos, pool pessoal e plano de jogo por estilo.","Estilos","purple","5 arquétipos"],
  ["scanner","scan","Scanner","Captura e mosaico de mapas sem vista aérea.","Captura","red","Mosaico de capturas"]];
 function homeStats(){const el=$("#home-stats");if(!el)return;
  const pts=Object.values(DATA.pontos).reduce((a,v)=>a+(v.pontos?.length||0),0);
@@ -241,7 +242,7 @@ function renderLibrary(){const q=slug($("#search").value),mode=$("#mode-filters 
   return `<button class="card map-card" data-map="${esc(m.name)}" aria-label="Abrir ${esc(m.name)} no Board">
  <span class="map-card-media"><img loading="lazy" src="${thumbOf(m)}" alt="">
  <span class="map-mode-tag">${esc(m.mode)}</span>${hg?`<span class="map-hg-tag">▲ ${hg}</span>`:""}</span>
- <span class="meta"><b>${esc(m.name)}</b><small>${sealOf(m)}${hg?` · ${hg} high grounds`:""}</small></span></button>`;};
+ <span class="meta"><b>${esc(m.name)}</b><small>${sealOf(m)}${hg?` · ${hg} high grounds`:""}</small>${typeof recommendedArch==="function"?`<small class="map-arch-tag">Estilo indicado: <b style="color:${ARCH[recommendedArch(m)].color}">${ARCH[recommendedArch(m)].name}</b></small>`:""}</span></button>`;};
  $("#map-grid").innerHTML=`<p class="muted lib-count">${list.length} mapa(s)${mode?" · "+esc(mode):""}</p>`+(list.length?(mode||q?list.map(card).join(""):
  SECTIONS.map(([t,f])=>{const s=list.filter(f);return s.length?`<h3 class="lib-section">${t} <span>${s.length} mapas</span></h3>`+s.map(card).join(""):"";}).join(""))
  :`<p class="muted empty-state">Nenhum mapa encontrado. Ajuste a busca ou o filtro de modo.</p>`);
@@ -452,7 +453,8 @@ function hubLado(){const pts=DATA.pontos[cur.name]?.pontos||[],co=DATA.callouts[
  <section><h3>Ficha do mapa</h3><p class="muted">${esc(cur.name)} · ${cur.mode} · ${sealOf(cur)}<br>
  Kits/spawns/objetivos: ${pts.length} pontos · Callouts: ${(co.pontos||[]).length} · Rotas: ${(co.rotas||[]).length}<br>
  High grounds: ${hgAll().length} (${hgList().length} com posição${hgAll().length-hgList().length?", "+(hgAll().length-hgList().length)+" aguardando captura":""})</p>
- ${hgAll().filter(h=>h.x==null).map(h=>`<p class="muted">▲ ${esc(h.nome||h.id)} — sem posição, aguarda captura.</p>`).join("")}</section>`;}
+ ${hgAll().filter(h=>h.x==null).map(h=>`<p class="muted">▲ ${esc(h.nome||h.id)} — sem posição, aguarda captura.</p>`).join("")}</section>
+ ${typeof pointPlanHtml==="function"?pointPlanHtml(cur,side):""}`;}
 function formatSelect(id){return `<label>Formato</label><select id="${id}">${Object.entries(FORMATS).map(([k,f])=>
  `<option value="${k}" ${format===k?"selected":""}>${f.label}</option>`).join("")}</select>`;}
 function teamCounts(){const c={Tank:0,Damage:0,Support:0};
@@ -864,31 +866,90 @@ function compScore(comp){if(!comp.length)return null;const hs=comp.map(heroByKey
  const avg=k=>{const vs=hs.map(h=>h.parameters?.[k]?.valor).filter(v=>v!=null);return vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0;};
  return{mobilidade:avg("mobilidade"),dano:avg("dano"),cura:avg("cura"),utilidade:avg("utilidade"),
  sobrevivencia:avg("sobrevivencia"),alcance:avg("alcance"),ult:avg("impacto_ult")};}
-function compBuilderHtml(){const opts=sel=>DATA.herois.heroes.map(h=>
- `<option value="${h.key}" ${sel===h.key?"selected":""}>${esc(h.name)} (${h.role_official})</option>`).join("");
- const slots=(comp,sideId)=>Array.from({length:FORMATS[format].total},(_,i)=>
- `<select data-comp="${sideId}" data-i="${i}"><option value="">— vazio —</option>${opts(comp[i])}</select>`).join("");
+const COMP_CRITERIA=[["mobilidade","Mobilidade"],["dano","Dano"],["cura","Cura"],["utilidade","Utilidade"],["sobrevivencia","Sobrevivência"],["alcance","Alcance"],["ult","Impacto de ult"]];
+function compPoolAgg(comp){const agg={vida:0,armadura:0,escudo:0,passiva:0,total:0,n:0};
+ comp.filter(Boolean).forEach(k=>{const h=heroByKey(k),hp=h&&healthOf(h);if(!h||hp?.total==null)return;
+  agg.vida+=hp.health||0;agg.armadura+=hp.armor||0;agg.escudo+=hp.shields||0;
+  if(h.role_official==="Tank"&&isRoleQueue())agg.passiva+=150;agg.n++;});
+ agg.total=agg.vida+agg.armadura+agg.escudo+agg.passiva;return agg;}
+function compCardHtml(comp,sideId){
+ const lim=FORMATS[format].limits,c={Tank:0,Damage:0,Support:0};
+ comp.forEach(k=>{const h=heroByKey(k);if(h)c[h.role_official]++;});
+ const over=Object.entries(c).some(([r,n])=>n>lim[r]);
+ const agg=compPoolAgg(comp),seg=(v,cls,label)=>agg.total&&v?`<span class="pool-seg ${cls}" style="width:${(v/agg.total*100).toFixed(1)}%" title="${label}: ${v}"></span>`:"";
+ const slots=Array.from({length:FORMATS[format].total},(_,i)=>{const h=heroByKey(comp[i]);
+  return h?`<button type="button" class="comp-slot filled ${ROLE_CLASS[h.role_official]||""}" data-slot="${sideId}" data-i="${i}" title="Trocar ${esc(h.name)}">
+   <img src="${heroImg(h)}" alt=""><span class="comp-slot-txt"><b>${esc(h.name)}</b>
+   <small>${ROLE_PT[h.role_official]||h.role_official}${healthOf(h).total!=null?" · "+(healthOf(h).total+(h.role_official==="Tank"&&isRoleQueue()?150:0))+" pool":""}</small></span>
+   <span class="comp-slot-swap" aria-hidden="true">⇄</span></button>`
+  :`<button type="button" class="comp-slot empty" data-slot="${sideId}" data-i="${i}">
+   <span class="comp-slot-plus" aria-hidden="true">+</span><span class="comp-slot-txt"><b>Slot vazio</b><small>Toque para escolher</small></span></button>`;}).join("");
+ return `<section class="comp-card comp-${sideId.toLowerCase()}" aria-label="Composição ${sideId}">
+  <header><span class="comp-badge">${sideId}</span><h4>Composição ${sideId}</h4>
+  <span class="comp-count ${over?"over":"ok"}">${over?"Acima do limite":"Dentro do limite"}</span></header>
+  <div class="comp-roles">${Object.entries(c).map(([r,n])=>
+   `<span class="role-chip ${ROLE_CLASS[r]} ${n>lim[r]?"over":""}">${ROLE_PT[r]} <b>${n}/${lim[r]}</b></span>`).join("")}</div>
+  <div class="comp-slots">${slots}</div>
+  <div class="comp-pool"><div class="comp-pool-top"><span>Pool total</span><b>${agg.total||"—"}</b></div>
+   <div class="pool-bar">${seg(agg.vida,"seg-vida","Vida")}${seg(agg.armadura,"seg-armadura","Armadura")}${seg(agg.escudo,"seg-escudo","Escudo")}${seg(agg.passiva,"seg-passiva","Passiva Tank")}</div>
+   <div class="pool-legend"><span><i class="seg-vida"></i>Vida ${agg.vida}</span><span><i class="seg-armadura"></i>Armadura ${agg.armadura}</span><span><i class="seg-escudo"></i>Escudo ${agg.escudo}</span>${agg.passiva?`<span><i class="seg-passiva"></i>Passiva Tank ${agg.passiva}</span>`:""}</div></div>
+  <button type="button" class="primary comp-save-btn" data-save-comp="${sideId}">Salvar composição ${sideId}</button></section>`;}
+function compBuilderHtml(){
  const sa=compScore(compA),sb=compScore(compB);
- const valid=comp=>{const c={Tank:0,Damage:0,Support:0};comp.forEach(k=>{const h=heroByKey(k);if(h)c[h.role_official]++;});
-  return Object.entries(c).map(([r,n])=>`${r} ${n}/${FORMATS[format].limits[r]}`).join(" · ")+
-  (Object.entries(c).some(([r,n])=>n>FORMATS[format].limits[r])?" — acima do limite":" ✓");};
- const poolList=comp=>comp.filter(Boolean).map(k=>{const h=heroByKey(k);
-  return h?`<div class="muted">${esc(h.name)}: ${esc(poolText(h))}</div>`:"";}).join("");
- const poolSum=comp=>{let s=0,n=0;comp.filter(Boolean).forEach(k=>{const h=heroByKey(k),hp=h&&healthOf(h);
-   if(hp?.total!=null){s+=hp.total+(h.role_official==="Tank"&&isRoleQueue()?150:0);n++;}});
-  return n?`<div class="muted"><b>Pool total conhecido (${FORMATS[format].label}): ${s}</b></div>`:"";};
- return `<p class="muted"><b>${FORMATS[format].label}</b> — ${esc(modeRulesText())}</p><h4>Composição A</h4>${slots(compA,"A")}
- <p class="muted">${valid(compA)}</p>${poolList(compA)}${poolSum(compA)}<h4>Composição B</h4>${slots(compB,"B")}<p class="muted">${valid(compB)}</p>${poolList(compB)}${poolSum(compB)}
- ${sa&&sb?`<table><tr><th>Critério</th><th>A</th><th>B</th></tr>${Object.keys(sa).map(k=>
- `<tr><td>${k}</td><td>${sa[k].toFixed(1)}</td><td>${sb[k].toFixed(1)}</td></tr>`).join("")}</table>
- <p class="muted">Metodologia: média dos parâmetros 1–5 dos heróis (avaliação do Coach sobre dados oficiais). Não é win-rate.</p>`:""}
- <button id="comp-save" class="primary">Salvar composição A</button> <span id="comp-msg" class="msg"></span>`;}
-function bindCompBuilder(){$$("[data-comp]").forEach(s=>s.onchange=()=>{
- const comp=s.dataset.comp==="A"?compA:compB;comp[+s.dataset.i]=s.value||undefined;
- if(hubTab==="comparar")renderHubBody();const hr=$("#heroes-comp");if(hr)renderHeroesPage();});
- const sv=$("#comp-save");if(sv)sv.onclick=async()=>{await api("/api/compositions","POST",
-  {name:"Composição "+FORMATS[format].label,format,heroes:compA.filter(Boolean),map:cur?.name||""});
-  $("#comp-msg").textContent="Salva ✓";};}
+ let winsA=0,winsB=0;
+ const rows=(sa&&sb)?COMP_CRITERIA.map(([k,label])=>{const a=sa[k],b=sb[k];
+  if(a>b+.05)winsA++;else if(b>a+.05)winsB++;
+  return `<div class="crit-row"><span class="crit-val ${a>b+.05?"win":""}">${a.toFixed(1)}</span>
+   <span class="crit-bar left"><i style="width:${a/5*100}%"></i></span>
+   <span class="crit-label">${label}</span>
+   <span class="crit-bar right"><i style="width:${b/5*100}%"></i></span>
+   <span class="crit-val ${b>a+.05?"win":""}">${b.toFixed(1)}</span></div>`;}).join(""):"";
+ const verdict=(sa&&sb)?(winsA===winsB?`Equilíbrio: ${winsA} × ${winsB} nos critérios`
+  :`Composição ${winsA>winsB?"A":"B"} leva ${Math.max(winsA,winsB)} de ${COMP_CRITERIA.length} critérios`):"";
+ return `<p class="muted comp-format-note"><b>${FORMATS[format].label}</b> — ${esc(modeRulesText())}</p>
+ <div class="comp-versus">${compCardHtml(compA,"A")}<div class="comp-vs" aria-hidden="true">VS</div>${compCardHtml(compB,"B")}</div>
+ ${rows?`<section class="comp-criteria"><header><span class="comp-badge">A</span><h4>Critérios comparados</h4><span class="comp-badge b">B</span></header>
+  ${rows}<p class="comp-verdict">${verdict}</p>
+  <p class="muted">Metodologia: média dos parâmetros 1–5 dos heróis (avaliação do Coach sobre dados oficiais). Não é win-rate.</p></section>`:""}
+ ${typeof analysisHtml==="function"?analysisHtml(compA,"Avaliação ao vivo · Composição A"):""}
+ ${typeof lastCompDiff!=="undefined"?lastCompDiff:""}
+ <span id="comp-msg" class="msg" role="status"></span>`;}
+function openHeroPicker(sideId,idx){
+ closeHeroPicker();
+ const comp=sideId==="A"?compA:compB;
+ const ov=document.createElement("div");ov.id="hero-picker";ov.className="picker-overlay";
+ ov.innerHTML=`<div class="picker" role="dialog" aria-modal="true" aria-label="Escolher herói">
+  <header><h4>Escolher herói · Composição ${sideId}</h4><button type="button" class="picker-close" aria-label="Fechar">×</button></header>
+  <input type="search" class="picker-search" placeholder="Buscar herói…" aria-label="Buscar herói">
+  <div class="chips picker-roles">${["","Tank","Damage","Support"].map(r=>
+   `<button type="button" data-prole="${r}" class="${r===""?"on":""}">${r?ROLE_PT[r]:"Todos"}</button>`).join("")}</div>
+  <div class="picker-grid"></div>
+  <button type="button" class="picker-clear">Limpar slot</button></div>`;
+ document.body.appendChild(ov);
+ let role="",q="";
+ const draw=()=>{const list=DATA.herois.heroes.filter(h=>(!role||h.role_official===role)&&h.name.toLowerCase().includes(q));
+  ov.querySelector(".picker-grid").innerHTML=list.map(h=>`<button type="button" class="picker-hero ${comp.includes(h.key)?"in-comp":""} ${comp[idx]===h.key?"sel":""}" data-pick="${h.key}">
+   <img src="${heroImg(h)}" alt="" loading="lazy"><b>${esc(h.name)}</b><small>${ROLE_PT[h.role_official]||h.role_official}</small></button>`).join("")
+   ||`<p class="muted">Nenhum herói encontrado.</p>`;
+  ov.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{setCompSlot(sideId,idx,b.dataset.pick);closeHeroPicker();});};
+ ov.querySelector(".picker-search").oninput=e=>{q=e.target.value.trim().toLowerCase();draw();};
+ ov.querySelectorAll("[data-prole]").forEach(b=>b.onclick=()=>{role=b.dataset.prole;
+  ov.querySelectorAll("[data-prole]").forEach(x=>x.classList.toggle("on",x===b));draw();});
+ ov.querySelector(".picker-close").onclick=closeHeroPicker;
+ ov.querySelector(".picker-clear").onclick=()=>{setCompSlot(sideId,idx,undefined);closeHeroPicker();};
+ ov.onclick=e=>{if(e.target===ov)closeHeroPicker();};
+ draw();ov.querySelector(".picker-search").focus();}
+function closeHeroPicker(){$("#hero-picker")?.remove();}
+function setCompSlot(sideId,idx,key){
+ const comp=sideId==="A"?compA:compB;const before=[...compA];
+ comp[idx]=key||undefined;
+ if(sideId==="A"&&typeof compDiffHtml==="function")lastCompDiff=compDiffHtml(before,compA);
+ if(hubTab==="comparar")renderHubBody();const hr=$("#heroes-comp");if(hr)renderHeroesPage();}
+function bindCompBuilder(){
+ $$("[data-slot]").forEach(b=>b.onclick=()=>openHeroPicker(b.dataset.slot,+b.dataset.i));
+ $$("[data-save-comp]").forEach(sv=>sv.onclick=async()=>{const comp=sv.dataset.saveComp==="A"?compA:compB;
+  await api("/api/compositions","POST",{name:"Composição "+sv.dataset.saveComp+" "+FORMATS[format].label,format,heroes:comp.filter(Boolean),map:cur?.name||""});
+  const m=$("#comp-msg");if(m)m.textContent="Salva ✓";});}
 // ---------- Estratégias e exportações ----------
 function boardState(){return{pins,drawings,stages,ultMarkers,layers,format,side};}
 async function saveStrategy(){const name=$("#strat-name").value||`Estratégia em ${cur.name}`;
