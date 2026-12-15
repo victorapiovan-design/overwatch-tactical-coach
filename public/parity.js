@@ -212,17 +212,17 @@ document.addEventListener("click",async e=>{const rp=window.__replayPick;if(!rp)
  alert("Momento salvo com posição no mapa ✓");},true);
 // --- PDF completo: capa de texto + Board + etapas + composição ---
 exportPDF=async function(){const pages=[];
- const txt=(title,lines)=>pages.push({title,lines});
+ const txt=(title,lines)=>pages.push({title:window.OTC_I18N?.t(title)||title,lines:lines.map(x=>window.OTC_I18N?.t(x)||x)});
  txt(`OVERWATCH TACTICAL COACH — ${cur.name}`,[`Modo: ${cur.mode} · Formato: ${FORMATS[format].label}`,
   `Lado: ${side} · Etapa: ${stages[stageIdx]?.name||"—"}`,
   `Pins aliados: ${pins.filter(p=>p.team==="ally").map(p=>heroByKey(p.hero)?.name||p.hero).join(", ")||"—"}`,
   `Pins inimigos: ${pins.filter(p=>p.team==="enemy").map(p=>heroByKey(p.hero)?.name||p.hero).join(", ")||"—"}`,
   `Camadas ligadas: ${Object.entries(layers).filter(([,v])=>v).map(([k])=>k).join(", ")||"nenhuma"}`,
   `High grounds no mapa: ${hgList().length} · Callouts: ${(DATA.callouts[cur.name]?.pontos||[]).filter(p=>p.tipo==="callout").length}`,
-  `Gerado em ${new Date().toLocaleString("pt-BR")}. Posições aproximadas.`]);
+  `Gerado em ${new Date().toLocaleString((window.OTC_I18N?.locale||"pt-BR"))}. Posições aproximadas.`]);
  pages.push({img:await boardCanvas(.6),title:cur.name+" — Board"});
  for(let i=0;i<stages.length;i++){gotoStage(i);await new Promise(r=>setTimeout(r,60));
-  pages.push({img:await boardCanvas(.6),title:`Etapa ${i+1}: ${stages[i].name||""} (${stages[i].time||0}s)`});}
+  pages.push({img:await boardCanvas(.6),title:window.OTC_I18N?.t(`Etapa ${i+1}: ${stages[i].name||""} (${stages[i].time||0}s)`)||`Etapa ${i+1}: ${stages[i].name||""} (${stages[i].time||0}s)`});}
  if(ultMarkers.length)txt("Ultimates",ultMarkers.map(u=>`${u.time||0}s — ${heroByKey(u.hero)?.name||u.hero||"ult"}`));
  const enc=new TextEncoder(),objs=[];const add=o=>objs.push(typeof o==="string"?enc.encode(o):o);
  add("<< /Type /Catalog /Pages 2 0 R >>"); //1

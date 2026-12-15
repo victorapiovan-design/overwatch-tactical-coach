@@ -85,7 +85,7 @@ function perkColumn(title,level,perks){return `<div class="perk-col"><div class=
  :`<article class="perk-card missing"><div><h5>Não publicado oficialmente</h5>
  <p>A fonte oficial consultada não lista perk neste nível para este herói.</p></div></article>`}</div>`;}
 function patchDate(d){const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);
- return m?`${m[3]}/${m[2]}/${m[1]}`:esc(d||"sem data");}
+ return m?new Date(`${m[1]}-${m[2]}-${m[3]}T12:00:00`).toLocaleDateString(window.OTC_I18N?.locale||"pt-BR"):esc(d||"sem data");}
 function heroDetail(key,scroll=true){const h=heroByKey(key);if(!h)return;openHero=key;
  if(scroll)trackActivity("heroes",{name:h.name,key:h.key,sub:(ROLE_PT[h.role_official]||h.role_official)+(h.sub_role?" · "+h.sub_role:""),img:heroImg(h)});
  const hp=healthOf(h),patch=patchForMode(h),role=ROLE_PT[h.role_official]||h.role_official;

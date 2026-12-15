@@ -1,7 +1,7 @@
 "use strict";
 // Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
 // revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
-const ASSET_V="2026-12-15-4";
+const ASSET_V="2026-12-15-5";
 const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -126,7 +126,7 @@ function trackActivity(type,item){if(!item?.name)return;const a=activity();
 const relTime=ts=>{if(!ts)return"";const d=Date.now()-new Date(ts).getTime();
  if(d<6e4)return"agora";if(d<36e5)return"há "+Math.max(1,Math.round(d/6e4))+" min";
  if(d<864e5)return"há "+Math.round(d/36e5)+" h";
- return new Date(ts).toLocaleDateString("pt-BR");};
+ return new Date(ts).toLocaleDateString((window.OTC_I18N?.locale||"pt-BR"));};
 async function renderRecent(){const el=$("#activity-grid");if(!el)return;
  const a=activity();let strats=[],replays=[];
  try{[strats,replays]=await Promise.all([api("/api/strategies"),api("/api/replays")]);}catch{}
@@ -175,14 +175,14 @@ function homeStats(){const el=$("#home-stats");if(!el)return;
  const co=Object.values(DATA.callouts).reduce((a,v)=>a+(v.pontos?.length||0),0);
  const rotas=Object.values(DATA.callouts).reduce((a,v)=>a+(v.rotas?.length||0),0);
  const hg=Object.values(DATA.hg.mapas||{}).reduce((a,v)=>a+(v.high_grounds?.length||0),0);
- const fmt=n=>n.toLocaleString("pt-BR");
+ const fmt=n=>n.toLocaleString((window.OTC_I18N?.locale||"pt-BR"));
  el.innerHTML=[[CATALOG.length,"mapas cadastrados","map","blue"],[DATA.herois.heroes.length,"heróis disponíveis","hero","orange"],
  [hg,"posições elevadas","tri","green"],[pts+co+rotas,"pontos e rotas","pin","purple"]]
  .map(([n,t,i,c])=>`<div class="stat cat-${c}"><span class="stat-ic">${ic(i)}</span><div><b>${fmt(n)}</b><span>${t}</span></div></div>`).join("");
  const upd=$("#data-updated");
  const dates=[DATA.hg?._meta?.data,DATA.herois?._meta?.coletado_em].filter(Boolean).sort();
  if(upd&&dates.length){const d=new Date(dates[dates.length-1]+"T12:00:00");
-  upd.textContent="Dados de "+d.toLocaleDateString("pt-BR");}}
+  upd.textContent="Dados de "+d.toLocaleDateString((window.OTC_I18N?.locale||"pt-BR"));}}
 const toolCard=([v,i,t,d,cat,color,meta,img],big)=>{
  const media=big?(img?`<span class="tool-media"><img src="${vUrl(img)}" alt="" loading="lazy"></span>`
   :`<span class="tool-media tool-media-heroes"><img src="/heroes/tracer.webp?v=${ASSET_V}" alt="" loading="lazy"><img src="/heroes/d-va.webp?v=${ASSET_V}" alt="" loading="lazy"><img src="/heroes/ana.webp?v=${ASSET_V}" alt="" loading="lazy"></span>`):"";
@@ -215,7 +215,7 @@ function renderFeatured(){const el=$("#featured-map");if(!el)return;
   <span class="featured-mode">${esc(m.mode)}</span></div>
   <div class="featured-copy"><p class="banner-eyebrow">Campo de batalha</p>
   <h3>${esc(m.name)}</h3>
-  <p class="featured-stats"><b>${n.toLocaleString("pt-BR")}</b> posições cadastradas${hg?` · <b>${hg}</b> high grounds`:""} · ${esc(m.mode)}</p>
+  <p class="featured-stats"><b>${n.toLocaleString((window.OTC_I18N?.locale||"pt-BR"))}</b> posições cadastradas${hg?` · <b>${hg}</b> high grounds`:""} · ${esc(m.mode)}</p>
   <div class="featured-actions"><button class="primary" id="featured-open">Explorar ${esc(m.name)}</button>
   <span class="featured-nav"><button id="featured-prev" aria-label="Mapa anterior">←</button>
   <span class="featured-dots">${list.map((x,i)=>`<button data-featured="${i}" class="${i===featuredIdx?"on":""}" aria-label="Destacar ${esc(x.name)}"></button>`).join("")}</span>
@@ -896,7 +896,7 @@ async function saveStrategy(){const name=$("#strat-name").value||`Estratégia em
  $("#save-msg").textContent="Estratégia salva no servidor ✓";}
 async function loadStrategies(){const[list,comps,an]=await Promise.all([api("/api/strategies"),api("/api/compositions"),api("/api/analyses")]);
  $("#strat-list").innerHTML=list.map(s=>`<div class="strat"><b>${esc(s.name)}</b><span class="tag">${esc(s.map)}</span>
- <small class="muted">${new Date(s.createdAt).toLocaleString("pt-BR")}</small><span class="spacer"></span>
+ <small class="muted">${new Date(s.createdAt).toLocaleString((window.OTC_I18N?.locale||"pt-BR"))}</small><span class="spacer"></span>
  <button data-open-strat="${s.id}">Abrir no Board</button><button data-del-strat="${s.id}">Excluir</button></div>`).join("")
  ||"<p class='muted'>Nenhuma estratégia salva.</p>";
  $$("[data-open-strat]").forEach(b=>b.onclick=async()=>{const s=await api("/api/strategies/"+b.dataset.openStrat);
@@ -911,7 +911,7 @@ async function loadStrategies(){const[list,comps,an]=await Promise.all([api("/ap
  <span>${(c.heroes||[]).map(k=>esc(heroByKey(k)?.name||k)).join(", ")}</span>
  <span class="spacer"></span><button data-del-comp="${c.id}">Excluir</button></div>`).join("")||"<p class='muted'>Nenhuma composição salva.</p>";
  $("#analysis-list").innerHTML=an.map(a=>`<div class="strat"><b>${esc(a.map)}</b><span class="tag">${esc(a.mode)}</span>
- <small class="muted">confiança ${a.report?.conf}% · ${new Date(a.createdAt).toLocaleString("pt-BR")}</small>
+ <small class="muted">confiança ${a.report?.conf}% · ${new Date(a.createdAt).toLocaleString((window.OTC_I18N?.locale||"pt-BR"))}</small>
  <span class="spacer"></span><button data-open-analysis="${a.id}">Reabrir no Board</button></div>`).join("")
  ||"<p class='muted'>Nenhuma análise salva.</p>";}
 function download(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
@@ -929,7 +929,7 @@ async function boardCanvas(scale=1){const img=$("#map-img");const c=document.cre
   ctx.fillStyle="#14100a";ctx.font=`bold ${15*scale}px sans-serif`;ctx.textAlign="center";
   ctx.fillText(ic,X(p.x),Y(p.y)+5*scale);
   if(p.tipo==="callout"){ctx.fillStyle="#fff";ctx.textAlign="left";ctx.font=`${15*scale}px sans-serif`;
-   ctx.fillText(p.rotulo||"",X(p.x)+16*scale,Y(p.y));}});};
+   ctx.fillText(window.OTC_I18N?.t(p.rotulo||"")||p.rotulo||"",X(p.x)+16*scale,Y(p.y));}});};
  drawLayerPts(DATA.pontos[cur.name]?.pontos);drawLayerPts(DATA.callouts[cur.name]?.pontos);
  if(layers.routes)(DATA.callouts[cur.name]?.rotas||[]).forEach(r=>{ctx.beginPath();
   r.pontos.forEach((p,i)=>i?ctx.lineTo(X(p.x),Y(p.y)):ctx.moveTo(X(p.x),Y(p.y)));

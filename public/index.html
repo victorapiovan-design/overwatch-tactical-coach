@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css?v=2026-12-15-4"><link rel="manifest" href="/manifest.webmanifest?v=2026-12-15-4"><meta name="theme-color" content="#11151D"><meta name="description" content="Board tático de Overwatch: mapas, high grounds, kits, spawns, callouts, heróis e estratégias."><link rel="icon" href="/maps/kings-row-thumb.webp?v=2026-12-15-4"></head>
+<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css?v=2026-12-15-5"><link rel="manifest" href="/manifest.webmanifest?v=2026-12-15-5"><meta name="theme-color" content="#11151D"><meta name="description" content="Board tático de Overwatch: mapas, high grounds, kits, spawns, callouts, heróis e estratégias."><link rel="icon" href="/maps/kings-row-thumb.webp?v=2026-12-15-5"></head>
 <body>
 <header><div class="logo">OVERWATCH <span>TACTICAL COACH</span></div>
 <nav id="main-nav" aria-label="Navegação principal">
@@ -12,6 +12,7 @@
 </nav>
 <div class="header-right">
 <span id="data-updated" class="data-updated" title="Data dos conjuntos de dados táticos e de heróis">Dados de 15/12/2026</span>
+<div class="lang-switch" role="group" aria-label="Idioma / Language / Idioma"><button type="button" data-lang="pt-BR" class="on" aria-pressed="true">PT-BR</button><button type="button" data-lang="en" aria-pressed="false">ENG</button><button type="button" data-lang="es" aria-pressed="false">ESP</button></div>
 <button id="profile-btn" class="icon-head" title="Perfil local e atividade recente" aria-label="Perfil local e atividade recente"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
 <button id="settings-btn" class="icon-head" title="Configurações e atalhos" aria-label="Configurações e atalhos" aria-haspopup="true" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg></button>
 <div id="settings-menu" class="settings-menu" hidden>
@@ -40,8 +41,8 @@
 <div class="hero-actions"><button class="primary" data-go-home="library">Explorar mapas</button>
 <button class="banner-secondary" data-go-home="heroes">Ver heróis</button></div>
 </div>
-<div class="banner-art" aria-hidden="true"><img src="/maps/kings-row-thumb.webp?v=2026-12-15-4" alt="">
-<div class="banner-heroes"><img src="/heroes/tracer.webp?v=2026-12-15-4" alt=""><img src="/heroes/d-va.webp?v=2026-12-15-4" alt=""><img src="/heroes/ana.webp?v=2026-12-15-4" alt=""></div></div>
+<div class="banner-art" aria-hidden="true"><img src="/maps/kings-row-thumb.webp?v=2026-12-15-5" alt="">
+<div class="banner-heroes"><img src="/heroes/tracer.webp?v=2026-12-15-5" alt=""><img src="/heroes/d-va.webp?v=2026-12-15-5" alt=""><img src="/heroes/ana.webp?v=2026-12-15-5" alt=""></div></div>
 </section>
 <div class="home-stats" id="home-stats" aria-label="Indicadores da base de dados"></div>
 
@@ -65,17 +66,29 @@
 <div id="mode-filters" class="chips"></div></div><div id="map-grid" class="grid"></div></main>
 
 <main id="view-board" hidden>
-<div class="board-top"><button id="back">← Mapas</button><h2 id="board-title"></h2><span id="board-mode" class="tag"></span>
-<span id="board-seal" class="tag dim"></span><div class="spacer"></div>
-<div id="submap-switch" class="chips"></div><div id="view-switch" class="chips"></div>
-<button id="zoom-out">−</button><span id="zoom-label" class="tag dim">100%</span><button id="zoom-fit">Ajustar</button><button id="zoom-in">+</button>
-<button id="fullscreen" title="Tela cheia" aria-label="Tela cheia"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button></div>
-<div class="quick"><button id="q-hg" class="quick-btn hg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 22 20H2Z"/></svg> High grounds <b id="q-hg-count"></b></button>
-<span id="hg-parts" class="chips"></span>
+<div class="board-toolbar">
+<div class="board-top">
+  <button id="back" class="board-back">← Mapas</button>
+  <div class="board-identity"><h2 id="board-title"></h2><div class="board-tags"><span id="board-mode" class="tag"></span><span id="board-seal" class="tag dim"></span></div></div>
+  <div class="board-view-controls">
+    <div id="submap-switch" class="chips board-segmented" aria-label="Parte do mapa"></div>
+    <div id="view-switch" class="chips board-segmented" aria-label="Versão da imagem do mapa"></div>
+  </div>
+  <div class="zoom-controls" aria-label="Zoom do mapa">
+    <button id="zoom-out" aria-label="Diminuir zoom">−</button><span id="zoom-label" class="zoom-label">100%</span><button id="zoom-in" aria-label="Aumentar zoom">+</button><button id="zoom-fit">Ajustar</button>
+    <button id="fullscreen" title="Tela cheia" aria-label="Tela cheia"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
+  </div>
+</div>
+<div class="quick" aria-label="Camadas rápidas do mapa">
+  <div class="quick-group quick-hg-group"><button id="q-hg" class="quick-btn hg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 22 20H2Z"/></svg> High grounds <b id="q-hg-count"></b></button><span id="hg-parts" class="chips hg-parts"></span></div>
+  <div class="quick-group quick-layers">
 <button data-layer="kits" class="quick-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Kits</button><button data-layer="spawns" class="quick-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Spawns</button>
 <button data-layer="objectives" class="quick-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg> Objetivo</button><button data-layer="callouts" class="quick-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Callouts</button>
 <button data-layer="routes" class="quick-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6"/></svg> Rotas</button><button data-layer="cover" class="quick-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg> Coberturas</button>
-<span class="spacer"></span><span class="tag dim" title="Segure o botão esquerdo e arraste para mover o mapa; scroll para cima dá zoom, para baixo tira o zoom">Arrastar move · scroll zoom</span><span id="format-chip" class="tag"></span></div>
+  </div>
+  <div class="quick-meta"><span id="format-chip" class="tag"></span><span class="board-hint" title="Segure o botão esquerdo e arraste para mover o mapa; scroll para cima dá zoom, para baixo tira o zoom">Arrastar move · scroll zoom</span></div>
+</div>
+</div>
 <div class="board-wrap">
 <aside id="hub"><div class="hub-rail" id="hub-rail"></div><div class="hub-body" id="hub-body"></div></aside>
 <div class="stage-col"><div id="stage-scroll"><div id="stage">
@@ -94,5 +107,5 @@
 <div class="section-head"><h2>Análises do Coach</h2></div><div id="analysis-list"></div></main>
 <main id="view-scanner" hidden><div id="scanner-root"></div></main>
 <footer>Projeto de fã, sem afiliação com a Blizzard. Imagens: StatBanana, Kamigame, wiki da comunidade e press oficial. Posições táticas aproximadas, com confiança indicada.</footer>
-<script src="/app.js?v=2026-12-15-4"></script><script src="/modules.js?v=2026-12-15-4"></script><script src="/parity.js?v=2026-12-15-4"></script>
+<script src="/i18n.js?v=2026-12-15-5"></script><script src="/app.js?v=2026-12-15-5"></script><script src="/modules.js?v=2026-12-15-5"></script><script src="/parity.js?v=2026-12-15-5"></script>
 </body></html>
