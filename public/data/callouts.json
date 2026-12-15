@@ -12423,8 +12423,8 @@
   "pontos": [
    {
     "tipo": "callout",
-    "x": 0.1,
-    "y": 0.35,
+    "x": 0.1446,
+    "y": 0.3165,
     "rotulo": "cassino Club de Múnegu / spawn de ataque",
     "etapa_ou_lado": "trecho 1",
     "confianca": "media",
@@ -12432,8 +12432,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.58,
-    "y": 0.5,
+    "x": 0.6536,
+    "y": 0.45,
     "rotulo": "curva em U (hairpin)",
     "etapa_ou_lado": "trecho 1",
     "confianca": "media",
@@ -12441,8 +12441,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.74,
-    "y": 0.5,
+    "x": 0.5893,
+    "y": 0.45,
     "rotulo": "outdoor/billboard após a curva",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -12450,8 +12450,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.42,
-    "y": 0.5,
+    "x": 0.7321,
+    "y": 0.805,
     "rotulo": "saguão do hotel (Hotel Arche)",
     "etapa_ou_lado": "trecho final",
     "confianca": "media",
@@ -12459,8 +12459,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.46,
-    "y": 0.38,
+    "x": 0.6607,
+    "y": 0.76,
     "rotulo": "recepção do hotel",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -12468,8 +12468,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.42,
-    "y": 0.35,
+    "x": 0.8143,
+    "y": 0.78,
     "rotulo": "saguão final / lustre",
     "etapa_ou_lado": "trecho final",
     "confianca": "media",
@@ -12477,8 +12477,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.2,
-    "y": 0.32,
+    "x": 0.7643,
+    "y": 0.86,
     "rotulo": "terraço/piscina vistos pela arcada",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -12486,8 +12486,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.35,
-    "y": 0.45,
+    "x": 0.5268,
+    "y": 0.3915,
     "rotulo": "high ground do terraço/varanda sobre a curva (já no dataset)",
     "etapa_ou_lado": "trecho 1",
     "confianca": "media",
@@ -12495,8 +12495,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.7,
-    "y": 0.42,
+    "x": 0.5803,
+    "y": 0.4615,
     "rotulo": "varanda junto ao outdoor",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -12504,8 +12504,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.45,
-    "y": 0.28,
+    "x": 0.7321,
+    "y": 0.75,
     "rotulo": "mezanino/varanda sobre o saguão do hotel",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -12513,8 +12513,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.25,
-    "y": 0.45,
+    "x": 0.7768,
+    "y": 0.7515,
     "rotulo": "varanda/balcão sobre o saguão final (já no dataset)",
     "etapa_ou_lado": "trecho final",
     "confianca": "media",
@@ -12522,8 +12522,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.78,
-    "y": 0.55,
+    "x": 0.8643,
+    "y": 0.74,
     "rotulo": "varanda leste do saguão final",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -12531,8 +12531,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.24,
-    "y": 0.28,
+    "x": 0.1546,
+    "y": 0.2881,
     "rotulo": "carros em frente ao cassino",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -12540,8 +12540,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.57,
-    "y": 0.55,
+    "x": 0.6446,
+    "y": 0.4615,
     "rotulo": "palmeiras/ilha da curva em U",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -12549,8 +12549,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.47,
-    "y": 0.4,
+    "x": 0.6786,
+    "y": 0.78,
     "rotulo": "balcão da recepção do hotel",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -12558,8 +12558,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.18,
-    "y": 0.5,
+    "x": 0.8053,
+    "y": 0.7915,
     "rotulo": "pilar oeste do saguão final",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -12567,8 +12567,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.76,
-    "y": 0.55,
+    "x": 0.8153,
+    "y": 0.7631,
     "rotulo": "pilar leste do saguão final",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -12576,8 +12576,8 @@
    },
    {
     "tipo": "entrada_principal",
-    "x": 0.2,
-    "y": 0.42,
+    "x": 0.2214,
+    "y": 0.305,
     "rotulo": "saída principal do cassino para a rua",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -12585,8 +12585,8 @@
    },
    {
     "tipo": "entrada_secundaria",
-    "x": 0.28,
-    "y": 0.62,
+    "x": 0.2714,
+    "y": 0.38,
     "rotulo": "rota lateral sul do 1º trecho",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -12594,8 +12594,8 @@
    },
    {
     "tipo": "entrada_principal",
-    "x": 0.58,
-    "y": 0.3,
+    "x": 0.5786,
+    "y": 0.75,
     "rotulo": "corredor nordeste de entrada do saguão do hotel",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -12603,8 +12603,8 @@
    },
    {
     "tipo": "entrada_secundaria",
-    "x": 0.24,
-    "y": 0.42,
+    "x": 0.6071,
+    "y": 0.85,
     "rotulo": "escadaria oeste do saguão do hotel",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -12612,8 +12612,8 @@
    },
    {
     "tipo": "entrada_principal",
-    "x": 0.58,
-    "y": 0.36,
+    "x": 0.7679,
+    "y": 0.805,
     "rotulo": "arco de entrada do saguão final",
     "etapa_ou_lado": "trecho final",
     "confianca": "media",
@@ -12621,8 +12621,8 @@
    },
    {
     "tipo": "entrada_secundaria",
-    "x": 0.28,
-    "y": 0.58,
+    "x": 0.75,
+    "y": 0.85,
     "rotulo": "escada oeste do saguão final (lado da piscina)",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -12630,8 +12630,8 @@
    },
    {
     "tipo": "saida",
-    "x": 0.82,
-    "y": 0.6,
+    "x": 0.5268,
+    "y": 0.5165,
     "rotulo": "saída leste após a curva (rumo ao checkpoint 1)",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -12639,8 +12639,8 @@
    },
    {
     "tipo": "saida",
-    "x": 0.42,
-    "y": 0.82,
+    "x": 0.7232,
+    "y": 0.8165,
     "rotulo": "escadaria sul do saguão do hotel",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -12648,8 +12648,8 @@
    },
    {
     "tipo": "saida",
-    "x": 0.66,
-    "y": 0.28,
+    "x": 0.8857,
+    "y": 0.78,
     "rotulo": "corredor do spawn de defesa (fundo do hotel)",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -12661,40 +12661,20 @@
     "tipo": "rota_ataque",
     "pontos": [
      {
-      "x": 0.13,
-      "y": 0.35
+      "x": 0.1536,
+      "y": 0.305
      },
      {
-      "x": 0.24,
-      "y": 0.36
+      "x": 0.4214,
+      "y": 0.305
      },
      {
-      "x": 0.32,
-      "y": 0.42
+      "x": 0.6536,
+      "y": 0.45
      },
      {
-      "x": 0.42,
-      "y": 0.55
-     },
-     {
-      "x": 0.52,
-      "y": 0.62
-     },
-     {
-      "x": 0.56,
-      "y": 0.5
-     },
-     {
-      "x": 0.62,
-      "y": 0.58
-     },
-     {
-      "x": 0.72,
-      "y": 0.63
-     },
-     {
-      "x": 0.84,
-      "y": 0.6
+      "x": 0.5357,
+      "y": 0.505
      }
     ],
     "rotulo": "cassino → rua → curva em U → checkpoint 1",
@@ -12706,24 +12686,20 @@
     "tipo": "rota_flanco",
     "pontos": [
      {
-      "x": 0.2,
-      "y": 0.42
+      "x": 0.1536,
+      "y": 0.25
      },
      {
-      "x": 0.3,
-      "y": 0.34
+      "x": 0.4286,
+      "y": 0.235
      },
      {
-      "x": 0.42,
-      "y": 0.36
+      "x": 0.6536,
+      "y": 0.38
      },
      {
-      "x": 0.52,
-      "y": 0.44
-     },
-     {
-      "x": 0.58,
-      "y": 0.5
+      "x": 0.6536,
+      "y": 0.475
      }
     ],
     "rotulo": "flanco norte (prédios) → curva em U",
@@ -12735,16 +12711,16 @@
     "tipo": "rota_defesa",
     "pontos": [
      {
-      "x": 0.35,
+      "x": 0.4214,
+      "y": 0.25
+     },
+     {
+      "x": 0.5714,
+      "y": 0.35
+     },
+     {
+      "x": 0.6536,
       "y": 0.45
-     },
-     {
-      "x": 0.45,
-      "y": 0.48
-     },
-     {
-      "x": 0.58,
-      "y": 0.5
      }
     ],
     "rotulo": "terraço/ponte → curva em U (defesa)",
@@ -12756,24 +12732,16 @@
     "tipo": "rota_ataque",
     "pontos": [
      {
-      "x": 0.62,
-      "y": 0.28
+      "x": 0.4036,
+      "y": 0.655
      },
      {
-      "x": 0.52,
-      "y": 0.42
+      "x": 0.5786,
+      "y": 0.805
      },
      {
-      "x": 0.42,
-      "y": 0.52
-     },
-     {
-      "x": 0.34,
-      "y": 0.66
-     },
-     {
-      "x": 0.42,
-      "y": 0.84
+      "x": 0.7321,
+      "y": 0.805
      }
     ],
     "rotulo": "corredor → saguão do hotel → escadaria sul",
@@ -12785,20 +12753,12 @@
     "tipo": "rota_ataque",
     "pontos": [
      {
-      "x": 0.58,
-      "y": 0.3
+      "x": 0.7321,
+      "y": 0.805
      },
      {
-      "x": 0.55,
-      "y": 0.45
-     },
-     {
-      "x": 0.47,
-      "y": 0.62
-     },
-     {
-      "x": 0.47,
-      "y": 0.68
+      "x": 0.8143,
+      "y": 0.805
      }
     ],
     "rotulo": "arco de entrada → destino final da carga",
@@ -12810,20 +12770,20 @@
     "tipo": "rota_flanco",
     "pontos": [
      {
-      "x": 0.2,
-      "y": 0.32
+      "x": 0.5786,
+      "y": 0.8825
      },
      {
-      "x": 0.24,
-      "y": 0.48
+      "x": 0.7643,
+      "y": 0.8825
      },
      {
-      "x": 0.32,
-      "y": 0.6
+      "x": 0.8643,
+      "y": 0.83
      },
      {
-      "x": 0.47,
-      "y": 0.68
+      "x": 0.8143,
+      "y": 0.805
      }
     ],
     "rotulo": "flanco da piscina/terraço → destino final",
@@ -12835,16 +12795,12 @@
     "tipo": "rota_defesa",
     "pontos": [
      {
-      "x": 0.25,
-      "y": 0.45
+      "x": 0.7857,
+      "y": 0.74
      },
      {
-      "x": 0.36,
-      "y": 0.58
-     },
-     {
-      "x": 0.47,
-      "y": 0.68
+      "x": 0.8143,
+      "y": 0.805
      }
     ],
     "rotulo": "varanda → destino final (defesa)",
@@ -12852,7 +12808,8 @@
     "confianca": "baixa",
     "imagem_do_ponto": "internacional/circuit-royal-kamigame-3.jpg"
    }
-  ]
+  ],
+  "nota_coordenadas": "Coordenadas remapeadas de forma APROXIMADA para a planta esquemática tática (sem escala fiel) em 15/12/2026."
  },
  "Midtown": {
   "imagem_referencia": "internacional/midtown-kamigame-1/2/3.jpg (por seção)",
@@ -12861,8 +12818,8 @@
   "pontos": [
    {
     "tipo": "callout",
-    "x": 0.5,
-    "y": 0.35,
+    "x": 0.3036,
+    "y": 0.44,
     "rotulo": "trilhos elevados / ponte sobre a rua",
     "etapa_ou_lado": "trecho 1",
     "confianca": "media",
@@ -12870,8 +12827,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.57,
-    "y": 0.58,
+    "x": 0.2321,
+    "y": 0.525,
     "rotulo": "vagão/ônibus na rua principal (marco visual)",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -12879,8 +12836,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.3,
-    "y": 0.4,
+    "x": 0.3982,
+    "y": 0.665,
     "rotulo": "prédio dos bombeiros a oeste (marco do Game8)",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -12888,8 +12845,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.5,
-    "y": 0.62,
+    "x": 0.4375,
+    "y": 0.5365,
     "rotulo": "saguão da estação / estrutura circular central",
     "etapa_ou_lado": "A",
     "confianca": "media",
@@ -12897,8 +12854,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.5,
-    "y": 0.2,
+    "x": 0.4375,
+    "y": 0.4415,
     "rotulo": "mezanino ao norte do saguão",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -12906,8 +12863,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.58,
-    "y": 0.22,
+    "x": 0.875,
+    "y": 0.45,
     "rotulo": "painéis de partidas (Hyperloop Line Departures)",
     "etapa_ou_lado": "trecho final",
     "confianca": "alta",
@@ -12915,8 +12872,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.63,
-    "y": 0.68,
+    "x": 0.8464,
+    "y": 0.525,
     "rotulo": "círculo do destino final (Grand Central)",
     "etapa_ou_lado": "trecho final",
     "confianca": "media",
@@ -12924,8 +12881,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.55,
-    "y": 0.35,
+    "x": 0.5625,
+    "y": 0.5865,
     "rotulo": "high ground da entrada do túnel / trilhos elevados (já no dataset)",
     "etapa_ou_lado": "trecho 1",
     "confianca": "media",
@@ -12933,8 +12890,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.47,
-    "y": 0.2,
+    "x": 0.4464,
+    "y": 0.4,
     "rotulo": "plataforma com grade sobre o ponto (tubo de acesso)",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -12942,8 +12899,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.5,
-    "y": 0.28,
+    "x": 0.4475,
+    "y": 0.4131,
     "rotulo": "mezanino/varanda sobre o ponto A (já no dataset)",
     "etapa_ou_lado": "A",
     "confianca": "media",
@@ -12951,8 +12908,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.82,
-    "y": 0.55,
+    "x": 0.5357,
+    "y": 0.45,
     "rotulo": "varanda leste do saguão",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -12960,8 +12917,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.5,
-    "y": 0.9,
+    "x": 0.8464,
+    "y": 0.7,
     "rotulo": "varanda/mezanino sul sobre o destino final",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -12969,8 +12926,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.57,
-    "y": 0.58,
+    "x": 0.2232,
+    "y": 0.5365,
     "rotulo": "vagão/veículo na rua principal",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -12978,8 +12935,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.66,
-    "y": 0.45,
+    "x": 0.2332,
+    "y": 0.5081,
     "rotulo": "carros na rua principal",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -12987,8 +12944,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.5,
-    "y": 0.62,
+    "x": 0.4475,
+    "y": 0.5081,
     "rotulo": "estrutura circular central do saguão",
     "etapa_ou_lado": "A",
     "confianca": "media",
@@ -12996,8 +12953,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.64,
-    "y": 0.62,
+    "x": 0.5179,
+    "y": 0.55,
     "rotulo": "balcão/quiosque a leste do saguão",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -13005,8 +12962,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.58,
-    "y": 0.24,
+    "x": 0.866,
+    "y": 0.4615,
     "rotulo": "painéis de partidas sobre o trajeto final",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -13014,8 +12971,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.44,
-    "y": 0.82,
+    "x": 0.8464,
+    "y": 0.625,
     "rotulo": "balcão ao sul do destino final",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -13023,8 +12980,8 @@
    },
    {
     "tipo": "entrada_principal",
-    "x": 0.5,
-    "y": 0.48,
+    "x": 0.3036,
+    "y": 0.525,
     "rotulo": "passagem principal sob a ponte/trilhos",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -13032,8 +12989,8 @@
    },
    {
     "tipo": "entrada_secundaria",
-    "x": 0.57,
-    "y": 0.58,
+    "x": 0.3643,
+    "y": 0.56,
     "rotulo": "passagem pelo vagão de metrô",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -13042,7 +12999,7 @@
    {
     "tipo": "entrada_principal",
     "x": 0.5,
-    "y": 0.32,
+    "y": 0.475,
     "rotulo": "arco norte de entrada do saguão",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -13050,8 +13007,8 @@
    },
    {
     "tipo": "entrada_secundaria",
-    "x": 0.2,
-    "y": 0.55,
+    "x": 0.4,
+    "y": 0.475,
     "rotulo": "porta oeste do saguão",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -13059,8 +13016,8 @@
    },
    {
     "tipo": "entrada_secundaria",
-    "x": 0.78,
-    "y": 0.35,
+    "x": 0.5,
+    "y": 0.575,
     "rotulo": "escadaria leste do saguão",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -13068,8 +13025,8 @@
    },
    {
     "tipo": "entrada_principal",
-    "x": 0.42,
-    "y": 0.45,
+    "x": 0.7143,
+    "y": 0.65,
     "rotulo": "escadaria oeste de entrada do trecho final",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -13077,8 +13034,8 @@
    },
    {
     "tipo": "entrada_secundaria",
-    "x": 0.7,
-    "y": 0.52,
+    "x": 0.8036,
+    "y": 0.625,
     "rotulo": "escadaria leste do trecho final",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -13086,8 +13043,8 @@
    },
    {
     "tipo": "saida",
-    "x": 0.62,
-    "y": 0.3,
+    "x": 0.2395,
+    "y": 0.5385,
     "rotulo": "saída norte da rua principal",
     "etapa_ou_lado": "trecho 1",
     "confianca": "baixa",
@@ -13096,7 +13053,7 @@
    {
     "tipo": "saida",
     "x": 0.5,
-    "y": 0.92,
+    "y": 0.625,
     "rotulo": "saída sul do saguão",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -13104,8 +13061,8 @@
    },
    {
     "tipo": "saida",
-    "x": 0.85,
-    "y": 0.55,
+    "x": 0.8946,
+    "y": 0.4215,
     "rotulo": "lado do spawn de defesa final (já no dataset)",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -13117,24 +13074,16 @@
     "tipo": "rota_ataque",
     "pontos": [
      {
-      "x": 0.72,
-      "y": 0.78
+      "x": 0.1536,
+      "y": 0.525
      },
      {
-      "x": 0.64,
-      "y": 0.62
+      "x": 0.3036,
+      "y": 0.525
      },
      {
-      "x": 0.58,
-      "y": 0.5
-     },
-     {
-      "x": 0.52,
-      "y": 0.38
-     },
-     {
-      "x": 0.48,
-      "y": 0.22
+      "x": 0.4464,
+      "y": 0.525
      }
     ],
     "rotulo": "rua principal → sob a ponte → plataforma do ponto",
@@ -13146,20 +13095,16 @@
     "tipo": "rota_flanco",
     "pontos": [
      {
-      "x": 0.3,
-      "y": 0.7
+      "x": 0.2143,
+      "y": 0.625
      },
      {
-      "x": 0.3,
-      "y": 0.52
+      "x": 0.3571,
+      "y": 0.65
      },
      {
-      "x": 0.36,
-      "y": 0.4
-     },
-     {
-      "x": 0.44,
-      "y": 0.3
+      "x": 0.4464,
+      "y": 0.55
      }
     ],
     "rotulo": "flanco oeste (prédio dos bombeiros) → ponto",
@@ -13171,16 +13116,12 @@
     "tipo": "rota_defesa",
     "pontos": [
      {
-      "x": 0.55,
-      "y": 0.35
+      "x": 0.3036,
+      "y": 0.44
      },
      {
-      "x": 0.52,
-      "y": 0.48
-     },
-     {
-      "x": 0.58,
-      "y": 0.6
+      "x": 0.2321,
+      "y": 0.5
      }
     ],
     "rotulo": "trilhos elevados → rua principal (defesa)",
@@ -13193,23 +13134,15 @@
     "pontos": [
      {
       "x": 0.5,
-      "y": 0.95
+      "y": 0.625
      },
      {
-      "x": 0.5,
-      "y": 0.75
+      "x": 0.5714,
+      "y": 0.575
      },
      {
-      "x": 0.5,
-      "y": 0.62
-     },
-     {
-      "x": 0.5,
-      "y": 0.4
-     },
-     {
-      "x": 0.5,
-      "y": 0.3
+      "x": 0.6607,
+      "y": 0.725
      }
     ],
     "rotulo": "saída sul → centro do saguão → arco norte",
@@ -13221,20 +13154,16 @@
     "tipo": "rota_flanco",
     "pontos": [
      {
-      "x": 0.82,
-      "y": 0.8
+      "x": 0.5357,
+      "y": 0.45
      },
      {
-      "x": 0.82,
+      "x": 0.6071,
       "y": 0.55
      },
      {
-      "x": 0.74,
-      "y": 0.4
-     },
-     {
-      "x": 0.6,
-      "y": 0.34
+      "x": 0.6607,
+      "y": 0.725
      }
     ],
     "rotulo": "flanco pela varanda leste → arco norte",
@@ -13246,16 +13175,12 @@
     "tipo": "rota_defesa",
     "pontos": [
      {
-      "x": 0.5,
-      "y": 0.28
+      "x": 0.4464,
+      "y": 0.43
      },
      {
-      "x": 0.5,
-      "y": 0.45
-     },
-     {
-      "x": 0.5,
-      "y": 0.62
+      "x": 0.4464,
+      "y": 0.525
      }
     ],
     "rotulo": "mezanino → centro do saguão (defesa)",
@@ -13267,20 +13192,20 @@
     "tipo": "rota_ataque",
     "pontos": [
      {
-      "x": 0.42,
-      "y": 0.3
+      "x": 0.6607,
+      "y": 0.725
      },
      {
-      "x": 0.42,
-      "y": 0.48
+      "x": 0.7679,
+      "y": 0.625
      },
      {
-      "x": 0.5,
-      "y": 0.62
+      "x": 0.8464,
+      "y": 0.525
      },
      {
-      "x": 0.63,
-      "y": 0.68
+      "x": 0.9357,
+      "y": 0.525
      }
     ],
     "rotulo": "escadaria oeste → destino final",
@@ -13292,16 +13217,12 @@
     "tipo": "rota_flanco",
     "pontos": [
      {
-      "x": 0.85,
-      "y": 0.55
+      "x": 0.9036,
+      "y": 0.41
      },
      {
-      "x": 0.76,
-      "y": 0.6
-     },
-     {
-      "x": 0.63,
-      "y": 0.68
+      "x": 0.9357,
+      "y": 0.525
      }
     ],
     "rotulo": "flanco leste (spawn de defesa) → destino final",
@@ -13313,16 +13234,16 @@
     "tipo": "rota_defesa",
     "pontos": [
      {
-      "x": 0.5,
-      "y": 0.9
+      "x": 0.8464,
+      "y": 0.7
      },
      {
-      "x": 0.56,
-      "y": 0.78
+      "x": 0.8929,
+      "y": 0.6
      },
      {
-      "x": 0.63,
-      "y": 0.68
+      "x": 0.9357,
+      "y": 0.525
      }
     ],
     "rotulo": "varanda sul → destino final (defesa)",
@@ -13330,7 +13251,8 @@
     "confianca": "baixa",
     "imagem_do_ponto": "internacional/midtown-kamigame-3.jpg"
    }
-  ]
+  ],
+  "nota_coordenadas": "Coordenadas remapeadas de forma APROXIMADA para a planta esquemática tática (sem escala fiel) em 15/12/2026."
  },
  "Paraíso": {
   "imagem_referencia": "internacional/paraiso-kamigame-1/2.jpg (por seção, pré-rework ago/2026)",
@@ -13339,8 +13261,8 @@
   "pontos": [
    {
     "tipo": "callout",
-    "x": 0.9,
-    "y": 0.45,
+    "x": 0.1071,
+    "y": 0.725,
     "rotulo": "praia (marco: calçadão/palmeiras)",
     "etapa_ou_lado": "ataque",
     "confianca": "media",
@@ -13348,8 +13270,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.78,
-    "y": 0.78,
+    "x": 0.1732,
+    "y": 0.7715,
     "rotulo": "lado do spawn de ataque / Bar do Peixuxa",
     "etapa_ou_lado": "ataque",
     "confianca": "baixa",
@@ -13357,8 +13279,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.07,
-    "y": 0.55,
+    "x": 0.366,
+    "y": 0.5215,
     "rotulo": "praça do ponto de captura A",
     "etapa_ou_lado": "A",
     "confianca": "media",
@@ -13366,7 +13288,7 @@
    },
    {
     "tipo": "callout",
-    "x": 0.55,
+    "x": 0.5,
     "y": 0.45,
     "rotulo": "rua principal de subida (marco visual)",
     "etapa_ou_lado": "A",
@@ -13375,8 +13297,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.5,
-    "y": 0.2,
+    "x": 0.8821,
+    "y": 0.505,
     "rotulo": "Clube Sinestesia — cabine do DJ",
     "etapa_ou_lado": "trecho final",
     "confianca": "media",
@@ -13384,8 +13306,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.5,
-    "y": 0.38,
+    "x": 0.8732,
+    "y": 0.6515,
     "rotulo": "pista de dança do clube",
     "etapa_ou_lado": "trecho final",
     "confianca": "media",
@@ -13393,8 +13315,8 @@
    },
    {
     "tipo": "callout",
-    "x": 0.5,
-    "y": 0.72,
+    "x": 0.8143,
+    "y": 0.505,
     "rotulo": "ponte/escada de entrada do clube",
     "etapa_ou_lado": "trecho final",
     "confianca": "media",
@@ -13402,8 +13324,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.18,
-    "y": 0.45,
+    "x": 0.2929,
+    "y": 0.43,
     "rotulo": "telhados dos prédios baixos ao redor da praça A (norte)",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -13411,8 +13333,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.25,
-    "y": 0.62,
+    "x": 0.3214,
+    "y": 0.59,
     "rotulo": "telhados dos prédios baixos ao redor da praça A (sul)",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -13420,8 +13342,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.45,
-    "y": 0.38,
+    "x": 0.4464,
+    "y": 0.465,
     "rotulo": "prédio azul sobre a rua principal",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -13429,8 +13351,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.25,
-    "y": 0.38,
+    "x": 0.8143,
+    "y": 0.6,
     "rotulo": "varanda/estrutura oeste sobre a pista do clube",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -13438,8 +13360,8 @@
    },
    {
     "tipo": "high_ground",
-    "x": 0.75,
-    "y": 0.38,
+    "x": 0.9357,
+    "y": 0.6,
     "rotulo": "varanda/estrutura leste sobre a pista do clube",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -13447,8 +13369,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.63,
-    "y": 0.68,
+    "x": 0.1832,
+    "y": 0.7431,
     "rotulo": "ônibus na rua do spawn de ataque",
     "etapa_ou_lado": "ataque",
     "confianca": "baixa",
@@ -13456,8 +13378,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.72,
-    "y": 0.75,
+    "x": 0.2429,
+    "y": 0.71,
     "rotulo": "carros na esquina da praia",
     "etapa_ou_lado": "ataque",
     "confianca": "baixa",
@@ -13465,8 +13387,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.25,
-    "y": 0.42,
+    "x": 0.8053,
+    "y": 0.6115,
     "rotulo": "estrutura azul oeste do clube",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -13474,8 +13396,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.75,
-    "y": 0.42,
+    "x": 0.9268,
+    "y": 0.6115,
     "rotulo": "estrutura azul leste do clube",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -13483,8 +13405,8 @@
    },
    {
     "tipo": "cobertura",
-    "x": 0.5,
-    "y": 0.3,
+    "x": 0.8732,
+    "y": 0.5165,
     "rotulo": "cabine do DJ (cobertura central)",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -13492,8 +13414,8 @@
    },
    {
     "tipo": "entrada_principal",
-    "x": 0.45,
-    "y": 0.48,
+    "x": 0.3393,
+    "y": 0.54,
     "rotulo": "entrada da rua principal para a praça A",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -13501,8 +13423,8 @@
    },
    {
     "tipo": "entrada_secundaria",
-    "x": 0.25,
-    "y": 0.5,
+    "x": 0.3214,
+    "y": 0.475,
     "rotulo": "becos laterais para a praça A",
     "etapa_ou_lado": "A",
     "confianca": "baixa",
@@ -13510,8 +13432,8 @@
    },
    {
     "tipo": "entrada_principal",
-    "x": 0.5,
-    "y": 0.85,
+    "x": 0.8053,
+    "y": 0.5165,
     "rotulo": "escada sul de entrada do clube",
     "etapa_ou_lado": "trecho final",
     "confianca": "media",
@@ -13519,8 +13441,8 @@
    },
    {
     "tipo": "entrada_secundaria",
-    "x": 0.12,
-    "y": 0.35,
+    "x": 0.8214,
+    "y": 0.675,
     "rotulo": "corredor oeste do clube",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -13528,8 +13450,8 @@
    },
    {
     "tipo": "entrada_secundaria",
-    "x": 0.88,
-    "y": 0.35,
+    "x": 0.9286,
+    "y": 0.675,
     "rotulo": "corredor leste do clube (quadra)",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -13537,8 +13459,8 @@
    },
    {
     "tipo": "saida",
-    "x": 0.82,
-    "y": 0.82,
+    "x": 0.1895,
+    "y": 0.7735,
     "rotulo": "saída do spawn de ataque (praia)",
     "etapa_ou_lado": "ataque",
     "confianca": "baixa",
@@ -13546,8 +13468,8 @@
    },
    {
     "tipo": "saida",
-    "x": 0.5,
-    "y": 0.1,
+    "x": 0.8821,
+    "y": 0.75,
     "rotulo": "fundo do clube / lado do spawn de defesa",
     "etapa_ou_lado": "trecho final",
     "confianca": "baixa",
@@ -13559,32 +13481,16 @@
     "tipo": "rota_ataque",
     "pontos": [
      {
-      "x": 0.82,
-      "y": 0.8
+      "x": 0.1821,
+      "y": 0.76
      },
      {
-      "x": 0.72,
-      "y": 0.7
+      "x": 0.2571,
+      "y": 0.64
      },
      {
-      "x": 0.6,
-      "y": 0.58
-     },
-     {
-      "x": 0.48,
-      "y": 0.5
-     },
-     {
-      "x": 0.34,
-      "y": 0.52
-     },
-     {
-      "x": 0.18,
-      "y": 0.54
-     },
-     {
-      "x": 0.07,
-      "y": 0.55
+      "x": 0.375,
+      "y": 0.51
      }
     ],
     "rotulo": "spawn da praia → rua principal → praça do ponto A",
@@ -13596,28 +13502,16 @@
     "tipo": "rota_flanco",
     "pontos": [
      {
-      "x": 0.72,
-      "y": 0.7
+      "x": 0.2143,
+      "y": 0.6
      },
      {
-      "x": 0.62,
+      "x": 0.2929,
+      "y": 0.43
+     },
+     {
+      "x": 0.375,
       "y": 0.5
-     },
-     {
-      "x": 0.5,
-      "y": 0.4
-     },
-     {
-      "x": 0.34,
-      "y": 0.42
-     },
-     {
-      "x": 0.18,
-      "y": 0.48
-     },
-     {
-      "x": 0.07,
-      "y": 0.55
      }
     ],
     "rotulo": "flanco norte (prédios) → praça A",
@@ -13629,20 +13523,12 @@
     "tipo": "rota_defesa",
     "pontos": [
      {
-      "x": 0.07,
-      "y": 0.55
+      "x": 0.375,
+      "y": 0.51
      },
      {
-      "x": 0.2,
-      "y": 0.52
-     },
-     {
-      "x": 0.34,
-      "y": 0.5
-     },
-     {
-      "x": 0.48,
-      "y": 0.5
+      "x": 0.2571,
+      "y": 0.64
      }
     ],
     "rotulo": "praça A → rua principal (defesa/retorno)",
@@ -13654,20 +13540,16 @@
     "tipo": "rota_ataque",
     "pontos": [
      {
-      "x": 0.5,
-      "y": 0.95
+      "x": 0.7071,
+      "y": 0.41
      },
      {
-      "x": 0.5,
-      "y": 0.72
+      "x": 0.8143,
+      "y": 0.505
      },
      {
-      "x": 0.5,
-      "y": 0.52
-     },
-     {
-      "x": 0.5,
-      "y": 0.38
+      "x": 0.8821,
+      "y": 0.64
      }
     ],
     "rotulo": "escada de entrada → ponte → pista do clube",
@@ -13679,28 +13561,16 @@
     "tipo": "rota_flanco",
     "pontos": [
      {
-      "x": 0.5,
-      "y": 0.85
+      "x": 0.8143,
+      "y": 0.505
      },
      {
-      "x": 0.3,
-      "y": 0.7
+      "x": 0.8214,
+      "y": 0.675
      },
      {
-      "x": 0.16,
-      "y": 0.52
-     },
-     {
-      "x": 0.16,
-      "y": 0.38
-     },
-     {
-      "x": 0.34,
-      "y": 0.34
-     },
-     {
-      "x": 0.5,
-      "y": 0.38
+      "x": 0.8821,
+      "y": 0.64
      }
     ],
     "rotulo": "loop oeste do clube → pista",
@@ -13712,28 +13582,16 @@
     "tipo": "rota_flanco",
     "pontos": [
      {
-      "x": 0.5,
-      "y": 0.85
+      "x": 0.8821,
+      "y": 0.505
      },
      {
-      "x": 0.7,
-      "y": 0.7
+      "x": 0.9286,
+      "y": 0.675
      },
      {
-      "x": 0.84,
-      "y": 0.52
-     },
-     {
-      "x": 0.84,
-      "y": 0.38
-     },
-     {
-      "x": 0.66,
-      "y": 0.34
-     },
-     {
-      "x": 0.5,
-      "y": 0.38
+      "x": 0.8821,
+      "y": 0.64
      }
     ],
     "rotulo": "loop leste do clube → pista",
@@ -13745,16 +13603,12 @@
     "tipo": "rota_defesa",
     "pontos": [
      {
-      "x": 0.5,
-      "y": 0.14
+      "x": 0.8821,
+      "y": 0.505
      },
      {
-      "x": 0.5,
-      "y": 0.26
-     },
-     {
-      "x": 0.5,
-      "y": 0.38
+      "x": 0.8821,
+      "y": 0.64
      }
     ],
     "rotulo": "cabine do DJ → pista (defesa)",
@@ -13762,6 +13616,7 @@
     "confianca": "baixa",
     "imagem_do_ponto": "internacional/paraiso-kamigame-2.jpg"
    }
-  ]
+  ],
+  "nota_coordenadas": "Coordenadas remapeadas de forma APROXIMADA para a planta esquemática tática (sem escala fiel) em 15/12/2026."
  }
 }

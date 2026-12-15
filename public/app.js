@@ -1,7 +1,7 @@
 "use strict";
 // Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
 // revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
-const ASSET_V="2026-12-15-5";
+const ASSET_V="2026-12-15-6";
 const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -9,13 +9,13 @@ const slug=s=>String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLower
 const CATALOG=[
 ["Blizzard World","Híbrido","sb"],["Busan","Controle","sb"],["Dorado","Escolta","sb"],["Eichenwalde","Híbrido","sb"],["Hanamura","Assalto","sb"],["Havana","Escolta","sb"],["Hollywood","Híbrido","sb"],["Horizon Lunar Colony","Assalto","sb"],["Ilios","Controle","sb"],["Junkertown","Escolta","sb"],["Kings Row","Híbrido","sb"],["Lijiang Tower","Controle","sb"],["Nepal","Controle","sb"],["Numbani","Híbrido","sb"],["Oasis","Controle","sb"],["Paris","Assalto","sb"],["Rialto","Escolta","sb"],["Route 66","Escolta","sb"],["Temple of Anubis","Assalto","sb"],["Volskaya","Assalto","sb"],["Watchpoint Gibraltar","Escolta","sb"],
 ["Suravasa","Flashpoint","ref"],["New Junk City","Flashpoint","ref"],["Hanaoka","Clash","ref"],["Throne of Anubis","Clash","ref"],["Esperança","Push","ref"],["New Queen Street","Push","ref"],["Colosseo","Push","ref"],["Shambali Monastery","Escolta","ref"],
-["Circuit Royal","Escolta","foto"],["Midtown","Híbrido","foto"],["Paraíso","Híbrido","foto"],["Runasapi","Push","foto"],["Aatlis","Flashpoint","foto"],["Antarctic Peninsula","Controle","foto"],["Samoa","Controle","foto"],["Neon Junction","Híbrido","foto"],["Grímsvötn","Escolta","foto"],
+["Circuit Royal","Escolta","planta"],["Midtown","Híbrido","planta"],["Paraíso","Híbrido","planta"],["Runasapi","Push","planta"],["Aatlis","Flashpoint","planta"],["Antarctic Peninsula","Controle","planta"],["Samoa","Controle","planta"],["Neon Junction","Híbrido","planta"],["Grímsvötn","Escolta","planta"],
 ["Arena Victoriae","Stadium","foto"],["Gogadoro","Stadium","foto"],["Place Lacroix","Stadium","foto"],["Redwood Dam","Stadium","foto"],["Powder Keg Mine","Stadium","foto"],["Thames District","Stadium","foto"],["Wuxing University","Stadium","foto"],["Serenza","Stadium","foto"],
 ["Malevento","Arcade","foto"],["Kanezaka","Arcade","foto"],["Petra","Arcade","foto"],["Château Guillard","Arcade","foto"],["Ayutthaya","Arcade","foto"],["Black Forest","Arcade","foto"],["Castillo","Arcade","foto"],["Necropolis","Arcade","foto"],["Ecopoint Antarctica","Arcade","foto"],
 ["Talantis","Evento","foto"],["Underworld","Evento","foto"],["Gothenburg","Evento","foto"],["Estádio das Rãs","Lúcioball","foto"],["Busan Stadium","Lúcioball","foto"],["Sydney Harbour Arena","Lúcioball","foto"],["Practice Range","Treino","foto"],["Workshop Expanse","Workshop","foto"],["Workshop Chamber","Workshop","foto"],["Workshop Green Screen","Workshop","foto"],["Workshop Island","Workshop","foto"]
 ].map(([name,mode,kind])=>({name,mode,kind,slug:slug(name)}));
 const REF_IMG={"Suravasa":"ref-suravasa-topdown","New Junk City":"ref-new-junk-city-topdown","Hanaoka":"ref-hanaoka-topdown","Throne of Anubis":"ref-throne-of-anubis-topdown","Esperança":"ref-esperanca-topdown","New Queen Street":"ref-new-queen-street-topdown","Colosseo":"ref-colosseo-topdown","Shambali Monastery":"ref-shambali-monastery-topdown"};
-const SUBMAPS={"Busan":["Downtown","Sanctuary","MEKA Base"],"Ilios":["Lighthouse","Well","Ruins"],"Lijiang Tower":["Night Market","Garden","Control Center"],"Nepal":["Village","Shrine","Sanctum"],"Oasis":["City Center","Gardens","University"],"Antarctic Peninsula":["Labs","Icebreaker","Sublevel"],"Samoa":["Downtown","Beach","Volcano"]};
+const SUBMAPS={"Busan":["Downtown","Sanctuary","MEKA Base"],"Ilios":["Lighthouse","Well","Ruins"],"Lijiang Tower":["Night Market","Garden","Control Center"],"Nepal":["Village","Shrine","Sanctum"],"Oasis":["City Center","Gardens","University"],"Antarctic Peninsula":["Drilling Rig","Icebreaker","Anomaly"],"Samoa":["Beach","Downtown","Volcano"]};
 const thumbOf=m=>vUrl(`/maps/${m.slug}-thumb.webp`);
 const viewsOf=m=>(m.kind==="sb"?[["High",`/maps/${m.slug}-high.webp`],["Annotated",`/maps/${m.slug}-annotated.webp`]]
 :m.kind==="ref"?[["Mapa",`/maps/${REF_IMG[m.name]}.webp`],["Capa OTC",`/maps/${m.slug}-principal.webp`]]
@@ -232,9 +232,9 @@ function restartFeatured(){clearInterval(featuredTimer);
   featuredIdx++;renderFeatured();},7000);
  featuredTimer?.unref?.();}
 const SECTIONS=[["Núcleo competitivo",m=>["sb","ref"].includes(m.kind)&&!["Stadium","Arcade","Evento","Lúcioball","Treino","Workshop"].includes(m.mode)],
-["Mapas novos e por seção",m=>m.kind==="foto"&&["Escolta","Híbrido","Push","Flashpoint","Controle"].includes(m.mode)],
+["Mapas novos e por seção",m=>["foto","planta"].includes(m.kind)&&["Escolta","Híbrido","Push","Flashpoint","Controle"].includes(m.mode)],
 ["Stadium / Arcade / Evento",m=>["Stadium","Arcade","Evento","Lúcioball","Treino","Workshop"].includes(m.mode)]];
-const sealOf=m=>m.kind==="sb"?"clássico SB":m.kind==="ref"?"overhead wiki":"foto/composite";
+const sealOf=m=>m.kind==="sb"?"clássico SB":m.kind==="ref"?"overhead wiki":m.kind==="planta"?"planta esquemática":"foto/composite";
 function renderLibrary(){const q=slug($("#search").value),mode=$("#mode-filters .on")?.dataset.mode||"";
  const list=CATALOG.filter(m=>(!mode||m.mode===mode)&&(!q||slug(m.name).includes(q)));
  const card=m=>{const hg=(DATA.hg.mapas?.[m.name]?.high_grounds||[]).filter(x=>x.x!=null).length;
@@ -263,7 +263,7 @@ function openBoard(m,state){cur=m;trackActivity("maps",{name:m.name,sub:m.mode,i
  ultMarkers=state?.ultMarkers||[];format=state?.format||format;undoStack=[];redoStack=[];selected.clear();selPin=null;
  if(state?.layers)layers={...layers,...state.layers};
  $("#board-title").textContent=m.name;$("#board-mode").textContent=m.mode;
- $("#board-seal").textContent=m.kind==="sb"?"era clássica · StatBanana":m.kind==="ref"?"overhead wiki":"reconstrução vista de cima · sem escala fiel";
+ $("#board-seal").textContent=m.kind==="sb"?"era clássica · StatBanana":m.kind==="ref"?"overhead wiki":m.kind==="planta"?"Planta esquemática tática · sem escala fiel":"reconstrução vista de cima · sem escala fiel";
  const views=viewsOf(m);
  $("#view-switch").innerHTML=views.map(([n],i)=>`<button data-i="${i}" class="${i===0?"on":""}">${n}</button>`).join("");
  $$("#view-switch button").forEach(b=>b.onclick=()=>{$$("#view-switch button").forEach(x=>x.classList.toggle("on",x===b));setMapImg(views[+b.dataset.i][1]);});
