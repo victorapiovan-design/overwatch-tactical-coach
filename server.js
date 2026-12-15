@@ -72,7 +72,12 @@ const server=http.createServer(async(req,res)=>{
   if(p.startsWith("/api/")) return json(res,404,{error:"rota nao existe"});
   let file=path.join(PUBLIC,p==="/"?"index.html":p);
   if(!file.startsWith(PUBLIC)) return send(res,403,"proibido","text/plain");
-  if(!fs.existsSync(file)||fs.statSync(file).isDirectory()) file=path.join(PUBLIC,"index.html");
+  if(!fs.existsSync(file)||fs.statSync(file).isDirectory()){
+   // Só rotas de página caem no SPA. Asset ausente precisa ser 404:
+   // devolver index.html para um .js/.json faz o navegador executar HTML
+   // como script e pode deixar uma tela inteira em branco sem diagnóstico.
+   if(path.extname(p)) return send(res,404,"nao encontrado","text/plain");
+   file=path.join(PUBLIC,"index.html");}
   serveStatic(req,res,file,url);
  }catch(e){json(res,500,{error:String(e.message||e)});}
 });
