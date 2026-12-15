@@ -19,38 +19,6 @@
       "atualizado_em": "2026-12-15",
       "fonte_principal": "https://wiki.counterpick.app/abilities/",
       "nota": "Tecla especifica por habilidade (clique esquerdo/direito, Shift, E, Q, Ctrl, Espaco, 1/2, R, V); passiva sem tecla fica sem selo. Complementos Fandom/guias: Doctrine, Sombra suporte, Mercy Flash Heal (R), Ramattra, Roadhog Trash Compactor (clique direito)."
-    },
-    "poderes_estadio": {
-      "coletado_em": "2026-12-15",
-      "herois_no_estadio": 33,
-      "poderes_por_heroi": 12,
-      "total_poderes": 396,
-      "herois_fora": [
-        "D.Mon",
-        "Domina",
-        "Mauga",
-        "Roadhog",
-        "Wrecking Ball",
-        "Anran",
-        "Bastion",
-        "Echo",
-        "Emre",
-        "Hanzo",
-        "Hudson",
-        "Shion",
-        "Sierra",
-        "Symmetra",
-        "Venture",
-        "Widowmaker",
-        "Baptiste",
-        "Doctrine",
-        "Illari",
-        "Lifeweaver",
-        "Mizuki",
-        "Sombra"
-      ],
-      "fonte": "Páginas oficiais Blizzard PT-BR, seção Poderes Estádio (source_url por herói).",
-      "ressalvas": "Crawl PT truncado em Doomfist, Junker Queen, Winston, Freja, Genji, Pharah, Sojourn, Vendetta, Juno, Kiriko e Wuyang: texto oficial PT conferido em espelhos (SeeMeta PT / Counterpick Wiki PT-BR, que declara textos dos servidores Blizzard/arquivos do jogo). Kiriko: 8 nomes PT sem confirmação direta do texto oficial, tradução fiel com valores confirmados EN/JP/ES. Winston: valores da página oficial PT (Protetor Elétrico 30/1s, Lançadores Lucheng até 75%) divergem de patch 08/12/2026 citado por fonte secundária (20, 100%); mantido oficial, conferir no cliente."
     }
   },
   "coletado_em": "2026-12-15",
@@ -519,11 +487,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/D.Mon",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -883,61 +846,6 @@
         "divergences": [
           "Eject na Fandom expõe piloto 150 (valor do 6v6); dataset mantém 175 no 5v5 e 150 no 6v6 conforme patch oficial."
         ]
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "A dispersão do Canhão de Fusão é reduzida em 50% e a diminuição de dano por distância é aumentada em 20 m. Ao causar dano de arma a inimigos a mais de 8 m, a Matriz de Defesa se recupera 33% mais rápido.",
-            "name_pt": "Fusão Focada"
-          },
-          {
-            "description_pt": "Micromísseis são substituídos por 6 Foguetes Pesados, que causam 375% a mais de dano explosivo e têm um aumento de raio de 100%.",
-            "name_pt": "Arsenal Lendário"
-          },
-          {
-            "description_pt": "Ganha 1 de carga extra de Micromísseis.",
-            "name_pt": "Carga Cheia"
-          },
-          {
-            "description_pt": "Ao mitigar 150 de dano com a Matriz de Defesa, dispara automaticamente 3 Micromísseis.",
-            "name_pt": "Contramedidas"
-          },
-          {
-            "description_pt": "O dano dos Propulsores queima inimigos, causando 30 de dano ao longo de 2 s.",
-            "name_pt": "Ignição Forçada"
-          },
-          {
-            "description_pt": "Ao usar os Propulsores, Corpo a Corpo Rápido tem 50% a mais de velocidade de ataque. Eliminações com Corpo a Corpo Rápido e Propulsores reiniciam o tempo de recarga dos Propulsores.",
-            "name_pt": "Soco MEKA"
-          },
-          {
-            "description_pt": "Durante o uso dos Propulsores, use Agachar para golpear o chão, causando dano dos Propulsores equivalente a 15% do seu máximo de vida.",
-            "name_pt": "Tokki Esmagador"
-          },
-          {
-            "description_pt": "Ao mitigar 150 de dano com a Matriz de Defesa, você se cura em 10% desse dano e cura todos os aliados dentro de 6 m em 25% desse dano.",
-            "name_pt": "A Mãe Tanka"
-          },
-          {
-            "description_pt": "O dano dos Propulsores estende a duração dos Propulsores em 0,5 s, restaura 5% de energia da Matriz de Defesa e cura 5% do máximo de vida.",
-            "name_pt": "Bônus de Atributos"
-          },
-          {
-            "description_pt": "Autodestruir explode 25% mais rápido e custa 60% a menos de carga da habilidade suprema, mas causa 75% a menos de dano e concede apenas 75% de carga da habilidade suprema após a detonação.",
-            "name_pt": "Ejetor de MEKA"
-          },
-          {
-            "description_pt": "Os Canhões de Fusão agora podem ser disparados durante o uso da Matriz de Defesa.",
-            "name_pt": "Mod Multitarefas"
-          },
-          {
-            "description_pt": "+50% de raio de Chamar Mecha. Ao ejetar-se ou voltar a entrar no seu Mecha, concede vida extra igual a 20% do seu máximo de vida a todos os aliados próximos por 5 s.",
-            "name_pt": "Escudo de Evacuação de MEKA"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/dva/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -1236,11 +1144,6 @@
         "divergences": [
           "Nota interna da Fandom cita perk Power Move; seção de perks lista Corporate Retreat, igual ao dataset — tratado como resíduo da Fandom."
         ]
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -1590,61 +1493,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Doomfist",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Habilidade: seu próximo corpo a corpo rápido vira um Gancho Ascendente que causa 20 de dano extra. (Tempo de recarga: 10 s).",
-            "name_pt": "Gancho Ascendente"
-          },
-          {
-            "description_pt": "Ao usar uma habilidade, concede 75% de velocidade de ataque e aumenta em 1 m o alcance do corpo a corpo rápido por 0,75 s.",
-            "name_pt": "Gancho Cruzado"
-          },
-          {
-            "description_pt": "Acertos do corpo a corpo rápido e acertos críticos do Canhão de Mão ativam A Melhor Defesa com 50% da potência.",
-            "name_pt": "A Melhor Melhor Defesa"
-          },
-          {
-            "description_pt": "Aumenta em até 75% o dano e em até 50% o alcance do Abalo Sísmico de acordo com o tempo que estiver no ar.",
-            "name_pt": "Pancadão"
-          },
-          {
-            "description_pt": "Após bloquear 150% mais dano com o Bloqueio Energético, o Soco Foguete pode ser fortalecido ainda mais, recebendo 50% a mais de dano e 50% a mais de alcance.",
-            "name_pt": "Superpoderoso"
-          },
-          {
-            "description_pt": "Soco Foguete pode atravessar vários inimigos, aplicando Queimadura a eles para causar 20% de dano extra ao longo de 3 s.",
-            "name_pt": "Gancho a Jato"
-          },
-          {
-            "description_pt": "Atingir vários inimigos com o Soco Foguete concede 5% de carga da habilidade suprema e reduz o tempo de recarga do Bloqueio Energético em 0,5 s para cada inimigo adicional atingido.",
-            "name_pt": "Soco Estrondoso"
-          },
-          {
-            "description_pt": "Habilidade: agachar enquanto estiver no ar ativará um Impacto Meteoro em miniatura que puxa inimigos para baixo e causa até 150 de dano de acordo com a distância percorrida. (Tempo de Recarga: 8 s).",
-            "name_pt": "Impacto Asteroide"
-          },
-          {
-            "description_pt": "A onda de choque do Abalo Sísmico agora se repete após 1,5 s de atraso, causando 40% de dano.",
-            "name_pt": "Abalo Secundário"
-          },
-          {
-            "description_pt": "Cada 1 s no ar com o Abalo Sísmico concede vida extra equivalente a 5% do seu máximo de vida para todos os aliados no seu campo de visão por 3 s.",
-            "name_pt": "Reagrupamento Sísmico"
-          },
-          {
-            "description_pt": "Durante o Bloqueio Energético, cure 8% do seu máximo de vida e 20% do máximo de vida de todos os aliados em até 8 m a cada 1 s.",
-            "name_pt": "Bloqueio em Grupo"
-          },
-          {
-            "description_pt": "A Melhor Defesa concede vida extra adicional equivalente a 10% da vida máxima bônus. Sempre que você conceder vida extra a si mesmo, conceda 25% ao aliado mais próximo.",
-            "name_pt": "Mão Amiga"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/doomfist/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -1995,61 +1843,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Hazard",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Causar 6 instâncias de dano de arma marca os alvos com espinhos. Corpo a corpo rápido e corte do Salto Brutal os detonam, causando 60 de dano.",
-            "name_pt": "Podridão Óssea"
-          },
-          {
-            "description_pt": "Disparos da Ossada também atiram 2 espinhos da Defesa Ouriçada em alvos atingidos, causando 8 de dano.",
-            "name_pt": "Disparo Farpado"
-          },
-          {
-            "description_pt": "A Defesa Ouriçada agora alveja todos os inimigos na frente de Hazard.",
-            "name_pt": "Tempestade de Agulhas"
-          },
-          {
-            "description_pt": "Cada 3º disparo da Ossada dispara um tiro secundário adicional que causa 75% de dano.",
-            "name_pt": "Presas Gêmeas"
-          },
-          {
-            "description_pt": "Após usar o Salto Brutal, concede 50% de alcance da Defesa Ouriçada por 3 s.",
-            "name_pt": "Au-au!"
-          },
-          {
-            "description_pt": "Usar o Salto Brutal sem ativar o corte recarrega 2 s do tempo de recarga do Salto Brutal e da Barreira Espinhosa, e concede aos aliados próximos vida extra equivalente a 10% do seu máximo de vida por 3 s.",
-            "name_pt": "Salto de Coelhinho"
-          },
-          {
-            "description_pt": "O corte do Salto Brutal dispara um projétil perfurante que causa 80 de dano, ignorando inimigos em um raio de 7 m.",
-            "name_pt": "Retalhador"
-          },
-          {
-            "description_pt": "Quando a Barreira Espinhosa surge, ela repele os inimigos em um raio de 8 m após 1,5 s, causando 40 de dano.",
-            "name_pt": "Parada da Parede"
-          },
-          {
-            "description_pt": "Gerar a Barreira Espinhosa concede cura equivalente a 20% do seu máximo de vida a todos os aliados em até 8 m ao longo de 3 s.",
-            "name_pt": "Na Maciota"
-          },
-          {
-            "description_pt": "A Barreira Espinhosa fica 35% maior. A repulsão da Barreira Espinhosa causa 25 a mais de dano extra.",
-            "name_pt": "Fortaleza"
-          },
-          {
-            "description_pt": "Dilúvio custa 20% a menos da carga da habilidade suprema. Usar Dilúvio, redefine imediatamente todos os tempos de recarga e concede 25% de redução de tempo de recarga por 10 s.",
-            "name_pt": "Feito pra Doer"
-          },
-          {
-            "description_pt": "Habilidade: usar o corpo a corpo rápido durante a Defesa Ouriçada dispara 5 espinhos contra os alvos imediatamente. (Tempo de recarga: 10 s)",
-            "name_pt": "Desintegrador da Boomslang"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/hazard/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -2365,61 +2158,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Junker_Queen",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Surto de Adrenalina também cura aliados dentro de 12 m por 100% da quantidade que você se cura.",
-            "name_pt": "Emoção da Batalha"
-          },
-          {
-            "description_pt": "Acertos críticos da Espingarda causam Ferida por 20 de dano ao longo de 2 s.",
-            "name_pt": "Balas Reais"
-          },
-          {
-            "description_pt": "Acertos críticos de Espingarda aumentam a duração de todas as Feridas no alvo por 2 s.",
-            "name_pt": "Girando a Faca"
-          },
-          {
-            "description_pt": "Segurar a Lâmina Serrilhada carrega a lâmina, aumentando em até 75% o dano causado e em até 200% a velocidade de projétil.",
-            "name_pt": "Lançamento de Lâmina"
-          },
-          {
-            "description_pt": "Cada inimigo atingido pela Lâmina Serrilhada reduz o tempo de recarga da habilidade em 1 s. Ao ativar o retorno da Lâmina Serrilhada, o raio dela é aumentado em 100%, causando 30 de dano de impacto.",
-            "name_pt": "Passa a Faca, Gracie!"
-          },
-          {
-            "description_pt": "Lâmina Serrilhada pode acertar criticamente, causando 50% de dano extra. A força da puxada da Lâmina Serrilhada é aumentada em 50%. Esse bônus é dobrado em acertos críticos da Lâmina Serrilhada.",
-            "name_pt": "Mestra do Magnetismo"
-          },
-          {
-            "description_pt": "Carnificina se torna um golpe de salto se você pular durante seu tempo de lançamento.",
-            "name_pt": "Arremesso de Devastadora"
-          },
-          {
-            "description_pt": "Carnificina ganha uma carga adicional, mas a redução do tempo de recarga por acerto é reduzida para 1 s.",
-            "name_pt": "Fatiar e Cortar"
-          },
-          {
-            "description_pt": "Usar o Grito de Guerra abre Feridas nos inimigos dentro de 10 m, causando 30 de dano ao longo de 3 s.",
-            "name_pt": "Rugido da Desafiadora"
-          },
-          {
-            "description_pt": "Eliminações reduzem o tempo de recarga de Lâmina Serrilhada e Grito de Guerra em 50%.",
-            "name_pt": "Vamos Vencer"
-          },
-          {
-            "description_pt": "Chacina e Carnificina concedem 15% de vida máxima como vida extra por acerto, até o limite de 45%.",
-            "name_pt": "Sangue nos Olhos"
-          },
-          {
-            "description_pt": "Ao lançar Chacina, torna-se Imparável e reinicia todos os tempos de recarga. Chacina derruba os inimigos atingidos por 1,5 s.",
-            "name_pt": "Ajoelhem-se"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/junker-queen/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -2732,11 +2470,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Mauga",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -3077,61 +2810,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Orisa",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Quando você Superaquece, aplica Queimadura aos inimigos em um raio de até 6 m, causando dano igual a 20% do seu máximo de vida ao longo de 4 s.",
-            "name_pt": "Terra Queimada"
-          },
-          {
-            "description_pt": "Ao entrar em Superaquecimento, implanta uma Barreira com 500 de vida à sua frente.",
-            "name_pt": "Proteção Emergencial"
-          },
-          {
-            "description_pt": "Quando você usa Giro do Dardo, lança um Dardo Energético que causa 75% de dano.",
-            "name_pt": "Ciberlançamentos"
-          },
-          {
-            "description_pt": "Giro do Dardo agora reflete projéteis e concede 20% do dano refletido como carga da habilidade suprema.",
-            "name_pt": "O Mundo Gira"
-          },
-          {
-            "description_pt": "No impacto, o Dardo Energético puxará inimigos em um raio de 4 m para perto dele. Concede 3% de carga da habilidade suprema para cada inimigo puxado.",
-            "name_pt": "Centrifugação"
-          },
-          {
-            "description_pt": "O Dardo Energético pode acertar criticamente, causando 100% de dano extra. O Dardo Energético pode ser carregado, aumentando a velocidade do projétil em até 200%, além de perfurar inimigos na carga máxima.",
-            "name_pt": "Carregador Crítico"
-          },
-          {
-            "description_pt": "Após o término de Fortificar, concede escudos equivalentes a 60% do dano de arma causado durante Fortificar, até o máximo de 200. O efeito é redefinido quando Fortificar for usado novamente.",
-            "name_pt": "Cascos de Aço"
-          },
-          {
-            "description_pt": "Enquanto Fortificar está ativo, cura 5% do seu máximo de vida a cada segundo.",
-            "name_pt": "Restauração Estrutural"
-          },
-          {
-            "description_pt": "25% de redução do custo da habilidade suprema. Após usar o Rompante Terrano, redefine o tempo de recarga das suas habilidades.",
-            "name_pt": "Investida Centrípeta"
-          },
-          {
-            "description_pt": "Ao usar Rompante Terrano, solta um Amplificador que aumenta em 25% o dano dos aliados próximos por 15 s.",
-            "name_pt": "Amplificador"
-          },
-          {
-            "description_pt": "Ganha mais dano de arma com base no seu Calor, até 30% de dano de arma.",
-            "name_pt": "Otimizador OR-15"
-          },
-          {
-            "description_pt": "Ao usar Giro do Dardo e Rompante Terrano, concede voo livre e 20% de velocidade de movimento, mas Rompante Terrano causa 50% a menos de dano.",
-            "name_pt": "Hélices de Oladelecóptero"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/orisa/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -3488,61 +3166,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Ramattra",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "O Acelerador do Vazio lança periodicamente uma explosão de 6 projéteis adicionais durante o fogo contínuo.",
-            "name_pt": "Surto do Vazio"
-          },
-          {
-            "description_pt": "O Acelerador do Vazio infecta inimigos com nanitas que explodem, causando 30 de dano após causarem 100 de dano.",
-            "name_pt": "Praga do Vazio"
-          },
-          {
-            "description_pt": "+25% de tamanho para a Barreira do Vazio. Projéteis do Acelerador do Vazio e Agressões que atravessam a Barreira do Vazio têm 15% a mais de dano.",
-            "name_pt": "Emissor de Recursão"
-          },
-          {
-            "description_pt": "Concede uma carga extra à Barreira do Vazio.",
-            "name_pt": "Trincheiras"
-          },
-          {
-            "description_pt": "Durante a Forma Nêmesis, reduz em 75% o tempo de recarga do Vórtice Devorador.",
-            "name_pt": "Segunda Fase"
-          },
-          {
-            "description_pt": "Durante a Forma Nêmesis, você recebe 50 de cura por segundo enquanto estiver dentro do Vórtice Devorador.",
-            "name_pt": "Ressurgência"
-          },
-          {
-            "description_pt": "Ao bloquear na Forma Nêmesis, usar a Agressão executa um soco com avanço. (Tempo de recarga: 4 s).",
-            "name_pt": "Libertação"
-          },
-          {
-            "description_pt": "Interromper o Bloqueio causa dano equivalente a 100% da quantidade mitigada, até o limite de 150 aos inimigos em até 6 m.",
-            "name_pt": "Retaliação"
-          },
-          {
-            "description_pt": "Bloquear cura 25% do dano mitigado ao longo de 3 s.",
-            "name_pt": "Protocolo de Conversão"
-          },
-          {
-            "description_pt": "+50% de raio para o Vórtice Devorador. +15% de dano para o Vórtice Devorador.",
-            "name_pt": "Espiral Insaciável"
-          },
-          {
-            "description_pt": "Quando o Vórtice Devorador é detonado, causa 25 de dano e concede 2% de carga da habilidade suprema por inimigo atingido.",
-            "name_pt": "Vórtice Vingativo"
-          },
-          {
-            "description_pt": "+50% de dano da Aniquilação. +1 s de duração da Aniquilação.",
-            "name_pt": "Cavaleiro da Angústia"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/ramattra/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -3844,61 +3467,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Reinhardt",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Enquanto o Campo de Barreira estiver ativo, aliados em um raio de 5 m recebem cura equivalente a 3% da sua vida máxima a cada 1 s.",
-            "name_pt": "A Mim, Meus Caros!"
-          },
-          {
-            "description_pt": "Habilidade: enquanto o Campo de Barreira estiver ativo, use o disparo primário para causar dano corpo a corpo equivalente a 5% da vida do Campo de Barreira. (Tempo de recarga: 8 s).",
-            "name_pt": "Impacto do Cruzado"
-          },
-          {
-            "description_pt": "+200% de duração da Investida. Investida pode esmagar vários inimigos e pode ser desacelerada ao segurar para trás.",
-            "name_pt": "Deriva de Ferro"
-          },
-          {
-            "description_pt": "+50% de Poder de Repulsão de Investida. Durante a Investida, o Campo de Barreira é automaticamente implantado.",
-            "name_pt": "Investida de Barreira"
-          },
-          {
-            "description_pt": "Quando você causa dano corpo a corpo ou dano com Tiro Flamejante, restaura 15% da vida do Campo de Barreira.",
-            "name_pt": "Reconstrução de Barreira"
-          },
-          {
-            "description_pt": "Durante a Investida, colidir com uma parede desencadeia uma explosão que causa 30% do dano da Investida.",
-            "name_pt": "Colisão Explosiva"
-          },
-          {
-            "description_pt": "Tiro Flamejante causa uma explosão na primeira vez que acertar um inimigo, causando 30% do seu dano a outros inimigos em um raio de 3 m.",
-            "name_pt": "Explosão de Impacto"
-          },
-          {
-            "description_pt": "A cada segundo, Tiro Flamejante deixa um rastro de lava por 2 s que Queima os inimigos com 50% do dano do Tiro Flamejante.",
-            "name_pt": "Golpe de Magma"
-          },
-          {
-            "description_pt": "+25% da carga inicial da habilidade suprema. Após usar o Abalo Terrestre, cada golpe do Martelo Propulsor lança um Tiro Flamejante por 5 s.",
-            "name_pt": "Blitz Flamejante"
-          },
-          {
-            "description_pt": "Quando você causa dano com o Martelo Propulsor, ganha 1% de velocidade de movimento e 3% de roubo de vida com arma por 2 s, acumulando até 10 vezes.",
-            "name_pt": "Esmagar!"
-          },
-          {
-            "description_pt": "A cada 3º golpe do Martelo Propulsor, aplica Queimadura, causando 30% de dano do Martelo Propulsor ao longo de 2 s.",
-            "name_pt": "Sinta Queimar"
-          },
-          {
-            "description_pt": "Aumenta a vida do Campo de Barreira em 250% da sua vida máxima bônus.",
-            "name_pt": "Barreira Vital"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/reinhardt/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -4220,11 +3788,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Roadhog",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -4532,61 +4095,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Sigma",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Ao usar uma habilidade ou um apetrecho, concede a habilidade de voar por 2,5 s.",
-            "name_pt": "Gravidade Zero"
-          },
-          {
-            "description_pt": "Seu disparo primário lança uma terceira Hiperesfera que causa 50% de dano.",
-            "name_pt": "Triniesfera"
-          },
-          {
-            "description_pt": "Quando o Punho Cinético termina, para cada 50 de dano absorvido, ganha 10% de velocidade de ataque por 4 s, acumulando até 4 vezes.",
-            "name_pt": "Sizígia Sinfônica"
-          },
-          {
-            "description_pt": "O dano absorvido pelo Punho Cinético concede vida extra aos aliados visíveis e restaura a vida da Barreira Experimental. O excesso é convertido em vida extra.",
-            "name_pt": "Horizonte de Eventos"
-          },
-          {
-            "description_pt": "A Barreira Experimental tem 25% de Vida Máxima aumentada. A Vida da barreira regenera constantemente, mas fica 50% mais devagar enquanto estiver ativa.",
-            "name_pt": "Fortitude Filarmônica"
-          },
-          {
-            "description_pt": "Receba uma mini Barreira Experimental que orbita ao seu redor. Ela tem 50% de vida reduzida.",
-            "name_pt": "Barreira Orbital"
-          },
-          {
-            "description_pt": "O dano em área da Acreção aumenta em 75% e os inimigos são atraídos para a explosão. O tempo de recarga da Acreção é reduzido em 35% com acertos diretos.",
-            "name_pt": "Singularidade"
-          },
-          {
-            "description_pt": "Acertos diretos com Hiperesferas reduzem o tempo de recarga de Acreção em 0,8 s.",
-            "name_pt": "Hiperloop"
-          },
-          {
-            "description_pt": "50% de redução do custo de habilidade suprema. O raio do Fluxo Gravitacional é reduzido em 35% e restaura 50% da carga da habilidade suprema se nenhum inimigo for afetado.",
-            "name_pt": "Maestro"
-          },
-          {
-            "description_pt": "Ao usar uma habilidade, você cria 2 Hiperesferas que orbitam ao seu redor e causam 75% de dano.",
-            "name_pt": "Alinhamento do Apogeu"
-          },
-          {
-            "description_pt": "Habilidade: ataques com o corpo a corpo rápido fazem os inimigos atingidos levitarem no ar por 1 s. (Tempo de recarga: 10 s).",
-            "name_pt": "Astrofísica"
-          },
-          {
-            "description_pt": "Projéteis de Acreção que atravessam a Barreira Experimental concedem 300% de velocidade de projétil, causam 25% a mais de dano e restauram 150 da vida da Barreira Experimental.",
-            "name_pt": "Canhão de Massa"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/sigma/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -4910,61 +4418,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Winston",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Concede 10% de dano elétrico como vida extra, até o máximo de 100.",
-            "name_pt": "Destruidor de Circuitos"
-          },
-          {
-            "description_pt": "+15% para o alcance máximo do disparo primário do Canhão de Tesla. O disparo primário do Canhão de Tesla causa 2% a mais de dano por inimigo atingido.",
-            "name_pt": "Eletro-cacho"
-          },
-          {
-            "description_pt": "Acertos com o disparo secundário do Canhão de Tesla com carga total rebatem todos os inimigos em um raio de até 8 m, causando 75% de dano reduzido.",
-            "name_pt": "Para-raios"
-          },
-          {
-            "description_pt": "O disparo secundário do Canhão de Tesla pode acertar criticamente, causando 250% de dano.",
-            "name_pt": "Volt Volátil"
-          },
-          {
-            "description_pt": "Eliminações com corpo a corpo ou Salto a Jato ou disparo secundário do Canhão de Tesla reiniciam o tempo de recarga do Salto a Jato. Para cada 25 de armadura que você tiver, concede 3% de dano corpo a corpo.",
-            "name_pt": "Soco Primata"
-          },
-          {
-            "description_pt": "Cura 7% do máximo de vida por inimigo atingido pelo pouso do Salto a Jato.",
-            "name_pt": "Pouso Lunar"
-          },
-          {
-            "description_pt": "Concede 3% a mais de carga da habilidade suprema por inimigo atingido pelo pouso do Salto a Jato. Ao usar o Salto a Jato, ganha 5% do máximo de vida como vida extra a cada 1 s, até o máximo de 100.",
-            "name_pt": "Salto Lunar"
-          },
-          {
-            "description_pt": "Ativar o Projetor de Barreira afixa um Projetor de Barreira extra menor ao Winston com 10% de vida.",
-            "name_pt": "Projetor Portátil"
-          },
-          {
-            "description_pt": "Inimigos dentro do Projetor de Barreira sofrem 30 de dano Elétrico a cada 1 s.",
-            "name_pt": "Campo de Tesla"
-          },
-          {
-            "description_pt": "Aliados dentro do Projetor de Barreira recebem 30 de cura a cada 1 s.",
-            "name_pt": "Protetor Elétrico"
-          },
-          {
-            "description_pt": "Ao usar Salto a Jato, pressione Pulo para se jogar rapidamente na direção da sua mira. Durante Fúria Primata, a velocidade do impacto é aumentada em 50%.",
-            "name_pt": "Abalo Primata"
-          },
-          {
-            "description_pt": "Dano de Salto a Jato se torna elétrico e aumenta em até 75% enquanto estiver no ar. Durante a Fúria Primata, este efeito é dobrado.",
-            "name_pt": "Lançadores Lucheng"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/winston/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -5289,11 +4742,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Wrecking_Ball",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -5634,61 +5082,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Zarya",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Os acertos do disparo secundário do Canhão de Partículas concedem 2 de Energia e aumentam em 20% o alcance do disparo primário do Canhão de Partículas por 3 s.",
-            "name_pt": "Vínculo Carregado"
-          },
-          {
-            "description_pt": "Ganha roubo de vida com arma e habilidades equivalente a 15% de Energia.",
-            "name_pt": "Pré-treino"
-          },
-          {
-            "description_pt": "Máximo de Energia aumentado para 150. Energia sempre decai acima de 100 de Energia em um ritmo 150% mais rápido.",
-            "name_pt": "Sem Limites"
-          },
-          {
-            "description_pt": "Concede 20% de velocidade de ataque para o disparo secundário do Canhão de Partículas. Ao usar uma habilidade, esse bônus é multiplicado por cinco por 5 s.",
-            "name_pt": "Acelerador de Partículas"
-          },
-          {
-            "description_pt": "Após lançar uma Barreira, o próximo disparo secundário do Canhão de Partículas gera um vórtice de lentidão que causa 60 de dano ao longo de 2 s.",
-            "name_pt": "Vórtice de Volskaya"
-          },
-          {
-            "description_pt": "+50% do tamanho da Barreira de Partículas. Aumenta a vida da Barreira em 50% da vida máxima bônus concedida por itens.",
-            "name_pt": "Massa Vital"
-          },
-          {
-            "description_pt": "Quando as Barreiras expiram, concede vida extra equivalente a 100% da vida da Barreira restante ao alvo por 2 s.",
-            "name_pt": "SobreBarreiras"
-          },
-          {
-            "description_pt": "Barreira empurra e causa 25 de dano, aumentado por Energia, aos inimigos dentro de 5 m a cada 1 s.",
-            "name_pt": "Explosão de Barreira"
-          },
-          {
-            "description_pt": "A Barreira cura o alvo em 5% de sua vida máxima a cada 1 s e concede 20% de velocidade de movimento enquanto estiver ativa.",
-            "name_pt": "Escudo de Contenção"
-          },
-          {
-            "description_pt": "+20% de alcance de Barreira Projetada. Barreira Projetada puxa você para o aliado alvo e cura 30% do seu máximo de vida ao longo de 3 s.",
-            "name_pt": "Parceira de Academia"
-          },
-          {
-            "description_pt": "Barreira Projetada também se aplica a 1 aliado adicional dentro de 10 m, mas seu ganho máximo de Energia é reduzido em 25% e a duração é reduzida em 20%.",
-            "name_pt": "Campo de Fissão"
-          },
-          {
-            "description_pt": "+25% de redução do custo da habilidade suprema. O dano base do Surto de Grávitons é aumentado para 30 e aumentado por Energia, mas tem 25% a menos de duração.",
-            "name_pt": "Anomalia de Gráviton"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/zarya/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -6061,11 +5454,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Anran",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -6427,61 +5815,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Ashe",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "name_pt": "Terapia de Recarga",
-            "description_pt": "Ao recarregar ou restaurar munição, cura 5% da sua vida."
-          },
-          {
-            "name_pt": "Fogo na palma da minha mão",
-            "description_pt": "Quando causa dano com a A Víbora a um inimigo com queimadura, você restaura 1 de munição."
-          },
-          {
-            "name_pt": "Meu Negócio, Minhas Regras",
-            "description_pt": "Quando você causa dano a um inimigo Queimando com A Víbora, reduz o tempo de recarga de suas habilidades em 10%."
-          },
-          {
-            "name_pt": "Mas que diabos?!",
-            "description_pt": "Por 3 s após a Escopeta jogar você para o ar, Preparar e Apontar concede 20% de velocidade de ataque e reduz a velocidade da queda. Se a Escopeta não causar nenhum dano, restitui 3 s do tempo de recarga dela."
-          },
-          {
-            "name_pt": "Calamidade",
-            "description_pt": "Usar a Escopeta restaura munição equivalente a 25% do seu máximo de munição. Os tiros restaurados aplicam o efeito Queimando, causando 40 de dano ao longo de 3 s."
-          },
-          {
-            "name_pt": "Cano Duplo",
-            "description_pt": "A Escopeta ganha uma carga extra."
-          },
-          {
-            "name_pt": "Queimação",
-            "description_pt": "Enquanto estiver mirando, dano crítico queima os inimigos, causando 20% de dano extra ao longo de 3 s."
-          },
-          {
-            "name_pt": "Cabum Controlado",
-            "description_pt": "Depois de arremessar a Dinamite, a reativação da habilidade a faz explodir após um atraso de 0,5 s. Dinamites que explodem no ar queimam por mais 1 s."
-          },
-          {
-            "name_pt": "Tchau e Bum!",
-            "description_pt": "Quando a Dinamite explode, ela gera 3 explosivos pegajosos que causam 50% de redução de dano."
-          },
-          {
-            "name_pt": "B.O.B. Jr.",
-            "description_pt": "B.O.B. custa 60% a menos de carga da habilidade suprema, mas possui vida reduzida, velocidade de ataque reduzida em 20% e fica significativamente menor."
-          },
-          {
-            "name_pt": "Pilha de Dinamites",
-            "description_pt": "A Dinamite tem um raio de explosão 40% maior e queima 40% mais rápido."
-          },
-          {
-            "name_pt": "FixarB.O.B.",
-            "description_pt": "Habilidade: após o B.O.B. terminar a investida, reative a habilidade suprema para ele investir novamente. (Tempo de recarga: 3 s). Eliminações redefinem o tempo de recarga e aumentam em 2 s a duração do B.O.B.."
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/ashe/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -6792,11 +6125,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Bastion",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -7124,61 +6452,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Cassidy",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "name_pt": "Saque Rápido",
-            "description_pt": "Após usar o Rolamento, o próximo disparo do Pacificador pode mirar automaticamente dentro de 15 m enquanto estiver em recarga."
-          },
-          {
-            "name_pt": "Bravura do Pistoleiro",
-            "description_pt": "Ao recarregar ou restaurar munição, cura 2,5% da sua vida para cada munição restaurada."
-          },
-          {
-            "name_pt": "Na Mosca",
-            "description_pt": "Acertos comuns e críticos do Clarão reduzem o tempo de recarga do Rolamento em 2 s."
-          },
-          {
-            "name_pt": "Deixei Cair",
-            "description_pt": "Ao iniciar um Rolamento, deixa um Clarão para trás. A duração da detenção do Clarão aumenta em 25%."
-          },
-          {
-            "name_pt": "Pistoleiro Sangue-frio",
-            "description_pt": "Eliminar um inimigo que sofreu dano do Clarão há pouco tempo concede 20% de carga da habilidade suprema. Durante o Tiro Certeiro, ganhe 100 de vida extra e 25% de velocidade de movimento."
-          },
-          {
-            "name_pt": "Contas a Acertar",
-            "description_pt": "Cada eliminação do Tiro Certeiro concede 25% de carga da habilidade suprema. Se você não eliminar ninguém com o Tiro Certeiro, restaure 33% de carga da habilidade suprema."
-          },
-          {
-            "name_pt": "Marcado para Morrer",
-            "description_pt": "Inimigos com a vida abaixo de 30% ficam com a cabeça marcada. Cabeças marcadas ficam maiores e acertos críticos contra inimigos marcados têm 50% de roubo de vida com arma."
-          },
-          {
-            "name_pt": "Bombardeio Devastador",
-            "description_pt": "Na primeira vez que ficar sem munição enquanto Descarregar o Tambor estiver ativo, recarrega imediatamente e continua atirando com 50% a menos de dano."
-          },
-          {
-            "name_pt": "Bala de Prata",
-            "description_pt": "Descarregar o Tambor é substituído por habilidade: dispara um tiro perfurante com o Pacificador, causando 60 de dano extra ao longo de 2,5 s. O tempo de recarga é restaurado ao usar uma habilidade ou apetrecho."
-          },
-          {
-            "name_pt": "Tiro Inconsequente",
-            "description_pt": "Causar dano com o Pacificador concede 1% de velocidade de movimento por 5 s, acumulando até 15 vezes. O máximo de acúmulos concede 10% de redução de dano."
-          },
-          {
-            "name_pt": "Rolagem Aérea",
-            "description_pt": "O Rolamento leva você 50% mais longe e causa 65 de dano a inimigos."
-          },
-          {
-            "name_pt": "Batata Quente",
-            "description_pt": "O Clarão se torna magnético e ganha 125% a mais de alcance."
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/cassidy/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -7509,11 +6782,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Echo",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -7886,11 +7154,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Emre",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -8294,61 +7557,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Freja",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "name_pt": "Disparo Sísmico",
-            "description_pt": "Aumenta o raio da explosão de Preparar e Apontar em 50%. Esse valor é duplicado se o virote estiver grudado em um alvo."
-          },
-          {
-            "name_pt": "Tiros Perseguidores",
-            "description_pt": "Quando o virote de Preparar e Apontar grudar em um inimigo, dispara automaticamente 3 virotes extra no mesmo inimigo que causam 66% a menos de dano."
-          },
-          {
-            "name_pt": "Renovação",
-            "description_pt": "Disparos da Besta Célere acertados em alvos atingidos por virotes de Preparar e Apontar ou pelo Disparo de Boleadeira reduzem o tempo de recarga das suas habilidades em 5% e recuperam 1 de munição."
-          },
-          {
-            "name_pt": "Ciclone",
-            "description_pt": "Quando você usar Lufada aos Céus, dispare um virote de Preparar e Apontar que causa 25% de dano de explosão reduzido no local da mira."
-          },
-          {
-            "name_pt": "Ápice do Desempenho",
-            "description_pt": "+20% de altura da Lufada aos Céus. Ao disparar a Besta Célere, sua velocidade de queda é reduzida em 80%. Enquanto estiver no ar, concede 20% a mais de velocidade de movimento."
-          },
-          {
-            "name_pt": "Nadando em Munição",
-            "description_pt": "Ao usar uma habilidade, restaura 30% da sua munição máxima."
-          },
-          {
-            "name_pt": "Saraivada Tripla",
-            "description_pt": "A cada 3 disparos da Besta Célere, lança mais 2 virotes dispersos que causam 60% a menos de dano."
-          },
-          {
-            "name_pt": "Forragem",
-            "description_pt": "Durante 2 s após usar Investida Ágil, disparos acertados com a Besta Célere te curam em 4% da sua vida máxima."
-          },
-          {
-            "name_pt": "Armadilha Surpresa",
-            "description_pt": "Após usar Lufada aos Céus, seu próximo Preparar e Apontar enquanto estiver no ar lança um mini Disparo de Boleadeira que não puxa mais os inimigos e possui 50% a menos de eficácia."
-          },
-          {
-            "name_pt": "Ventania Cortante",
-            "description_pt": "Lufada aos Céus lança uma rajada de vento na direção da sua mira, empurrando inimigos e causando 60 de dano."
-          },
-          {
-            "name_pt": "Já Era",
-            "description_pt": "A zona de dano de Disparo de Boleadeira causa 20% a mais de dano e persiste por mais 2 s. Eliminações com Disparo de Boleadeira contam para Caça às Recompensas."
-          },
-          {
-            "name_pt": "Agulha Certeira",
-            "description_pt": "Virotes de Preparar e Apontar perfuram o primeiro inimigo atingido. Explosões adicionais causam 66% de dano reduzido."
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/freja/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -8695,61 +7903,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Genji",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "name_pt": "Shuriken Sagrada",
-            "description_pt": "+50% de velocidade de projétil do disparo primário de Shuriken. O disparo primário de Shuriken lança 2 Shurikens adicionais que não consomem munição."
-          },
-          {
-            "name_pt": "Cura de Hanamura",
-            "description_pt": "Acertos críticos e Golpe Veloz concedem vida extra equivalente a 25% do dano causado."
-          },
-          {
-            "name_pt": "Velocidade Cibernética",
-            "description_pt": "Causar dano com uma Shuriken concede 3% de velocidade de ataque com Shuriken por 3 s, acumulável até 15 vezes."
-          },
-          {
-            "name_pt": "Bocada do Dragão",
-            "description_pt": "Após causar dano com a Shuriken, concede 15% de dano e 5% de alcance ao seu próximo Golpe Veloz, acumulando até 5 vezes."
-          },
-          {
-            "name_pt": "Golpe Iaido",
-            "description_pt": "Após o término de Desviar, golpeia rapidamente com sua Lâmina do Dragão uma vez, com 75% de eficácia."
-          },
-          {
-            "name_pt": "Lâmina Oculta",
-            "description_pt": "Ganha 60% de roubo de vida corpo a corpo e aumenta o dano de corpo a corpo rápido em 15."
-          },
-          {
-            "name_pt": "Forjado a Fogo",
-            "description_pt": "Enquanto Desviar estiver ativo, cura 100% do dano que ele impedir."
-          },
-          {
-            "name_pt": "Laceração",
-            "description_pt": "Golpe Veloz causa 30% de dano extra ao longo de 3 s. Para cada inimigo que receber dano de Golpe Veloz além do alvo inicial, o tempo de recarga do Golpe Veloz é reduzido em 2,5 s."
-          },
-          {
-            "name_pt": "Reflete-tudo",
-            "description_pt": "+200% de velocidade de projétil desviado. Desvia automaticamente os projéteis em direção aos inimigos. Durante os primeiros 0,3 s de Desviar, acertos desviados causam 50% de dano crítico bônus."
-          },
-          {
-            "name_pt": "Algoz dos Hashimoto",
-            "description_pt": "Após usar uma habilidade, seu próximo disparo secundário lança 2 Shuriken extras que perseguem os inimigos, mas causam 50% de dano reduzido."
-          },
-          {
-            "name_pt": "Baforada do Dragão",
-            "description_pt": "Os golpes da Lâmina do Dragão lançam um grande projétil perfurante que causa 100% do dano da Lâmina do Dragão e 25% a mais de dano aos inimigos no ar."
-          },
-          {
-            "name_pt": "Espírito de Sojiro",
-            "description_pt": "+1 s de duração de Desviar. Desviar agora desvia ataques dos dois lados."
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/genji/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -9117,11 +8270,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Hanzo",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -9485,11 +8633,6 @@
         "divergences": [
           "Pool 6v6 sem confirmação: mantidos 250 secundários; 5v5 corrigido para 275 pela Fandom."
         ]
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -9832,61 +8975,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Junkrat",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "name_pt": "Explosões aos Montes",
-            "description_pt": "Lançador de Granadas tem 25% de chance de disparar um projétil adicional que causa 66% de dano reduzido."
-          },
-          {
-            "name_pt": "Big Bang",
-            "description_pt": "Quando um tiro do Lançador de Granadas ricocheteia, aumenta o tamanho do projétil em 33%."
-          },
-          {
-            "name_pt": "Bum Tchakabum",
-            "description_pt": "Ao detonar a Mina de Concussão, ganha 15% de velocidade de ataque por 1,5 s e recupera 20% de Munição Máxima."
-          },
-          {
-            "name_pt": "Catapimba!",
-            "description_pt": "Acertos diretos com o Lançador de Granadas sem ricochetear queimam com 20% de dano adicional ao longo de 2 s."
-          },
-          {
-            "name_pt": "Encrenca em Dobro",
-            "description_pt": "Receba 1 de carga adicional de Armadilha de Aço."
-          },
-          {
-            "name_pt": "Senhorita Armadilha II",
-            "description_pt": "Detonar uma Mina de Concussão gera uma Armadilha de Aço em miniatura que desacelera o inimigo em vez de imobilizá-lo. Você pode gerar até 5 Armadilhas de Aço em miniatura."
-          },
-          {
-            "name_pt": "Salto Explosivo",
-            "description_pt": "Após se lançar com a Mina de Concussão, detona uma Mina de Concussão com 20% de eficácia reduzida ao pousar."
-          },
-          {
-            "name_pt": "Estapalhaços",
-            "description_pt": "Habilidade: corpo a corpo rápido detona uma Mina de Concussão que causa 20% de dano, arremessando você para longe e repelindo alvos. (Tempo de recarga: 8 s)."
-          },
-          {
-            "name_pt": "Chuva de Chumbo",
-            "description_pt": "+25% de raio da explosão do Caos Total. Após se lançar, solta 1 bomba de Caos Total com 25% a menos de dano a cada 0,35 s enquanto estiver no ar."
-          },
-          {
-            "name_pt": "Explosão Radical",
-            "description_pt": "+20% de redução do custo da habilidade suprema. Entre no Pneu da Morte durante sua habilidade suprema. Lance-se para fora e acione Caos Total quando ele for destruído ou detonado."
-          },
-          {
-            "name_pt": "Assaltante de Sucesso",
-            "description_pt": "Para cada alvo atingido pela detonação de uma Mina de Concussão, reduz o tempo de recarga da Mina de Concussão em 0,5 s."
-          },
-          {
-            "name_pt": "Sujeira de Graxa",
-            "description_pt": "Após detonar a Mina de Concussão, seu próximo disparo de Lançador de Granadas ganha 200% de velocidade de projétil e causa 25% a mais de dano a inimigos no ar."
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/junkrat/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -10233,61 +9321,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Mei",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "name_pt": "Geada Perpétua",
-            "description_pt": "Para cada 1% do seu poder de habilidade, concede 0,5 a mais de máximo de vida."
-          },
-          {
-            "name_pt": "Jogada Lenta",
-            "description_pt": "Após usar uma habilidade ou apetrecho, os próximos 2 tiros com Pingente de Gelo disparam uma bola de neve com 200% de velocidade de projétil, aplicando 30% de desaceleração ao acertar."
-          },
-          {
-            "name_pt": "Extensão Térmica",
-            "description_pt": "O alcance do disparo primário do Aniquilador Endotérmico é aumentado em 6 m."
-          },
-          {
-            "name_pt": "Armadura de Gelo",
-            "description_pt": "Concede armadura equivalente a 3% do dano do seu disparo primário com Aniquilador Endotérmico, até o limite de 100, até o final da rodada."
-          },
-          {
-            "name_pt": "Impulso de Gelo",
-            "description_pt": "Habilidade: pular no ar cria um grande pilar de Muralha de Gelo sob os seus pés. (Tempo de recarga: 12 s)."
-          },
-          {
-            "name_pt": "Refill de Gelo",
-            "description_pt": "Ao usar o Congelamento Criogênico, o próximo tempo de recarga da Muralha de Gelo é reiniciado."
-          },
-          {
-            "name_pt": "Iceberg",
-            "description_pt": "Muralha de Gelo cria uma mini Nevasca que desacelera os inimigos."
-          },
-          {
-            "name_pt": "Nevasca Criogênica",
-            "description_pt": "Congelamento Criogênico cria uma mini Nevasca que desacelera os inimigos."
-          },
-          {
-            "name_pt": "Granizo Humano",
-            "description_pt": "Congelamento Criogênico agora te envolve em uma bola de gelo rolante que pode empurrar os inimigos e causar 20 de dano."
-          },
-          {
-            "name_pt": "Explosão Gélida",
-            "description_pt": "Quando o Congelamento Criogênico termina, os inimigos próximos são empurrados, causando 60 de dano."
-          },
-          {
-            "name_pt": "Geleira",
-            "description_pt": "Aliados dentro da Nevasca recebem cura equivalente a 8% do máximo de vida da Mei a cada 1 s."
-          },
-          {
-            "name_pt": "Frio Mais Excessivo",
-            "description_pt": "Acertar continuamente um inimigo com o disparo primário do Aniquilador Endotérmico aplica congelamento nele por 0,65 s."
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/mei/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -10653,61 +9686,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Pharah",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "name_pt": "Manobras Evasivas",
-            "description_pt": "Após usar o Salto Foguete, a Explosão Concussiva persegue e detém inimigos por 1,5 s após um acerto direto."
-          },
-          {
-            "name_pt": "Mortalha de Bombas",
-            "description_pt": "+40% de velocidade de movimento durante o Bombardeio. Bombardeio tem 50% a mais de duração."
-          },
-          {
-            "name_pt": "Saraivada Cíclica",
-            "description_pt": "Acertos diretos do Lançador de Foguetes concedem 10 de combustível e reduzem seus tempos de recarga em 1 s."
-          },
-          {
-            "name_pt": "Bombardeio Surpresa",
-            "description_pt": "+40% de velocidade de movimento durante o Bombardeio. Após usar a Disparada a Jato, dispara um Bombardeio com 75% Minifoguetes a menos."
-          },
-          {
-            "name_pt": "Carga de Combustível",
-            "description_pt": "Acertos diretos do Lançador de Foguetes aumentam permanentemente seu combustível máximo em 2, acumulando até 25 vezes."
-          },
-          {
-            "name_pt": "Mergulho de Cabeça",
-            "description_pt": "Habilidade: enquanto estiver no ar, usa agachar para disparar em direção ao chão e restaura 50% de combustível. (Tempo de recarga: 6 s)."
-          },
-          {
-            "name_pt": "Caça-calor",
-            "description_pt": "Após usar a Disparada a Jato, seu próximo disparo primário persegue inimigos."
-          },
-          {
-            "name_pt": "Vetor de Lançamento",
-            "description_pt": "Quando você empurrar um inimigo com uma Explosão Concussiva, dispare 3 Minifoguetes perseguidores contra ele."
-          },
-          {
-            "name_pt": "Velocidade Letal",
-            "description_pt": "Causar dano de arma concede 5% de velocidade de movimento e 3% de velocidade de ataque por 3 s, acumulando até o máximo de 6 vezes. Acertos diretos concedem o dobro de acúmulos."
-          },
-          {
-            "name_pt": "Saraivada Tripla",
-            "description_pt": "Ao usar uma habilidade, seu próximo disparo primário lança 3 foguetes. Cada um causa 40% de dano."
-          },
-          {
-            "name_pt": "Bateria de Recursão",
-            "description_pt": "Minifoguetes ganham 25% de roubo de vida com habilidade."
-          },
-          {
-            "name_pt": "Carga Extra",
-            "description_pt": "Explosão Concussiva tem 1 carga extra."
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/pharah/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -11052,61 +10030,6 @@
         "divergences": [
           "Perk minor: dataset oficial Lingering Wraith × Fandom Ravenous Wraith — mantido o oficial."
         ]
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "name_pt": "Poço Sem Fundo",
-            "description_pt": "Acertos das Espingardas Infernais a curta distância (7 m) concedem 5% de velocidade de ataque por 1 s, acumulando até 10 vezes."
-          },
-          {
-            "name_pt": "Estilhaços Ocultos",
-            "description_pt": "Usar a Forma Fantasma aumenta o número de projéteis por tiro na sua próxima carga em 25% e sua dispersão em 50%."
-          },
-          {
-            "name_pt": "Passo da Morte",
-            "description_pt": "Após usar Passos das Sombras, lança Desabrochar da Morte por 1,5 s com 50% de dano reduzido."
-          },
-          {
-            "name_pt": "Passo Vampírico",
-            "description_pt": "+15% de velocidade de lançamento de Passos das Sombras. Após usar os Passos das Sombras, seu roubo de vida duplica por 3 s."
-          },
-          {
-            "name_pt": "Morto para Matar",
-            "description_pt": "Eliminações reduzem o tempo de recarga de Forma Fantasma em 50% e de Passos das Sombras em 100%."
-          },
-          {
-            "name_pt": "Sangrador",
-            "description_pt": "Gatilhos Funestos causa 30 de dano extra ao longo de 3 s a inimigos no ar e a inimigos a mais de 8 m."
-          },
-          {
-            "name_pt": "Restauração Espectral",
-            "description_pt": "Enquanto está na Forma Fantasma, restaura 7% da sua vida a cada segundo. Esse valor duplica se você estiver abaixo de 50% de vida."
-          },
-          {
-            "name_pt": "Passagem Fantasmagórica",
-            "description_pt": "Enquanto estiver na Forma Fantasma, você queima os inimigos, causando dano equivalente a 20% do seu máximo de vida, e reduz a velocidade de movimento e velocidade de ataque deles em 20% por 2 s."
-          },
-          {
-            "name_pt": "Muralha da Vida e da Morte",
-            "description_pt": "Durante a Forma Fantasma, você fica 50% maior e bloqueia projéteis disparados, concedendo 35 de cura a todos os outros aliados em um raio de 6 m a cada segundo."
-          },
-          {
-            "name_pt": "Colheita Infeliz",
-            "description_pt": "Espingardas Infernais têm uma chance de 20% de gerar um Globo da Alma ao atingir um inimigo. Ao coletá-lo, você restaura 15% de vida, 15% de munição e ganha 15% de velocidade de movimento por 3 s."
-          },
-          {
-            "name_pt": "Dedo Engatilhado",
-            "description_pt": "Ao usar uma habilidade ou apetrecho ou ao recarregar, atualiza o tempo de recarga de Gatilhos Funestos."
-          },
-          {
-            "name_pt": "Asas do Caído",
-            "description_pt": "Ao usar Forma Fantasma, concede a habilidade de voar. Enquanto estiver no ar, Pule para planar."
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/reaper/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -11489,11 +10412,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Shion",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -11823,11 +10741,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Sierra",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -12201,61 +11114,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Sojourn",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "name_pt": "Táticas Incomuns",
-            "description_pt": "A Deslizada Enérgica gera um Disparo Disruptivo em miniatura no início da deslizada e ao pular para fora da Deslizada Enérgica."
-          },
-          {
-            "name_pt": "Carga Disruptiva",
-            "description_pt": "Causar dano com o Tiro Carregado restaura até 35% do tempo de recarga das suas habilidades, de acordo com a carga de Canhão Elétrico usada."
-          },
-          {
-            "name_pt": "Protótipos",
-            "description_pt": "O Disparo Disruptivo desacelera inimigos na área dele em 25%. Ganha carga do Canhão Elétrico equivalente a 50% do dano de habilidade causado."
-          },
-          {
-            "name_pt": "Suprareserva",
-            "description_pt": "A carga máxima do Canhão Elétrico aumenta para 150. Ataques com carga total e habilidades só consomem até 100 da carga."
-          },
-          {
-            "name_pt": "Propulsores Turbinados",
-            "description_pt": "+1 s de duração da Deslizada Enérgica. Eliminações redefinem o tempo de recarga da Deslizada Enérgica."
-          },
-          {
-            "name_pt": "Chute Perfurante",
-            "description_pt": "+50% de velocidade da Deslizada Enérgica. Durante a Deslizada Enérgica, concede 25% de redução de dano e causa 85 de dano a inimigos próximos."
-          },
-          {
-            "name_pt": "Superadesão",
-            "description_pt": "O Disparo Disruptivo pode se prender em inimigos. Disparos Disruptivos presos causam 10% a menos de dano."
-          },
-          {
-            "name_pt": "Sistema de Mira Melhorado",
-            "description_pt": "Durante a Sobrecarga, o disparo primário do Canhão Elétrico mira automaticamente em inimigos."
-          },
-          {
-            "name_pt": "Destacamento Dinâmico",
-            "description_pt": "Durante a Deslizada Enérgica e o salto seguinte, aumenta em 50% o tamanho do projétil do Tiro Carregado, concede 35% de velocidade de ataque e 35% de roubo de vida com arma."
-          },
-          {
-            "name_pt": "Abalo Secundário",
-            "description_pt": "Acertos críticos ou totalmente carregados de Tiro Carregado desencadeiam uma explosão, causando 60% de dano a outros inimigos próximos."
-          },
-          {
-            "name_pt": "Zum-zum-zum",
-            "description_pt": "Concede uma carga extra de Deslizada Enérgica."
-          },
-          {
-            "name_pt": "Condutor Magnético",
-            "description_pt": "Durante a Deslizada Enérgica e o salto seguinte, concede 10% de carga do Canhão Elétrico e restaura 50% do seu máximo de munição a cada 1 s. A carga do Canhão Elétrico decai 75% mais devagar."
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/sojourn/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -12566,61 +11424,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Soldier_76",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "name_pt": "Supervisor",
-            "description_pt": "Após usar o Foguete Hélix, ativa o Visor Tático por 0,5 s."
-          },
-          {
-            "name_pt": "Visor Periférico",
-            "description_pt": "Durante o uso do Visor Tático, o Rifle de Pulso mira automaticamente em 1 inimigo adicional, causando 50% a menos de dano."
-          },
-          {
-            "name_pt": "Correr e Atirar",
-            "description_pt": "Atirar com o Rifle de Pulso e usar habilidades não interrompe a Disparada. Causar dano durante a Disparada concede a essa habilidade 1% de velocidade de movimento e de roubo de vida por 5 s, até o limite de 25%."
-          },
-          {
-            "name_pt": "Senta o Dedo",
-            "description_pt": "Ao disparar continuamente o Rifle de Pulso, cada tiro concede 0,5% de poder de arma, acumulando até 100 vezes."
-          },
-          {
-            "name_pt": "Hélix Duplo",
-            "description_pt": "Foguete Hélix dispara um segundo Foguete Hélix guiado que causa 70% de dano reduzido."
-          },
-          {
-            "name_pt": "Cratera Artificial",
-            "description_pt": "Aumenta o raio de explosão do Foguete Hélix em 40% e seu dano de explosão em 15%."
-          },
-          {
-            "name_pt": "BioExplosão",
-            "description_pt": "Ao causar dano com o Foguete Hélix, um Campo Biótico com 50% a menos de duração e 50% a menos de eficácia é criado sob você."
-          },
-          {
-            "name_pt": "Cai Fora",
-            "description_pt": "+40% de raio do Campo Biótico. Inimigos dentro do seu Campo Biótico sofrem dano equivalente a 100% da quantidade de cura realizada."
-          },
-          {
-            "name_pt": "Comigo!",
-            "description_pt": "Campo Biótico se move com você."
-          },
-          {
-            "name_pt": "Atletismo",
-            "description_pt": "Durante a Disparada, as habilidades recarregam 75% mais rápido, e você restaura 15% do máximo de munição a cada 1 s."
-          },
-          {
-            "name_pt": "Linha de Frente",
-            "description_pt": "Quando seu Campo Biótico surge, aliados ganham vida extra equivalente a 25% da sua vida máxima por 2 s."
-          },
-          {
-            "name_pt": "Fluxo Biótico",
-            "description_pt": "Enquanto estiver no Campo Biótico, ganha 50% a mais de carga da habilidade suprema e acertos críticos restauram 20% do máximo de munição, além de prolongarem a duração do Campo Biótico em 0,5 s, até o limite de 5 s."
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/soldier-76/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -12936,11 +11739,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Symmetra",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -13268,61 +12066,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Torbjörn",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "name_pt": "Crescidinha",
-            "description_pt": "Durante a Sobrecarga, torres são melhoradas em 1 Nível, até no máximo o Nível 3."
-          },
-          {
-            "name_pt": "Sauna Sueca",
-            "description_pt": "Núcleo Fundido cura heróis aliados sobre a lava em 50% do dano do Núcleo Fundido a cada 1 s."
-          },
-          {
-            "name_pt": "Magmini",
-            "description_pt": "Ao usar Sobrecarga, concede 2 de munição do Núcleo Fundido com 66% a menos de dano e duração."
-          },
-          {
-            "name_pt": "Lá vem Armadura!",
-            "description_pt": "Ao usar a Sobrecarga, joga 2 implementos de armadura que concedem armadura igual a 15% do seu máximo de vida. Implementos de armadura não se acumulam."
-          },
-          {
-            "name_pt": "Aliviando a Pressão",
-            "description_pt": "Quando a Sobrecarga não estiver ativada, dano da arma e cura da arma reduzem em 8% o tempo de recarga da Sobrecarga."
-          },
-          {
-            "name_pt": "Forjado no Combate",
-            "description_pt": "Durante a Sobrecarga, cada martelada do Martelo de Forja explode, causando dano extra igual a 10% do seu máximo de vida em um raio de 3 m."
-          },
-          {
-            "name_pt": "Senhor da Forja",
-            "description_pt": "Sobrecarga concede a todos os aliados em um raio de 5 m vida extra equivalente a 50% da vida extra da Sobrecarga e 10% de velocidade de ataque."
-          },
-          {
-            "name_pt": "Rebitagem",
-            "description_pt": "Cada 5º disparo da Pistola de Rebite atira com os disparos primário e secundário juntos. O disparo extra causa 10% a menos de dano."
-          },
-          {
-            "name_pt": "Ferreiro",
-            "description_pt": "Martelar um aliado com o Martelo de Forja cura o equivalente a 100% do dano do Martelo de Forja."
-          },
-          {
-            "name_pt": "Lançamento de Martelo",
-            "description_pt": "Habilidade: enquanto o Martelo de Forja estiver equipado, use o disparo secundário para arremessá-lo. Tem 200% de eficácia em torres e aliados. (Tempo de recarga: 2 s)."
-          },
-          {
-            "name_pt": "Orgulhos do Papai",
-            "description_pt": "Você pode ter 3 Torres ativas. Elas começam no nível 1, têm 50% de vida e 65% de velocidade de ataque, e podem ser melhoradas temporariamente com marteladas do Martelo de Forja, até o máximo de 24 s."
-          },
-          {
-            "name_pt": "Torrando",
-            "description_pt": "O dano da Torre marca inimigos por 8 s. Ganhe 25% de roubo de vida com arma e 15% de aumento de dano da arma contra inimigos marcados."
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/torbjorn/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -13683,61 +12426,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Tracer",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "name_pt": "Soco-surpresa",
-            "description_pt": "Por 1 s após usar Teleportar, seu próximo corpo a corpo rápido é afetado pelo poder de habilidade, causa 25 de dano extra e empurra os inimigos."
-          },
-          {
-            "name_pt": "Sobreposição Quântica",
-            "description_pt": "Ao usar Teleportar durante uma recarga, ganha 25% de munição máxima e 10% de roubo de vida com arma até uma nova recarga."
-          },
-          {
-            "name_pt": "Recordar é viver",
-            "description_pt": "Uma vez por rodada, numa situação de morte, usa Teleportar de graça no lugar. Gastar sua carga da habilidade suprema reduz o tempo de recarga de Recordação em 50%."
-          },
-          {
-            "name_pt": "Superlapso",
-            "description_pt": "Acertar 2 tiros consecutivos no mesmo alvo sem errar causa 2 de dano extra ao longo de 2 s."
-          },
-          {
-            "name_pt": "Vai se ferrar!",
-            "description_pt": "Acertos com corpo a corpo rápido concedem 5% de carga da habilidade suprema e reduzem em 2 s o tempo de recarga de Recordação."
-          },
-          {
-            "name_pt": "Recarregamento Quântico",
-            "description_pt": "Após Recordar, concede munição equivalente a 100% do máximo de munição que decai ao longo do tempo."
-          },
-          {
-            "name_pt": "Telessalto",
-            "description_pt": "Teleportar desloca você para 3 m mais longe. Ao usar Teleportar enquanto estiver no ar, concede um pulo aéreo e reduz o tempo de recarga de Teleportar em 0,2 s."
-          },
-          {
-            "name_pt": "Temportal",
-            "description_pt": "Recordar deixa para trás um Portal Temporal por 8 s. Até 3 aliados podem interagir com ele uma vez para Recordar 1 s de volta no tempo."
-          },
-          {
-            "name_pt": "Impulsiva",
-            "description_pt": "Ao usar Recordação, arremessa uma Bomba Eletromagnética que explode 50% mais rápido, mas causa 70% a menos de dano."
-          },
-          {
-            "name_pt": "Final Alternativo",
-            "description_pt": "Ao usar Recordação, cura 100% do dano recebido nos últimos 3 s pelos aliados em um raio de 6 m."
-          },
-          {
-            "name_pt": "Câmera Lenta",
-            "description_pt": "Ao usar Recordação, solta um campo temporal que desacelera projéteis em 95% e inimigos em 20%. Você recebe 25% a menos de dano de acertos imediatos por 4 s."
-          },
-          {
-            "name_pt": "Estabilizador de Crono",
-            "description_pt": "Após usar Teleportar, concede 40 de cura a aliados em um raio de 6 m e 10 de cura a si mesma."
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/tracer/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -14112,61 +12800,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Vendetta",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "name_pt": "Massacre Desmedido",
-            "description_pt": "O acúmulo máximo de Massacre aumenta em 1 após cada 3 eliminações, até o limite de 3."
-          },
-          {
-            "name_pt": "Fúria Imortal",
-            "description_pt": "Em vez de morrer, você fica Detida e não pode ser curada, ganha vida extra decrescente equivalente ao seu máximo de vida e dobra seus acúmulos de Massacre e roubo de vida. (Tempo de recarga: 90 s)."
-          },
-          {
-            "name_pt": "Corte Celeste",
-            "description_pt": "Após usar o Talho Voador, o próximo ataque de golpe elevado dispara um Gume Projetado quando você aterrissa, causando 75% de dano."
-          },
-          {
-            "name_pt": "Ataque Sobrecarregado",
-            "description_pt": "Após usar o Talho Voador, seu próximo ataque de golpe elevado no ar pode canalizar uma Lâmina Retalhadora de nível 1 com 25% a mais de dano."
-          },
-          {
-            "name_pt": "Essência Rebelde",
-            "description_pt": "Agora, a energia de Postura Defensiva regenera mesmo durante o bloqueio, com uma taxa de 75%. Cada Gume Projetado disparado reduz o tempo de recarga de Investida Turbilhão e de Talho Voador em 0,5 s."
-          },
-          {
-            "name_pt": "Riposte",
-            "description_pt": "Depois de bloquear dano, remove a penalidade de velocidade de movimento de Postura Defensiva. O próximo golpe se torna um ataque de golpe elevado."
-          },
-          {
-            "name_pt": "Investida Ciclônica",
-            "description_pt": "Investida Turbilhão pode girar mais 3 vezes, causando 75% de dano."
-          },
-          {
-            "name_pt": "Disparada Dupla",
-            "description_pt": "Após a conclusão de Investida Turbilhão, ela pode ser reativada em até 3 s para causar 75% de dano."
-          },
-          {
-            "name_pt": "Imperatriz Elevada",
-            "description_pt": "Após usar o Talho Voador, ataques de golpe elevado e Lâmina Retalhadora concedem 30% de dano como vida extra, até o limite de 200."
-          },
-          {
-            "name_pt": "Cataclisma",
-            "description_pt": "Gume Projetado e Talho Voador explodem ao acertar o inimigo, causando 30 de dano a inimigos em um raio de 4 m."
-          },
-          {
-            "name_pt": "Fricção Furiosa",
-            "description_pt": "Postura Defensiva tem 25% a mais de taxa de regeneração de energia. Quando você causa dano com o Gume Projetado, concede mais 50% por 3 s."
-          },
-          {
-            "name_pt": "Sede de Sangue Suprema",
-            "description_pt": "Concede 3% de roubo de vida e suas habilidades atualizam 3% mais rápido para cada acúmulo de Massacre que você tiver."
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/vendetta/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -14503,11 +13136,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Venture",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -14886,11 +13514,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Widowmaker",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -15176,61 +13799,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Ana",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Acertos sem mira com Rifle Biótico concedem 10% de velocidade de ataque por 2 s, acumulando até 3 vezes.",
-            "name_pt": "No Olhômetro"
-          },
-          {
-            "description_pt": "Rifle Biótico agora pode causar acertos críticos tanto em aliados quanto em inimigos.",
-            "name_pt": "Prescrição Precisa"
-          },
-          {
-            "description_pt": "Acertos do Dardo Sonífero concedem cura equivalente a 20% do seu máximo de vida a aliados em um raio de 5 m a cada segundo por 5 s.",
-            "name_pt": "Campo dos Sonhos"
-          },
-          {
-            "description_pt": "O Dardo Sonífero explode com o impacto, atingindo alvos em um raio de 3 m, mas Dormir tem a duração reduzida em 50%.",
-            "name_pt": "Nuvem Confortável"
-          },
-          {
-            "description_pt": "+30% de raio da Granada Biótica. Granada Biótica concede vida extra equivalente a 30% do seu máximo de vida pela duração da Granada Biótica.",
-            "name_pt": "Remédio Caseiro"
-          },
-          {
-            "description_pt": "Granada Biótica causa 75 de dano extra ao longo de 2 s aos inimigos atingidos.",
-            "name_pt": "Guerra Biológica"
-          },
-          {
-            "description_pt": "Lançar Estimulante também se aplica a Ana por 100% da sua duração.",
-            "name_pt": "Minha Vez"
-          },
-          {
-            "description_pt": "Lançar o Estimulante também afeta outros aliados em seu campo de visão, mas a duração é 25% reduzida para eles.",
-            "name_pt": "Nossa Vez"
-          },
-          {
-            "description_pt": "Enquanto estiver mirando, você pode atirar o Dardo Sonífero com mais 300% de velocidade de projétil e 75 de dano base. Acertar um Dardo Sonífero com mira reduz seu tempo de recarga em 5 s.",
-            "name_pt": "Um Tiro, Uma Soneca"
-          },
-          {
-            "description_pt": "O Dardo Sonífero gera uma Granada Biótica com 50% de eficácia.",
-            "name_pt": "Fonte da Calmaria"
-          },
-          {
-            "description_pt": "A Granada Biótica aplica o Estimulante com 25% da eficácia a todos os aliados atingidos por 1,5 s.",
-            "name_pt": "Banho Estimulante"
-          },
-          {
-            "description_pt": "O Estimulante também concede 50% a mais de velocidade de ataque e 10% de carga da habilidade suprema.",
-            "name_pt": "Falconeira"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/ana/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -15565,11 +14133,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Baptiste",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -15883,61 +14446,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Brigitte",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Após usar Golpe de Escudo ou Disparo Açoitador, seu próximo golpe com Mangual a Jato causa 25% de dano extra e atinge todos os inimigos em um raio de 5 m.",
-            "name_pt": "Açoite Furacão"
-          },
-          {
-            "description_pt": "Após usar Golpe de Escudo ou Disparo Açoitador, seu próximo acerto com o Mangual a Jato cura em 125% do dano causado os aliados em um raio de 10 m.",
-            "name_pt": "Golpe Justo"
-          },
-          {
-            "description_pt": "Habilidade: usar Recarregar consome 1 carga de Kit de Reparos e cura 20% do máximo de vida, além de conceder uma explosão de velocidade de movimento de 50%. (Tempo de recarga: 3 s).",
-            "name_pt": "Rompante Curativo"
-          },
-          {
-            "description_pt": "Para cada Kit de Reparos ativo, aumenta a cura do Kit de Reparos em 10% e cura você em 4% do seu máximo de vida a cada 1 s.",
-            "name_pt": "Otimizador"
-          },
-          {
-            "description_pt": "Aumenta a duração do Kit de Reparos em 25%. O dano de habilidade prolonga a duração de todos os Kits de Reparo ativos em 1 s.",
-            "name_pt": "Kitólatra"
-          },
-          {
-            "description_pt": "Aumenta o tamanho do Disparo Açoitador em 1 m e pode atingir vários inimigos. Inspirar dura 1 s a mais quando ativado por Disparo Açoitador.",
-            "name_pt": "Maça Esmagadora"
-          },
-          {
-            "description_pt": "Dano de habilidade contra alvos a mais de 10 m de distância queima esses alvos com 5% de dano extra para cada metro que a habilidade atravessou.",
-            "name_pt": "Raio Divino"
-          },
-          {
-            "description_pt": "Após usar Golpe de Escudo, seu próximo Mangual a Jato lança um Escudo Bumerangue que causa 40% de dano do Golpe de Escudo.",
-            "name_pt": "Sköldkastning"
-          },
-          {
-            "description_pt": "Aumenta o tamanho da Barreira de Escudo em 60% e a vida da Barreira de Escudo em 100%. A Barreira de Escudo pode atingir vários inimigos.",
-            "name_pt": "Muralha Lindholm"
-          },
-          {
-            "description_pt": "Usar o Golpe de Escudo cura 33% de vida da Barreira de Escudo e ativa Inspirar.",
-            "name_pt": "Cura Dolorida"
-          },
-          {
-            "description_pt": "Quando Inspirar for ativado por uma habilidade, todos os heróis afetados ganham vida extra equivalente a 4% do seu máximo de vida por 5 s.",
-            "name_pt": "Geração de Aura"
-          },
-          {
-            "description_pt": "+25% da carga inicial da habilidade suprema. Enquanto Reagrupar estiver ativo, aciona Inspirar a cada 1,5 s e atualiza os tempos de recarga de habilidades 25% mais rápido.",
-            "name_pt": "Solo Consagrado"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/brigitte/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -16271,11 +14779,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Doctrine",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -16587,11 +15090,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Illari",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -16898,61 +15396,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Jetpack_Cat",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Inimigos dentro do seu Ronrom sofrem dano equivalente a 20% da quantidade de cura.",
-            "name_pt": "Territorial"
-          },
-          {
-            "description_pt": "Ronrom persiste por mais 10% para cada aliado ou inimigo afetado, até um máximo de 50%. A quantidade de pulsos de cura é redefinida a cada 4 pulsos.",
-            "name_pt": "Persistência Ronronante"
-          },
-          {
-            "description_pt": "Cabo de Resgate pode se atar a 1 aliado adicional.",
-            "name_pt": "Formação de Gatalha"
-          },
-          {
-            "description_pt": "Quando você solta um alvo do Cabo de Resgate ou do Pulo do Gato, ganha 20% de combustível. Restaura 1% de combustível para cada 10 de dano de causado.",
-            "name_pt": "Reboque Bichano"
-          },
-          {
-            "description_pt": "Habilidade: seu próximo corpo a corpo rápido reduz a velocidade e causa 40 de dano ao longo de 3 s, além de aumentar a velocidade de ataque do corpo a corpo rápido em 100% por 1 s. (Tempo de recarga: 8 s).",
-            "name_pt": "Frenesi"
-          },
-          {
-            "description_pt": "Após ativar o Voo Veloz por 0,5 s, na próxima vez em que você colidir com um inimigo, explode causando até 120 de dano e restaura até 40% de combustível com base na distância percorrida. (Tempo de recarga: 1,5 s.)",
-            "name_pt": "Euforia Felina"
-          },
-          {
-            "description_pt": "Quando Ronrom termina, todos os outros aliados dentro do raio do Ronrom ganham vida extra equivalente a 30% do dano causado durante o Ronrom, e você ganha 10% por 3 s.",
-            "name_pt": "Inspiração de Lindholm"
-          },
-          {
-            "description_pt": "Enquanto Voo Veloz estiver ativo, Ronrom recarrega 40% mais rápido e todas as outras habilidades recarregam 80% mais rápido.",
-            "name_pt": "Reservas Felinas"
-          },
-          {
-            "description_pt": "Enquanto Ronrom estiver ativo, atira com as duas armas. O disparo extra tem 35% de eficácia.",
-            "name_pt": "Ambidestria Peluda"
-          },
-          {
-            "description_pt": "Habilidade: Cabo de Resgate se ata a uma bola de brinquedo explosiva, que explode causando até 120 de dano no impacto. (Tempo de recarga: 6 s).",
-            "name_pt": "Bomba de Guizo"
-          },
-          {
-            "description_pt": "+25% da carga inicial da habilidade suprema. Pulo do Gato arranha todos os inimigos próximos no impacto, reduzindo a velocidade deles e causando 150 de dano ao longo de 3 s.",
-            "name_pt": "Gatástrofe"
-          },
-          {
-            "description_pt": "Ao atingir um aliado com Projéteis Miauravilhosos, ricocheteia para 1 aliado próximo dentro de 15 m, com 50% de eficácia.",
-            "name_pt": "Biscoitinhos Saltitantes"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/jetpack-cat/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -17284,61 +15727,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Juno",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Medibláster causa 50% a mais de dano crítico e pode causar dano crítico em aliados. Acertos críticos reduzem o tempo de recarga do Aro Turbo em 0,2 s.",
-            "name_pt": "Medimestra"
-          },
-          {
-            "description_pt": "Medibláster causa 10 de dano adicional aos inimigos ao longo de 1 s. (Não acumulável)",
-            "name_pt": "Ferrão"
-          },
-          {
-            "description_pt": "Aliados atingidos por Torpedos de Pulsar recebem 50% a mais de cura por 3 s.",
-            "name_pt": "Mísseis Medicinais"
-          },
-          {
-            "description_pt": "Torpedos de Pulsar ganham 1 de carga adicional.",
-            "name_pt": "Pulsar Bônus"
-          },
-          {
-            "description_pt": "Durante o Impulso de Planar, cada 75 do dano de arma causado ou 100 da cura da arma realizada reduz em 1 s o tempo de recarga dos Torpedos de Pulsar.",
-            "name_pt": "Planar de Torpedo"
-          },
-          {
-            "description_pt": "Impulso de Planar passa a ter 3 cargas curtas com 75% a menos de duração e 30% a menos de tempo de recarga.",
-            "name_pt": "Propulsor Emergencial"
-          },
-          {
-            "description_pt": "Aliados afetados pelo Aro Turbo ganham 85 de vida extra.",
-            "name_pt": "Aro Protetor"
-          },
-          {
-            "description_pt": "Durante o Impulso de Planar ou flutuação, concede 75% a mais de carga da habilidade suprema ao causar dano ou curar. Raio Orbital agora segue você, com 50% a mais de duração.",
-            "name_pt": "Foco Estelar"
-          },
-          {
-            "description_pt": "Torpedos de Pulsar explodem ao acertar, aplicando 20 de cura ou dano.",
-            "name_pt": "Destruidores de Pulsar"
-          },
-          {
-            "description_pt": "Enquanto estiver sob efeito do Aro Turbo, o Medibláster dispara sem parar.",
-            "name_pt": "Câmara de Fissão"
-          },
-          {
-            "description_pt": "Aliados afetados pelo Aro Turbo são curados em 40% do dano que você causar.",
-            "name_pt": "Formação de Cura"
-          },
-          {
-            "description_pt": "Aro Turbo é lançado na horizontal e concede a você 250% de altura de pulo. Reduz o tempo de recarga do Aro Turbo em 1 s quando um aliado passa por ele.",
-            "name_pt": "Travessia em Marte"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/juno/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -17669,61 +16057,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Kiriko",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Após usar uma habilidade ou apetrecho, suas próximas 5 Kunai explodem no contato, causando 20 de dano a inimigos próximos.",
-            "name_pt": "Fogos da Raposa"
-          },
-          {
-            "description_pt": "Acertos críticos de Kunai reduzem os tempos de recarga das habilidades em 25% e restauram 3 de munição.",
-            "name_pt": "Kunai Afiada"
-          },
-          {
-            "description_pt": "Acertos de Kunai lançam 3 Ofuda de Cura para um aliado à sua frente.",
-            "name_pt": "Boa Sorte"
-          },
-          {
-            "description_pt": "O Ofuda de Cura ricocheteia para outro aliado até 2 vezes, com 30% de eficácia.",
-            "name_pt": "Folha ao Vento"
-          },
-          {
-            "description_pt": "Ao usar o Ofuda de Cura, cada Ofuda de Cura lançado cura você em 2% do seu máximo de vida.",
-            "name_pt": "Autocuidado"
-          },
-          {
-            "description_pt": "+100% de raio de busca do Ofuda de Cura. Quando o Ofuda de Cura cura aliados, concede a eles 20% a mais de velocidade de ataque por 3 s.",
-            "name_pt": "Tiro com Apoio"
-          },
-          {
-            "description_pt": "O Passo Rápido pode ser usado direcionalmente sem um alvo. O alcance é reduzido em 50% e o tempo de recarga é reduzido em 20% quando usado sem alvo.",
-            "name_pt": "Pés Leves"
-          },
-          {
-            "description_pt": "Após usar o Passo Rápido, cria um clone seu que dura 4 s. O clone causa 65% menos dano e cura.",
-            "name_pt": "Conjuração de Clone"
-          },
-          {
-            "description_pt": "Ao purificar efeitos negativos com o Suzu de Proteção, concede 5% de carga da habilidade suprema para cada herói purificado.",
-            "name_pt": "Carga Purificadora"
-          },
-          {
-            "description_pt": "O Passo Rápido cura aliados próximos em 80 de vida ao longo de 2 s.",
-            "name_pt": "Entrega de Donuts"
-          },
-          {
-            "description_pt": "O Suzu de Proteção concede 80 de vida extra por 5 s. Para cada aliado afetado, reduz o tempo de recarga do Passo Rápido em 1 s.",
-            "name_pt": "Talismã da Vida"
-          },
-          {
-            "description_pt": "Após usar a Corrida da Kitsune, atualiza todos os outros tempos de recarga de habilidades. Aliados afetados pela Corrida da Kitsune são curados em 80 a cada 1 s.",
-            "name_pt": "Nossas Bicicletas"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/kiriko/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -18061,11 +16394,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Lifeweaver",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -18376,61 +16704,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Lúcio",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "+50% de velocidade de projétil. Concede 6% de velocidade de ataque para cada aliado adicional em Transição, além de lhes conceder cura equivalente a 30% do dano causado. Este bônus é dobrado durante Solta o Som.",
-            "name_pt": "Transmissão Premium"
-          },
-          {
-            "description_pt": "Ao trocar para Impulso de Cura, a Transição cura em 65% de cura de Transição a cada 1 s em que o Impulso de Velocidade esteve ativo.",
-            "name_pt": "Mixtape"
-          },
-          {
-            "description_pt": "Enquanto Solta o Som estiver ativo, o Amplificador Sônico dispara sem parar projéteis 80% maiores.",
-            "name_pt": "Virada Irada"
-          },
-          {
-            "description_pt": "Concede até 30% a mais de dano e cura com base na sua velocidade de movimento ou impulso atuais.",
-            "name_pt": "Pra Cima"
-          },
-          {
-            "description_pt": "Depois de usar Solta o Som, aciona uma Barreira de Som com 80% de vida extra reduzida.",
-            "name_pt": "Versão do Rádio"
-          },
-          {
-            "description_pt": "A cada 0,5 s em que estiver usando Corrida na Parede ou sempre que causar dano de arma, concede 1% de velocidade de movimento por 5 s, acumulando até 30 vezes.",
-            "name_pt": "Vivacidade"
-          },
-          {
-            "description_pt": "Enquanto Solta o Som estiver ativo, o raio de Transição é aumentado em 150%, e o dano de arma aumenta a duração de Solta o Som em 0,25 s, até o limite de 3 s.",
-            "name_pt": "Megafone"
-          },
-          {
-            "description_pt": "Após usar a Onda Sonora, cura em 40% do dano da Onda Sonora todos os aliados afetados pela Transição. Esse efeito de cura é dobrado se Solta o Som estiver ativo.",
-            "name_pt": "Agrada-multidões"
-          },
-          {
-            "description_pt": "Ao Correr na Parede por 3 s, fortalece sua próxima Onda Sonora, aumentando a repulsão dela em 25% e o dano dela em 100%.",
-            "name_pt": "Encaixe Rítmico"
-          },
-          {
-            "description_pt": "Após usar a Onda Sonora, nos próximos 3 s, você poderá usar a Onda Sonora novamente com 50% a menos de eficácia.",
-            "name_pt": "Reverberação"
-          },
-          {
-            "description_pt": "Ao aterrissar com Barreira de Som, explode, causando 75 de dano, e pode acertar criticamente, causando 300% de dano. Ao gastar sua carga da habilidade suprema, o dano da Barreira de Som é dobrado.",
-            "name_pt": "A Batida"
-          },
-          {
-            "description_pt": "Após usar Corrida na Parede, concede um salto adicional enquanto estiver no ar. Enquanto estiver usando Corrida na Parede ou estiver no ar, as habilidades atualizam 10% mais rápido.",
-            "name_pt": "Hip Hop"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/lucio/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -18762,61 +17035,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Mercy",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Bastão de Caduceu se conecta ao seu alvo anterior por 3 s, com 30% de eficácia.",
-            "name_pt": "Fios do Destino"
-          },
-          {
-            "description_pt": "Após trocar para o Desintegrador de Caduceu, concede 20% de velocidade de ataque e 20% de roubo de vida com arma por 2 s para cada 1 s que você passou em conexão com um aliado, até o limite de 20 s.",
-            "name_pt": "Medicina de Batalha"
-          },
-          {
-            "description_pt": "Após usar Ressurreição com sucesso, ativa Valquíria por 5 s.",
-            "name_pt": "Renascença"
-          },
-          {
-            "description_pt": "Você tem 3 cargas de Ressurreição com 33% a menos de tempo de lançamento, mas o tempo de recarga não é mais atualizado. Causar 750 de dano com o Desintegrador de Caduceu restaura 1 carga.",
-            "name_pt": "Troca Equivalente"
-          },
-          {
-            "description_pt": "Quando o Anjo da Guarda termina, cura o seu alvo por 4 de vida a cada 1 m percorrido.",
-            "name_pt": "Chamando o Socorro"
-          },
-          {
-            "description_pt": "Concede uma carga extra da Cura Rápida. Enquanto a Valquíria estiver ativa, renova uma carga da Cura Rápida.",
-            "name_pt": "Dose Dupla"
-          },
-          {
-            "description_pt": "Recuperação Solidária cura 10% a mais e também cura você enquanto estiver curando um aliado com a vida cheia. Bastão de Caduceu pode conceder vida extra até 50.",
-            "name_pt": "Serenidade"
-          },
-          {
-            "description_pt": "Ao usar Cura Rápida, concede ao alvo vida extra equivalente a 25% do seu máximo de vida por 2 s e repele inimigos em um raio de 5 m ao redor do alvo.",
-            "name_pt": "Distorção"
-          },
-          {
-            "description_pt": "Ao causar Ressurreição em um aliado, ambos ganham 250 de vida extra por 6 s.",
-            "name_pt": "Primeira Socorrista"
-          },
-          {
-            "description_pt": "+15% de velocidade de lançamento do Anjo da Guarda. O tempo de recarga de Anjo da Guarda começa assim que você pula ou se agacha.",
-            "name_pt": "Acrobacias Angélicas"
-          },
-          {
-            "description_pt": "Cura Rápida concede 20% de velocidade de movimento, 100% de aumento na taxa de atualização do tempo de recarga e 20% de roubo de vida para você e o alvo por 2 s.",
-            "name_pt": "Surto de Suprimentos"
-          },
-          {
-            "description_pt": "Após trocar para o Desintegrador de Caduceu, o Bastão de Caduceu cura aliados automaticamente com 100% de eficácia por 2 s a cada 1 s que você passou atada, até o limite de 20 s.",
-            "name_pt": "Torniquete Atado"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/mercy/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -19147,11 +17365,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Mizuki",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -19445,61 +17658,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Moira",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Habilidade: use Recarregar para enviar um Orbe que causa até 35 de dano e reduz em 50% o dano causado por inimigos atingidos por 3 s. (Tempo de recarga: 8 s).",
-            "name_pt": "Orbe Necrótico"
-          },
-          {
-            "description_pt": "Usar Punho Biótico ou Coalescência em um alvo afetado pelo Orbe causa 20% de dano crítico ou cura.",
-            "name_pt": "Excisão Etérea"
-          },
-          {
-            "description_pt": "Ao usar uma habilidade ou apetrecho, o disparo secundário do Punho Biótico se propaga para 2 inimigos adicionais dentro de 10 m por 2s.",
-            "name_pt": "Punho Encadeado"
-          },
-          {
-            "description_pt": "Orbe Biótico lança um Orbe Biótico adicional do outro tipo com capacidade reduzida em 60%.",
-            "name_pt": "Orbes Cruzados"
-          },
-          {
-            "description_pt": "Orbe Biótico lança 2 orbes adicionais do tipo escolhido, com 85% de eficácia reduzida.",
-            "name_pt": "Multibolas"
-          },
-          {
-            "description_pt": "Ao usar Desvanecer, você gera uma cópia fixa do último Orbe Biótico selecionado com 50% a menos de duração e 50% a menos de capacidade.",
-            "name_pt": "Assombração"
-          },
-          {
-            "description_pt": "Aliados curados pelo seu Punho Biótico são curados em um adicional de 25% da cura do Punho Biótico ao longo de 5 s.",
-            "name_pt": "Potencialização Temerária"
-          },
-          {
-            "description_pt": "Enquanto estiver usando Desvanecer, atravessar um alvo concede a você vida extra equivalente a 10% do seu máximo de vida. Atravessar um aliado também concede vida extra a ele e o torna intangível por um curto período.",
-            "name_pt": "Conexão do Vazio"
-          },
-          {
-            "description_pt": "Após realizar 300 de cura com o Punho Biótico, concede 25% de alcance ao disparo secundário do Punho Biótico e causa 15% a mais de dano por 5 s.",
-            "name_pt": "Reciprocidade Remota"
-          },
-          {
-            "description_pt": "Relance o Orbe Biótico para explodir todos os Orbes Bióticos ativos, curando até 45% ou causando dano até 30% da capacidade máxima do Orbe Biótico.",
-            "name_pt": "Orbexplosão"
-          },
-          {
-            "description_pt": "Ao passar por um inimigo durante Desvanecer, lança Coalescência por 1,25 s com 100% de eficácia. Para cada inimigo adicional, prolonga o lançamento em 0,75 s.",
-            "name_pt": "Feixe Espectral"
-          },
-          {
-            "description_pt": "+25% de redução do custo da habilidade suprema. Coalescência pode ser alternada entre cura pura ou dano puro, com um efeito 30% maior.",
-            "name_pt": "Vida ou Morte"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/moira/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -19826,11 +17984,6 @@
         "divergences": [
           "Grafia do perk: dataset CTRL ALT ESC × Fandom CtrlAltEsc — mantida a do dataset."
         ]
-      },
-      "stadium": {
-        "in_stadium": false,
-        "powers": [],
-        "nota": "Fora do elenco jogável do Estádio na coleta de 2026-12-15; sem Poderes do Estádio publicados."
       }
     },
     {
@@ -20172,61 +18325,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Wuyang",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Para cada acerto do orbe de água, concede 10% de energia da Correnteza Revigorante e reduz em 0,5 s os tempos de recargas das habilidades.",
-            "name_pt": "Contracorrente"
-          },
-          {
-            "description_pt": "O orbe de água fortalecido pode ser controlado com mais liberdade e tem 35% a mais de raio da explosão. A cada 5 s, seu próximo orbe de água revelará no impacto todos os inimigos em um raio de 8 m por 5 s.",
-            "name_pt": "Percepção de Ondas"
-          },
-          {
-            "description_pt": "Ao usar uma habilidade ou apetrecho, seus próximos 3 orbes de água disparam 2 orbes adicionais, cada um causando 30% de dano.",
-            "name_pt": "Gotas Afiadas"
-          },
-          {
-            "description_pt": "Enquanto o Fluxo Torrencial estiver ativo, cada 50 de dano causado ou 75 de cura realizada prolonga a duração do Fluxo Torrencial em 1 s, até o limite de 5 s.",
-            "name_pt": "Fluxo Curativo"
-          },
-          {
-            "description_pt": "Ao usar uma habilidade ou apetrecho, sua Correnteza Revigorante ativa conecta-se ao alvo anterior, concedendo 100% de cura por 5 s. Você pode posicionar uma Correnteza Revigorante passiva adicional.",
-            "name_pt": "Bifurcação"
-          },
-          {
-            "description_pt": "Maré Alta concede 75% a mais de cura ao longo de 4 s a aliados com Correnteza Revigorante passiva e restaura 15% de energia da Correnteza Revigorante para cada alvo atingido.",
-            "name_pt": "Água da Vida"
-          },
-          {
-            "description_pt": "Ao usar o Fluxo Torrencial, coloca uma Correnteza Revigorante passiva em todos os aliados no campo de visão com 25% a menos de cura.",
-            "name_pt": "Flúmen"
-          },
-          {
-            "description_pt": "Durante o Fluxo Torrencial, o pouso a partir do pulo cura todos os aliados em um raio de 6 m em 75 para cada 1 s da queda.",
-            "name_pt": "Pisa-poças"
-          },
-          {
-            "description_pt": "Enquanto Fluxo Torrencial estiver ativo, usar o corpo a corpo rápido enquanto estiver no ar cria uma pequena Maré Alta com 75% de eficácia ao seu redor. (Tempo de recarga: 8 s).",
-            "name_pt": "Impacto das Ondas"
-          },
-          {
-            "description_pt": "A Maré Alta pode acertar criticamente inimigos a curta distância, concedendo até 150% a mais de largura e 75% a mais de eficácia de acordo com o tempo gasto na queda.",
-            "name_pt": "Quebra-marés"
-          },
-          {
-            "description_pt": "+25% de duração da Correnteza Revigorante. Aliados afetados pela Correnteza Revigorante passiva ou pelo efeito a mais de cura da Maré Alta recebem cura equivalente a 30% do dano causado por você.",
-            "name_pt": "Encontro das Marés"
-          },
-          {
-            "description_pt": "A Maré Alta volta para o ponto de partida causando 50% de dano.",
-            "name_pt": "Bate e Volta"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/wuyang/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     },
     {
@@ -20538,61 +18636,6 @@
         "source_url": "https://overwatch.fandom.com/wiki/Zenyatta",
         "heroes_url": "https://overwatch.fandom.com/wiki/Heroes",
         "note": "Função/sub-função, idade e nome real conferidos na página Heroes; habilidades, recargas e perks na página do herói. Infobox (pool/afiliação/história detalhada) não exposto na extração — pool mantido da fonte já registrada, salvo correções anotadas. Oficial Blizzard prevalece em conflito."
-      },
-      "stadium": {
-        "in_stadium": true,
-        "powers": [
-          {
-            "description_pt": "Habilidade: enquanto estiver no ar, o corpo a corpo rápido vira um chute com investida que causa 25% de dano extra. Ele atordoa e causa 40 de dano se o alvo atingir uma parede. (Tempo de recarga: 5 s).",
-            "name_pt": "Chute Voador"
-          },
-          {
-            "description_pt": "O disparo secundário do Orbe da Destruição pode carregar até 3 orbes adicionais.",
-            "name_pt": "Orbes Revoltos"
-          },
-          {
-            "description_pt": "Aliados afetados pelo Orbe da Harmonia recebem cura equivalente a 30% do dano que você causa.",
-            "name_pt": "Iluminação"
-          },
-          {
-            "description_pt": "Recebe um 2º Orbe da Harmonia, mas ambos curam 35% a menos.",
-            "name_pt": "Harmonia Dupla"
-          },
-          {
-            "description_pt": "Alvos do Orbe da Harmonia podem ficar fora da sua linha de visão por 10 s a mais antes que o Orbe da Harmonia retorne para você.",
-            "name_pt": "Fé Inabalável"
-          },
-          {
-            "description_pt": "Concede um Orbe da Harmonia que permanece em você. Tem 80% a menos de eficácia.",
-            "name_pt": "Paz Interior"
-          },
-          {
-            "description_pt": "Após um acerto crítico em um alvo afetado pelo seu Orbe da Discórdia, o Orbe da Destruição explode, causando 50 de dano.",
-            "name_pt": "Massacre da Discórdia"
-          },
-          {
-            "description_pt": "Quando o Orbe da Discórdia é aplicado a um alvo, ele sofre 50 de dano por 5 s.",
-            "name_pt": "Crise de Discórdia"
-          },
-          {
-            "description_pt": "Quando um alvo do seu Orbe da Discórdia causa dano em você, você cura 25% desse dano ao longo de 2 s.",
-            "name_pt": "Karma Instantâneo"
-          },
-          {
-            "description_pt": "Enquanto usa Transcendência, aplica Orbe da Discórdia a todos os inimigos ao alcance.",
-            "name_pt": "Círculo do Conflito"
-          },
-          {
-            "description_pt": "Transcendência pode ser cancelada antes, salvando até 65% da sua carga da habilidade suprema.",
-            "name_pt": "Controle de Alma"
-          },
-          {
-            "description_pt": "O disparo secundário do Orbe da Destruição carrega 20% mais rápido. Durante a carga, concede 5% da velocidade de movimento e vida extra equivalente a 5% do seu máximo de vida por cada orbe carregado.",
-            "name_pt": "Foco Aguçado"
-          }
-        ],
-        "source_url": "https://overwatch.blizzard.com/pt-br/heroes/zenyatta/",
-        "source_type": "oficial Blizzard PT-BR (seção Poderes Estádio); onde o crawl da página PT retornou truncado, texto oficial PT conferido em espelhos citados no _meta"
       }
     }
   ],
