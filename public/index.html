@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css?v=2026-12-15-14"><link rel="manifest" href="/manifest.webmanifest?v=2026-12-15-14"><meta name="theme-color" content="#11151D"><meta name="description" content="Board tático de Overwatch: mapas, high grounds, kits, spawns, callouts, heróis e estratégias."><link rel="icon" href="/maps/kings-row-thumb.webp?v=2026-12-15-14"></head>
+<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css?v=2026-12-15-15"><link rel="manifest" href="/manifest.webmanifest?v=2026-12-15-15"><meta name="theme-color" content="#11151D"><meta name="description" content="Board tático de Overwatch: mapas, high grounds, kits, spawns, callouts, heróis e estratégias."><link rel="icon" href="/maps/kings-row-thumb.webp?v=2026-12-15-15"></head>
 <body>
 <header><div class="logo">OVERWATCH <span>TACTICAL COACH</span></div>
 <nav id="main-nav" aria-label="Navegação principal">
@@ -13,6 +13,7 @@
 </nav>
 <div class="header-right">
 <span id="data-updated" class="data-updated" title="Data dos conjuntos de dados táticos e de heróis">Dados de 15/12/2026</span>
+<button id="global-search-btn" class="global-search-btn" title="Busca global (Ctrl+K)" aria-label="Busca global"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
 <div class="lang-switch" role="group" aria-label="Idioma / Language / Idioma"><button type="button" data-lang="pt-BR" class="on" aria-pressed="true">PT-BR</button><button type="button" data-lang="en" aria-pressed="false">ENG</button><button type="button" data-lang="es" aria-pressed="false">ESP</button></div>
 <button id="profile-btn" class="icon-head" title="Perfil local e atividade recente" aria-label="Perfil local e atividade recente"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
 <button id="settings-btn" class="icon-head" title="Configurações e atalhos" aria-label="Configurações e atalhos" aria-haspopup="true" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg></button>
@@ -29,6 +30,7 @@
 <li><kbd>Shift</kbd> + arrastar: selecionar desenhos</li>
 <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> desfazer · <kbd>Ctrl</kbd>+<kbd>Y</kbd> refazer</li>
 <li><kbd>Esc</kbd> sair do modo marcar</li>
+<li><kbd>Ctrl</kbd>+<kbd>K</kbd> busca global</li>
 </ul>
 <button id="settings-close">Fechar</button>
 </div></div></header>
@@ -42,8 +44,8 @@
 <div class="hero-actions"><button class="primary" data-go-home="library">Explorar mapas</button>
 <button class="banner-secondary" data-go-home="heroes">Ver heróis</button></div>
 </div>
-<div class="banner-art" aria-hidden="true"><img src="/maps/kings-row-thumb.webp?v=2026-12-15-14" alt="">
-<div class="banner-heroes"><img src="/heroes/tracer.webp?v=2026-12-15-14" alt=""><img src="/heroes/d-va.webp?v=2026-12-15-14" alt=""><img src="/heroes/ana.webp?v=2026-12-15-14" alt=""></div></div>
+<div class="banner-art" aria-hidden="true"><img src="/maps/kings-row-thumb.webp?v=2026-12-15-15" alt="">
+<div class="banner-heroes"><img src="/heroes/tracer.webp?v=2026-12-15-15" alt=""><img src="/heroes/d-va.webp?v=2026-12-15-15" alt=""><img src="/heroes/ana.webp?v=2026-12-15-15" alt=""></div></div>
 </section>
 <div class="home-stats" id="home-stats" aria-label="Indicadores da base de dados"></div>
 
@@ -109,5 +111,5 @@
 <div class="section-head"><h2>Análises do Coach</h2></div><div id="analysis-list"></div></main>
 <main id="view-scanner" hidden><div id="scanner-root"></div></main>
 <footer>Projeto de fã, sem afiliação com a Blizzard. Imagens: StatBanana, Kamigame, wiki da comunidade e press oficial. Posições táticas aproximadas, com confiança indicada.</footer>
-<script src="/i18n.js?v=2026-12-15-14"></script><script src="/app.js?v=2026-12-15-14"></script><script src="/modules.js?v=2026-12-15-14"></script><script src="/parity.js?v=2026-12-15-14"></script><script src="/tactics.js?v=2026-12-15-14"></script>
+<script src="/i18n.js?v=2026-12-15-15"></script><script src="/app.js?v=2026-12-15-15"></script><script src="/modules.js?v=2026-12-15-15"></script><script src="/parity.js?v=2026-12-15-15"></script><script src="/tactics.js?v=2026-12-15-15"></script>
 </body></html>

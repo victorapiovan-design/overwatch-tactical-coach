@@ -294,6 +294,8 @@ function renderComps(){
    <img src="${thumbOf(m)}" alt="" loading="lazy"><span><b>${esc(m.name)}</b><small>${esc(m.mode)} · ${DATA.hg.mapas?.[m.name]?.high_grounds?.length||0} high grounds</small></span></button>`).join("")}
   </div></section>
  </section>
+ ${countersHtml()}
+ ${ultTrackerHtml()}
  <section class="panel"><h3>Meu pool</h3>
  <p class="muted">Marque os heróis que você sabe jogar. Formações sugeridas e recomendações priorizam esse pool.</p>
  <div class="pool-grid">${DATA.herois.heroes.map(h=>`<button data-pool-hero="${h.key}" class="${pool.has(h.key)?"on":""}"
@@ -318,6 +320,7 @@ function renderComps(){
   checklistHtml(compArch,favorableMaps(compArch,1)[0]?.m.name,"ataque");};
  const gl=root.querySelector("#arch-glossary");
  if(gl)gl.onclick=openGlossary;
+ bindCounters(root);bindUltTracker(root);
 }
 // ---------- Quiz de decisões ----------
 const QUIZ_BANK=[
@@ -441,3 +444,409 @@ function syncPoolBadges(){
  document.querySelectorAll("[data-pool-state]").forEach(el=>{
   el.textContent=pool.has(el.dataset.poolState)?"No meu pool":"";
   el.classList.toggle("on",pool.has(el.dataset.poolState));});}
+
+// ---------- Pacote de melhoria: busca global, counters, ult tracker, card PNG ----------
+// Busca global (Ctrl/Cmd+K): heróis, mapas, callouts e glossário agrupados.
+let globalSearchItems=null,globalSearchSel=0,globalSearchFlat=[];
+function buildGlobalSearchIndex(){
+ const items=[];
+ (DATA.herois?.heroes||[]).forEach(h=>items.push({group:"Heróis",kind:"hero",key:h.key,
+  title:h.name,sub:`${ROLE_PT[h.role_official]||h.role_official}${h.sub_role?" · "+h.sub_role:""}`,
+  img:heroImg(h),hay:slug([h.name,h.key,h.role_official,h.sub_role,
+   h.secondary_profile?.real_name?.value||""].join(" "))}));
+ CATALOG.forEach(m=>items.push({group:"Mapas",kind:"map",key:m.name,title:m.name,
+  sub:m.mode,img:thumbOf(m),hay:slug(m.name+" "+m.mode)}));
+ Object.entries(DATA.callouts||{}).forEach(([mapName,v])=>{
+  (v?.pontos||[]).filter(p=>p.tipo==="callout").forEach(p=>items.push({
+   group:"Callouts",kind:"callout",key:mapName,title:p.rotulo,
+   sub:`${mapName}${p.etapa_ou_lado?" · "+p.etapa_ou_lado:""}`,
+   point:p,hay:slug(p.rotulo+" "+mapName)}));});
+ GLOSSARY.forEach(([term,def])=>items.push({group:"Glossário",kind:"glossary",
+  key:term,title:term,sub:def,hay:slug(term+" "+def)}));
+ return items;}
+function globalSearchResults(q){
+ const needle=slug(q||"");if(!needle)return[];
+ if(!globalSearchItems||globalSearchItems.length<60)globalSearchItems=buildGlobalSearchIndex();
+ const score=it=>it.hay.startsWith(needle)?0:it.hay.includes(" "+needle)?1:it.hay.includes(needle)?2:9;
+ const caps={Heróis:6,Mapas:6,Callouts:8,Glossário:5},seen={};
+ return globalSearchItems.map(it=>[score(it),it]).filter(([s])=>s<9)
+  .sort((a,b)=>a[0]-b[0]||a[1].title.localeCompare(b[1].title))
+  .map(([,it])=>it).filter(it=>(seen[it.group]=(seen[it.group]||0)+1)<=caps[it.group]);}
+function openGlobalSearchResult(it){
+ closeGlobalSearch();if(!it)return;
+ if(it.kind==="hero"){show("heroes");renderHeroesPage();heroDetail(it.key);}
+ else if(it.kind==="map"){const m=CATALOG.find(x=>x.name===it.key);if(m)openBoard(m);}
+ else if(it.kind==="callout"){const m=CATALOG.find(x=>x.name===it.key);if(!m)return;
+  openBoard(m);layers.callouts=true;syncQuick();renderOverlay();
+  coachMarkers=[{x:it.point.x,y:it.point.y,label:it.title}];renderOverlay();
+  setTimeout(()=>info(it.title,[it.sub,"Callout destacado no mapa."]),60);}
+ else if(it.kind==="glossary"){openGlossary();
+  setTimeout(()=>{document.querySelectorAll("#glossary-dialog .glossary-item").forEach(el=>{
+   const hit=el.querySelector("b")?.textContent===it.key;
+   el.classList.toggle("glossary-hit",hit);
+   if(hit)el.scrollIntoView({block:"center"});});},60);}}
+function closeGlobalSearch(){document.querySelector("#global-search")?.remove();}
+function openGlobalSearch(){
+ closeGlobalSearch();
+ const ov=document.createElement("div");ov.id="global-search";ov.className="picker-overlay gs-overlay";
+ ov.innerHTML=`<div class="picker gs-picker" role="dialog" aria-modal="true" aria-label="Busca global">
+  <header><h4>Busca global</h4><span class="gs-kbd"><kbd>↑</kbd><kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir · <kbd>Esc</kbd> fechar</span>
+  <button type="button" class="picker-close" aria-label="Fechar">×</button></header>
+  <input type="search" class="picker-search gs-input" placeholder="Buscar herói, mapa, callout ou termo…" aria-label="Buscar herói, mapa, callout ou termo" autocomplete="off">
+  <div class="gs-results" role="listbox" aria-label="Resultados da busca"></div></div>`;
+ document.body.appendChild(ov);
+ const input=ov.querySelector(".gs-input"),box=ov.querySelector(".gs-results");
+ const draw=()=>{
+  globalSearchFlat=globalSearchResults(input.value);
+  globalSearchSel=Math.min(globalSearchSel,Math.max(0,globalSearchFlat.length-1));
+  if(!slug(input.value)){box.innerHTML=`<p class="muted gs-empty">Digite para buscar em heróis, mapas, callouts e no glossário.</p>`;return;}
+  if(!globalSearchFlat.length){box.innerHTML=`<p class="muted gs-empty">Nada encontrado para essa busca.</p>`;return;}
+  let lastGroup="",idx=-1;
+  box.innerHTML=globalSearchFlat.map(it=>{idx++;
+   const head=it.group!==lastGroup?`<p class="gs-group">${it.group}</p>`:"";lastGroup=it.group;
+   return `${head}<button type="button" role="option" aria-selected="${idx===globalSearchSel}"
+    class="gs-item ${idx===globalSearchSel?"sel":""}" data-gs="${idx}">
+    ${it.img?`<img src="${it.img}" alt="" loading="lazy">`:`<span class="gs-ico" aria-hidden="true">${esc(it.title.slice(0,1))}</span>`}
+    <span class="gs-txt"><b>${esc(it.title)}</b><small>${esc(it.sub)}</small></span>
+    <span class="gs-kind">${it.group}</span></button>`;}).join("");
+  box.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>
+   openGlobalSearchResult(globalSearchFlat[+b.dataset.gs]));
+  box.querySelector(".gs-item.sel")?.scrollIntoView({block:"nearest"});};
+ input.oninput=()=>{globalSearchSel=0;draw();};
+ input.onkeydown=e=>{
+  if(e.key==="ArrowDown"){e.preventDefault();globalSearchSel=Math.min(globalSearchFlat.length-1,globalSearchSel+1);draw();}
+  else if(e.key==="ArrowUp"){e.preventDefault();globalSearchSel=Math.max(0,globalSearchSel-1);draw();}
+  else if(e.key==="Enter"){e.preventDefault();openGlobalSearchResult(globalSearchFlat[globalSearchSel]);}
+  else if(e.key==="Escape"){e.preventDefault();closeGlobalSearch();}};
+ ov.querySelector(".picker-close").onclick=closeGlobalSearch;
+ ov.onclick=e=>{if(e.target===ov)closeGlobalSearch();};
+ draw();input.focus();}
+function bindGlobalSearch(){
+ const btn=document.querySelector("#global-search-btn");
+ if(btn&&!btn.dataset.bound){btn.dataset.bound="1";btn.onclick=openGlobalSearch;}
+ if(document.__otcGsBound)return;document.__otcGsBound=true;
+ document.addEventListener("keydown",e=>{
+  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"")
+   ||document.activeElement?.isContentEditable;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openGlobalSearch();}
+  else if(e.key==="/"&&!typing){e.preventDefault();openGlobalSearch();}});}
+bindGlobalSearch();
+
+// ---------- Counters por herói inimigo + ult tracker (time inimigo compartilhado) ----------
+const enemySlots=()=>FORMATS[format].total;
+function enemyTeam(){
+ const saved=storedJson("otc-enemy-team",[],Array.isArray)
+  .filter(k=>typeof k==="string"&&heroByKey(k));
+ return Array.from({length:enemySlots()},(_,i)=>saved[i]||undefined);}
+function saveEnemyTeam(team){
+ localStorage.setItem("otc-enemy-team",JSON.stringify(team.filter(Boolean)));}
+function setEnemySlot(idx,key){
+ const team=enemyTeam();team[idx]=key||undefined;saveEnemyTeam(team);
+ if(key)ultStateTouch(key);renderComps();}
+const kitText=h=>slug([h.sub_role||"",...(h.abilities||[]).map(a=>
+ [a.name,a.name_pt,a.name_en,a.description,a.description_pt,a.description_en].join(" ")),
+ h.ultimate?.name,h.ultimate?.name_pt,h.ultimate?.description,h.ultimate?.description_pt].join(" "));
+const KIT_TRAITS=[
+ ["controle",/(stun|atordo|sleep|dormir|hack|silenc|slow|lentid|freeze|congel|root|enraiz|knockback|empurr|pull|puxa|gravi|armadilha|trap|concuss)/,"controle para interromper a entrada"],
+ ["barreira",/(barrier|barreira|shield|escudo|matrix|matriz|deflect|reflet|immortal|imortal|invulner|damage reduction|reduz.*dano|reducao de dano)/,"defesa para absorver a janela inimiga"],
+ ["anti-cura",/(anti-heal|anti cura|impede.*cura|bloqueia.*cura|grenade|granada biotica|biotic grenade)/,"pressão contra a cura inimiga"],
+ ["limpeza",/(cleanse|limpa|purif|remove.*efeito|desfaz)/,"limpeza de efeitos para o time"],
+ ["mobilidade-kit",/(dash|teleport|blink|voo|flight|jump|salto|grappl|gancho|wall climb|escala|fade|transloc)/,"mobilidade no kit para reposicionar"]];
+function kitTraits(h){const t=kitText(h);return KIT_TRAITS.filter(([,re])=>re.test(t));}
+function enemyProfile(keys){
+ const hs=keys.filter(Boolean).map(heroByKey).filter(Boolean);
+ const avg=k=>{const vs=hs.map(h=>paramOf(h,k)).filter(v=>v!=null);
+  return vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0;};
+ return{hs,n:hs.length,mobilidade:avg("mobilidade"),dano:avg("dano"),cura:avg("cura"),
+  utilidade:avg("utilidade"),sobrevivencia:avg("sobrevivencia"),alcance:avg("alcance"),
+  ult:avg("impacto_ult")};}
+// Nota de leitura (tendência), derivada só de parâmetros 1–5 e palavras do kit.
+function counterScore(h,prof){
+ if(!prof.n)return{score:0,reasons:[]};
+ const p=k=>paramOf(h,k)??3;let score=0;const reasons=[];
+ const add=(v,why)=>{score+=v;if(v>=1.1&&why)reasons.push(why);};
+ if(prof.mobilidade>=3.4){add((p("utilidade")-3)*1.1,"Utilidade alta para punir a mobilidade inimiga");
+  add((p("sobrevivencia")-3)*.8,"Sobrevive à entrada rápida inimiga");}
+ if(prof.alcance>=3.4){add((p("mobilidade")-3)*1.2,"Mobilidade para fechar distância contra o alcance inimigo");
+  add((p("alcance")-3)*.7,"Alcance para responder nos mesmos ângulos");}
+ if(prof.alcance<=2.4&&prof.dano>=3.2){add((p("alcance")-3)*1.2,"Alcance para manter distância do dano curto inimigo");
+  add((p("mobilidade")-3)*.8,"Mobilidade para não ser alcançado no corpo a corpo");}
+ if(prof.cura>=3.4){add((p("dano")-3)*1.1,"Dano alto para furar a cura inimiga");}
+ if(prof.ult>=3.8){add((p("utilidade")-3)*.9,"Utilidade para responder às ultimates inimigas");
+  add((p("sobrevivencia")-3)*.6,"Sobrevivência para atravessar a janela de ultimates");}
+ if(prof.dano>=3.6)add((p("sobrevivencia")-3)*.7,"Aguenta o dano alto do time inimigo");
+ kitTraits(h).forEach(([id,,why])=>{
+  if(id==="controle"&&prof.mobilidade>=3.2)add(1.2,"Kit com "+why);
+  if(id==="barreira"&&(prof.dano>=3.4||prof.ult>=3.8))add(1.1,"Kit com "+why);
+  if(id==="anti-cura"&&prof.cura>=3.2)add(1.4,"Kit com "+why);
+  if(id==="limpeza"&&prof.utilidade>=3.4)add(1,"Kit com "+why);
+  if(id==="mobilidade-kit"&&prof.alcance>=3.4)add(.9,"Kit com "+why);});
+ score+=archScore(h,heroArch(h))*.08;
+ return{score,reasons:[...new Set(reasons)].slice(0,3)};}
+function counterRanking(prof,{role="",exclude=new Set()}={}){
+ const pool=poolSet();
+ return DATA.herois.heroes.filter(h=>(!role||h.role_official===role)&&!exclude.has(h.key))
+  .map(h=>{const c=counterScore(h,prof);
+   return{h,score:c.score+(pool.has(h.key)?2.4:0),base:c.score,reasons:c.reasons,pool:pool.has(h.key)};})
+  .sort((a,b)=>b.score-a.score);}
+function suggestedCounterComp(prof){
+ const slots=format==="6v6-aberta"?{Tank:2,Damage:2,Support:2}:FORMATS[format].limits;
+ const out=[],used=new Set();
+ for(const role of["Tank","Damage","Support"]){
+  counterRanking(prof,{role,exclude:used}).slice(0,slots[role])
+   .forEach(x=>{out.push(x);used.add(x.h.key);});}
+ return out;}
+function openEnemyPicker(idx){
+ closeHeroPicker();
+ const team=enemyTeam(),ov=document.createElement("div");
+ ov.id="hero-picker";ov.className="picker-overlay";
+ ov.innerHTML=`<div class="picker" role="dialog" aria-modal="true" aria-label="Escolher herói inimigo">
+  <header><h4>Herói inimigo ${idx+1}</h4><button type="button" class="picker-close" aria-label="Fechar">×</button></header>
+  <input type="search" class="picker-search" placeholder="Buscar herói…" aria-label="Buscar herói">
+  <div class="chips picker-roles">${["","Tank","Damage","Support"].map(r=>
+   `<button type="button" data-prole="${r}" class="${r===""?"on":""}">${r?ROLE_PT[r]:"Todos"}</button>`).join("")}</div>
+  <div class="picker-grid"></div>
+  <button type="button" class="picker-clear">Limpar slot</button></div>`;
+ document.body.appendChild(ov);
+ let role="",q="";
+ const draw=()=>{const list=DATA.herois.heroes.filter(h=>(!role||h.role_official===role)
+   &&slug(h.name).includes(slug(q)));
+  ov.querySelector(".picker-grid").innerHTML=list.map(h=>
+   `<button type="button" class="picker-hero ${team.includes(h.key)?"in-comp":""} ${team[idx]===h.key?"sel":""}" data-pick="${h.key}">
+    <img src="${heroImg(h)}" alt="" loading="lazy"><b>${esc(h.name)}</b>
+    <small>${ROLE_PT[h.role_official]||h.role_official}</small></button>`).join("")
+   ||`<p class="muted">Nenhum herói encontrado.</p>`;
+  ov.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{
+   setEnemySlot(idx,b.dataset.pick);closeHeroPicker();});};
+ ov.querySelector(".picker-search").oninput=e=>{q=e.target.value;draw();};
+ ov.querySelectorAll("[data-prole]").forEach(b=>b.onclick=()=>{role=b.dataset.prole;
+  ov.querySelectorAll("[data-prole]").forEach(x=>x.classList.toggle("on",x===b));draw();});
+ ov.querySelector(".picker-close").onclick=closeHeroPicker;
+ ov.querySelector(".picker-clear").onclick=()=>{setEnemySlot(idx,undefined);closeHeroPicker();};
+ ov.onclick=e=>{if(e.target===ov)closeHeroPicker();};
+ draw();ov.querySelector(".picker-search").focus();}
+function enemySlotsHtml(team){
+ return `<div class="enemy-slots">${team.map((key,i)=>{const h=heroByKey(key);
+  return h?`<button type="button" class="comp-slot filled enemy-slot" data-enemy-slot="${i}" title="Trocar ${esc(h.name)}">
+    <img src="${heroImg(h)}" alt=""><span class="comp-slot-txt"><b>${esc(h.name)}</b>
+    <small>${ROLE_PT[h.role_official]||h.role_official} · ${ARCH[heroArch(h)].name}</small></span>
+    <span class="comp-slot-swap" aria-hidden="true">⇄</span></button>`
+   :`<button type="button" class="comp-slot empty enemy-slot" data-enemy-slot="${i}">
+    <span class="comp-slot-plus" aria-hidden="true">+</span>
+    <span class="comp-slot-txt"><b>Inimigo ${i+1}</b><small>Toque para escolher</small></span></button>`;}).join("")}</div>`;}
+function counterCard(x,extra=""){
+ return `<article class="counter-card">${heroChip(x.h.key)}
+  <span class="counter-score" title="Nota de leitura por parâmetros e kit">nota ${x.score.toFixed(1)}</span>
+  ${x.pool?'<span class="tag pool-tag">seu pool</span>':""}
+  <p>${esc(x.reasons.join(" · ")||"Equilíbrio geral de parâmetros contra esse time.")}${extra}</p></article>`;}
+function countersHtml(){
+ const team=enemyTeam(),prof=enemyProfile(team),pool=poolSet();
+ if(!prof.n)return `<section class="panel" id="counters-panel">
+  <div class="panel-head"><h3>Counters por herói inimigo</h3>
+  <span class="muted">Monte o time inimigo e receba trocas priorizando seu pool</span></div>
+  ${enemySlotsHtml(team)}
+  <p class="muted">Escolha pelo menos um herói inimigo para gerar counters, composição sugerida e trocas.</p></section>`;
+ const suggested=suggestedCounterComp(prof);
+ const poolPicks=counterRanking(prof).filter(x=>x.pool).slice(0,5);
+ const swaps=[];
+ (compA||[]).forEach((key,i)=>{const cur=heroByKey(key);if(!cur)return;
+  const best=counterRanking(prof,{role:cur.role_official,
+   exclude:new Set((compA||[]).filter(Boolean))})[0];
+  const curScore=counterScore(cur,prof).score+(pool.has(key)?2.4:0);
+  if(best&&best.score>curScore+.8)swaps.push({from:cur,to:best,gain:best.score-curScore});});
+ return `<section class="panel" id="counters-panel">
+  <div class="panel-head"><h3>Counters por herói inimigo</h3>
+  <span class="muted">Leitura por parâmetros e kit · tendência, não garantia</span></div>
+  ${enemySlotsHtml(team)}
+  <div class="enemy-reading">
+   <span>Mobilidade <b>${prof.mobilidade.toFixed(1)}</b></span>
+   <span>Dano <b>${prof.dano.toFixed(1)}</b></span>
+   <span>Cura <b>${prof.cura.toFixed(1)}</b></span>
+   <span>Alcance <b>${prof.alcance.toFixed(1)}</b></span>
+   <span>Ultimates <b>${prof.ult.toFixed(1)}</b></span></div>
+  <h4>Composição sugerida contra esse time</h4>
+  <div class="counter-grid">${suggested.map(x=>counterCard(x)).join("")}</div>
+  <div class="arch-actions">
+   <button class="primary" id="counter-use">Usar sugerida no montador</button>
+   <button id="counter-card-png">Compartilhar card PNG</button>
+   <button id="counter-clear">Limpar time inimigo</button></div>
+  ${pool.size?`<h4>Melhores trocas do seu pool</h4>
+   ${poolPicks.length?`<div class="counter-grid">${poolPicks.map(x=>counterCard(x)).join("")}</div>`
+    :`<p class="muted">Nenhum herói do pool pontuou contra esse time.</p>`}`
+   :`<p class="muted">Marque heróis em “Meu pool” abaixo para priorizar trocas que você sabe jogar.</p>`}
+  ${swaps.length?`<h4>Trocas na sua Composição A atual</h4>
+   <ul class="note-good">${swaps.map(s=>`<li>Trocar <b>${esc(s.from.name)}</b> por
+    <b>${esc(s.to.h.name)}</b>${s.to.pool?" (seu pool)":""} · ganho de leitura +${s.gain.toFixed(1)}
+    ${s.to.reasons.length?"· "+esc(s.to.reasons[0]):""}</li>`).join("")}</ul>`
+   :(compA||[]).some(Boolean)?`<p class="muted">Sua Composição A atual já está bem encaixada contra esse time.</p>`:""}
+  <h4>Counter por inimigo</h4>
+  <div class="counter-by-enemy">${prof.hs.map(e=>{
+   const single=enemyProfile([e.key]);
+   const top=counterRanking(single).slice(0,3);
+   return `<article class="counter-enemy"><div class="counter-enemy-head">${heroChip(e.key)}
+    <small>${esc(e.ultimate?.name_pt||e.ultimate?.name||"")}</small></div>
+    ${top.map(x=>`<p class="counter-line"><b>${esc(x.h.name)}</b>${x.pool?' <span class="tag pool-tag">pool</span>':""}
+     <span>${esc(x.reasons[0]||"Parâmetros equilibrados para esse duelo.")}</span></p>`).join("")}</article>`;}).join("")}
+  </div></section>`;}
+function bindCounters(root){
+ root.querySelectorAll("[data-enemy-slot]").forEach(b=>b.onclick=()=>
+  openEnemyPicker(+b.dataset.enemySlot));
+ const use=root.querySelector("#counter-use");
+ if(use)use.onclick=()=>{compA=suggestedCounterComp(enemyProfile(enemyTeam())).map(x=>x.h.key);
+  lastCompDiff="";show("heroes");renderHeroesPage();};
+ const clear=root.querySelector("#counter-clear");
+ if(clear)clear.onclick=()=>{saveEnemyTeam([]);renderComps();};
+ const card=root.querySelector("#counter-card-png");
+ if(card)card.onclick=()=>shareCompCard({
+  title:"Counters · composição sugerida",ally:suggestedCounterComp(enemyProfile(enemyTeam())).map(x=>x.h.key),
+  enemy:enemyTeam(),notes:["Sugerida contra o time inimigo montado, priorizando o pool pessoal.",
+   "Leitura por parâmetros e kit: tendência, não garantia."]});}
+
+// ---------- Ult tracker ----------
+function ultState(){
+ const s=storedJson("otc-ult-tracker",{},v=>v&&typeof v==="object"&&!Array.isArray(v));
+ return{usedAt:s.usedAt&&typeof s.usedAt==="object"?s.usedAt:{},
+  offset:s.offset&&typeof s.offset==="object"?s.offset:{},
+  fightStart:Number.isFinite(s.fightStart)?s.fightStart:null,
+  fightBase:Number.isFinite(s.fightBase)?s.fightBase:0};}
+function saveUltState(s){localStorage.setItem("otc-ult-tracker",JSON.stringify(s));}
+function ultStateTouch(key){const s=ultState();if(!(key in s.usedAt))s.usedAt[key]=null;saveUltState(s);}
+// Estimativa transparente: custo não publicado no dataset; ciclo base pelo
+// impacto da ultimate (avaliação do Coach). Ajustável por herói em ±15s.
+function ultCycleSeconds(h){
+ const impact=paramOf(h,"impacto_ult")??3;
+ return{1:55,2:70,3:85,4:100,5:115}[impact]||85;}
+const fmtClock=sec=>{sec=Math.max(0,Math.round(sec));
+ return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");};
+function ultStatus(h,state=ultState(),now=Date.now()){
+ const usedAt=state.usedAt[h.key];
+ if(!usedAt)return{kind:"unknown",label:"Sem registro · pode estar pronta"};
+ const cycle=ultCycleSeconds(h)+(state.offset[h.key]||0);
+ const elapsed=(now-usedAt)/1000,left=cycle-elapsed;
+ if(left<=0)return{kind:"ready",label:"Provável pronta",elapsed};
+ return{kind:left<=20?"soon":"charging",label:"Estimativa em "+fmtClock(left),elapsed,left,cycle};}
+function fightElapsed(state=ultState(),now=Date.now()){
+ return state.fightBase+(state.fightStart?(now-state.fightStart)/1000:0);}
+function ultTrackerHtml(){
+ const team=enemyTeam().filter(Boolean),state=ultState();
+ const running=!!state.fightStart;
+ return `<section class="panel" id="ult-tracker">
+  <div class="panel-head"><h3>Ult tracker inimigo</h3>
+  <span class="muted">Estimativa por ciclo médio · ajuste conforme a partida</span></div>
+  <div class="ult-controls">
+   <span class="fight-clock">Luta <b data-fight-clock>${fmtClock(fightElapsed(state))}</b></span>
+   <button id="ult-fight-toggle">${running?"Pausar relógio":"Iniciar relógio"}</button>
+   <button id="ult-fight-reset">Reset por luta</button>
+   <button id="ult-all-used" ${team.length?"":"disabled"}>Marcar todas como usadas</button>
+   <button id="ult-clear">Limpar registros</button></div>
+  ${team.length?`<div class="ult-grid">${team.map(key=>{const h=heroByKey(key);
+   const st=ultStatus(h,state),cycle=ultCycleSeconds(h)+(state.offset[key]||0);
+   const pct=st.kind==="unknown"?0:st.kind==="ready"?100:
+    Math.min(100,Math.max(0,st.elapsed/cycle*100));
+   return `<article class="ult-card ${st.kind}">
+    <div class="ult-head"><img src="${heroImg(h)}" alt="">
+     <div><b>${esc(h.name)}</b><small>${esc(h.ultimate?.name_pt||h.ultimate?.name||"Ultimate")}</small></div>
+     <span class="ult-state" data-ult-label="${key}">${st.label}</span></div>
+    <div class="ult-bar" aria-hidden="true"><i data-ult-bar="${key}" style="width:${pct}%"></i></div>
+    <div class="ult-actions">
+     <button data-ult-used="${key}">Usou agora</button>
+     <button data-ult-adjust="${key}:-15" title="Ultimate volta 15s antes">−15s</button>
+     <button data-ult-adjust="${key}:15" title="Ultimate volta 15s depois">+15s</button>
+     <span class="muted">ciclo estimado ${fmtClock(cycle)}</span></div></article>`;}).join("")}</div>
+   <p class="muted">“Reset por luta” limpa os registros e zera o relógio, mantendo o time inimigo. Sem registro não significa ultimate gasta.</p>`
+  :`<p class="muted">Monte o time inimigo em “Counters por herói inimigo” acima; os mesmos heróis aparecem aqui para acompanhar as ultimates.</p>`}
+ </section>`;}
+function bindUltTracker(root){
+ const rerender=()=>renderComps();
+ const toggle=root.querySelector("#ult-fight-toggle");
+ if(toggle)toggle.onclick=()=>{const s=ultState();
+  if(s.fightStart){s.fightBase=fightElapsed(s);s.fightStart=null;}
+  else s.fightStart=Date.now();saveUltState(s);rerender();};
+ const reset=root.querySelector("#ult-fight-reset");
+ if(reset)reset.onclick=()=>{const s=ultState();
+  Object.keys(s.usedAt).forEach(k=>s.usedAt[k]=null);
+  s.fightBase=0;s.fightStart=Date.now();saveUltState(s);rerender();};
+ const all=root.querySelector("#ult-all-used");
+ if(all)all.onclick=()=>{const s=ultState(),now=Date.now();
+  enemyTeam().filter(Boolean).forEach(k=>s.usedAt[k]=now);saveUltState(s);rerender();};
+ const clear=root.querySelector("#ult-clear");
+ if(clear)clear.onclick=()=>{localStorage.removeItem("otc-ult-tracker");rerender();};
+ root.querySelectorAll("[data-ult-used]").forEach(b=>b.onclick=()=>{
+  const s=ultState();s.usedAt[b.dataset.ultUsed]=Date.now();saveUltState(s);rerender();});
+ root.querySelectorAll("[data-ult-adjust]").forEach(b=>b.onclick=()=>{
+  const[key,delta]=b.dataset.ultAdjust.split(":");const s=ultState();
+  s.offset[key]=Math.max(-45,Math.min(60,(s.offset[key]||0)+(+delta)));
+  saveUltState(s);rerender();});}
+function tickUltTracker(){
+ const panel=document.querySelector("#ult-tracker");if(!panel)return;
+ const state=ultState(),now=Date.now();
+ const clock=panel.querySelector("[data-fight-clock]");
+ if(clock)clock.textContent=fmtClock(fightElapsed(state,now));
+ panel.querySelectorAll("[data-ult-label]").forEach(el=>{
+  const h=heroByKey(el.dataset.ultLabel);if(!h)return;
+  const st=ultStatus(h,state,now);el.textContent=st.label;
+  const card=el.closest(".ult-card");
+  if(card)card.className="ult-card "+st.kind;
+  const bar=panel.querySelector(`[data-ult-bar="${h.key}"]`);
+  if(bar){const cycle=ultCycleSeconds(h)+(state.offset[h.key]||0);
+   bar.style.width=(st.kind==="unknown"?0:st.kind==="ready"?100:
+    Math.min(100,Math.max(0,st.elapsed/cycle*100)))+"%";}});}
+const ultTimer=setInterval(tickUltTracker,1000);ultTimer?.unref?.();
+// ---------- Card PNG compartilhável (Discord/WhatsApp) ----------
+function loadCardImage(src){return new Promise(resolve=>{
+ const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=src;});}
+function wrapCardText(ctx,text,x,y,maxWidth,lineHeight,maxLines=3){
+ const words=String(text||"").split(/\s+/).filter(Boolean);let line="",lines=0;
+ for(const w of words){const test=line?line+" "+w:w;
+  if(ctx.measureText(test).width>maxWidth&&line){
+   ctx.fillText(line,x,y);y+=lineHeight;lines++;line=w;
+   if(lines>=maxLines)return y;}
+  else line=test;}
+ if(line&&lines<maxLines){ctx.fillText(line,x,y);y+=lineHeight;}
+ return y;}
+async function shareCompCard({title="Estratégia",map="",ally=[],enemy=[],notes=[]}={}){
+ const t=s=>window.OTC_I18N?.t?window.OTC_I18N.t(s):s;
+ const W=1200,H=630,c=document.createElement("canvas");c.width=W;c.height=H;
+ const ctx=c.getContext("2d");
+ ctx.fillStyle="#11151D";ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#F99E1A";ctx.fillRect(0,0,W,10);
+ if(map){const m=CATALOG.find(x=>x.name===map);
+  if(m){const bg=await loadCardImage(thumbOf(m));
+   if(bg){ctx.globalAlpha=.32;ctx.drawImage(bg,620,0,580,H);ctx.globalAlpha=1;
+    const grad=ctx.createLinearGradient(560,0,1200,0);
+    grad.addColorStop(0,"rgba(17,21,29,1)");grad.addColorStop(1,"rgba(17,21,29,.25)");
+    ctx.fillStyle=grad;ctx.fillRect(560,0,640,H);}}}
+ ctx.fillStyle="#F99E1A";ctx.font="700 24px system-ui,sans-serif";
+ ctx.fillText("OVERWATCH TACTICAL COACH",56,64);
+ ctx.fillStyle="#E8EDF5";ctx.font="800 46px system-ui,sans-serif";
+ let y=wrapCardText(ctx,t(title),56,122,760,52,2);
+ ctx.fillStyle="#9AA5BD";ctx.font="500 24px system-ui,sans-serif";
+ ctx.fillText([map,FORMATS[format].label].filter(Boolean).join(" · "),56,y+6);y+=52;
+ const drawTeam=async(keys,label,color,y0)=>{
+  const hs=keys.filter(Boolean).map(heroByKey).filter(Boolean);
+  if(!hs.length)return y0;
+  ctx.fillStyle=color;ctx.font="700 22px system-ui,sans-serif";ctx.fillText(t(label),56,y0);
+  let x=56;const yy=y0+16;
+  for(const h of hs.slice(0,6)){
+   ctx.fillStyle="#1C2430";ctx.beginPath();ctx.roundRect(x,yy,104,128,14);ctx.fill();
+   ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();
+   const img=await loadCardImage(heroImg(h));
+   if(img){ctx.save();ctx.beginPath();ctx.roundRect(x+12,yy+10,80,80,40);ctx.clip();
+    ctx.drawImage(img,x+12,yy+10,80,80);ctx.restore();}
+   ctx.fillStyle="#E8EDF5";ctx.font="700 17px system-ui,sans-serif";ctx.textAlign="center";
+   ctx.fillText(h.name,x+52,yy+112,96);ctx.textAlign="left";x+=118;}
+  return yy+150;};
+ y=await drawTeam(ally,"Nosso time","#35A7D8",y);
+ y=await drawTeam(enemy,"Time inimigo","#E85D5D",y);
+ ctx.fillStyle="#C8D3E2";ctx.font="500 22px system-ui,sans-serif";
+ for(const note of notes.slice(0,3)){if(y>H-70)break;y=wrapCardText(ctx,"• "+t(note),56,y+8,1040,28,2);}
+ ctx.fillStyle="#7E8AA3";ctx.font="500 19px system-ui,sans-serif";
+ ctx.fillText(t("Projeto de fã, sem afiliação com a Blizzard."),56,H-34);
+ const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+ if(!blob)return;
+ const fileName=slug(title)+"-card.png";
+ try{
+  const file=new File([blob],fileName,{type:"image/png"});
+  if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:t(title)});return;}
+ }catch(err){if(err?.name==="AbortError")return;}
+ download(fileName,blob);}

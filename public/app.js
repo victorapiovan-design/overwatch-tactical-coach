@@ -1,7 +1,7 @@
 "use strict";
 // Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
 // revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
-const ASSET_V="2026-12-15-14";
+const ASSET_V="2026-12-15-15";
 const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // localStorage pode conter valor antigo/corrompido: nunca deixe um JSON
@@ -627,7 +627,7 @@ function hubExportar(){return `<h3>Exportar</h3>
  <input id="strat-name" placeholder="Nome da estratégia">
  <button id="save-strat" class="primary">Salvar no servidor</button>
  <div class="chips"><button id="exp-png">PNG</button><button id="exp-pdf">PDF</button>
- <button id="exp-gif">GIF da simulação</button><button id="exp-json">JSON</button></div>
+ <button id="exp-gif">GIF da simulação</button><button id="exp-json">JSON</button><button id="exp-card">Card PNG</button></div>
  <label class="file-btn">Importar JSON<input type="file" id="imp-json" accept=".json" hidden></label>
  <p id="save-msg" class="msg"></p>`;}
 function bindHub(){
@@ -691,6 +691,12 @@ function bindHub(){
  const epdf=$("#exp-pdf");if(epdf)epdf.onclick=exportPDF;
  const eg=$("#exp-gif");if(eg)eg.onclick=exportGIF;
  const ej=$("#exp-json");if(ej)ej.onclick=exportJSON;
+ const ec=$("#exp-card");if(ec)ec.onclick=()=>{if(typeof shareCompCard!=="function")return;
+  shareCompCard({title:"Estratégia · "+cur.name,map:cur.name,
+   ally:pins.filter(p=>p.team!=="enemy").map(p=>p.hero),
+   enemy:pins.filter(p=>p.team==="enemy").map(p=>p.hero),
+   notes:["Lado: "+side+" · formato "+FORMATS[format].label,
+    "Pins e camadas completos ficam no Board; este card é o resumo para compartilhar."]});};
  const ij=$("#imp-json");if(ij)ij.onchange=importJSON;
  bindCompBuilder();
 }
@@ -971,6 +977,9 @@ function compBuilderHtml(){
   <p class="muted">Metodologia: média dos parâmetros 1–5 dos heróis (avaliação do Coach sobre dados oficiais). Não é win-rate.</p></section>`:""}
  ${typeof analysisHtml==="function"?analysisHtml(compA,"Avaliação ao vivo · Composição A"):""}
  ${typeof lastCompDiff!=="undefined"?lastCompDiff:""}
+ <div class="arch-actions comp-share-actions">
+  <button type="button" data-share-comp="A">Compartilhar card PNG · A</button>
+  <button type="button" data-share-comp="B">Compartilhar card PNG · B</button></div>
  <span id="comp-msg" class="msg" role="status"></span>`;}
 function openHeroPicker(sideId,idx){
  closeHeroPicker();
@@ -1007,7 +1016,12 @@ function bindCompBuilder(){
  $$("[data-slot]").forEach(b=>b.onclick=()=>openHeroPicker(b.dataset.slot,+b.dataset.i));
  $$("[data-save-comp]").forEach(sv=>sv.onclick=async()=>{const comp=sv.dataset.saveComp==="A"?compA:compB;
   await api("/api/compositions","POST",{name:"Composição "+sv.dataset.saveComp+" "+FORMATS[format].label,format,heroes:comp.filter(Boolean),map:cur?.name||""});
-  const m=$("#comp-msg");if(m)m.textContent="Salva ✓";});}
+  const m=$("#comp-msg");if(m)m.textContent="Salva ✓";});
+ $$("[data-share-comp]").forEach(b=>b.onclick=()=>{if(typeof shareCompCard!=="function")return;
+  const sideId=b.dataset.shareComp,ally=sideId==="A"?compA:compB,enemy=sideId==="A"?compB:compA;
+  const an=typeof compAnalysis==="function"?compAnalysis(ally):null;
+  shareCompCard({title:"Composição "+sideId,map:cur?.name||"",ally,enemy,
+   notes:an?["Estilo predominante: "+ARCH[an.style].name,...(an.notes||[]).slice(0,2)]:[]});});}
 // ---------- Estratégias e exportações ----------
 function boardState(){return{pins,drawings,stages,ultMarkers,layers,format,side};}
 async function saveStrategy(){const name=$("#strat-name").value||`Estratégia em ${cur.name}`;
@@ -1016,7 +1030,7 @@ async function saveStrategy(){const name=$("#strat-name").value||`Estratégia em
 async function loadStrategies(){const[list,comps,an]=await Promise.all([api("/api/strategies"),api("/api/compositions"),api("/api/analyses")]);
  $("#strat-list").innerHTML=list.map(s=>`<div class="strat"><b>${esc(s.name)}</b><span class="tag">${esc(s.map)}</span>
  <small class="muted">${new Date(s.createdAt).toLocaleString((window.OTC_I18N?.locale||"pt-BR"))}</small><span class="spacer"></span>
- <button data-open-strat="${s.id}">Abrir no Board</button><button data-del-strat="${s.id}">Excluir</button></div>`).join("")
+ <button data-open-strat="${s.id}">Abrir no Board</button><button data-card-strat="${s.id}">Card PNG</button><button data-del-strat="${s.id}">Excluir</button></div>`).join("")
  ||"<p class='muted'>Nenhuma estratégia salva.</p>";
  $$("[data-open-strat]").forEach(b=>b.onclick=async()=>{const s=await api("/api/strategies/"+b.dataset.openStrat);
   trackActivity("strategies",{name:s.name,sub:s.map});openBoard(CATALOG.find(m=>m.name===s.map)||CATALOG[0],s.state);});
@@ -1028,11 +1042,22 @@ async function loadStrategies(){const[list,comps,an]=await Promise.all([api("/ap
   <p>Confiança: ${a.report?.conf}%</p><ul>${[...(a.report?.prob||[]),...(a.report?.vuln||[])].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;},200);});
  $("#comp-list").innerHTML=comps.map(c=>`<div class="strat"><b>${esc(c.name)}</b><span class="tag">${esc(c.format)}</span>
  <span>${(c.heroes||[]).map(k=>esc(heroByKey(k)?.name||k)).join(", ")}</span>
- <span class="spacer"></span><button data-del-comp="${c.id}">Excluir</button></div>`).join("")||"<p class='muted'>Nenhuma composição salva.</p>";
+ <span class="spacer"></span><button data-card-comp="${c.id}">Card PNG</button><button data-del-comp="${c.id}">Excluir</button></div>`).join("")||"<p class='muted'>Nenhuma composição salva.</p>";
  $("#analysis-list").innerHTML=an.map(a=>`<div class="strat"><b>${esc(a.map)}</b><span class="tag">${esc(a.mode)}</span>
  <small class="muted">confiança ${a.report?.conf}% · ${new Date(a.createdAt).toLocaleString((window.OTC_I18N?.locale||"pt-BR"))}</small>
  <span class="spacer"></span><button data-open-analysis="${a.id}">Reabrir no Board</button></div>`).join("")
- ||"<p class='muted'>Nenhuma análise salva.</p>";}
+ ||"<p class='muted'>Nenhuma análise salva.</p>";
+ $$("[data-card-strat]").forEach(b=>b.onclick=async()=>{if(typeof shareCompCard!=="function")return;
+  const s=await api("/api/strategies/"+b.dataset.cardStrat),st=s.state||{};
+  shareCompCard({title:s.name,map:s.map,
+   ally:(st.pins||[]).filter(p=>p.team!=="enemy").map(p=>p.hero),
+   enemy:(st.pins||[]).filter(p=>p.team==="enemy").map(p=>p.hero),
+   notes:["Estratégia salva no servidor."]});});
+ $$("[data-card-comp]").forEach(b=>b.onclick=()=>{if(typeof shareCompCard!=="function")return;
+  const c=comps.find(x=>x.id===b.dataset.cardComp);if(!c)return;
+  shareCompCard({title:c.name,map:c.map||"",ally:c.heroes||[],enemy:[],
+   notes:["Composição salva · "+c.format]});});
+ $$("[data-del-comp]").forEach(b=>b.onclick=async()=>{await api("/api/compositions/"+b.dataset.delComp,"DELETE");loadStrategies();});}
 function download(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 async function boardCanvas(scale=1){const img=$("#map-img");const c=document.createElement("canvas");
