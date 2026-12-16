@@ -1202,17 +1202,28 @@ function go(v){view=v;query="";filter="Todos";selected=null;
    1,5 MB de todos os jogos + manifest inteiro). Cada jogo baixa uma vez,
    comprimido e imutavel; hover/selecao na landing ja pre-carrega. */
 const loadPromises={};
+function fetchTimeout(url,ms,opts){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+ return fetch(url,{...(opts||{}),signal:c.signal}).finally(()=>clearTimeout(t));}
+async function fetchJsonRetry(urls,ms){
+ let last=null;
+ for(const u of urls){try{const r=await fetchTimeout(u,ms);if(!r.ok)throw new Error(u+" "+r.status);return await r.json();}
+  catch(e){last=e;}}
+ throw last||new Error("fetch falhou");}
 async function loadGame(g){
  if(g==="overwatch"||DB[g])return DB;
  if(loadPromises[g])return loadPromises[g];
- const v=window.ASSET_V||"2026-12-16-34";
+ const v=window.ASSET_V||"2026-12-16-35";
  loadPromises[g]=(async()=>{
-  const [r,ra]=await Promise.all([
-   fetch("/data/games/"+g+".json?v="+v),
-   ASSETS[g]?Promise.resolve(null):fetch("/games-assets/manifest/"+g+".json?v="+v).catch(()=>null)]);
-  if(!r.ok)throw new Error(g+".json "+r.status);
-  DB[g]=await r.json();
-  if(ra&&ra.ok)ASSETS[g]=await ra.json().catch(()=>({}));
+  /* Manifesto de imagens NAO bloqueia a tela: busca em paralelo com
+     timeout proprio; se travar/falhar, o jogo abre sem ele e as
+     imagens entram quando chegarem. */
+  if(!ASSETS[g])fetchJsonRetry(["/games-assets/manifest/"+g+".json?v="+v],6000)
+   .then(m=>{ASSETS[g]=m;if(game===g&&DB[g])render();}).catch(()=>{ASSETS[g]=ASSETS[g]||{};});
+  /* Dados: timeout 8s, retry sem cache e fallback pro games.json
+     completo. Nunca fica preso em "Carregando dados do jogo...". */
+  try{DB[g]=await fetchJsonRetry(["/data/games/"+g+".json?v="+v,"/data/games/"+g+".json"],8000);}
+  catch(e){const all=await fetchJsonRetry(["/data/games.json?v="+v],15000);
+   if(!all||!all[g])throw e;DB[g]=all[g];}
   return DB;})().catch(e=>{delete loadPromises[g];throw e;});
  return loadPromises[g];}
 async function load(){return loadGame(game);}
@@ -1264,7 +1275,8 @@ function applyGame(targetView="home"){
  if(root())root().innerHTML='<section class="panel">Carregando dados do jogo…</section>';
  load().then(()=>{if(seq===switchSeq&&game!=="overwatch")go(targetView);})
   .catch(()=>{if(seq!==switchSeq||game==="overwatch")return;
-   go(targetView);root().innerHTML='<section class="panel">Não foi possível carregar os dados deste jogo.</section>';});}
+   root().innerHTML='<section class="panel"><h2>Não foi possível carregar os dados deste jogo.</h2><p class="muted">A conexão pode ter travado. Tente de novo — se persistir, recarregue a página.</p><button class="primary" id="game-load-retry">Tentar de novo</button></section>';
+   const b=$("#game-load-retry");if(b)b.onclick=()=>applyGame(targetView);});}
 
 /* ---------- homepage Arcane Magitech: Core, hologramas e Command Center ---------- */
 const LANDING_GAMES={
