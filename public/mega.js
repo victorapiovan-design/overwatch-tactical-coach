@@ -9,6 +9,29 @@ let megaTab="video", megaVideo={url:null,moments:[],name:""},
 const megaStore=(k,f)=>storedJson(k,f,v=>Array.isArray(f)?Array.isArray(v):v&&typeof v==="object");
 const megaSave=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const fmtTime=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+/* Ferramentas respeitam o jogo selecionado: o que é só do Overwatch
+   (treino por callout/high ground, meta oficial, comunidade de estratégias
+   OW) some nos outros jogos; vídeo/scrims/tier/patches/streamer/comparador
+   adaptam mapas, tipos e padrões ao jogo atual. */
+const MEGA_GAMES={overwatch:"Overwatch",deadlock:"Deadlock",fortnite:"Fortnite",marvel:"Marvel Rivals",lol:"League of Legends",dbd:"Dead by Daylight"};
+const megaGame=()=>{const g=window.OTCGames?.game||localStorage.getItem("otc-game")||"overwatch";
+  return MEGA_GAMES[g]?g:"overwatch";};
+const megaGameName=()=>MEGA_GAMES[megaGame()];
+function megaMaps(db,g){
+  if(g==="overwatch")return (typeof CATALOG!=="undefined"?CATALOG:[]).map(m=>m.name);
+  const d=db?.[g]||{};
+  if(g==="deadlock")return [d.mapa?.nome||"Cursed Apple"];
+  if(g==="fortnite")return ["Barrier Bay / Baía da Barreira",
+    ...(d.map?.named_locations||[]).map(x=>x.name_pt||x.name_en).filter(Boolean)];
+  if(g==="marvel")return [...(d.mapas_core_6v6||[]),...(d.mapas_outros_arcade_evento_social||[])].map(x=>x.nome).filter(Boolean);
+  return (d.mapas||[]).map(x=>x.nome).filter(Boolean);}
+const MEGA_MOMENT_TYPES={
+  overwatch:["morte","ult","erro","boa jogada","rotação","posicionamento","comunicação"],
+  deadlock:["morte","team fight","urn","mid-boss","rotação","farm","posicionamento"],
+  fortnite:["eliminação","morte","rotação","loot","build","posicionamento","endgame"],
+  marvel:["morte","ult","team fight","flanco","posicionamento","comunicação"],
+  lol:["morte","team fight","objetivo épico","gank","rotação","farm","posicionamento"],
+  dbd:["gancho","resgate","gerador","chase","pallet","túnel","fuga"]};
 
 /* ---------- Relatório do Coach em PDF (texto, sem dependência) ---------- */
 function coachPdf(title,lines){
@@ -43,22 +66,23 @@ window.coachPdf=coachPdf;
 
 /* ---------- Análise por vídeo ---------- */
 function videoHtml(){
+  const g=megaGame(),maps=megaMaps(megaGamesDb,g);
   return `<section class="panel player-panel"><div class="panel-head">
-  <h3>Análise por vídeo</h3><span class="muted">O vídeo fica no seu aparelho; só os momentos salvam na conta</span></div>
+  <h3>Análise por vídeo — ${esc(megaGameName())}</h3><span class="muted">O vídeo fica no seu aparelho; só os momentos salvam na conta</span></div>
   <div class="player-form"><input type="file" id="mv-file" accept="video/*" aria-label="Arquivo de vídeo da partida">
-  <select id="mv-map" aria-label="Mapa">${CATALOG.map(m=>`<option>${esc(m.name)}</option>`).join("")}</select></div>
+  <select id="mv-map" aria-label="Mapa">${maps.map(m=>`<option>${esc(m)}</option>`).join("")}</select></div>
   <video id="mv-player" controls playsinline style="width:100%;max-height:52vh;background:#000;border-radius:12px" ${megaVideo.url?`src="${megaVideo.url}"`:""}></video>
   <form id="mv-form" class="player-form">
-   <select id="mv-type" aria-label="Tipo do momento">${["morte","ult","erro","boa jogada","rotação","posicionamento","comunicação"].map(t=>`<option>${t}</option>`).join("")}</select>
+   <select id="mv-type" aria-label="Tipo do momento">${(MEGA_MOMENT_TYPES[megaGame()]||MEGA_MOMENT_TYPES.overwatch).map(t=>`<option>${t}</option>`).join("")}</select>
    <input id="mv-note" placeholder="O que aconteceu neste momento" aria-label="Nota do momento">
    <button class="primary">Marcar momento no tempo atual</button></form>
   <div id="mv-list">${megaVideo.moments.map((mo,i)=>`<div class="player-match">
    ${mo.frame?`<img src="${mo.frame}" alt="" style="width:96px;border-radius:8px">`:""}
    <span><b>${fmtTime(mo.time)} · ${esc(mo.type)}</b><small>${esc(mo.note||"")} · ${esc(mo.map||"")}</small></span>
    <button data-mv-seek="${i}">Ir ao momento</button>
-   <button data-mv-board="${i}">Abrir mapa no Board</button>
+   <button data-mv-board="${i}">${megaGame()==="overwatch"?"Abrir mapa no Board":"Abrir mapas do jogo"}</button>
    <button data-mv-del="${i}">Excluir</button></div>`).join("")
-   ||`<p class="muted">Nenhum momento marcado. Abra o vídeo da partida e marque mortes, ults e erros.</p>`}</div>
+   ||`<p class="muted">Nenhum momento marcado. Abra o vídeo da partida de ${esc(megaGameName())} e marque os momentos importantes.</p>`}</div>
   <div class="player-form"><button id="mv-save" class="primary">Salvar análise na conta</button>
   <button id="mv-pdf">Relatório em PDF</button><span id="mv-msg" class="muted"></span></div>
   <div id="mv-saved"></div></section>`;}
@@ -82,19 +106,21 @@ function bindVideo(){
     player.currentTime=megaVideo.moments[+b.dataset.mvSeek].time;player.play();});
   $$("[data-mv-board]").forEach(b=>b.onclick=()=>{
     const mo=megaVideo.moments[+b.dataset.mvBoard];
-    openBoard(CATALOG.find(m=>m.name===mo.map)||CATALOG[0]);});
+    if(megaGame()==="overwatch")openBoard(CATALOG.find(m=>m.name===mo.map)||CATALOG[0]);
+    else window.OTCGames?.pickGame(megaGame(),"maps");});
   $$("[data-mv-del]").forEach(b=>b.onclick=()=>{
     megaVideo.moments.splice(+b.dataset.mvDel,1);renderMega();});
   $("#mv-save").onclick=async()=>{
     try{await api("/api/videoAnalyses","POST",{name:megaVideo.name||"Análise de vídeo",
-      map:$("#mv-map").value,moments:megaVideo.moments});
+      game:megaGame(),map:$("#mv-map").value,moments:megaVideo.moments});
       $("#mv-msg").textContent="Análise salva na sua conta ✓";loadSavedVideos();}
     catch(err){$("#mv-msg").textContent=err.message;}};
   $("#mv-pdf").onclick=()=>coachPdf("Análise de vídeo — "+$("#mv-map").value,
     megaVideo.moments.map(mo=>`${fmtTime(mo.time)} · ${mo.type} · ${mo.note||""}`));
   loadSavedVideos();}
 async function loadSavedVideos(){const el=$("#mv-saved");if(!el)return;
-  try{const list=await api("/api/videoAnalyses");
+  try{const all=await api("/api/videoAnalyses");
+    const list=all.filter(a=>(a.game||"overwatch")===megaGame());
     el.innerHTML=list.length?`<h4>Análises salvas</h4>`+list.map(a=>`<div class="player-match">
      <span><b>${esc(a.name)}</b><small>${esc(a.map||"")} · ${(a.moments||[]).length} momentos · ${new Date(a.createdAt).toLocaleDateString()}</small></span>
      <button data-mv-load="${a.id}">Carregar momentos</button>
@@ -233,13 +259,14 @@ function bindMeta(){$("#meta-load").onclick=loadMeta;
 /* ---------- Calendário de scrims ---------- */
 function scrimsHtml(){
   const now=Date.now();
-  const sorted=[...megaScrims].sort((a,b)=>String(a.when).localeCompare(String(b.when)));
+  const sorted=megaScrims.filter(x=>(x.game||"overwatch")===megaGame())
+    .sort((a,b)=>String(a.when).localeCompare(String(b.when)));
   return `<section class="panel player-panel"><div class="panel-head">
-  <h3>Calendário de scrims</h3><span class="muted">Salvo na sua conta, com lembrete na véspera</span></div>
+  <h3>Calendário de scrims — ${esc(megaGameName())}</h3><span class="muted">Salvo na sua conta, com lembrete na véspera</span></div>
   <form id="scrim-form" class="player-form">
    <input type="datetime-local" id="scrim-when" required aria-label="Data e hora">
    <input id="scrim-opp" placeholder="Adversário" aria-label="Adversário">
-   <select id="scrim-map" aria-label="Mapa">${CATALOG.map(m=>`<option>${esc(m.name)}</option>`).join("")}</select>
+   <select id="scrim-map" aria-label="Mapa">${megaMaps(megaGamesDb,megaGame()).map(m=>`<option>${esc(m)}</option>`).join("")}</select>
    <input id="scrim-comp" placeholder="Comp planejada" aria-label="Comp planejada">
    <button class="primary">Agendar scrim</button></form>
   <div>${sorted.map(s=>{const soon=new Date(s.when)-now<864e5&&new Date(s.when)>now;
@@ -251,7 +278,7 @@ function scrimsHtml(){
   <p id="scrim-msg" class="muted"></p></section>`;}
 function bindScrims(){
   $("#scrim-form").onsubmit=async e=>{e.preventDefault();
-    try{const saved=await api("/api/scrims","POST",{when:$("#scrim-when").value,
+    try{const saved=await api("/api/scrims","POST",{when:$("#scrim-when").value,game:megaGame(),
       opponent:$("#scrim-opp").value.trim(),map:$("#scrim-map").value,
       comp:$("#scrim-comp").value.trim()});
       megaScrims.push(saved);renderMega();}
@@ -264,7 +291,7 @@ function bindScrims(){
     const dt=new Date(s.when).toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
     const ics=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT",
       "UID:"+s.id+"@overwatch-tactical-coach","DTSTART:"+dt,
-      "SUMMARY:Scrim "+(s.opponent||"")+" - "+(s.map||""),
+      "SUMMARY:Scrim "+(MEGA_GAMES[s.game||"overwatch"]||"")+" "+(s.opponent||"")+" - "+(s.map||""),
       "DESCRIPTION:Comp planejada: "+(s.comp||"-"),
       "BEGIN:VALARM","TRIGGER:-PT60M","ACTION:DISPLAY","END:VALARM",
       "END:VEVENT","END:VCALENDAR"].join("\r\n");
@@ -275,7 +302,7 @@ async function checkScrimReminder(){
     if(!soon.length||document.querySelector(".scrim-alert"))return;
     const bar=document.createElement("div");bar.className="patch-alert scrim-alert";
     bar.innerHTML=`<span><b>Scrim nas próximas 24h:</b> ${soon.map(s=>
-      esc(s.opponent||"Scrim")+" · "+esc(s.map||"")+" · "+new Date(s.when).toLocaleString()).join(" | ")}</span>
+      esc(MEGA_GAMES[s.game||"overwatch"]||"")+" · "+esc(s.opponent||"Scrim")+" · "+esc(s.map||"")+" · "+new Date(s.when).toLocaleString()).join(" | ")}</span>
       <button type="button">Fechar</button>`;
     bar.querySelector("button").onclick=()=>bar.remove();
     document.body.prepend(bar);}catch{}}
@@ -314,13 +341,15 @@ function bindCommunity(){
 
 /* ---------- Modo streamer (overlay OBS) ---------- */
 function streamerHtml(){
-  const heroes=DATA.herois.heroes;
-  const slot=i=>`<select data-stream-slot="${i}" aria-label="Herói ${i+1}">
-    <option value="">—</option>${heroes.map(h=>`<option value="${h.key}">${esc(h.name)}</option>`).join("")}</select>`;
+  const g=megaGame();
+  const heroes=g==="overwatch"?DATA.herois.heroes.map(h=>({value:h.key,label:h.name}))
+    :megaChars(megaGamesDb,g).map(c=>({value:c.name,label:c.name}));
+  const slot=i=>`<select data-stream-slot="${i}" aria-label="Personagem ${i+1}">
+    <option value="">—</option>${heroes.map(h=>`<option value="${esc(h.value)}">${esc(h.label)}</option>`).join("")}</select>`;
   return `<section class="panel player-panel"><div class="panel-head">
-  <h3>Modo streamer</h3><span class="muted">Overlay transparente para OBS (Browser Source)</span></div>
+  <h3>Modo streamer — ${esc(megaGameName())}</h3><span class="muted">Overlay transparente para OBS (Browser Source)</span></div>
   <div class="player-form"><input id="stream-title" placeholder="Título do overlay" value="Composição" aria-label="Título">
-  <select id="stream-game" aria-label="Jogo">${Object.entries(MEGA_GAMES).map(([k,v])=>`<option value="${v}">${v}</option>`).join("")}</select><input id="stream-text" placeholder="Texto livre (comp, build, recado)" aria-label="Texto livre"><select id="stream-map" aria-label="Mapa">${CATALOG.map(m=>`<option>${esc(m.name)}</option>`).join("")}</select>
+  <select id="stream-game" aria-label="Jogo">${Object.entries(MEGA_GAMES).map(([k,v])=>`<option value="${v}" ${k===g?"selected":""}>${v}</option>`).join("")}</select><input id="stream-text" placeholder="Texto livre (comp, build, recado)" aria-label="Texto livre"><select id="stream-map" aria-label="Mapa">${megaMaps(megaGamesDb,g).map(m=>`<option>${esc(m)}</option>`).join("")}</select>
   ${[0,1,2,3,4].map(slot).join("")}
   <button id="stream-build" class="primary">Gerar URL do overlay</button></div>
   <div id="stream-result"></div>
@@ -328,8 +357,10 @@ function streamerHtml(){
 function bindStreamer(){
   $("#stream-build").onclick=()=>{
     const heroes=$$("[data-stream-slot]").map(s=>s.value).filter(Boolean);
+    const isOw=megaGame()==="overwatch";
+    const text=[$("#stream-text")?.value||"",isOw?"":heroes.join(" · ")].filter(Boolean).join(" — ");
     const params=new URLSearchParams({title:$("#stream-title").value||"Composição",
-      map:$("#stream-map").value,game:$("#stream-game")?.value||"",text:$("#stream-text")?.value||"",heroes:heroes.join(",")});
+      map:$("#stream-map").value,game:$("#stream-game")?.value||"",text,heroes:isOw?heroes.join(","):""});
     const url=location.origin+"/overlay.html?"+params;
     $("#stream-result").innerHTML=`<div class="share-result"><div>
      <p><b>URL do overlay</b></p><input readonly value="${esc(url)}" aria-label="URL do overlay">
@@ -342,25 +373,26 @@ function bindStreamer(){
 
 /* ---------- Multi-jogo: tier, patches e comparador ---------- */
 let megaGamesDb=null,megaTierGame="deadlock",megaCompare=["overwatch|","deadlock|"];
-const MEGA_GAMES={overwatch:"Overwatch",deadlock:"Deadlock",fortnite:"Fortnite",marvel:"Marvel Rivals",lol:"League of Legends",dbd:"Dead by Daylight"};
 async function megaDb(){if(megaGamesDb)return megaGamesDb;
  try{const r=await fetch("/data/games.json?v="+(window.ASSET_V||""));megaGamesDb=r.ok?await r.json():{};}catch{megaGamesDb={};}
  return megaGamesDb;}
 function megaChars(db,g){
  if(g==="overwatch")return (DATA.herois?.heroes||[]).map(h=>({name:h.name,tag:(typeof ROLE_PT!=="undefined"?ROLE_PT[h.role_official]:null)||h.role_official||"",summary:h.summary||h.description||"",raw:h}));
  const d=db?.[g]||{};let arr=[];
- if(g==="deadlock")arr=d.herois||[];else if(g==="fortnite")arr=d.weapons||[];
+ if(g==="deadlock")arr=d.herois?.lista||[];
+ else if(g==="fortnite")arr=[...(d.weapons?.guns||[]),...(d.weapons?.marvel_and_special||[]),...(d.weapons?.especiais_relatorio_drive||[])];
  else if(g==="marvel")arr=Object.values(d.herois_por_funcao||{}).flat();
  else if(g==="lol")arr=d.campeoes||[];else if(g==="dbd")arr=[...(d.killers||[]),...(d.survivors||[])];
- return arr.map(x=>({name:x.nome||x.name||x.titulo||"",tag:x.funcao||x.role||x.classe||x.tipo||x.tag||"",
-  summary:x.resumo||x.descricao||x.summary||x.description||"",raw:x})).filter(x=>x.name);}
+ return arr.map(x=>({name:x.nome||x.name||x.titulo||"",
+  tag:x.funcao||x.funcao_pratica_pt_br||x.role||x.classe||x.tipo||x.tipo_valve_pt_br||x.tag||x.ammo||"",
+  summary:x.resumo||x.descricao||x.summary||x.description||x.detail||"",raw:x})).filter(x=>x.name);}
 async function tierMultiHtml(){
  const db=await megaDb(),chars=megaChars(db,megaTierGame);
  const saved=megaStore("otc-tierlist-multi",{}),mine=saved[megaTierGame]||{};
  return `<section class="panel player-panel"><div class="panel-head"><h3>Tier list dos outros jogos</h3>
  <span class="muted">Monte a sua S–D; salva neste navegador</span></div>
  <form id="tier-multi-form" class="player-form">
- <select id="tier-game" aria-label="Jogo">${Object.entries(MEGA_GAMES).filter(([k])=>k!=="overwatch").map(([k,v])=>`<option value="${k}" ${k===megaTierGame?"selected":""}>${v}</option>`).join("")}</select>
+ <select id="tier-game" aria-label="Jogo">${Object.entries(MEGA_GAMES).filter(([k])=>megaGame()==="overwatch"?k!=="overwatch":true).map(([k,v])=>`<option value="${k}" ${k===megaTierGame?"selected":""}>${v}</option>`).join("")}</select>
  <select id="tier-char" aria-label="Personagem ou item">${chars.map(c=>`<option>${esc(c.name)}</option>`).join("")}</select>
  <select id="tier-rank" aria-label="Tier">${["S","A","B","C","D"].map(t=>`<option>${t}</option>`).join("")}</select>
  <button class="primary">Adicionar</button></form>
@@ -385,13 +417,15 @@ const PATCH_KNOWN=[
  ["dbd","Dead by Daylight","Patch 10.3.2 · Bone Chill",""],
  ["deadlock","Deadlock","City Never Sleeps",""]];
 function patchesHtml(){
- const events=megaStore("otc-patch-events",[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const g=megaGame();
+ const events=megaStore("otc-patch-events",[]).filter(e=>(e.game||"overwatch")===g)
+  .slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  return `<section class="panel player-panel"><div class="panel-head"><h3>Calendário de patches e eventos</h3>
  <span class="muted">Versões atuais conhecidas + suas datas; nada de data futura inventada</span></div>
- <div class="player-list">${PATCH_KNOWN.map(([,name,ver,date])=>`<div class="player-match">
+ <div class="player-list">${PATCH_KNOWN.filter(([k])=>k===g).map(([,name,ver,date])=>`<div class="player-match">
   <span><b>${esc(name)} · ${esc(ver)}</b><small>${date?new Date(date+"T12:00:00").toLocaleDateString("pt-BR"):"data não registrada na fonte"}</small></span></div>`).join("")}</div>
  <form id="patch-form" class="player-form">
- <select id="patch-game" aria-label="Jogo">${Object.entries(MEGA_GAMES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+ <select id="patch-game" aria-label="Jogo">${Object.entries(MEGA_GAMES).map(([k,v])=>`<option value="${k}" ${k===g?"selected":""}>${v}</option>`).join("")}</select>
  <input id="patch-title" required placeholder="Patch ou evento" aria-label="Patch ou evento">
  <input id="patch-date" type="date" required aria-label="Data">
  <button class="primary">Adicionar ao calendário</button>
@@ -405,10 +439,13 @@ function bindPatches(){
   events.push({game:$("#patch-game").value,title:$("#patch-title").value.trim(),date:$("#patch-date").value});
   megaSave("otc-patch-events",events);renderMega();};
  $$("[data-patch-del]").forEach(b=>b.onclick=()=>{
-  const events=megaStore("otc-patch-events",[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-  events.splice(+b.dataset.patchDel,1);megaSave("otc-patch-events",events);renderMega();});
+  const all=megaStore("otc-patch-events",[]);
+  const mine=all.filter(e=>(e.game||"overwatch")===megaGame())
+    .slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const target=mine[+b.dataset.patchDel];
+  megaSave("otc-patch-events",all.filter(e=>e!==target));renderMega();});
  const ics=$("#patch-ics");if(ics)ics.onclick=()=>{
-  const events=megaStore("otc-patch-events",[]);
+  const events=megaStore("otc-patch-events",[]).filter(e=>(e.game||"overwatch")===megaGame());
   const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Nexus Meridian//Patches//PT-BR",
    ...events.flatMap((e,i)=>["BEGIN:VEVENT",`UID:patch-${i}-${e.date}@nexus-meridian`,
     `DTSTART;VALUE=DATE:${e.date.replaceAll("-","")}`,
@@ -427,6 +464,8 @@ async function compareHtml(){
  const opts=sel=>all.map(c=>{const v=c.g+"|"+c.name;
   return `<option value="${esc(v)}" ${v===sel?"selected":""}>${esc(MEGA_GAMES[c.g])} · ${esc(c.name)}</option>`;}).join("");
  const pick=v=>{const [g,...rest]=String(v).split("|");return all.find(c=>c.g===g&&c.name===rest.join("|"));};
+ if(!String(megaCompare[0]).startsWith(megaGame()+"|")){
+   const first=all.find(c=>c.g===megaGame());if(first)megaCompare[0]=first.g+"|"+first.name;}
  if(!pick(megaCompare[0])&&all[0])megaCompare[0]=all[0].g+"|"+all[0].name;
  if(!pick(megaCompare[1])&&all[1])megaCompare[1]=all[1].g+"|"+all[1].name;
  return `<section class="panel player-panel"><div class="panel-head"><h3>Comparador de personagens</h3>
@@ -443,30 +482,39 @@ function bindCompare(){
 
 /* ---------- Hub ---------- */
 const MEGA_TABS=[["video","Análise por vídeo"],["train","Treino por mapa"],
- ["tier","Tier list pessoal"],["meta","Meta atual"],["scrims","Scrims"],
+ ["tier","Tier list"],["meta","Meta atual"],["scrims","Scrims"],
  ["patches","Patches"],["community","Comunidade"],["streamer","Modo streamer"],["compare","Comparador"]];
+const MEGA_OW_ONLY=new Set(["train","meta","community"]);
+let megaTierGameFor=null;
 async function loadMegaData(){
   try{megaScrims=await api("/api/scrims");}catch{megaScrims=[];}
   try{megaCommunity=await api("/api/community");}catch{megaCommunity=[];}
   try{megaStrategies=await api("/api/strategies");}catch{megaStrategies=[];}}
 async function renderMega(){const root=$("#mega-root");if(!root)return;
-  const tabs=`<div class="chips mega-tabs">${MEGA_TABS.map(([k,l])=>
+  const g=megaGame(),isOw=g==="overwatch";
+  if(!isOw&&MEGA_OW_ONLY.has(megaTab))megaTab="video";
+  if(megaTierGameFor!==g){megaTierGameFor=g;if(!isOw)megaTierGame=g;}
+  await megaDb();
+  const visibleTabs=MEGA_TABS.filter(([k])=>isOw||!MEGA_OW_ONLY.has(k));
+  const tabs=`<div class="chips mega-tabs">${visibleTabs.map(([k,l])=>
     `<button data-mega-tab="${k}" class="${megaTab===k?"on":""}">${l}</button>`).join("")}</div>`;
   let body="";
   if(megaTab==="video")body=videoHtml();
   else if(megaTab==="train")body=trainHtml();
-  else if(megaTab==="tier"){body=await tierHtml()+await tierMultiHtml();
-    let matches=[];try{matches=await api("/api/matches");}catch{matches=megaStore("otc-matches",[]);}
-    tierDataCache=tierData(matches);}
+  else if(megaTab==="tier"){
+    if(isOw){body=await tierHtml()+await tierMultiHtml();
+      let matches=[];try{matches=await api("/api/matches");}catch{matches=megaStore("otc-matches",[]);}
+      tierDataCache=tierData(matches);}
+    else body=await tierMultiHtml();}
   else if(megaTab==="meta")body=metaHtml();
   else if(megaTab==="scrims")body=scrimsHtml();
   else if(megaTab==="patches")body=patchesHtml();
   else if(megaTab==="compare")body=await compareHtml();
   else if(megaTab==="community")body=communityHtml();
   else if(megaTab==="streamer")body=streamerHtml();
-  root.innerHTML=`<div class="page-head"><p class="eyebrow">Ferramentas</p>
-   <h2>Busca, tier list, patches, comunidade e comparador</h2>
-   <p class="page-sub">Busca global no topo (Ctrl K), tier list dos 6 jogos, calendário de patches, comunidade com voto, overlay para stream e comparador de personagens.</p></div>
+  root.innerHTML=`<div class="page-head"><p class="eyebrow">Ferramentas · ${esc(megaGameName())}</p>
+   <h2>Ferramentas de ${esc(megaGameName())}</h2>
+   <p class="page-sub">Busca global no topo (Ctrl K), análise de vídeo, tier list, scrims, patches, overlay para stream e comparador — adaptados a ${esc(megaGameName())}.${isOw?"":" Treino por callout/high ground, meta oficial e comunidade de estratégias são exclusivos do Overwatch e ficam ocultos aqui."}</p></div>
    ${tabs}${body}`;
   $$("[data-mega-tab]").forEach(b=>b.onclick=()=>{megaTab=b.dataset.megaTab;renderMega();});
   ({video:bindVideo,train:bindTrain,tier:()=>{bindTier();bindTierMulti();},meta:bindMeta,
