@@ -46,7 +46,7 @@ function profileHtml(){const tag=localStorage.getItem("otc-battletag")||"";
     :`<p class="muted">Estatísticas por herói indisponíveis.</p>`}</div>
    ${p.statsNote?`<p class="muted">${esc(p.statsNote)}</p>`:""}`;}}
  return `<section class="panel player-panel"><div class="panel-head"><h3>Perfil conectado</h3>
- <span class="muted">OverFast API · só perfil público</span></div>
+ <span class="muted">OverFast + página oficial da Blizzard · só perfil público</span></div>
  <form id="profile-form" class="player-form"><input id="profile-tag" value="${esc(tag)}"
  placeholder="BattleTag, ex.: FrostPiovan6#2971" aria-label="BattleTag">
  <button class="primary" id="profile-connect" type="submit">Conectar perfil</button>
