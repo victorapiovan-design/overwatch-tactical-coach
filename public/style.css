@@ -1417,3 +1417,23 @@ body.reduce-motion .tool-card:hover,body.reduce-motion .card:hover{transform:non
 @media(max-width:900px){.global-search-btn span,.global-search-btn kbd,.gs-kbd{display:none}
  .global-search-btn{padding:5px 8px}.enemy-slots{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.enemy-slots{grid-template-columns:1fr}.gs-kind{display:none}}
+
+/* Página do jogador, patch e modo time */
+.patch-alert{position:sticky;top:0;z-index:120;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#3a2a08;color:#ffe1a8;border-bottom:1px solid #f99e1a;padding:10px 18px;font-size:14px}
+.patch-alert a{color:#fff;font-weight:700}.patch-alert button{margin-left:auto}
+.player-panel{margin:18px 0}.player-form{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.player-form input,.player-form select{background:var(--panel2,#1c2430);color:var(--text,#e8edf5);border:1px solid var(--border,#2c3646);border-radius:8px;padding:10px}
+.player-profile-head{display:flex;gap:18px;align-items:center}.player-profile-head>img{width:92px;height:92px;border-radius:14px;object-fit:cover}
+.player-kpis{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.player-kpis span{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:10px 14px;display:grid}.player-kpis b{font-size:22px}.player-kpis small{opacity:.75}
+.player-ranks,.player-top-heroes{display:flex;gap:10px;flex-wrap:wrap}.player-rank,.player-top-heroes span{display:grid;justify-items:center;gap:3px;background:rgba(255,255,255,.05);border-radius:10px;padding:10px;min-width:92px}
+.player-rank img,.player-top-heroes img{width:48px;height:48px;object-fit:contain;border-radius:8px}
+.player-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}.player-bar-row{display:grid;grid-template-columns:130px 1fr 48px 52px;gap:10px;align-items:center;margin:7px 0}
+.player-bar{height:10px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}.player-bar i{display:block;height:100%;background:#48c78e}
+.player-match,.team-player{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.player-match span:nth-child(2),.team-player span{flex:1;display:grid}.player-match small,.team-player small{opacity:.75}
+.result{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#5b2330}.result.win{background:#174d35}.result.draw{background:#4a431d}
+.training-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.training-day{display:flex;gap:10px;background:rgba(255,255,255,.05);border-radius:10px;padding:12px}.training-day span{display:grid}.training-day small{opacity:.8}
+.share-result{display:flex;gap:22px;flex-wrap:wrap;align-items:center}.share-qr{background:#fff;padding:12px;border-radius:12px;line-height:0}.share-result input{min-width:min(420px,80vw);padding:10px;border-radius:8px}
+.team-player.online{border-left:4px solid #48c78e;padding-left:10px}.team-comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.team-slot{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border-radius:10px;padding:10px}.team-slot img{width:48px;height:48px;border-radius:8px}.team-slot span{display:grid}.team-slot small{opacity:.75}
+@media(max-width:760px){.player-grid-2{grid-template-columns:1fr}.player-bar-row{grid-template-columns:96px 1fr 44px 44px}.player-profile-head{align-items:flex-start}}

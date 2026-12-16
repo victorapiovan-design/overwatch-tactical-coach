@@ -1,7 +1,7 @@
 "use strict";
 // Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
 // revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
-const ASSET_V="2026-12-15-21";
+const ASSET_V="2026-12-15-22";
 const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // localStorage pode conter valor antigo/corrompido: nunca deixe um JSON
@@ -125,8 +125,7 @@ function bindSettings(){const menu=$("#settings-menu"),btn=$("#settings-btn");if
  $("#set-density").onchange=e=>{PREFS.density=e.target.checked;savePrefs();};
  $("#set-motion").onchange=e=>{PREFS.motion=e.target.checked;savePrefs();};
  $("#set-layers").onchange=e=>{PREFS.layersOn=e.target.checked;savePrefs();};
- $("#profile-btn").onclick=()=>{show("home");
-  setTimeout(()=>$("#activity-grid")?.scrollIntoView({behavior:PREFS.motion?"auto":"smooth",block:"start"}),60);};
+ $("#profile-btn").onclick=()=>show("player");
  applyPrefs();}
 
 // Atividade recente real: consultas locais + registros do servidor.
@@ -213,9 +212,9 @@ async function ensureCompsRendered(attempt=0,force=false){
   console.error("Falha ao renderizar Composições",err);
   compsFallback("Não foi possível abrir as composições",
    "O módulo tático não carregou corretamente. Toque em tentar novamente; se persistir, recarregue a página para trocar o cache antigo.");}}
-function show(view){["home","library","board","heroes","comps","academy","replays","teams","strategies","scanner"].forEach(v=>$("#view-"+v).hidden=v!==view);
+function show(view){["home","library","board","heroes","comps","academy","replays","teams","strategies","scanner","player"].forEach(v=>$("#view-"+v).hidden=v!==view);
  $$("#main-nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
- if(view==="strategies")loadStrategies();if(view==="comps")ensureCompsRendered();if(view==="home")renderRecent();window.scrollTo(0,0);}
+ if(view==="strategies")loadStrategies();if(view==="comps")ensureCompsRendered();if(view==="home")renderRecent();if(view==="player"&&typeof ensurePlayerRendered==="function")ensurePlayerRendered();window.scrollTo(0,0);}
 $$("#main-nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
 const TOOLS_PRIMARY=[
  ["library","map","Mapas","Explore os campos de batalha, identifique rotas, coberturas e posições estratégicas.","Exploração","blue","66 mapas disponíveis","/maps/kings-row-thumb.webp"],

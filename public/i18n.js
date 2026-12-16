@@ -181,3 +181,20 @@ applyMeta(); syncSelector(); translateTree(document.body); observe();
 Object.assign(window.OTC_I18N?.dict||{}, {"Perfil e história":{en:"Profile and story",es:"Perfil e historia"},"Nome real":{en:"Real name",es:"Nombre real"},"Afiliação":{en:"Affiliation",es:"Afiliación"},"Local oficial":{en:"Official location",es:"Ubicación oficial"},"Aniversário / idade":{en:"Birthday / age",es:"Cumpleaños / edad"},"Dificuldade legada":{en:"Legacy difficulty",es:"Dificultad heredada"},"Resumo oficial":{en:"Official summary",es:"Resumen oficial"},"fonte secundária":{en:"secondary source",es:"fuente secundaria"},"Tecla":{en:"Key",es:"Tecla"},"Recarga":{en:"Cooldown",es:"Enfriamiento"}});
 
 Object.assign(window.OTC_I18N?.dict||{}, {"Clique esquerdo":{en:"Left click",es:"Clic izquierdo"},"Clique direito":{en:"Right click",es:"Clic derecho"},"Clique direito (segurar)":{en:"Right click (hold)",es:"Clic derecho (mantener)"},"Espaço":{en:"Space",es:"Espacio"},"Espaço (segurar)":{en:"Space (hold)",es:"Espacio (mantener)"},"Ctrl (segurar)":{en:"Ctrl (hold)",es:"Ctrl (mantener)"},"Ctrl (no ar)":{en:"Ctrl (mid-air)",es:"Ctrl (en el aire)"}});
+Object.assign(window.OTC_I18N?.dict||{}, {
+"Perfil":{en:"Profile",es:"Perfil"},"Perfil, histórico e treino":{en:"Profile, history and training",es:"Perfil, historial y entrenamiento"},
+"Perfil conectado":{en:"Connected profile",es:"Perfil conectado"},"Conectar perfil":{en:"Connect profile",es:"Conectar perfil"},
+"Desconectar":{en:"Disconnect",es:"Desconectar"},"Perfil privado":{en:"Private profile",es:"Perfil privado"},
+"Rank competitivo":{en:"Competitive rank",es:"Rango competitivo"},"Heróis mais jogados":{en:"Most played heroes",es:"Héroes más jugados"},
+"Histórico de partidas":{en:"Match history",es:"Historial de partidas"},"Registrar partida":{en:"Log match",es:"Registrar partida"},
+"Vitória":{en:"Win",es:"Victoria"},"Derrota":{en:"Loss",es:"Derrota"},"Empate":{en:"Draw",es:"Empate"},
+"Onde você ganha e perde · mapas":{en:"Where you win and lose · maps",es:"Dónde ganas y pierdes · mapas"},
+"Onde você ganha e perde · heróis":{en:"Where you win and lose · heroes",es:"Dónde ganas y pierdes · héroes"},
+"Plano de treino semanal":{en:"Weekly training plan",es:"Plan de entrenamiento semanal"},
+"Compartilhar estratégia":{en:"Share strategy",es:"Compartir estrategia"},"Gerar link e QR":{en:"Generate link and QR",es:"Generar enlace y QR"},
+"Link somente leitura":{en:"Read-only link",es:"Enlace de solo lectura"},"Copiar link":{en:"Copy link",es:"Copiar enlace"},
+"Baixar QR":{en:"Download QR",es:"Descargar QR"},"Modo time":{en:"Team mode",es:"Modo equipo"},
+"Adicionar jogador":{en:"Add player",es:"Añadir jugador"},"Montar comp só com online":{en:"Build comp with online players only",es:"Armar composición solo con jugadores en línea"},
+"Vaga aberta":{en:"Open slot",es:"Cupo abierto"},"Ver patch notes oficiais":{en:"View official patch notes",es:"Ver notas oficiales del parche"},
+"Fechar":{en:"Close",es:"Cerrar"},"Atualizar":{en:"Refresh",es:"Actualizar"},"Excluir":{en:"Delete",es:"Eliminar"},
+"Partidas":{en:"Matches",es:"Partidas"},"Resultados":{en:"Results",es:"Resultados"}});
