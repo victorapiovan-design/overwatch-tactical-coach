@@ -1,7 +1,7 @@
 // NEXUS MERIDIAN — servidor Node puro (zero dependencias).
 // Persistencia JSON no DATA_DIR (volume Railway): estrategias, composicoes,
 // analises do Coach, replays, equipes e progresso da Academia.
-const http = require("http"), fs = require("fs"), path = require("path"), crypto = require("crypto");
+const http = require("http"), fs = require("fs"), path = require("path"), crypto = require("crypto"), zlib = require("zlib");
 const PORT = process.env.PORT || 3000;
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const PUBLIC = path.join(__dirname, "public");
@@ -30,6 +30,24 @@ function send(res,code,body,type="application/json",extra={}){
 // JS/CSS/JSON revalidam via ETag; imagem COM ?v= e imutavel por 1 ano (a URL
 // muda a cada revisao); imagem SEM versao revalida sempre, nunca segura copia
 // antiga por 1 dia como antes.
+// Performance: arquivos estaticos em cache na memoria (sem ler do disco a
+// cada pedido) + brotli/gzip pre-comprimidos uma vez por versao do arquivo.
+// URL versionada (?v=) e imutavel por 1 ano para QUALQUER tipo (JS/CSS/JSON/
+// imagem): a revisao muda a URL a cada deploy, entao o navegador nunca
+// revalida nem baixa de novo o que ja tem.
+const staticCache=new Map();let staticCacheBytes=0;
+const COMPRESSIBLE=/^(text\/|application\/(json|javascript|manifest\+json)|image\/svg)/;
+function staticEntry(file,st){
+ const key=file+"|"+st.size+"|"+Math.floor(st.mtimeMs);
+ let e=staticCache.get(key);
+ if(!e){
+  const raw=fs.readFileSync(file);e={raw};
+  if(COMPRESSIBLE.test(MIME[path.extname(file)]||"")&&raw.length>512){
+   try{e.br=zlib.brotliCompressSync(raw,{params:{[zlib.constants.BROTLI_PARAM_QUALITY]:5}});}catch{}
+   try{e.gz=zlib.gzipSync(raw,{level:6});}catch{}}
+  if(staticCacheBytes>96*1024*1024){staticCache.clear();staticCacheBytes=0;}
+  staticCache.set(key,e);staticCacheBytes+=raw.length+(e.br?.length||0)+(e.gz?.length||0);}
+ return e;}
 function serveStatic(req,res,file,url){
  const st=fs.statSync(file),type=MIME[path.extname(file)]||"application/octet-stream";
  const etag=`"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`;
@@ -37,13 +55,19 @@ function serveStatic(req,res,file,url){
  let cc;
  if(base==="index.html"||base==="sw.js"||base.endsWith(".webmanifest"))
   cc="no-cache, no-store, must-revalidate";
- else if(type.startsWith("image/")&&url.searchParams.has("v"))
+ else if(url.searchParams.has("v"))
   cc="public, max-age=31536000, immutable";
  else cc="no-cache";
- const headers={"Content-Type":type,"Cache-Control":cc,"ETag":etag,"X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin"};
+ const headers={"Content-Type":type,"Cache-Control":cc,"ETag":etag,"Vary":"Accept-Encoding","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin"};
  if((res.statusCode||200)===200&&req.headers["if-none-match"]===etag&&cc!=="no-cache, no-store, must-revalidate"){
   res.writeHead(304,headers);return res.end();}
- res.writeHead(res.statusCode||200,headers);res.end(fs.readFileSync(file));}
+ const e=staticEntry(file,st),ae=String(req.headers["accept-encoding"]||"");
+ let body=e.raw;
+ if(e.br&&/\bbr\b/.test(ae)){body=e.br;headers["Content-Encoding"]="br";}
+ else if(e.gz&&/\bgzip\b/.test(ae)){body=e.gz;headers["Content-Encoding"]="gzip";}
+ headers["Content-Length"]=body.length;
+ res.writeHead(res.statusCode||200,headers);
+ res.end(req.method==="HEAD"?undefined:body);}
 const json=(res,code,obj)=>send(res,code,JSON.stringify(obj));
 function readBody(req){return new Promise((resolve,reject)=>{let size=0;const chunks=[];
  req.on("data",c=>{size+=c.length;if(size>8e6){reject(new Error("grande demais"));req.destroy();}else chunks.push(c);});
