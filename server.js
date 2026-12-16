@@ -49,6 +49,7 @@ function readBody(req){return new Promise((resolve,reject)=>{let size=0;const ch
 // oficial de replay; códigos/momentos aqui são registro manual do usuário.
 const API_KEY = process.env.API_KEY || "";
 const OVERFAST_BASE = (process.env.OVERFAST_API_URL || "https://overfast-api.tekrop.fr").replace(/\/$/,"");
+const BLIZZARD_BASE = (process.env.BLIZZARD_CAREER_URL || "https://overwatch.blizzard.com/en-us").replace(/\/$/,"");
 const PROFILE_CACHE_MS = 60*60*1000;
 const profileCache = new Map(); // battletag -> {at, body}
 const rateBuckets = new Map(); // ip -> [timestamps]
@@ -96,7 +97,7 @@ function pageParams(url,total){
 }
 const API_DOC={
   name:"Overwatch Tactical Coach API", version:"v1",
-  disclaimer:"API própria da ferramenta. Não acessa replay interno da Blizzard (não existe API pública oficial de replay); replays aqui são códigos e momentos registrados manualmente. Estatísticas de perfil vêm da OverFast API (não oficial) e só de perfis públicos.",
+  disclaimer:"API própria da ferramenta. Não acessa replay interno da Blizzard (não existe API pública oficial de replay); replays aqui são códigos e momentos registrados manualmente. Estatísticas de perfil vêm da OverFast API (não oficial) e, como fonte alternativa, da página oficial de carreira da Blizzard; só perfis públicos.",
   auth:"Leitura pública. Se a variável API_KEY estiver definida no servidor, escrita (POST/PUT/DELETE) exige header x-api-key ou Authorization: Bearer.",
   endpoints:[
     "GET /api/v1/heroes?role=Tank&q=ana&limit=50&offset=0",
@@ -120,9 +121,72 @@ function openApiDoc(){ return {openapi:"3.0.3",
     ["/api/v1/replays/{id}","Replay por id"],
     ["/api/v1/replays/{id}/moments","Momentos de um replay"],
     ["/api/v1/strategies","Estratégias salvas"],["/api/v1/strategies/{id}","Estratégia por id"],
-    ["/api/v1/profile/{battletag}","Estatísticas públicas via OverFast"],
+    ["/api/v1/profile/{battletag}","Estatísticas públicas via OverFast ou página oficial de carreira da Blizzard"],
     ["/api/v1/matches","Histórico de partidas"],["/api/v1/patch-status","Alerta de patch oficial"],
   ].map(([path,summary])=>[path,{get:{summary,responses:{200:{description:"OK"}}}}]))}; }
+
+// Fonte alternativa REAL: página oficial de carreira da Blizzard (a mesma que
+// a OverFast lê). Usada quando a OverFast não acha o perfil (busca vazia /
+// summary 404 com cache negativo). Só lê o que a página pública publica.
+const htmlText=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/&amp;/g,"&")
+  .replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g," ").trim();
+function parseBlizzardCareer(html,tag){
+  const name=htmlText(html.match(/class="Profile-player--name"[^>]*>([\s\S]*?)<\//)?.[1]);
+  if(!name) return null;
+  const title=htmlText(html.match(/class="Profile-player--title"[^>]*>([\s\S]*?)<\//)?.[1])||null;
+  const avatar=html.match(/class="Profile-player--portrait"[^>]*src="([^"]+)"/)?.[1]||null;
+  const endorsement=Number(html.match(/icons\/endorsement\/(\d+)\./)?.[1])||null;
+  const competitive={};
+  for(const[cls,platform]of[["mouseKeyboard-view","pc"],["controller-view","console"]]){
+    const seg=html.split(cls+" Profile-playerSummary--rankWrapper")[1]?.split("Profile-player--filters")[0]||"";
+    const roles={};
+    for(const m of seg.matchAll(/icons\/role\/(\w+)\.[^"]*"[\s\S]{0,400}?icons\/rank\/Rank_(\w+?)Tier\.[^"]*"[^>]*>\s*(?:<img class="Profile-playerSummary--rank" src="[^"]*TierDivision_(\d+)\.)?/g))
+      roles[m[1]]={division:m[2].toLowerCase(),tier:m[3]?Number(m[3]):null,
+        rank_icon:(seg.slice(m.index).match(/icons\/rank\/Rank_\w+Tier\.[^"]+/)||[])[0]
+          ?"https://static.playoverwatch.com/images/pages/career/"+seg.slice(m.index).match(/icons\/rank\/Rank_\w+Tier\.[^"]+/)[0]:null};
+    if(Object.keys(roles).length)competitive[platform]=roles;
+  }
+  // Heróis mais jogados (competitivo; se vazio, quick play) da página oficial.
+  const heroes={};
+  const view=html.split("Profile-heroSummary--view competitive-view")[1]
+    ||html.split("Profile-heroSummary--view quickPlay-view")[1]||"";
+  const bars=view.split('data-category-id="0x0860000000000021"')[1]?.split("Profile-progressBars")[0]||"";
+  for(const m of bars.matchAll(/data-hero-id="([^"]+)"[\s\S]{0,300}?Profile-progressBar-description">([^<]+)</g)){
+    const parts=m[2].trim().split(":").map(Number);
+    const secs=parts.length===3?parts[0]*3600+parts[1]*60+parts[2]
+      :parts.length===2?parts[0]*60+parts[1]:0;
+    heroes[m[1]]={time_played:secs};
+  }
+  const last=Number(html.match(/data-lastUpdate="(\d+)"/)?.[1])||null;
+  return {battletag:tag,privacy:"public",
+    summary:{username:name,avatar,title,
+      endorsement:endorsement?{level:endorsement}:null,
+      competitive:Object.keys(competitive).length?competitive:null,
+      last_updated_at:last?new Date(last*1000).toISOString():null},
+    stats:Object.keys(heroes).length?{heroes}:null,
+    statsNote:Object.keys(heroes).length?null:"Estatísticas por herói indisponíveis na página oficial.",
+    source:"Página oficial de carreira da Blizzard (fonte alternativa à OverFast)",
+    note:"Não inclui partidas nem replays: a Blizzard não publica API de replay."};
+}
+async function blizzardProfile(tag){
+  try{
+    const r=await fetch(`${BLIZZARD_BASE}/career/${encodeURIComponent(tag)}/`,
+      {headers:{"user-agent":"Mozilla/5.0 overwatch-tactical-coach/1.0",accept:"text/html"},
+       signal:AbortSignal.timeout(20000)});
+    if(!r.ok) return null;
+    return parseBlizzardCareer(await r.text(),tag);
+  }catch{ return null; }
+}
+async function blizzardSearch(name){
+  try{
+    const r=await fetch(`${BLIZZARD_BASE}/search/account-by-name/${encodeURIComponent(name)}/`,
+      {headers:{"user-agent":"Mozilla/5.0 overwatch-tactical-coach/1.0",accept:"application/json"},
+       signal:AbortSignal.timeout(15000)});
+    if(!r.ok) return [];
+    const d=await r.json().catch(()=>[]);
+    return Array.isArray(d)?d:[];
+  }catch{ return []; }
+}
 async function profileProxy(res,rawTag,forceRefresh=false){
   // Aceita Nome#1234, Nome-1234 e só o nome (quando a busca acha um único).
   const input=decodeURIComponent(rawTag).replace(/\s+/g,"").replace("#","-").trim();
@@ -150,7 +214,11 @@ async function profileProxy(res,rawTag,forceRefresh=false){
       else if(results.length===1){ found=results[0]; tag=found.player_id; }
       else if(results.length>1)
         return apiError(res,400,"vários jogadores com esse nome; informe a BattleTag completa, ex.: Nome#1234");
-      else return apiError(res,404,"perfil não encontrado; confira o nome e o número da BattleTag");
+      else { const bz=(await blizzardSearch(input)).filter(x=>x.name===input);
+        if(bz.length===1&&bz[0].url){ const body=await blizzardProfile(bz[0].url);
+          if(body){ body.battletag=input; profileCache.set(input,{at:Date.now(),body});
+            return json(res,200,{...body,cached:false}); } }
+        return apiError(res,404,"perfil não encontrado na OverFast nem na página oficial da Blizzard; confira o nome e o número da BattleTag e deixe o perfil público no jogo (Opções > Social > Visibilidade do perfil de carreira)"); }
     }
     const get=suffix=>ofetch(`${OVERFAST_BASE}/players/${encodeURIComponent(tag)}${suffix}`);
     let summary=await get("/summary");
@@ -160,11 +228,16 @@ async function profileProxy(res,rawTag,forceRefresh=false){
       // com os dados públicos da busca, sem inventar rank/estatísticas.
       if(!found){ const results=await search(tag);
         found=results.find(x=>x.player_id===tag)||null; }
-      if(!found)
-        return apiError(res,404,"perfil não encontrado; confira o nome e o número da BattleTag",
-          summary.retryAfter?{retryAfter:summary.retryAfter}:{});
+      if(!found){ const body=await blizzardProfile(tag);
+        if(body){ profileCache.set(input,{at:Date.now(),body});
+          return json(res,200,{...body,cached:false}); }
+        return apiError(res,404,"perfil não encontrado na OverFast nem na página oficial da Blizzard; confira o nome e o número da BattleTag e deixe o perfil público no jogo (Opções > Social > Visibilidade do perfil de carreira)",
+          summary.retryAfter?{retryAfter:summary.retryAfter}:{}); }
       let stats=null;
       try{ const st=await get("/stats/summary"); stats=st.notFound?null:st; }catch{}
+      const bz=await blizzardProfile(tag);
+      if(bz&&(bz.summary.competitive||bz.stats)){ profileCache.set(input,{at:Date.now(),body:bz});
+        return json(res,200,{...bz,cached:false}); }
       const mins=summary.retryAfter?Math.max(1,Math.round(summary.retryAfter/60)):null;
       const body={battletag:/-\d{3,7}$/.test(tag)?tag:input,
         privacy:found.is_public===false?"private":"public",
@@ -191,7 +264,11 @@ async function profileProxy(res,rawTag,forceRefresh=false){
       note:"Não inclui partidas nem replays: a Blizzard não publica API de replay."};
     profileCache.set(input,{at:Date.now(),body});
     return json(res,200,{...body,cached:false});
-  }catch(e){ return apiError(res,502,"falha ao consultar a OverFast API; tente de novo em instantes",
+  }catch(e){ // OverFast fora do ar: tenta a página oficial antes de desistir.
+    if(/-\d{3,7}$/.test(tag)){ const body=await blizzardProfile(tag);
+      if(body){ profileCache.set(input,{at:Date.now(),body});
+        return json(res,200,{...body,cached:false}); } }
+    return apiError(res,502,"falha ao consultar a OverFast API e a página oficial da Blizzard; tente de novo em instantes",
     {detail:String(e.message||e)}); }
 }
 
