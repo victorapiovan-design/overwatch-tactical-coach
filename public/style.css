@@ -1982,3 +1982,28 @@ body[data-game="deadlock"]{--accent:#C8A24A}body[data-game="fortnite"]{--accent:
 .game-section ul{margin:0;padding-left:18px;line-height:1.55}.game-section li{margin:3px 0}
 .game-detail .tag{margin-left:10px;vertical-align:middle}
 @media(max-width:640px){.game-switch-wrap span{display:none}.game-grid,.sent-sources{grid-template-columns:1fr}}
+/* imagens + Board multi-jogo */
+.game-card-img{width:100%;height:150px;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:10px;background:#0B0E14}
+.game-figure{margin:12px 0}.game-figure img{max-width:100%;max-height:520px;border-radius:14px;display:block}
+.game-figure figcaption{font-size:12px;color:#A0ADBD;margin-top:6px;overflow-wrap:anywhere}
+.gboard-bar,.gboard-layers,.gboard-save{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.gboard-bar .chip.on{background:var(--game-accent,#F59E0B);color:#0B0E14;font-weight:800}
+.gb-color{display:flex;gap:6px;align-items:center}.gb-color input{width:42px;height:34px;padding:2px}
+.gb-zoom{display:inline-flex;gap:6px;align-items:center}.gb-zoom button{min-width:36px}
+.gboard-layers label{display:inline-flex;gap:5px;align-items:center;border:1px solid #293547;border-radius:999px;padding:5px 10px}
+.gboard-palette{display:flex;gap:8px;overflow-x:auto;padding:8px 2px;scrollbar-width:thin}
+.gb-pal{flex:0 0 76px;display:flex;flex-direction:column;gap:4px;align-items:center;background:#111722;border:1px solid #293547;border-radius:12px;padding:6px;color:#F1F4F9}
+.gb-pal img{width:52px;height:52px;object-fit:cover;object-position:top;border-radius:50%}
+.gb-pal span{font-size:10px;line-height:1.15;text-align:center}
+.gb-pal.on{border-color:var(--game-accent,#F59E0B);box-shadow:0 0 0 2px var(--game-accent,#F59E0B)}
+.gboard-stage{position:relative;overflow:hidden;background:#070a10;border:1px solid #293547;border-radius:16px;touch-action:none;cursor:grab;min-height:320px}
+.gboard-stage:active{cursor:grabbing}
+.gboard-world{position:absolute;left:0;top:0;transform-origin:0 0}
+.gboard-world>img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+#gb-svg{position:absolute;inset:0;width:100%;height:100%}
+#gb-pins{position:absolute;inset:0}
+.gb-pin,.gb-marker{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:rgba(11,14,20,.88);border:2px solid var(--game-accent,#F59E0B);padding:0}
+.gb-pin{width:44px;height:44px}.gb-pin img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:50%}
+.gb-marker{width:34px;height:34px;font-size:16px}
+.gboard-save input{flex:1;min-width:220px}
+@media(max-width:640px){.game-card-img{height:180px}.gb-pin{width:36px;height:36px}.gboard-stage{min-height:300px}}
