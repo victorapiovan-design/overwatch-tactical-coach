@@ -2,7 +2,7 @@
 // Performance: URL versionada (?v=) e imutavel -> cache-first, sem ir a rede
 // (revisita abre na hora). HTML/navegacao: rede primeiro. Resto sem versao:
 // stale-while-revalidate. Ao trocar assets, suba a revisao nos dois lugares.
-const V="2026-12-16-35";
+const V="2026-12-16-36";
 const C="otc-"+V;
 const CORE=["/style.css","/site-config.js","/auth.js","/app.js","/games.js",
  "/manifest.webmanifest","/brand/logo-mark.png"]

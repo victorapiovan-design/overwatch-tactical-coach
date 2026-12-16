@@ -153,6 +153,205 @@ function galleryOf(it){
  }else if(game==="lol"){
   gal=ms.filter(m=>m.name!==it.name&&m.img).map(m=>({name:m.name,img:m.img,target:m.name}));
  }else if(game==="dbd"){
+  gal=ms.filter(m=>m.tag&&m.tag===it.tag&&m.name!==it.name&&m.img)
+   .map(m=>({name:m.name,img:m.img,target:m.name}));
+ }
+ return gal.filter(g=>g.img).slice(0,8);}
+function mapPattern(it){
+ const st=variantState(it),base=st.vs[st.baseIdx],ov=st.overlayIdx>=0?st.vs[st.overlayIdx]:null;
+ const gal=galleryOf(it),half=Math.ceil(gal.length/2),left=gal.slice(0,half),right=gal.slice(half);
+ const card=(g,side)=>`<button class="map-loc ${side}" ${g.target?`data-gloc="${esc(g.target)}"`:"disabled"}
+  title="${esc(g.name)}"><img src="${esc(g.img)}" alt="" loading="lazy"><span>${esc(g.name)}</span></button>`;
+ return `<div class="map-variant-bar">
+  <label>Modelo do mapa <select id="map-variant">${st.vs.map((v,i)=>`<option value="${i}" ${i===st.baseIdx?"selected":""}>${esc(v.label)}</option>`).join("")}</select></label>
+  <label>Sobrepor outro modelo <select id="map-overlay"><option value="-1">Nenhum</option>${st.vs.map((v,i)=>`<option value="${i}" ${i===st.overlayIdx?"selected":""}>${esc(v.label)}</option>`).join("")}</select></label>
+  <label>Opacidade da sobreposição <input type="range" id="map-overlay-op" min="5" max="95" value="${Math.round(st.op*100)}"></label>
+ </div>
+ <div class="map-pattern">
+  <div class="map-locs left">${left.map(g=>card(g,"left")).join("")}</div>
+  <figure class="map-planta"><figcaption class="map-planta-cap">${esc(base.label)}</figcaption>
+   <span class="map-planta-wrap"><img src="${esc(variantImg(it,base))}" alt="Mapa de ${esc(it.name)}">
+   ${ov?`<img class="map-planta-overlay" src="${esc(variantImg(it,ov))}" alt="" style="opacity:${st.op}">`:""}</span>
+   ${base.desc?`<figcaption>${esc(base.desc)}</figcaption>`:""}
+   ${base.credit?`<figcaption>Imagem: ${esc(base.credit)}</figcaption>`:""}
+   <button class="primary" id="game-open-board">Abrir no Board editável</button></figure>
+  <div class="map-locs right">${right.map(g=>card(g,"right")).join("")}</div></div>
+  ${gal.length?`<p class="muted map-locs-note">Locais do mapa — clique numa foto para abrir o local.</p>`:""}`;}
+function detail(it){
+ const isMap=it.kind==="mapas"&&it.img;
+ const visual=isMap?mapPattern(it):it.img?`<figure class="game-figure kind-${esc(it.kind||"geral")}"><span class="game-figure-stage"><img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy"></span>${it.credit?`<figcaption>Imagem: ${esc(it.credit)}</figcaption>`:""}</figure>`:`<div class="game-detail-mark" aria-hidden="true">${esc(GAMES[game].name.slice(0,1))}</div>`;
+ const sections=it.sections.map((sec,i)=>`<article class="game-section ${i===0?"lead":""}"><h4>${esc(sec.title)}</h4>
+  ${sec.lines.length>1?`<ul>${sec.lines.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p>${esc(sec.lines[0]||"")}</p>`}</article>`).join("");
+ return `<section class="panel game-detail game-detail-${esc(it.kind||"geral")}">
+ <div class="game-detail-top"><button class="ghost-btn" id="game-back">← Voltar</button>${it.tag?`<span class="tag">${esc(it.tag)}</span>`:""}</div>
+ <div class="game-detail-head"><p class="banner-eyebrow">${esc(GAMES[game].name)}</p><h3>${esc(it.name)}</h3>
+ ${it.summary?`<p class="game-detail-summary">${esc(it.summary)}${it.summary.length>=240?"…":""}</p>`:""}</div>
+ ${isMap?visual+`<div class="game-sections">${sections}</div>`:`<div class="game-detail-layout"><aside class="game-detail-visual">${visual}</aside><div class="game-sections">${sections}</div></div>`}
+ ${sources(it.src||allSources())}</section>`;}
+function bindGallery(kind){
+ const mv=$("#map-variant"),mo=$("#map-overlay"),mop=$("#map-overlay-op");
+ if(selected&&mv){const k=game+"|"+selected.name;
+  mv.onchange=()=>{detailVariant[k]=+mv.value;saveVariantState(selected);renderList(kind);};
+  if(mo)mo.onchange=()=>{detailOverlay[k]=+mo.value;saveVariantState(selected);renderList(kind);};
+  if(mop)mop.oninput=()=>{detailOverlayOp[k]=mop.value/100;saveVariantState(selected);
+   const o=$(".map-planta-overlay");if(o)o.style.opacity=detailOverlayOp[k];};}
+ $$("[data-gloc]").forEach(b=>b.onclick=()=>{
+  const t=mapsOf().find(m=>m.name===b.dataset.gloc);if(t){selected=t;renderList(kind);window.scrollTo(0,0);}});}
+function bindBack(render){const b=$("#game-back");if(b)b.onclick=()=>{selected=null;render();};}
+
+/* ---------- normalização por jogo ---------- */
+function heroesOf(){
+ if(game==="dbd")return dbdHeroes();
+ if(game==="deadlock")return [...(DB.deadlock.herois.lista||[]).map(h=>
+  item(h.nome||h.name,h.tipo_valve_pt_br||"",h,h.fontes,"","herois")),
+  ...(DB.deadlock.itens_lista||[]).map(i=>item(i.nome,"Item · "+i.categoria,
+   [{title:"Custo",lines:[i.custo]},{title:"Categoria",lines:[i.categoria]},
+    ...(i.descricao?[{title:"Descrição",lines:[i.descricao]}]:[])],null,"","itens"))];
+ if(game==="marvel")return Object.entries(DB.marvel.herois_por_funcao||{}).flatMap(([role,list])=>
+  list.map(h=>item(h.nome||h.name,role,h,h.fontes,"","herois")));
+ if(game==="lol")return [...(DB.lol.campeoes||[]).map(c=>
+   item(c.nome,(c.posicao||"").split("/")[0],c,DB.lol.fontes,c.classe+" "+c.posicao,"campeoes")),
+  ...(DB.lol.itens||[]).map(i=>item(i.nome,"Item · "+i.categoria,i,DB.lol.fontes,"","itens")),
+  ...(DB.lol.itens_componentes||[]).map(i=>item(i.nome,"Item · "+i.categoria,i,DB.lol.fontes,"","itens"))];
+ if(game==="fortnite"){const w=DB.fortnite.weapons||{};
+  const guns=(w.guns||[]).map(x=>item(x.name||x.nome,"Armas",x,null,"","itens"));
+  const special=[...(w.marvel_and_special||[]),...(w.unvaulted_items||[]),...(w.new_gizmos_reported||[]),
+   ...((DB.fortnite.vehicles_and_mobility||{}).mobility_items||[])]
+   .map(x=>typeof x==="string"?item(x,"Itens e mobilidade",[{title:"Resumo",lines:[x]}],null,"","itens")
+     :item(x.name||x.nome||"Item","Itens e mobilidade",x,null,"","itens"));
+  const arquivo=(DB.fortnite.itens_arquivo||[]).map(x=>item(x.nome,"Arquivo do jogo · "+x.tipo,
+   [{title:"Raridade",lines:[x.raridade]},{title:"Descrição",lines:[x.descricao].filter(Boolean)},
+    {title:"Stats",lines:[x.stats].filter(Boolean)},
+    {title:"Aviso",lines:["Arma dos arquivos do jogo (fn-api.cc) — pode não estar no loot atual da temporada."]}]
+   .filter(sec=>sec.lines.length),null,"","itens"));
+  return [...guns,...special,...arquivo].filter(x=>x.name);}
+ return[];}
+function mapsOf(){
+ if(game==="dbd")return dbdMaps();
+ if(game==="deadlock"){const m=DB.deadlock.mapa;
+  return [item(m.nome,"Mapa único · 3 lanes",m,DB.deadlock.fontes_gerais,"","mapas")];}
+ if(game==="marvel")return [...(DB.marvel.mapas_core_6v6||[]),...(DB.marvel.mapas_outros_arcade_evento_social||[])]
+  .map(m=>item(m.nome,m.modo||"",m,m.fontes,"","mapas"));
+ if(game==="lol")return (DB.lol.mapas||[]).map(m=>item(m.nome,m.jogadores+" · "+m.modo,m,m.fontes,"","mapas"));
+ if(game==="fortnite"){const m=DB.fortnite.map;
+  const main=item(m.name_pt||m.name_en,"Battle Royale · mapa da temporada",[
+   {title:"Descrição oficial",lines:cleanLines(m.description_official)},
+   {title:"Características",lines:cleanLines(m.features)},
+   {title:"Cofres e ruínas",lines:sectionsOf(m.vaults_and_ruins).flatMap(s=>s.lines)},
+   {title:"Loot e baús",lines:sectionsOf(DB.fortnite.loot).flatMap(s=>s.lines)},
+   {title:"Rotas e rotações",lines:sectionsOf(DB.fortnite.rotations_and_routes).flatMap(s=>s.lines)},
+   {title:"Veículos e mobilidade",lines:sectionsOf(DB.fortnite.vehicles_and_mobility).flatMap(s=>s.lines)},
+   {title:"Bosses",lines:cleanLines(DB.fortnite.bosses)},
+   {title:"Locais nomeados (42 no mapa)",lines:cleanLines(m.locais_42_html)},
+   {title:"Nota sobre contagens de baús",lines:cleanLines(m.chest_counts_note)}
+  ].filter(s=>s.lines.length),DB.fortnite.sources,m.name_en,"mapas");
+  const locs=(m.named_locations||[]).map(l=>item(l.name_pt||l.name_en||l.nome||"Local",
+   "Local nomeado"+(l.chest_spawn_spots_reported!=null?" · "+l.chest_spawn_spots_reported+" pontos de baú relatados":""),
+   [{title:"Notas",lines:cleanLines(l.notes)},{title:"Região",lines:cleanLines(l.region)},
+    ...(l.name_en&&l.name_pt&&l.name_en!==l.name_pt?[{title:"Nome em inglês",lines:[l.name_en]}]:[]),
+    ...(l.chest_spawn_spots_reported!=null?[{title:"Pontos de baú relatados",lines:[String(l.chest_spawn_spots_reported)]}]:[])
+   ].filter(s=>s.lines.length),DB.fortnite.sources,l.name_en,"locais"));
+  return [main,...locs];}
+ return[];}
+function academyOf(){
+ if(game==="dbd")return (DB.dbd.academia||[]).map(a=>item(a.nome,a.tag,[{title:"Detalhes",lines:a.linhas}],DB.dbd.fontes));
+ if(game==="deadlock")return [...Object.entries(DB.deadlock.mapa||{})
+   .filter(([k])=>k!=="nome"&&k!=="variantes").map(([k,v])=>item(label(k),"Guia do mapa",v)),
+  item("Itens da loja — 156 + 17 lendários","Loja",DB.deadlock.itens_loja),
+  item("Heróis recomendados para iniciantes","Heróis",[{title:"Relatados pelos guias",lines:cleanLines(DB.deadlock.herois.recomendados_para_iniciantes_relatados)},
+   {title:"Nota",lines:["Recomendação relatada nas fontes da pesquisa — confira a ficha de cada herói antes de escolher."]} ],DB.deadlock.herois.fontes),
+  item("Kit universal — movimento e defesa","Fundamentos",[{title:"Todos os heróis",lines:cleanLines(DB.deadlock.herois.kit_universal_pt_br)}],DB.deadlock.herois.fontes),
+  item("Tipos de herói (sem fila de função)","Composições",[
+   {title:"Contagem relatada por tipo",lines:Object.entries(DB.deadlock.herois.contagem_por_tipo_relatada||{}).map(([k,v])=>k+": "+v)},
+   {title:"Como montar",lines:cleanLines(DB.deadlock.herois.nota_funcoes_pt_br)}],DB.deadlock.herois.fontes)];
+ if(game==="marvel")return [...(DB.marvel.modos||[]).map(m=>item(m.nome,"Modo de jogo",m,m.fontes)),
+  item("Kits médicos (health packs)","Fundamentos",DB.marvel.health_packs_geral),
+  item("Funções — Vanguarda, Duelista e Estrategista","Composições",
+   Object.entries(DB.marvel.herois_por_funcao||{}).map(([role,list])=>({title:role+" ("+list.length+")",
+    lines:[list.map(h=>h.nome).join(", ")]}))),
+  item("Mapas core 6v6 por modo","Mapas",(DB.marvel.modos||[]).filter(m=>(m.mapas_core||[]).length)
+   .map(m=>({title:m.nome,lines:m.mapas_core}))),
+  item("Mapas no competitivo da Season 11.5","Mapas",[{title:"Competitivo",
+   lines:(DB.marvel.mapas_core_6v6||[]).filter(m=>m.competitivo_11_5).map(m=>m.nome+" — "+m.modo)}])];
+ if(game==="lol"){const pos={},cls={};
+  for(const c of DB.lol.campeoes||[]){for(const x of String(c.posicao||"").split("/"))pos[x]=(pos[x]||0)+1;
+   cls[c.classe]=(cls[c.classe]||0)+1;}
+  return [...(DB.lol.academia||[]).map(a=>
+   item(a.nome,"Academia",[{title:"Detalhes",lines:a.linhas}],a.fontes)),
+   item("Posições — Top, Jungle, Mid, ADC e Suporte","Composições",[
+    {title:"Campeões por posição habitual (flex conta em mais de uma)",
+     lines:Object.entries(pos).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+": "+v)},
+    {title:"Nota",lines:["Posição habitual relatada no patch — não é classificação oficial da Riot; muitos campeões são flex."]}],DB.lol.fontes),
+   item("Classes dos campeões","Campeões",[{title:"Contagem por classe",
+    lines:Object.entries(cls).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+": "+v)}],DB.lol.fontes),
+   item("Mapas e modos","Mapas",(DB.lol.mapas||[]).map(m=>({title:m.nome,lines:[m.jogadores+" · "+m.modo]}))),
+   item("Itens lendários por categoria","Itens",Object.entries((DB.lol.itens||[]).reduce((a,i)=>{
+     (a[i.categoria]=a[i.categoria]||[]).push(i.nome);return a;},{}))
+    .map(([k,v])=>({title:k+" ("+v.length+")",lines:[v.join(", ")]})))];}
+ if(game==="fortnite")return [item("Temporada atual","Temporada",DB.fortnite.season),
+  item("Loot e baús","Loot",DB.fortnite.loot),
+  item("Rotas e rotações","Rotação",DB.fortnite.rotations_and_routes),
+  item("Veículos e mobilidade","Mobilidade",DB.fortnite.vehicles_and_mobility),
+  item("Bosses e drops relatados","Bosses",[{title:"Bosses",lines:cleanLines(DB.fortnite.bosses)}],DB.fortnite.sources),
+  item("Arsenal da temporada — resumo","Armas",[
+   {title:"Resumo do arsenal",lines:cleanLines(DB.fortnite.weapons.pool_summary)},
+   {title:"Hotfix de 10/12/2026",lines:cleanLines(DB.fortnite.weapons.hotfix_2026_12_10_summary)},
+   {title:"Nota sobre dano e raridade",lines:cleanLines(DB.fortnite.weapons.note)}],DB.fortnite.sources),
+  item("Locais nomeados da ilha","Mapas",[{title:"Locais",
+   lines:(DB.fortnite.map.named_locations||[]).map(l=>l.name_pt||l.name_en)}],DB.fortnite.sources)];
+ return[];}
+function allSources(){return game==="dbd"?DB.dbd.fontes:game==="deadlock"?DB.deadlock.fontes_gerais:game==="marvel"?DB.marvel.fontes:game==="lol"?DB.lol.fontes:DB.fortnite.sources;}
+function sentSources(){return (DB[game]&&DB[game].fontes_enviadas)||[];}
+function sentSourcesHtml(){const list=sentSources();if(!list.length)return"";
+ const drive=DB[game].pasta_drive_enviada;
+ return `<section class="panel"><h3>Fontes enviadas — ${esc(GAMES[game].name)} (${list.length})</h3>
+ <p class="muted">Links enviados em 16/12/2026, cruzados com os dados do site. Divergências e fontes desatualizadas estão marcadas; nada foi somado ou inventado.</p>
+ ${drive?`<p><a href="${esc(drive.url)}" target="_blank" rel="noopener noreferrer">${esc(drive.rotulo)} ↗</a></p>`:""}
+ <div class="sent-sources">${list.map(s=>`<div class="sent-source${s.nota?" has-note":""}">
+  <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.rotulo)} ↗</a>
+  <span class="muted">${esc(s.url)}</span>${s.nota?`<p class="source-note">⚠ ${esc(s.nota)}</p>`:""}</div>`).join("")}</div></section>`;}
+function uncertainties(){return game==="dbd"?DB.dbd.meta.incertezas_gerais:game==="deadlock"?DB.deadlock.incertezas_globais:game==="fortnite"?DB.fortnite.uncertainties_and_conflicts:game==="lol"?DB.lol.meta.incertezas_gerais:(DB.marvel.meta||{}).incertezas_gerais;}
+
+/* ---------- variantes de mapa (modelos da web, pessoa escolhe) ---------- */
+const V=(label,file,credit,desc)=>({label,file,credit,desc});
+const GC="Gamecoach (gamecoach.gg) — uso livre com crédito e link · arte do mapa © do estúdio";
+function variantsOf(it){
+ const n=it.name;
+ if(game==="deadlock")return [
+  V("Completo interativo (ruas + todas as camadas)","mapa-api-ruas.webp","Valve via Deadlock API (arquivos do jogo)","Base alinhada às posições exatas: ligue objetivos, neutros, lojas, cura, mobilidade, túneis, buffs e caixas nas Camadas do Board."),
+  V("Túneis subterrâneos (API)","mapa-api-tuneis.webp","Valve via Deadlock API","Rede subterrânea: Mid-Boss, lojas secretas e teleporters. Sobreponha sobre Ruas."),
+  V("Rat tunnels / vents (API)","mapa-api-rat-tunnels.webp","Valve via Deadlock API","Atalhos de vents para heróis pequenos/formas especiais."),
+  V("Objetivos (Guardians/Walkers/Patron)","mapa-variante-objetivos.webp",GC,"Planta desenhada com todas as defesas e o Mid-Boss."),
+  V("Lojas","mapa-variante-lojas.webp",GC,"Onde fica cada loja do mapa."),
+  V("Lanes / rotas","mapa-variante-lanes.webp",GC,"Caminhos das 3 lanes: York, Broadway e Greenwich."),
+  V("Callouts","mapa-variante-callouts.webp",GC,"Nomes das lanes para comunicação."),
+  V("Minimapa limpo (alta resolução)","mapa-variante-minimapa.webp","Deadlock Handbook (deadlockhandbook.com) · imagem © Valve","Minimapa do jogo sem anotações, para desenhar por cima."),
+  V("Ruas — base limpa 2048px","mapa-variante-ruas.webp","Deadlock Labs (deadlocklabs.gg) · mapa © Valve","Minimapa pós-City Never Sleeps em alta resolução, sem anotações."),
+  V("Túneis / underground","mapa-variante-tuneis.webp","Deadlock Labs (deadlocklabs.gg) · mapa © Valve","Camada subterrânea alinhada: lojas secretas, Mid-Boss, teleporters. Sobreponha sobre Ruas."),
+  V("Distritos (oficial Valve)","mapa-variante-distritos.webp","Valve Corporation — playdeadlock.com/cityneversleeps","Mapa ilustrado oficial dos 4 distritos (referência, sem escala do minimapa)."),
+  V("Lane Broadway (oficial Valve)","mapa-variante-broadway.webp","Valve Corporation — playdeadlock.com/cityneversleeps","Uptown, Times Square e Downtown."),
+  V("Lane Greenwich (oficial Valve)","mapa-variante-greenwich.webp","Valve Corporation — playdeadlock.com/cityneversleeps","Umbria, Central Park e Brownstones."),
+  V("Lane York (oficial Valve)","mapa-variante-york.webp","Valve Corporation — playdeadlock.com/cityneversleeps","Stock Exchange, Seaport e Fairfax."),
+  V("Minimapa do jogo (colorido)",null,it.credit||"Deadlock Wiki · © Valve","Modelo anterior, com ícones do jogo.")];
+ if(game==="lol"&&/Summoner/.test(n))return [
+  V("Objetivos (Dragon/Baron/Herald)","mapa-rift-objetivos.webp",GC,"Pits e lados azul/vermelho."),
+  V("Selva (camps)","mapa-rift-selva.webp",GC,"Todos os acampamentos da selva."),
+  V("Torres e inibidores","mapa-rift-torres.webp",GC,"Estruturas dos dois times."),
+  V("Callouts","mapa-rift-callouts.webp",GC,"Nomes das áreas do mapa."),
+  V("Swiftplay","mapa-rift-swiftplay.webp",GC,"Objetivos no modo Swiftplay."),
+  V("Clash","mapa-rift-clash.webp",GC,"Objetivos no Clash."),
+  V("Oficial limpo (Data Dragon)",null,it.credit||"Riot Games · Data Dragon","Minimapa oficial sem anotações.")];
+ if(game==="lol"&&/Howling/.test(n))return [
+  V("ARAM (relíquias de cura)","mapa-abyss-aram.webp",GC,"Health Relics e lados."),
+  V("Torres e inibidores","mapa-abyss-torres.webp",GC,"Estruturas da ponte."),
+  V("Callouts","mapa-abyss-callouts.webp",GC,"Nomes das áreas."),
+  V("ARAM: Mayhem","mapa-abyss-mayhem.webp",GC,"Objetivos do Mayhem."),
+  V("Oficial limpo (Data Dragon)",null,it.credit||"Riot Games · Data Dragon","Minimapa oficial sem anotações.")];
+ if(game==="fortnite"&&/Barreira|Barrier/.test(n))return [
+  V("Ilha sem rótulos","map/barrier-bay.webp","Epic Games via fortnite-api.com","Mapa oficial limpo — baús e POIs vêm nas camadas do Board."),
+  V("POIs rotulados (EN)","map/barrier-bay-pois.webp","Epic Games via fortnite-api.com","Locais nomeados escritos no mapa."),
+  V("Arte aérea oficial","map/barrier-bay-aerial.webp","Epic Games","Vista aérea da ilha.")];
+ if(game==="dbd"){
   /* Só mapas que existem na web (sem recriação): ortogonais reais do
      u/DrBabyhead (Ormond/Blood Lodge/Yamaoka + porão), renderizados
      SamoelColt & hapygahs, Trickster da wiki, callouts clock Hens333 e
@@ -1212,7 +1411,7 @@ async function fetchJsonRetry(urls,ms){
 async function loadGame(g){
  if(g==="overwatch"||DB[g])return DB;
  if(loadPromises[g])return loadPromises[g];
- const v=window.ASSET_V||"2026-12-16-35";
+ const v=window.ASSET_V||"2026-12-16-36";
  loadPromises[g]=(async()=>{
   /* Manifesto de imagens NAO bloqueia a tela: busca em paralelo com
      timeout proprio; se travar/falhar, o jogo abre sem ele e as
@@ -1273,8 +1472,11 @@ function applyGame(targetView="home"){
  }
  $$("main").forEach(m=>m.hidden=m.id!=="view-games");
  if(root())root().innerHTML='<section class="panel">Carregando dados do jogo…</section>';
- load().then(()=>{if(seq===switchSeq&&game!=="overwatch")go(targetView);})
-  .catch(()=>{if(seq!==switchSeq||game==="overwatch")return;
+ load().then(()=>{if(seq!==switchSeq||game==="overwatch")return;
+   try{go(targetView);}catch(err){console.error("render",game,targetView,err);
+    root().innerHTML='<section class="panel"><h2>Erro ao mostrar esta tela.</h2><p class="muted">Os dados carregaram, mas a tela falhou. Tente de novo — se persistir, recarregue a página.</p><button class="primary" id="game-load-retry">Tentar de novo</button></section>';
+    const b=$("#game-load-retry");if(b)b.onclick=()=>applyGame(targetView);}})
+  .catch(err=>{if(seq!==switchSeq||game==="overwatch")return;console.error("loadGame",game,err);
    root().innerHTML='<section class="panel"><h2>Não foi possível carregar os dados deste jogo.</h2><p class="muted">A conexão pode ter travado. Tente de novo — se persistir, recarregue a página.</p><button class="primary" id="game-load-retry">Tentar de novo</button></section>';
    const b=$("#game-load-retry");if(b)b.onclick=()=>applyGame(targetView);});}
 
