@@ -1,7 +1,7 @@
 "use strict";
 /* Contas pessoais: cada cadastro é único e isolado. Sem conta, você está no
    modo convidado (dados só neste navegador + resgatáveis). Com conta, perfil,
-   histórico, estratégias, pool, times e replays são só seus, no servidor. */
+   histórico, estratégias, pool, e times são só seus, no servidor. */
 (() => {
 const PERSONAL = {
   "otc-pool":"pool","otc-team-players":"teamPlayers","otc-battletag":"battletag",
@@ -77,7 +77,7 @@ function modalHtml(mode) {
   const user = window.OTC_ACCOUNT;
   if (user) return `<h3>Minha conta</h3>
     <p><b>${escA(user.name)}</b><br><span class="muted">${escA(user.email)}</span></p>
-    <p class="muted">Seus dados são só seus: perfil, histórico, estratégias, pool, times e replays ficam isolados nesta conta.</p>
+    <p class="muted">Seus dados são só seus: perfil, histórico, estratégias, pool, e times ficam isolados nesta conta.</p>
     <form id="auth-pw-form" class="player-form">
       <input type="password" id="auth-pw-current" placeholder="Senha atual" autocomplete="current-password" aria-label="Senha atual">
       <input type="password" id="auth-pw-next" placeholder="Nova senha (8+ caracteres)" autocomplete="new-password" aria-label="Nova senha">

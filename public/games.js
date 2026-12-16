@@ -16,7 +16,7 @@ const GAMES={
   heroSub:"Armas e itens da temporada + 64 armas dos arquivos do jogo.",mapSub:"Barrier Bay / Baía da Barreira: locais, baús, rotas e rotações."},
  marvel:{name:"Marvel Rivals",accent:"#F87171",accent2:"#38BDF8",tag:"Hero shooter 6v6 · Season 11.5",heroesLabel:"Heróis",kicker:"Heróis, flancos e objetivos",homeTitle:"Monte sua equipe de heróis",homeText:"Plantas, kits médicos, rotas e composições 6v6 com identidade própria.",
   heroSub:"56 heróis por função, com habilidades resumidas.",mapSub:"50 subáreas com planta vista de cima, foto do local, rotas e kits médicos."},
- dbd:{name:"Dead by Daylight",accent:"#E11D48",accent2:"#7F1D1D",tag:"Horror assimétrico 1v4 · Patch 10.3.2",heroesLabel:"Personagens",heroStat:"Killers, survivors e perks",kicker:"Névoa, ganchos e geradores",homeTitle:"Sobreviva à névoa",homeText:"Mapas com callouts clock, killers, survivors, perks, itens e árvore de habilidades de cada personagem.",
+ dbd:{name:"Dead by Daylight",accent:"#E11D48",accent2:"#7F1D1D",tag:"Horror assimétrico 1v4 · Patch 10.3.2",heroesLabel:"Personagens",heroStat:"Killers, survivors e perks",kicker:"Névoa, ganchos e geradores",homeTitle:"Sobreviva à névoa",homeText:"Mapas vistos de cima renderizados (callouts clock como alternativa), killers, survivors, perks, itens e árvore de habilidades de cada personagem.",
   heroSub:"45 killers, 55 survivors, 330 perks, itens, add-ons e offerings.",mapSub:"47 mapas em 22 realms, com layout top-down/callouts e Board editável."},
  lol:{name:"League of Legends",accent:"#0AC8B9",accent2:"#C8AA6E",tag:"MOBA 5v5 · Patch 26.24",heroesLabel:"Campeões",heroStat:"Campeões e itens",kicker:"Draft, selva e objetivos épicos",homeTitle:"Leia o Rift antes do draft",homeText:"Campeões, itens, rotas, buffs e objetivos para planejar os cinco papéis.",
   heroSub:"173 campeões, itens lendários e 109 componentes/consumíveis.",mapSub:"Summoner's Rift e ARAM: rotas, selva, objetivos e timers."}};
@@ -345,9 +345,15 @@ function variantsOf(it){
   V("POIs rotulados (EN)","map/barrier-bay-pois.webp","Epic Games via fortnite-api.com","Locais nomeados escritos no mapa."),
   V("Arte aérea oficial","map/barrier-bay-aerial.webp","Epic Games","Vista aérea da ilha.")];
  if(game==="dbd"){
-  const vs=[];
-  const call=imgFor("callouts",it.name),planta=imgFor("plantas",it.name);
-  if(call)vs.push(V("Callouts clock (top-down)","callouts/"+slugify(it.name)+".webp","Layout clock de Hens333 (hens333.com/callouts), imagens de Lethiuh","Mapa dividido como relógio: 12 no topo (main building), 6 embaixo. Tiles, pallets e spawns variam por partida."));
+  const vs=[];const sl=slugify(it.name);
+  const top=imgFor("topdown",it.name),call=imgFor("callouts",it.name),planta=imgFor("plantas",it.name);
+  if(imgFor("topdown",it.name+" ortogonal"))vs.push(V("Vista de cima renderizada (ortogonal)","topdown/"+sl+"-ortogonal.webp","Render top-down de u/DrBabyhead — Reddit r/deadbydaylight (post 1i2803z) · arte © Behaviour Interactive","Mapa visto de cima com as texturas do jogo, como a referência enviada. Tiles e spawns variam por partida."));
+  if(imgFor("topdown",it.name+" andar superior ortogonal"))vs.push(V("Vista de cima — andar superior (ortogonal)","topdown/"+sl+"-andar-superior-ortogonal.webp","Render top-down de u/DrBabyhead — Reddit r/deadbydaylight (post 1i2803z) · arte © Behaviour Interactive","Andar superior do main building visto de cima."));
+  if(top)vs.push(V("Vista de cima renderizada","topdown/"+sl+".webp","SamoelColt & hapygahs — mapas isométricos/renderizados (Steam guide 2899093390) · arte © Behaviour Interactive","Mapa visto de cima renderizado, com main building, shack e setores clock. Tiles, pallets e spawns variam por partida."));
+  for(const fl of ["upper-floor","lower-floor"]){const f="topdown/"+sl+"-"+fl+".webp";
+   if(imgFor("topdown",it.name+" "+fl.replace("-"," ")))vs.push(V(fl==="upper-floor"?"Vista de cima — andar superior":"Vista de cima — andar inferior",f,"SamoelColt & hapygahs — mapas isométricos/renderizados (Steam guide 2899093390) · arte © Behaviour Interactive","Andar do mapa visto de cima renderizado."));}
+  if(call)vs.push(V("Callouts clock (alternativa)","callouts/"+slugify(it.name)+".webp","Layout clock de Hens333 (hens333.com/callouts), imagens de Lethiuh","Mapa dividido como relógio: 12 no topo (main building), 6 embaixo. Tiles, pallets e spawns variam por partida."));
+  vs.push(V("Porão visto de cima (ortogonal)","topdown/porao-ortogonal.webp","Render top-down de u/DrBabyhead — Reddit r/deadbydaylight (post 1i2803z) · arte © Behaviour Interactive","Porão genérico: 4 ganchos, escada e baú. Fica no main building ou na shack."));
   if(planta)vs.push(V("Outline / planta","plantas/"+slugify(it.name)+".webp","Dead by Daylight Wiki (wiki.gg) · arte © Behaviour Interactive","Contorno do mapa."));
   if(it.img)vs.push(V("Arte do mapa (IconMap)",null,it.credit||"Dead by Daylight Wiki · © Behaviour Interactive","Arte oficial do mapa."));
   return vs.length?vs:[V("Mapa",null,it.credit||"","")];}
@@ -1241,7 +1247,7 @@ function dbdMaps(){
   {title:"O que varia por partida",lines:["Tiles, pallets, janelas, geradores, ganchos, totens, baús, porão (main building ou shack) e portões têm spawns com regras e aleatoriedade: o layout mostra a estrutura e os callouts, não uma trial garantida. Use as camadas do Board para marcar o que você viu e desenhar rotas."]},
   {title:"Status",lines:[m.status]}
  ].filter(sec=>sec.lines.length),D.fontes,m.realm+" "+m.tipo,"mapas"))
-  .map(it=>{if(!it.img)it.img=imgFor("callouts",it.name);return it;});}
+  .map(it=>{const t=imgFor("topdown",it.name)||imgFor("topdown",it.name+" upper floor");if(t){it.img=t;it.credit="Vista de cima renderizada de SamoelColt & hapygahs (Steam) · arte © Behaviour Interactive";}else if(!it.img)it.img=imgFor("callouts",it.name);return it;});}
 function dbdLayers(it){
  const clock=[];
  const pos={12:[.5,.07],1:[.72,.12],2:[.88,.28],3:[.93,.5],4:[.88,.72],5:[.72,.88],6:[.5,.93],
@@ -1372,7 +1378,7 @@ function go(v){view=v;query="";filter="Todos";selected=null;
  $$("#main-nav button[data-view]").forEach(b=>b.classList.toggle("active",
   b.dataset.view===({home:"home",maps:"library",board:"library",heroes:"heroes",academy:"academy",strategies:"strategies",comps:"comps",skills:"skills"}[v])));
  render();window.scrollTo(0,0);}
-async function load(){if(DB)return DB;const v=window.ASSET_V||"2026-12-16-28";
+async function load(){if(DB)return DB;const v=window.ASSET_V||"2026-12-16-31";
  const [r,ra]=await Promise.all([fetch("/data/games.json?v="+v),fetch("/games-assets/manifest.json?v="+v).catch(()=>null)]);
  if(!r.ok)throw new Error("games.json "+r.status);DB=await r.json();
  if(ra&&ra.ok)ASSETS=await ra.json().catch(()=>({}));return DB;}
@@ -1405,7 +1411,7 @@ function applyGame(targetView="home"){
  if(heroBtn)heroBtn.textContent=game==="overwatch"?"Heróis":GAMES[game].heroesLabel;
  const logo=$(".logo-text");if(logo&&window.siteLogoHtml)logo.innerHTML=window.siteLogoHtml();
  $$("#main-nav button[data-view]").forEach(b=>{
-  const owOnly=["replays","teams"].includes(b.dataset.view);
+  const owOnly=["teams"].includes(b.dataset.view);
   b.style.display=game!=="overwatch"&&owOnly?"none":"";
   b.classList.remove("active");});
  const more=$(".nav-more");if(more)more.style.display=game!=="overwatch"?"none":"";
@@ -1517,12 +1523,12 @@ function renderCommandCenter(){
   <button type="button" data-workspace-view="comps"><b>Minhas composições</b><span>Abrir →</span></button>
   <button type="button" data-workspace-teams="1"><b>Equipes</b><span>Overwatch →</span></button></div>`;
  const items=[...(activity.maps||[]).map(x=>({...x,type:"Mapa"})),...(activity.heroes||[]).map(x=>({...x,type:"Personagem"})),
-  ...(activity.strategies||[]).map(x=>({...x,type:"Estratégia"})),...(activity.replays||[]).map(x=>({...x,type:"Replay"}))]
+  ...(activity.strategies||[]).map(x=>({...x,type:"Estratégia"}))]
   .sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,6);
  const act=$("#activity-card");
  if(act)act.innerHTML=`<p class="about-kicker">Atividade e inteligência</p><h3>Registros recentes</h3>
   ${items.length?`<ul class="activity-list">${items.map(x=>`<li><span>${esc(x.type)}: ${esc(x.name)}</span><small>${x.at?new Date(x.at).toLocaleDateString(document.documentElement.lang||"pt-BR"):""}</small></li>`).join("")}</ul>`
-  :`<div class="empty-state">Nenhum mapa, personagem, estratégia ou replay registrado neste navegador ainda.</div>`}`;
+  :`<div class="empty-state">Nenhum mapa, personagem ou estratégia registrado neste navegador ainda.</div>`}`;
  const archive=$("#archive-grid");
  if(archive)archive.innerHTML=Object.entries(LANDING_GAMES).map(([key,g])=>`<button type="button" class="archive-card" data-archive-game="${key}" style="--ga:${g.accent}">
   <span>Academia · ${esc(g.category)}</span><b>${esc(g.name)}</b><span>${esc(g.tools)}</span><strong>${g.guides}</strong><span>guias e aulas</span></button>`).join("");

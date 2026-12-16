@@ -447,7 +447,20 @@ function syncPoolBadges(){
 
 // ---------- Pacote de melhoria: busca global, counters, ult tracker, card PNG ----------
 // Busca global (Ctrl/Cmd+K): heróis, mapas, callouts e glossário agrupados.
-let globalSearchItems=null,globalSearchSel=0,globalSearchFlat=[];
+let globalSearchItems=null,globalSearchSel=0,globalSearchFlat=[],globalSearchExtra=[];
+const GS_GAMES={deadlock:"Deadlock",fortnite:"Fortnite",marvel:"Marvel Rivals",lol:"League of Legends",dbd:"Dead by Daylight"};
+fetch("/data/games.json?v="+(window.ASSET_V||"")).then(r=>r.ok?r.json():null).then(db=>{
+ if(!db)return;const seen=new Set();
+ const walk=(g,v,depth)=>{if(depth>5||!v)return;
+  if(Array.isArray(v)){v.forEach(x=>walk(g,x,depth+1));return;}
+  if(typeof v==="object"){const name=v.nome||v.name;
+   if(typeof name==="string"&&name.length>1&&name.length<80){
+    const key=g+"|"+name;if(!seen.has(key)){seen.add(key);
+     globalSearchExtra.push({group:GS_GAMES[g],kind:"game",game:g,key:name,title:name,
+      sub:GS_GAMES[g],hay:slug(name+" "+GS_GAMES[g])});}}
+   Object.values(v).forEach(x=>walk(g,x,depth+1));}};
+ Object.keys(GS_GAMES).forEach(g=>walk(g,db[g],0));
+ globalSearchItems=null;}).catch(()=>{});
 function buildGlobalSearchIndex(){
  const items=[];
  (DATA.herois?.heroes||[]).forEach(h=>items.push({group:"Heróis",kind:"hero",key:h.key,
@@ -463,12 +476,12 @@ function buildGlobalSearchIndex(){
    point:p,hay:slug(p.rotulo+" "+mapName)}));});
  GLOSSARY.forEach(([term,def])=>items.push({group:"Glossário",kind:"glossary",
   key:term,title:term,sub:def,hay:slug(term+" "+def)}));
- return items;}
+ return items.concat(globalSearchExtra);}
 function globalSearchResults(q){
  const needle=slug(q||"");if(!needle)return[];
  if(!globalSearchItems||globalSearchItems.length<60)globalSearchItems=buildGlobalSearchIndex();
  const score=it=>it.hay.startsWith(needle)?0:it.hay.includes(" "+needle)?1:it.hay.includes(needle)?2:9;
- const caps={Heróis:6,Mapas:6,Callouts:8,Glossário:5},seen={};
+ const caps={Heróis:6,Mapas:6,Callouts:8,Glossário:5,Deadlock:5,Fortnite:5,"Marvel Rivals":5,"League of Legends":5,"Dead by Daylight":5},seen={};
  return globalSearchItems.map(it=>[score(it),it]).filter(([s])=>s<9)
   .sort((a,b)=>a[0]-b[0]||a[1].title.localeCompare(b[1].title))
   .map(([,it])=>it).filter(it=>(seen[it.group]=(seen[it.group]||0)+1)<=caps[it.group]);}
@@ -480,6 +493,7 @@ function openGlobalSearchResult(it){
   openBoard(m);layers.callouts=true;syncQuick();renderOverlay();
   coachMarkers=[{x:it.point.x,y:it.point.y,label:it.title}];renderOverlay();
   setTimeout(()=>info(it.title,[it.sub,"Callout destacado no mapa."]),60);}
+ else if(it.kind==="game"){if(window.OTCGames)window.OTCGames.pickGame(it.game,"heroes");}
  else if(it.kind==="glossary"){openGlossary();
   setTimeout(()=>{document.querySelectorAll("#glossary-dialog .glossary-item").forEach(el=>{
    const hit=el.querySelector("b")?.textContent===it.key;
@@ -492,14 +506,14 @@ function openGlobalSearch(){
  ov.innerHTML=`<div class="picker gs-picker" role="dialog" aria-modal="true" aria-label="Busca global">
   <header><h4>Busca global</h4><span class="gs-kbd"><kbd>↑</kbd><kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir · <kbd>Esc</kbd> fechar</span>
   <button type="button" class="picker-close" aria-label="Fechar">×</button></header>
-  <input type="search" class="picker-search gs-input" placeholder="Buscar herói, mapa, callout ou termo…" aria-label="Buscar herói, mapa, callout ou termo" autocomplete="off">
+  <input type="search" class="picker-search gs-input" placeholder="Buscar em todos os jogos: herói, mapa, item, killer…" aria-label="Buscar herói, mapa, callout ou termo" autocomplete="off">
   <div class="gs-results" role="listbox" aria-label="Resultados da busca"></div></div>`;
  document.body.appendChild(ov);
  const input=ov.querySelector(".gs-input"),box=ov.querySelector(".gs-results");
  const draw=()=>{
   globalSearchFlat=globalSearchResults(input.value);
   globalSearchSel=Math.min(globalSearchSel,Math.max(0,globalSearchFlat.length-1));
-  if(!slug(input.value)){box.innerHTML=`<p class="muted gs-empty">Digite para buscar em heróis, mapas, callouts e no glossário.</p>`;return;}
+  if(!slug(input.value)){box.innerHTML=`<p class="muted gs-empty">Digite para buscar nos 6 jogos: heróis, mapas, itens, killers, callouts e glossário.</p>`;return;}
   if(!globalSearchFlat.length){box.innerHTML=`<p class="muted gs-empty">Nada encontrado para essa busca.</p>`;return;}
   let lastGroup="",idx=-1;
   box.innerHTML=globalSearchFlat.map(it=>{idx++;

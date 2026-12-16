@@ -1,7 +1,7 @@
 "use strict";
 // Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
 // revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
-const ASSET_V="2026-12-16-28";
+const ASSET_V="2026-12-16-31";
 const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // localStorage pode conter valor antigo/corrompido: nunca deixe um JSON
@@ -136,7 +136,7 @@ function bindSettings(){const menu=$("#settings-menu"),btn=$("#settings-btn");if
 
 // Atividade recente real: consultas locais + registros do servidor.
 function activity(){const a=storedJson("otc-activity",{},v=>v&&typeof v==="object"&&!Array.isArray(v));
- for(const k of["maps","heroes","strategies","replays"])if(!Array.isArray(a[k]))a[k]=[];
+ for(const k of["maps","heroes","strategies"])if(!Array.isArray(a[k]))a[k]=[];
  return a;}
 function trackActivity(type,item){if(!item?.name)return;const a=activity();
  a[type]=[{...item,at:Date.now()},...(a[type]||[]).filter(x=>x.name!==item.name)].slice(0,5);
@@ -146,14 +146,11 @@ const relTime=ts=>{if(!ts)return"";const d=Date.now()-new Date(ts).getTime();
  if(d<864e5)return"há "+Math.round(d/36e5)+" h";
  return new Date(ts).toLocaleDateString((window.OTC_I18N?.locale||"pt-BR"));};
 async function renderRecent(){const el=$("#activity-grid");if(!el)return;
- const a=activity();let strats=[],replays=[];
- try{[strats,replays]=await Promise.all([api("/api/strategies"),api("/api/replays")]);}catch{}
+ const a=activity();let strats=[];
+ try{strats=await api("/api/strategies");}catch{}
  const stratItems=[...(a.strategies||[]),
   ...strats.filter(x=>!(a.strategies||[]).some(y=>y.name===x.name))
    .map(x=>({name:x.name,sub:x.map,at:x.createdAt,id:x.id}))].slice(0,5);
- const replayItems=[...(a.replays||[]),
-  ...replays.filter(x=>!(a.replays||[]).some(y=>y.name===(x.code||"Sem código")))
-   .map(x=>({name:x.code||"Sem código",sub:[x.map,x.hero].filter(Boolean).join(" · "),at:x.createdAt}))].slice(0,5);
  const col=(title,icon,items,empty,attr,go,goLabel)=>`<section class="activity-col">
   <h3>${ic(icon)} ${title}</h3>${items.length?items.map(x=>
    `<button class="activity-item" ${attr}="${esc(x.key||x.name)}">
@@ -164,12 +161,10 @@ async function renderRecent(){const el=$("#activity-grid");if(!el)return;
  el.innerHTML=
   col("Mapas consultados","map",a.maps||[],"Nenhum mapa aberto ainda. Abra um mapa na biblioteca e ele aparece aqui.","data-recent-map","library","Explorar mapas")+
   col("Heróis analisados","hero",a.heroes||[],"Nenhuma ficha aberta ainda. Consulte um herói para registrar aqui.","data-recent-hero","heroes","Consultar heróis")+
-  col("Estratégias acessadas","folder",stratItems,"Nenhuma estratégia acessada recentemente. Suas estratégias consultadas aparecerão aqui.","data-recent-strat","strategies","Estratégias")+
-  col("Replays registrados","play",replayItems,"Nenhum replay registrado ainda.","data-recent-replay","replays","Replays");
+  col("Estratégias acessadas","folder",stratItems,"Nenhuma estratégia acessada recentemente. Suas estratégias consultadas aparecerão aqui.","data-recent-strat","strategies","Estratégias");
  $$("[data-recent-map]").forEach(b=>b.onclick=()=>{const m=CATALOG.find(x=>x.name===b.dataset.recentMap);if(m)openBoard(m);});
  $$("[data-recent-hero]").forEach(b=>b.onclick=()=>{show("heroes");heroDetail(b.dataset.recentHero);});
  $$("[data-recent-strat]").forEach(b=>b.onclick=()=>show("strategies"));
- $$("[data-recent-replay]").forEach(b=>b.onclick=()=>show("replays"));
  $$("[data-activity-go]").forEach(b=>b.onclick=()=>show(b.dataset.activityGo));
  const clear=$("#activity-clear");
  if(clear)clear.onclick=()=>{localStorage.removeItem("otc-activity");renderRecent();};}
@@ -219,7 +214,7 @@ async function ensureCompsRendered(attempt=0,force=false){
   console.error("Falha ao renderizar Composições",err);
   compsFallback("Não foi possível abrir as composições",
    "O módulo tático não carregou corretamente. Toque em tentar novamente; se persistir, recarregue a página para trocar o cache antigo.");}}
-function show(view){["landing","home","library","board","heroes","comps","academy","replays","teams","strategies","scanner","player","mega","complab","games"].forEach(v=>$("#view-"+v).hidden=v!==view);
+function show(view){["landing","home","library","board","heroes","comps","academy","teams","strategies","scanner","player","mega","complab","games"].forEach(v=>$("#view-"+v).hidden=v!==view);
  $$("#main-nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));const moreBtn=$(".nav-more-btn");if(moreBtn)moreBtn.classList.toggle("active",["scanner","player","mega","complab"].includes(view));const moreMenu=$(".nav-more-menu");if(moreMenu)moreMenu.hidden=true;if(moreBtn)moreBtn.setAttribute("aria-expanded","false");
  if(view==="strategies")loadStrategies();if(view==="comps")ensureCompsRendered();if(view==="home")renderRecent();if(view==="player"&&typeof ensurePlayerRendered==="function")ensurePlayerRendered();if(view==="mega"&&typeof ensureMegaRendered==="function")ensureMegaRendered();window.scrollTo(0,0);}
 $$("#main-nav button[data-view]").forEach(b=>b.onclick=()=>show(b.dataset.view));
@@ -234,7 +229,7 @@ const TOOLS_PRIMARY=[
 const TOOLS_SECONDARY=[
  ["board-hg","tri","High grounds","372 posições elevadas com área delimitada e filtro por parte do mapa.","Posições","orange","372 posições"],
  ["board-coach","target","Coach IA","Análise da formação no Board, com relatório em 9 itens.","Análise","purple","Relatório em 9 itens"],
- ["replays","play","Replays","Momentos registrados e revisão ligada ao mapa.","Revisão","blue","Momentos no mapa"],
+ ["mega","target","Ferramentas+","Busca, tier list, patches, comunidade, overlay e comparador.","Extras","purple","6 ferramentas"],
  ["strategies","folder","Estratégias","Estratégias, composições e análises salvas.","Planejamento","purple","Salvas no servidor"],
  ["teams","users","Equipes","Roster, permissões, treinos e biblioteca.","Organização","green","Roster e treinos"],
  ["comps","users","Composições","Arquétipos, confrontos, pool pessoal e plano de jogo por estilo.","Estilos","purple","5 arquétipos"],
