@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Overlay — Overwatch Tactical Coach</title>
+<style>
+html,body{margin:0;background:transparent;font-family:Arial,Helvetica,sans-serif;color:#fff}
+.overlay{display:inline-flex;flex-direction:column;gap:8px;background:rgba(13,17,25,.82);
+ border:1px solid rgba(249,158,26,.65);border-radius:16px;padding:14px 18px;margin:10px}
+.overlay h1{font-size:22px;margin:0;letter-spacing:.4px}
+.overlay .map{color:#f99e1a;font-weight:700;font-size:15px}
+.heroes{display:flex;gap:12px}
+.hero{display:flex;flex-direction:column;align-items:center;gap:4px;width:86px}
+.hero img{width:72px;height:72px;object-fit:cover;border-radius:12px;border:2px solid rgba(255,255,255,.25)}
+.hero span{font-size:14px;font-weight:700;text-align:center}
+</style></head><body>
+<div class="overlay"><h1 id="title">Composição</h1><div class="map" id="map"></div>
+<div class="heroes" id="heroes"></div></div>
+<script>
+const q=new URLSearchParams(location.search);
+document.getElementById("title").textContent=q.get("title")||"Composição";
+document.getElementById("map").textContent=q.get("map")||"";
+const names={"d-va":"D.Va","d-mon":"D.Mon","soldier-76":"Soldier: 76","wrecking-ball":"Wrecking Ball","jetpack-cat":"Jetpack Cat"};
+document.getElementById("heroes").innerHTML=(q.get("heroes")||"").split(",").filter(Boolean)
+ .map(k=>`<div class="hero"><img src="/heroes/${k}.webp" alt=""><span>${names[k]||k.replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase())}</span></div>`).join("");
+</script></body></html>

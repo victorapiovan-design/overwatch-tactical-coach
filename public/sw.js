@@ -2,9 +2,9 @@
 // Ao trocar assets, suba a revisao nos dois lugares no mesmo deploy:
 // o SW novo instala, apaga os caches antigos, assume as paginas abertas
 // (skipWaiting + clients.claim) e a pagina recarrega uma vez (parity.js).
-const V="2026-12-16-1";
+const V="2026-12-16-2";
 const C="otc-"+V;
-const CORE=["/","/style.css","/i18n.js","/app.js","/modules.js","/parity.js","/tactics.js","/manifest.webmanifest"]
+const CORE=["/","/style.css","/i18n.js","/auth.js","/app.js","/modules.js","/parity.js","/tactics.js","/player.js","/mega.js","/manifest.webmanifest"]
  .map(u=>u==="/"?u:u+"?v="+V);
 self.addEventListener("install",e=>e.waitUntil(
  caches.open(C)

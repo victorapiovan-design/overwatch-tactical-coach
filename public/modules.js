@@ -218,7 +218,8 @@ function openLesson(id){const l=academyLessons().find(x=>x.id===id);
  $("#lesson-detail")?.scrollIntoView?.({behavior:"smooth"});}
 // ---------- Replay Center ----------
 let replaysCache=[];
-async function renderReplays(){replaysCache=await api("/api/replays");
+async function renderReplays(){try{replaysCache=await api("/api/replays");}
+ catch{loginPrompt("#replays-root","Seus replays");return;}
  $("#replays-root").innerHTML=`${pageHead("Revisão de partida","Replays",
   "Registre códigos e momentos, e revise cada um no Board com o Coach.")}
  <div class="panel"><h3>Guia do Replay Viewer oficial</h3>
@@ -259,9 +260,10 @@ function bindReplays(){$$("[data-moment-add]").forEach(b=>b.onclick=async()=>{co
 let teamsCache=[],actAs="Admin";
 const PERMS={Admin:["membros","biblioteca","treinos","editar"],Coach:["biblioteca","treinos","editar"],
 "Capitão":["treinos","editar"],Jogador:["visualizar"]};
-async function renderTeams(){teamsCache=await api("/api/teams");
+async function renderTeams(){try{teamsCache=await api("/api/teams");}
+ catch{loginPrompt("#teams-root","Suas equipes");return;}
  $("#teams-root").innerHTML=`${pageHead("Organização","Equipes",
-  "Roster, permissões, treinos e biblioteca. Sem multiusuário real nesta hospedagem: membros e permissões são modelados na interface; o compartilhamento é por exportar/importar JSON.")}
+  "Roster, permissões, treinos e biblioteca. Equipes salvas na sua conta, isoladas das de outras pessoas; membros e permissões são modelados na interface e o compartilhamento é por exportar/importar JSON.")}
  <div class="panel"><h3>Criar equipe</h3><input id="tm-name" placeholder="Nome da equipe">
  <input id="tm-tag" placeholder="Tag" maxlength="5"> <input type="color" id="tm-color" value="#f5a623">
  <button id="tm-add" class="primary">Criar</button>

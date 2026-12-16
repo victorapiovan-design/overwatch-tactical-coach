@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API — Overwatch Tactical Coach</title>
-<link rel="stylesheet" href="/style.css?v=2026-12-16-1">
+<link rel="stylesheet" href="/style.css?v=2026-12-16-2">
 <style>
 .api-wrap{max-width:920px;margin:0 auto;padding:28px 18px 60px}
 .api-wrap h1{font-size:30px;margin:8px 0}.api-wrap h2{margin:30px 0 10px;font-size:19px}
@@ -23,7 +23,7 @@ a{color:#35a7d8}
 <div class="api-note"><strong>Limite importante:</strong> esta API <strong>não acessa o replay interno da Blizzard</strong>. Não existe API pública oficial de replay — o código do replay só abre dentro do jogo. Aqui, replays são códigos e momentos registrados manualmente pelo usuário. Estatísticas de perfil vêm da OverFast API (não oficial) e, como fonte alternativa, da página oficial de carreira da Blizzard; só aparecem em perfis públicos; perfil privado é declarado como privado, sem estatísticas.</div>
 
 <h2>Autenticação</h2>
-<p>Leitura é pública. Se o servidor tiver a variável <code>API_KEY</code> definida, escrita (POST, PUT, DELETE) exige o header <code>x-api-key</code> ou <code>Authorization: Bearer &lt;chave&gt;</code>. Sem a variável, a escrita fica aberta (modo local/desenvolvimento).</p>
+<p>Heróis, mapas, perfil público e patch são leitura pública. Dados pessoais (estratégias, replays, histórico) exigem a sessão da conta (cookie de login) ou a <code>API_KEY</code> do servidor via header <code>x-api-key</code> — cada conta só enxerga os próprios dados. Cadastro e login: <code>POST /api/auth/register</code> e <code>POST /api/auth/login</code> com e-mail e senha; a senha é guardada com hash scrypt e a sessão em cookie HttpOnly.</p>
 
 <h2>Endpoints</h2>
 <table class="api-table">
@@ -39,6 +39,8 @@ a{color:#35a7d8}
 <tr><td class="method">GET · POST</td><td><code>/api/v1/strategies</code></td><td>Estratégias salvas na ferramenta.</td></tr>
 <tr><td class="method">GET · PUT · DELETE</td><td><code>/api/v1/strategies/:id</code></td><td>Consulta, edita e apaga uma estratégia.</td></tr>
 <tr><td class="method">GET</td><td><code>/api/v1/profile/:battletag</code></td><td>Estatísticas públicas do perfil via OverFast ou página oficial de carreira da Blizzard, com cache de 1 hora. Aceita <code>Nome-1234</code> ou <code>Nome#1234</code>.</td></tr>
+<tr><td class="method">POST</td><td><code>/api/auth/register · /api/auth/login · /api/auth/logout</code></td><td>Cadastro, login e saída da conta pessoal.</td></tr>
+<tr><td class="method">GET</td><td><code>/api/auth/me</code></td><td>Conta da sessão atual (ou modo convidado).</td></tr>
 <tr><td class="method">GET</td><td><code>/api/v1/openapi.json</code></td><td>Descrição OpenAPI dos endpoints.</td></tr>
 </table>
 
@@ -55,5 +57,5 @@ curl -X POST /api/v1/replays/&lt;id&gt;/moments -H "content-type: application/js
 <p>Listas respondem <code>{limit, offset, total, data}</code>. Erros respondem <code>{error}</code> com o status HTTP correspondente. Limite de 60 requisições por minuto por IP. Perfil é cacheado por 1 hora no servidor.</p>
 <p><a href="/api/v1">Ver o índice JSON da API</a> · <a href="/api/v1/openapi.json">OpenAPI</a></p>
 </div>
-<script src="/i18n.js?v=2026-12-16-1"></script>
+<script src="/i18n.js?v=2026-12-16-2"></script>
 </body></html>

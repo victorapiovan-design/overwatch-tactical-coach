@@ -1,7 +1,7 @@
 "use strict";
 // Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
 // revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
-const ASSET_V="2026-12-16-1";
+const ASSET_V="2026-12-16-2";
 const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // localStorage pode conter valor antigo/corrompido: nunca deixe um JSON
@@ -70,7 +70,13 @@ function patchForMode(h){const mk=modeKey();
   .slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));}
 const heroImg=h=>vUrl(`/heroes/${slug(h.name)}.webp`);
 async function api(path,method="GET",body){const r=await fetch(path,{method,headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
- if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||r.status);return r.json();}
+ if(!r.ok){const e=await r.json().catch(()=>({}));
+  if(e.code==="auth_required"&&window.openAccount)window.openAccount();
+  throw new Error(e.error||r.status);}return r.json();}
+function loginPrompt(root,title){const el=$(root);if(!el)return;
+ el.innerHTML=`<section class="panel"><h3>${title}</h3>
+ <p class="muted">Entre na sua conta para ver e salvar os seus dados. Cada conta é pessoal e única: nada se mistura com os dados de outra pessoa.</p>
+ <button class="primary" onclick="window.openAccount&&window.openAccount()">Entrar ou criar conta</button></section>`;}
 async function loadData(){const[p,c,h,he]=await Promise.all(["pontos","callouts","high-grounds","herois"].map(async n=>{
   const r=await fetch(vUrl(`/data/${n}.json`));
   if(!r.ok)throw new Error(`Falha ao carregar ${n}.json (${r.status})`);
@@ -212,9 +218,9 @@ async function ensureCompsRendered(attempt=0,force=false){
   console.error("Falha ao renderizar Composições",err);
   compsFallback("Não foi possível abrir as composições",
    "O módulo tático não carregou corretamente. Toque em tentar novamente; se persistir, recarregue a página para trocar o cache antigo.");}}
-function show(view){["home","library","board","heroes","comps","academy","replays","teams","strategies","scanner","player"].forEach(v=>$("#view-"+v).hidden=v!==view);
+function show(view){["home","library","board","heroes","comps","academy","replays","teams","strategies","scanner","player","mega"].forEach(v=>$("#view-"+v).hidden=v!==view);
  $$("#main-nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
- if(view==="strategies")loadStrategies();if(view==="comps")ensureCompsRendered();if(view==="home")renderRecent();if(view==="player"&&typeof ensurePlayerRendered==="function")ensurePlayerRendered();window.scrollTo(0,0);}
+ if(view==="strategies")loadStrategies();if(view==="comps")ensureCompsRendered();if(view==="home")renderRecent();if(view==="player"&&typeof ensurePlayerRendered==="function")ensurePlayerRendered();if(view==="mega"&&typeof ensureMegaRendered==="function")ensureMegaRendered();window.scrollTo(0,0);}
 $$("#main-nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
 const TOOLS_PRIMARY=[
  ["library","map","Mapas","Explore os campos de batalha, identifique rotas, coberturas e posições estratégicas.","Exploração","blue","66 mapas disponíveis","/maps/kings-row-thumb.webp"],
@@ -920,9 +926,18 @@ async function runCoach(){const mode=$("#coach-mode").value,q=$("#coach-q").valu
  <h4>4. Vulnerabilidades</h4>${li(r.vuln)}<h4>5. Recomendações</h4>${li(r.rec)}
  <h4>6. Alternativas</h4>${li(r.alt)}<h4>7. Justificativa</h4><p>${esc(r.justification)}</p>
  <h4>8. Confiança</h4><p>${r.conf}%</p><h4>9. Não verificado</h4><p>${esc(r.unverified)}</p>
- <button id="coach-save" class="primary">Salvar análise</button>`;
+ <button id="coach-save" class="primary">Salvar análise</button>
+ <button id="coach-pdf">Relatório em PDF</button>`;
  $("#coach-save").onclick=async()=>{await api("/api/analyses","POST",{map:cur.name,mode,report:r,markers:coachMarkers});
-  $("#coach-save").textContent="Análise salva ✓";};}
+  $("#coach-save").textContent="Análise salva ✓";};
+ const pdfBtn=$("#coach-pdf");if(pdfBtn)pdfBtn.onclick=()=>window.coachPdf&&coachPdf(
+  "Relatório do Coach — "+cur.name,
+  ["Situação: "+r.situation,r.focus?"Resposta: "+r.focus:"","Pontos positivos:",
+   ...r.pos.map(x=>"- "+x),"Problemas:",...r.prob.map(x=>"- "+x),
+   "Vulnerabilidades:",...r.vuln.map(x=>"- "+x),"Recomendações:",
+   ...r.rec.map(x=>"- "+x),"Alternativas:",...r.alt.map(x=>"- "+x),
+   "Justificativa: "+r.justification,"Confiança: "+r.conf+"%",
+   "Não verificado: "+r.unverified]);}
 // ---------- Composições ----------
 let compA=[],compB=[];
 function compScore(comp){if(!comp.length)return null;const hs=comp.map(heroByKey).filter(Boolean);
@@ -1024,9 +1039,13 @@ function bindCompBuilder(){
 // ---------- Estratégias e exportações ----------
 function boardState(){return{pins,drawings,stages,ultMarkers,layers,format,side};}
 async function saveStrategy(){const name=$("#strat-name").value||`Estratégia em ${cur.name}`;
- await api("/api/strategies","POST",{name,map:cur.name,state:boardState()});
- $("#save-msg").textContent="Estratégia salva no servidor ✓";}
-async function loadStrategies(){const[list,comps,an]=await Promise.all([api("/api/strategies"),api("/api/compositions"),api("/api/analyses")]);
+ try{await api("/api/strategies","POST",{name,map:cur.name,state:boardState()});
+  $("#save-msg").textContent="Estratégia salva na sua conta ✓";}
+ catch(err){$("#save-msg").textContent=err.message;}}
+async function loadStrategies(){let list,comps,an;
+ try{[list,comps,an]=await Promise.all([api("/api/strategies"),api("/api/compositions"),api("/api/analyses")]);}
+ catch{loginPrompt("#strat-list","Suas estratégias");
+  $("#comp-list").innerHTML="";$("#analysis-list").innerHTML="";return;}
  $("#strat-list").innerHTML=list.map(s=>`<div class="strat"><b>${esc(s.name)}</b><span class="tag">${esc(s.map)}</span>
  <small class="muted">${new Date(s.createdAt).toLocaleString((window.OTC_I18N?.locale||"pt-BR"))}</small><span class="spacer"></span>
  <button data-open-strat="${s.id}">Abrir no Board</button><button data-card-strat="${s.id}">Card PNG</button><button data-del-strat="${s.id}">Excluir</button></div>`).join("")
