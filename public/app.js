@@ -1,7 +1,7 @@
 "use strict";
 // Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
 // revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
-const ASSET_V="2026-12-16-5";
+const ASSET_V="2026-12-16-6";
 const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // localStorage pode conter valor antigo/corrompido: nunca deixe um JSON
@@ -220,9 +220,13 @@ async function ensureCompsRendered(attempt=0,force=false){
   compsFallback("Não foi possível abrir as composições",
    "O módulo tático não carregou corretamente. Toque em tentar novamente; se persistir, recarregue a página para trocar o cache antigo.");}}
 function show(view){["home","library","board","heroes","comps","academy","replays","teams","strategies","scanner","player","mega","complab"].forEach(v=>$("#view-"+v).hidden=v!==view);
- $$("#main-nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+ $$("#main-nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));const moreBtn=$(".nav-more-btn");if(moreBtn)moreBtn.classList.toggle("active",["scanner","player","mega","complab"].includes(view));const moreMenu=$(".nav-more-menu");if(moreMenu)moreMenu.hidden=true;if(moreBtn)moreBtn.setAttribute("aria-expanded","false");
  if(view==="strategies")loadStrategies();if(view==="comps")ensureCompsRendered();if(view==="home")renderRecent();if(view==="player"&&typeof ensurePlayerRendered==="function")ensurePlayerRendered();if(view==="mega"&&typeof ensureMegaRendered==="function")ensureMegaRendered();window.scrollTo(0,0);}
-$$("#main-nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
+$$("#main-nav button[data-view]").forEach(b=>b.onclick=()=>show(b.dataset.view));
+(function(){const btn=$(".nav-more-btn"),menu=$(".nav-more-menu");if(!btn||!menu)return;
+ btn.onclick=e=>{e.stopPropagation();const open=menu.hidden;menu.hidden=!open;btn.setAttribute("aria-expanded",String(open));};
+ document.addEventListener("click",e=>{if(!menu.hidden&&!e.target.closest(".nav-more")){menu.hidden=true;btn.setAttribute("aria-expanded","false");}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){menu.hidden=true;btn.setAttribute("aria-expanded","false");btn.focus();}});})();
 const TOOLS_PRIMARY=[
  ["library","map","Mapas","Explore os campos de batalha, identifique rotas, coberturas e posições estratégicas.","Exploração","blue","66 mapas disponíveis","/maps/kings-row-thumb.webp"],
  ["heroes","hero","Heróis","Consulte habilidades, atributos, kits, perks e parâmetros competitivos.","Elenco","orange","55 heróis cadastrados",""],

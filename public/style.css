@@ -1825,3 +1825,26 @@ body.reduce-motion .tool-card:hover,body.reduce-motion .card:hover,
 body.reduce-motion .stat:hover{transform:none}
 body.density-compact main{padding-top:14px}
 body.density-compact .tool-body{padding:14px 16px 16px}
+
+/* ---------- Navbar: menu "Mais" (sem rolagem horizontal) ---------- */
+nav#main-nav{overflow:visible;mask-image:none;-webkit-mask-image:none;flex-wrap:nowrap}
+.nav-more{position:relative;flex:none}
+.nav-more-btn{display:inline-flex;align-items:center;gap:5px}
+.nav-more-btn .nav-chevron{width:14px;height:14px;transition:transform .18s}
+.nav-more-btn[aria-expanded="true"] .nav-chevron{transform:rotate(180deg)}
+.nav-more-btn.active{color:var(--accent);background:var(--accent-soft);border-color:rgba(245,158,11,.32)}
+.nav-more-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:80;min-width:196px;
+  display:flex;flex-direction:column;gap:2px;padding:6px;
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:13px;
+  box-shadow:var(--shadow-pop);animation:otc-menu-in .16s ease}
+.nav-more-menu[hidden]{display:none}
+@keyframes otc-menu-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+nav#main-nav .nav-more-menu button{display:flex;align-items:center;width:100%;text-align:left;
+  padding:10px 12px;border-radius:9px;font-size:13.5px}
+nav#main-nav .nav-more-menu button:hover{background:var(--surface-3);color:var(--text)}
+@media(max-width:1180px){nav#main-nav{overflow:visible}.nav-more-menu{right:auto;left:0}}
+@media(max-width:1560px){
+  header{grid-template-columns:minmax(0,1fr) auto;row-gap:0;padding-bottom:6px}
+  nav#main-nav{grid-column:1/-1;order:3;justify-content:center}
+  .nav-more-menu{right:0;left:auto}}
+@media(max-width:640px){nav#main-nav{justify-content:flex-start;flex-wrap:wrap}}
