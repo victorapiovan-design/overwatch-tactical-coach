@@ -1,7 +1,7 @@
 "use strict";
 // Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
 // revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
-const ASSET_V="2026-12-16-4";
+const ASSET_V="2026-12-16-5";
 const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // localStorage pode conter valor antigo/corrompido: nunca deixe um JSON
@@ -154,22 +154,23 @@ async function renderRecent(){const el=$("#activity-grid");if(!el)return;
  const replayItems=[...(a.replays||[]),
   ...replays.filter(x=>!(a.replays||[]).some(y=>y.name===(x.code||"Sem código")))
    .map(x=>({name:x.code||"Sem código",sub:[x.map,x.hero].filter(Boolean).join(" · "),at:x.createdAt}))].slice(0,5);
- const col=(title,icon,items,empty,attr)=>`<section class="activity-col">
+ const col=(title,icon,items,empty,attr,go,goLabel)=>`<section class="activity-col">
   <h3>${ic(icon)} ${title}</h3>${items.length?items.map(x=>
    `<button class="activity-item" ${attr}="${esc(x.key||x.name)}">
      ${x.img?`<img src="${vUrl(x.img)}" alt="" loading="lazy">`:""}
      <span class="activity-main"><b>${esc(x.name)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:""}</span>
      <span class="activity-when">${relTime(x.at)}</span></button>`).join("")
-   :`<p class="activity-empty">${empty}</p>`}</section>`;
+   :`<div class="activity-empty"><span class="activity-empty-ic">${ic(icon)}</span><p>${empty}</p>${go?`<button class="ghost-btn activity-go" data-activity-go="${go}">${goLabel}</button>`:""}</div>`}</section>`;
  el.innerHTML=
-  col("Mapas consultados","map",a.maps||[],"Nenhum mapa aberto ainda. Abra um mapa na biblioteca e ele aparece aqui.","data-recent-map")+
-  col("Heróis analisados","hero",a.heroes||[],"Nenhuma ficha aberta ainda. Consulte um herói para registrar aqui.","data-recent-hero")+
-  col("Estratégias acessadas","folder",stratItems,"Nenhuma estratégia salva ou acessada ainda.","data-recent-strat")+
-  col("Replays registrados","play",replayItems,"Nenhum replay registrado ainda.","data-recent-replay");
+  col("Mapas consultados","map",a.maps||[],"Nenhum mapa aberto ainda. Abra um mapa na biblioteca e ele aparece aqui.","data-recent-map","library","Explorar mapas")+
+  col("Heróis analisados","hero",a.heroes||[],"Nenhuma ficha aberta ainda. Consulte um herói para registrar aqui.","data-recent-hero","heroes","Consultar heróis")+
+  col("Estratégias acessadas","folder",stratItems,"Nenhuma estratégia acessada recentemente. Suas estratégias consultadas aparecerão aqui.","data-recent-strat","strategies","Estratégias")+
+  col("Replays registrados","play",replayItems,"Nenhum replay registrado ainda.","data-recent-replay","replays","Replays");
  $$("[data-recent-map]").forEach(b=>b.onclick=()=>{const m=CATALOG.find(x=>x.name===b.dataset.recentMap);if(m)openBoard(m);});
  $$("[data-recent-hero]").forEach(b=>b.onclick=()=>{show("heroes");heroDetail(b.dataset.recentHero);});
  $$("[data-recent-strat]").forEach(b=>b.onclick=()=>show("strategies"));
  $$("[data-recent-replay]").forEach(b=>b.onclick=()=>show("replays"));
+ $$("[data-activity-go]").forEach(b=>b.onclick=()=>show(b.dataset.activityGo));
  const clear=$("#activity-clear");
  if(clear)clear.onclick=()=>{localStorage.removeItem("otc-activity");renderRecent();};}
 
@@ -240,9 +241,11 @@ function homeStats(){const el=$("#home-stats");if(!el)return;
  const rotas=Object.values(DATA.callouts).reduce((a,v)=>a+(v.rotas?.length||0),0);
  const hg=Object.values(DATA.hg.mapas||{}).reduce((a,v)=>a+(v.high_grounds?.length||0),0);
  const fmt=n=>n.toLocaleString((window.OTC_I18N?.locale||"pt-BR"));
- el.innerHTML=[[CATALOG.length,"mapas cadastrados","map","blue"],[DATA.herois.heroes.length,"heróis disponíveis","hero","orange"],
- [hg,"posições elevadas","tri","green"],[pts+co+rotas,"pontos e rotas","pin","purple"]]
- .map(([n,t,i,c])=>`<div class="stat cat-${c}"><span class="stat-ic">${ic(i)}</span><div><b>${fmt(n)}</b><span>${t}</span></div></div>`).join("");
+ el.innerHTML=[[CATALOG.length,"mapas cadastrados","map","blue","Núcleo, novos e Stadium"],
+ [DATA.herois.heroes.length,"heróis disponíveis","hero","orange","Fichas oficiais por formato"],
+ [hg,"posições elevadas","tri","green","Áreas delimitadas no Board"],
+ [pts+co+rotas,"pontos e rotas","pin","purple","Kits, spawns e callouts"]]
+ .map(([n,t,i,c,sub])=>`<div class="stat cat-${c}"><span class="stat-ic">${ic(i)}</span><div class="stat-main"><b>${fmt(n)}</b><span>${t}</span><small>${sub}</small></div></div>`).join("");
  const upd=$("#data-updated");
  const dates=[DATA.hg?._meta?.data,DATA.herois?._meta?.coletado_em].filter(Boolean).sort();
  if(upd&&dates.length){const d=new Date(dates[dates.length-1]+"T12:00:00");
@@ -280,6 +283,7 @@ function renderFeatured(){const el=$("#featured-map");if(!el)return;
   <div class="featured-copy"><p class="banner-eyebrow">Campo de batalha</p>
   <h3>${esc(m.name)}</h3>
   <p class="featured-stats"><b>${n.toLocaleString((window.OTC_I18N?.locale||"pt-BR"))}</b> posições cadastradas${hg?` · <b>${hg}</b> high grounds`:""} · ${esc(m.mode)}</p>
+  <p class="featured-chips">${(()=>{const P=DATA.pontos[m.name]?.pontos||[];const k=P.filter(x=>/kit/i.test(x.tipo||"")).length,sp=P.filter(x=>/spawn|respawn/i.test(x.tipo||"")).length,ob=P.filter(x=>/objetiv|captura|payload/i.test(x.tipo||"")).length;return [k?`<span class="fchip">${k} kits</span>`:"",sp?`<span class="fchip">${sp} spawns</span>`:"",ob?`<span class="fchip">${ob} objetivos</span>`:"",`<span class="fchip">${esc(sealOf(m))}</span>`].join("");})()}</p>
   <div class="featured-actions"><button class="primary" id="featured-open">Explorar ${esc(m.name)}</button>
   <span class="featured-nav"><button id="featured-prev" aria-label="Mapa anterior">←</button>
   <span class="featured-dots">${list.map((x,i)=>`<button data-featured="${i}" class="${i===featuredIdx?"on":""}" aria-label="Destacar ${esc(x.name)}"></button>`).join("")}</span>
