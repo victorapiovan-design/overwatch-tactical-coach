@@ -2,7 +2,7 @@
 // Ao trocar assets, suba a revisao nos dois lugares no mesmo deploy:
 // o SW novo instala, apaga os caches antigos, assume as paginas abertas
 // (skipWaiting + clients.claim) e a pagina recarrega uma vez (parity.js).
-const V="2026-12-15-17";
+const V="2026-12-15-18";
 const C="otc-"+V;
 const CORE=["/","/style.css","/i18n.js","/app.js","/modules.js","/parity.js","/tactics.js","/manifest.webmanifest"]
  .map(u=>u==="/"?u:u+"?v="+V);
