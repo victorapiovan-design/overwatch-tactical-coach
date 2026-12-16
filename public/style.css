@@ -1972,4 +1972,13 @@ body[data-game="deadlock"]{--accent:#C8A24A}body[data-game="fortnite"]{--accent:
 .game-sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .game-sources h4{width:100%;margin:0}
 .game-sources a{font-size:12px;border:1px solid #293547;border-radius:999px;padding:5px 10px}
-@media(max-width:640px){.game-switch-wrap span{display:none}.game-grid{grid-template-columns:1fr}}
+.sent-sources{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:12px}
+.sent-source{border:1px solid #293547;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sent-source a{font-weight:700;overflow-wrap:anywhere}
+.sent-source span{font-size:11px;overflow-wrap:anywhere}
+.sent-source.has-note{border-color:#F59E0B}
+.source-note{margin:4px 0 0;font-size:12px;color:#FBBF24;line-height:1.45}
+.game-section{margin:14px 0}.game-section h4{margin:0 0 6px;color:var(--game-accent,#F59E0B);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.game-section ul{margin:0;padding-left:18px;line-height:1.55}.game-section li{margin:3px 0}
+.game-detail .tag{margin-left:10px;vertical-align:middle}
+@media(max-width:640px){.game-switch-wrap span{display:none}.game-grid,.sent-sources{grid-template-columns:1fr}}
