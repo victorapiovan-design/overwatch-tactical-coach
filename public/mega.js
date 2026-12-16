@@ -480,9 +480,151 @@ function bindCompare(){
  if(a)a.onchange=()=>{megaCompare[0]=a.value;renderMega();};
  if(b)b.onchange=()=>{megaCompare[1]=b.value;renderMega();};}
 
+/* ---------- Calculadora de dano/build, counters e notícias ---------- */
+let megaCalc={char:"",item:"",hp:200,shield:0,dps:100,armor:0,extra:0},
+    megaCounter="",megaNews=null,megaNewsAt=0;
+const num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isFinite(n)?n:0;};
+const firstNum=s=>{const m=String(s??"").replace(/\./g,"").match(/-?\d+(?:,\d+)?/);return m?num(m[0]):0;};
+function calcItems(db,g){const d=db?.[g]||{};
+ if(g==="lol")return [...(Array.isArray(d.itens)?d.itens:[]),...(d.itens_componentes||[])];
+ if(g==="deadlock")return d.itens_lista||[];
+ if(g==="dbd")return [...(d.perks||[]),...(d.itens||[])];
+ if(g==="fortnite")return megaChars(db,g).map(c=>c.raw);
+ return [];}
+async function calcHtml(){
+ const db=await megaDb(),g=megaGame(),chars=megaChars(db,g),items=calcItems(db,g);
+ if(!chars.some(c=>c.name===megaCalc.char))megaCalc.char=chars[0]?.name||"";
+ const c=chars.find(x=>x.name===megaCalc.char),raw=c?.raw||{};
+ const item=items.find(x=>(x.nome||x.name)===megaCalc.item);
+ let lines=[];
+ if(g==="fortnite"&&raw){
+   const dmg=num(raw.damage_legendary)||firstNum(raw.damage_body_range);
+   const rate=num(raw.fire_rate_per_s),hs=num(raw.headshot_multiplier)||1;
+   const total=megaCalc.hp+megaCalc.shield;
+   if(dmg&&rate)lines=[`Dano por tiro (corpo): ${dmg} · headshot: ${(dmg*hs).toFixed(0)} (×${hs})`,
+     `DPS corpo: ${(dmg*rate).toFixed(0)} · DPS headshot: ${(dmg*hs*rate).toFixed(0)}`,
+     `Alvo ${total} HP+escudo: ${Math.ceil(total/dmg)} tiros no corpo (${(Math.ceil(total/dmg)/rate).toFixed(2)}s) ou ${Math.ceil(total/(dmg*hs))} na cabeça`,
+     `Carregador registrado: ${raw.magazine||"—"} · dano registrado: ${raw.damage_body_range||dmg}`];
+   else lines=["Esta arma não tem dano/cadência registrados no site — sem número inventado."];
+ }else if(g==="lol"&&raw){
+   const vida=firstNum(String(raw.stats_base||"").split("Vida")[1]);
+   const dano=firstNum(String(raw.stats_base||"").split("Dano")[1]);
+   const red=100/(100+Math.max(0,megaCalc.armor));
+   const eff=(dano+megaCalc.extra)*red;
+   lines=[`Base registrada: ${raw.stats_base||"—"}`,
+     `Dano físico por ataque com +${megaCalc.extra} de AD contra ${megaCalc.armor} de armadura: ${eff.toFixed(1)} (redução ${(100-red*100).toFixed(0)}%)`,
+     `Ataques para derrubar ${megaCalc.hp} HP só no básico: ${eff?Math.ceil(megaCalc.hp/eff):"—"}`,
+     item?`Item: ${item.nome} · ${item.ouro||""} de ouro · ${item.stats||""} · ${item.efeito||""}`:"Escolha um item para somar na build.",
+     vida?`Vida base ${vida}: com ${megaCalc.armor} de armadura, HP efetivo físico ≈ ${(vida*(1+megaCalc.armor/100)).toFixed(0)}`:""];
+ }else if(g==="deadlock"){
+   const souls=items.filter(x=>megaCalc.item&&String(x.custo||"").includes(megaCalc.item));
+   lines=[`Personagem: ${c?.name||"—"} · ${c?.tag||""}`,
+     item?`Item: ${item.nome} · ${item.categoria||""} · ${item.custo||""}`:"Escolha um item da loja para ver custo/categoria.",
+     `Almas para farmar (meta sua): ${megaCalc.extra} · a ${megaCalc.dps} almas/min ≈ ${megaCalc.dps?(megaCalc.extra/megaCalc.dps).toFixed(1):"—"} min`,
+     `Tempo para derrubar ${megaCalc.hp} HP a ${megaCalc.dps} de DPS: ${megaCalc.dps?(megaCalc.hp/megaCalc.dps).toFixed(2):"—"}s (sem resistências)`];
+ }else if(g==="dbd"){
+   const speed=firstNum(raw.velocidade);
+   lines=[`${c?.name||"—"} · ${raw.poder?("poder "+raw.poder+" · "):""}${raw.velocidade||""}${raw.terror?(" · terror "+raw.terror):""}`,
+     item?`Perk/item: ${item.nome}${item.lado?(" · "+item.lado):""}${item.descricao_en?(" — "+String(item.descricao_en).slice(0,180)):""}`:"Escolha uma perk/item.",
+     `Gerador (90 cargas): ${Math.max(1,megaCalc.extra||1)} sobrevivente(s) ≈ ${(90/Math.max(1,megaCalc.extra||1)).toFixed(0)}s sem bônus de perk/item`,
+     speed?`Atravessar 32 m (raio de terror comum) a ${speed} m/s ≈ ${(32/speed).toFixed(1)}s`:""];
+ }else{ // overwatch / marvel
+   const pool=raw.health?.total||firstNum(raw.vida||raw.health);
+   const p=raw.parameters||{};
+   lines=[`${c?.name||"—"} · ${c?.tag||""}${pool?(" · pool "+pool):""}`,
+     Object.keys(p).length?`Parâmetros do Coach: ${Object.entries(p).map(([k,v])=>k+" "+v).join(" · ")}`:"",
+     `Tempo para derrubar ${megaCalc.hp} HP a ${megaCalc.dps} de DPS: ${megaCalc.dps?(megaCalc.hp/megaCalc.dps).toFixed(2):"—"}s`,
+     pool?`Sobrevive a ${megaCalc.dps} de DPS por ≈ ${megaCalc.dps?(pool/megaCalc.dps).toFixed(2):"—"}s (sem cura/armadura detalhada)`:"Pool não registrado para este personagem no site."];
+ }
+ return `<section class="panel player-panel"><div class="panel-head"><h3>Calculadora de dano e build — ${esc(megaGameName())}</h3>
+ <span class="muted">Só números registrados no site + suas entradas; fórmula mostrada, nada inventado</span></div>
+ <form id="calc-form" class="player-form">
+ <select id="calc-char" aria-label="Personagem ou arma">${chars.map(x=>`<option ${x.name===megaCalc.char?"selected":""}>${esc(x.name)}</option>`).join("")}</select>
+ ${items.length?`<select id="calc-item" aria-label="Item ou perk"><option value="">Item/perk (opcional)</option>${items.map(x=>{const n=x.nome||x.name;return `<option ${n===megaCalc.item?"selected":""}>${esc(n)}</option>`;}).join("")}</select>`:""}
+ <label>HP alvo <input id="calc-hp" type="number" min="1" value="${megaCalc.hp}"></label>
+ <label>Escudo <input id="calc-shield" type="number" min="0" value="${megaCalc.shield}"></label>
+ <label>DPS / almas-min <input id="calc-dps" type="number" min="0" value="${megaCalc.dps}"></label>
+ <label>Armadura alvo <input id="calc-armor" type="number" min="0" value="${megaCalc.armor}"></label>
+ <label>Extra (AD/almas/sobreviventes) <input id="calc-extra" type="number" min="0" value="${megaCalc.extra}"></label>
+ <button class="primary">Calcular</button></form>
+ <div class="player-list">${lines.filter(Boolean).map(l=>`<div class="player-match"><span>${esc(l)}</span></div>`).join("")}</div></section>`;}
+function bindCalc(){const f=$("#calc-form");if(!f)return;
+ f.onsubmit=e=>{e.preventDefault();
+  megaCalc={char:$("#calc-char").value,item:$("#calc-item")?.value||"",
+   hp:num($("#calc-hp").value)||200,shield:num($("#calc-shield").value),
+   dps:num($("#calc-dps").value),armor:num($("#calc-armor").value),extra:num($("#calc-extra").value)};
+  renderMega();};}
+const COUNTER_RULES=[
+ [/v(oa|oo|oador|oando)|fly|aéreo|aereo/i,"voo/mobilidade aérea","hitscan, alcance e controle de altura"],
+ [/escudo|shield|barreira/i,"escudo/barreira","dano sustentado, flanco e quebra de escudo"],
+ [/cura|heal|suporte|strategist|estrategista/i,"cura/suporte","foco no suporte, anti-cura e burst"],
+ [/sniper|alcance|longo|poke/i,"longo alcance","mergulho, mobilidade e cobertura"],
+ [/corpo a corpo|melee|brawler|lutador|tank|vanguarda/i,"linha de frente","kite, controle de grupo e dano percentual"],
+ [/invis|stealth|flanco|assass/i,"flanco/furtivo","visão, agrupamento e controle"],
+ [/torre|turret|armadilha|trap/i,"torre/armadilha","destruir de longe e rotas alternativas"]];
+async function countersHtml(){
+ const db=await megaDb(),g=megaGame(),chars=megaChars(db,g);
+ if(!chars.some(c=>c.name===megaCounter))megaCounter=chars[0]?.name||"";
+ const enemy=chars.find(c=>c.name===megaCounter);
+ const text=(enemy?.tag+" "+enemy?.summary+" "+JSON.stringify(enemy?.raw||{}).slice(0,800)).toLowerCase();
+ const traits=COUNTER_RULES.filter(([re])=>re.test(text));
+ const scored=chars.filter(c=>c.name!==megaCounter).map(c=>{
+   const t=(c.tag+" "+c.summary).toLowerCase();let score=0;const why=[];
+   const p=c.raw?.parameters||{},ep=enemy?.raw?.parameters||{};
+   if(p.damage&&ep.survivability&&p.damage>=ep.survivability){score+=2;why.push("dano alto contra a sobrevivência dele");}
+   if(p.mobility&&ep.range&&p.mobility>=4){score+=2;why.push("mobilidade para fechar distância");}
+   if(p.range&&ep.mobility&&p.range>=4){score+=1;why.push("alcance para punir aproximação");}
+   if(p.utility>=4){score+=1;why.push("utilidade/controle");}
+   for(const[,trait,answer] of traits)
+     if(answer.split(/,| e /).some(w=>w.trim().length>4&&t.includes(w.trim().split(" ")[0]))){score+=2;why.push("responde a "+trait);}
+   if(/tank|vanguarda/i.test(enemy?.tag||"")&&/damage|dano|duelist|duelista/i.test(c.tag)){score+=1;why.push("função de dano contra linha de frente");}
+   return {c,score,why};}).sort((a,b)=>b.score-a.score).slice(0,8);
+ return `<section class="panel player-panel"><div class="panel-head"><h3>Counters — ${esc(megaGameName())}</h3>
+ <span class="muted">Estimativa do Coach a partir dos dados registrados (função, parâmetros e traços); tendência, não garantia</span></div>
+ <form id="counter-form" class="player-form">
+ <select id="counter-enemy" aria-label="Personagem inimigo">${chars.map(x=>`<option ${x.name===megaCounter?"selected":""}>${esc(x.name)}</option>`).join("")}</select>
+ <button class="primary">Ver counters</button></form>
+ <p><b>${esc(enemy?.name||"")}</b> · ${esc(enemy?.tag||"")}${traits.length?` — traços detectados: ${traits.map(t=>t[1]).join(", ")}. Resposta geral: ${traits.map(t=>t[2]).join("; ")}.`:""}</p>
+ <div class="player-list">${scored.map(({c,score,why})=>`<div class="player-match"><span><b>${esc(c.name)}</b> · ${esc(c.tag||"")}<small>${why.length?esc(why.join(" · ")):"opção sólida pelo perfil registrado"}</small></span><b>${score}</b></div>`).join("")||`<p class="muted">Sem personagens suficientes registrados.</p>`}</div></section>`;}
+function bindCounters(){const f=$("#counter-form");if(f)f.onsubmit=e=>{e.preventDefault();
+ megaCounter=$("#counter-enemy").value;renderMega();};}
+async function loadNews(force){
+ if(megaNews&&!force&&Date.now()-megaNewsAt<10*60*1000)return megaNews;
+ try{const r=await fetch("/api/v1/updates");megaNews=r.ok?await r.json():null;}
+ catch{megaNews=null;}
+ megaNewsAt=Date.now();return megaNews;}
+async function newsHtml(){
+ const data=await loadNews(false),g=megaGame();
+ if(!data)return `<section class="panel player-panel"><h3>Notícias e patches</h3>
+  <p class="muted">Não consegui consultar as fontes agora. Tente de novo em instantes.</p>
+  <button id="news-reload" class="primary">Tentar de novo</button></section>`;
+ const order=[g,...Object.keys(MEGA_GAMES).filter(k=>k!==g)];
+ return `<section class="panel player-panel"><div class="panel-head"><h3>Notícias e patches oficiais</h3>
+ <span class="muted">Verificação automática nas fontes oficiais · última checagem ${new Date(data.checkedAt).toLocaleString("pt-BR")}</span></div>
+ ${data.alert?`<p class="patch-alert"><b>⚠ Saiu atualização nova</b> depois dos dados do site (${data.alerts.map(a=>esc(MEGA_GAMES[a.game])+" ×"+a.count).join(", ")}). Ela entra nos dados na próxima atualização do Nexus Meridian.</p>`:`<p class="muted">Nenhuma novidade posterior aos dados do site até a última checagem. Quando um jogo lançar atualização, o alerta aparece aqui e no topo do site.</p>`}
+ ${order.map(k=>{const info=data.games?.[k];if(!info)return "";
+  return `<h4>${esc(MEGA_GAMES[k])} <small class="muted">dados do site: ${esc(info.baseline.label)} · ${info.baseline.date}</small></h4>
+  ${info.error?`<p class="muted">Fonte indisponível agora (${esc(info.error)}).</p>`:""}
+  <div class="player-list">${info.items.map(i=>`<div class="player-match"><span><a href="${esc(i.url)}" target="_blank" rel="noopener"><b>${esc(i.title)}</b></a><small>${i.date} · ${esc(i.source)}${i.date>info.baseline.date?" · NOVO":""}</small></span></div>`).join("")||`<p class="muted">Sem itens retornados pela fonte.</p>`}</div>`;}).join("")}
+ <button id="news-reload">Recarregar</button></section>`;}
+function bindNews(){const b=$("#news-reload");if(b)b.onclick=async()=>{await loadNews(true);renderMega();};}
+async function checkUpdateBanner(){
+ const data=await loadNews(false);if(!data?.alert)return;
+ const key="otc-updates-seen",stamp=data.alerts.map(a=>a.game+":"+(a.latest?.date||"")+(a.latest?.title||"")).join("|");
+ if(localStorage.getItem(key)===stamp)return;
+ const bar=document.createElement("div");bar.className="patch-alert";bar.setAttribute("role","status");
+ bar.innerHTML=`<b>⚠ Atualização nova:</b> ${data.alerts.map(a=>esc(MEGA_GAMES[a.game])+" — "+esc(a.latest?.title||"")).join(" · ")}
+  <button type="button" id="upd-open">Ver notícias</button> <button type="button" id="upd-close" aria-label="Fechar aviso">×</button>`;
+ document.body.prepend(bar);
+ bar.querySelector("#upd-close").onclick=()=>{localStorage.setItem(key,stamp);bar.remove();};
+ bar.querySelector("#upd-open").onclick=()=>{localStorage.setItem(key,stamp);bar.remove();
+  megaTab="news";document.querySelector('[data-view="mega"]')?.click();};}
+setTimeout(checkUpdateBanner,3500);
+
 /* ---------- Hub ---------- */
 const MEGA_TABS=[["video","Análise por vídeo"],["train","Treino por mapa"],
- ["tier","Tier list"],["meta","Meta atual"],["scrims","Scrims"],
+ ["tier","Tier list"],["meta","Meta atual"],["calc","Calculadora"],["counters","Counters"],
+ ["news","Notícias"],["scrims","Scrims"],
  ["patches","Patches"],["community","Comunidade"],["streamer","Modo streamer"],["compare","Comparador"]];
 const MEGA_OW_ONLY=new Set(["train","meta","community"]);
 let megaTierGameFor=null;
@@ -508,6 +650,9 @@ async function renderMega(){const root=$("#mega-root");if(!root)return;
     else body=await tierMultiHtml();}
   else if(megaTab==="meta")body=metaHtml();
   else if(megaTab==="scrims")body=scrimsHtml();
+  else if(megaTab==="calc")body=await calcHtml();
+  else if(megaTab==="counters")body=await countersHtml();
+  else if(megaTab==="news")body=await newsHtml();
   else if(megaTab==="patches")body=patchesHtml();
   else if(megaTab==="compare")body=await compareHtml();
   else if(megaTab==="community")body=communityHtml();
@@ -518,7 +663,8 @@ async function renderMega(){const root=$("#mega-root");if(!root)return;
    ${tabs}${body}`;
   $$("[data-mega-tab]").forEach(b=>b.onclick=()=>{megaTab=b.dataset.megaTab;renderMega();});
   ({video:bindVideo,train:bindTrain,tier:()=>{bindTier();bindTierMulti();},meta:bindMeta,
-    scrims:bindScrims,community:bindCommunity,streamer:bindStreamer,patches:bindPatches,compare:bindCompare})[megaTab]?.();}
+    scrims:bindScrims,community:bindCommunity,streamer:bindStreamer,patches:bindPatches,compare:bindCompare,
+    calc:bindCalc,counters:bindCounters,news:bindNews})[megaTab]?.();}
 async function ensureMegaRendered(){
   if(!DATA.herois?.heroes?.length){setTimeout(ensureMegaRendered,250);return;}
   await loadMegaData();renderMega();}

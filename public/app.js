@@ -1,7 +1,7 @@
 "use strict";
 // Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
 // revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
-const ASSET_V="2026-12-16-32";
+const ASSET_V="2026-12-16-33";
 const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // localStorage pode conter valor antigo/corrompido: nunca deixe um JSON
