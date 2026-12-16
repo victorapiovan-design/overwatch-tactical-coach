@@ -1928,3 +1928,34 @@ nav#main-nav .nav-more-menu button:hover{background:var(--surface-3);color:var(-
   nav#main-nav button{padding:6px 9px;font-size:12px}
   .home-stats{grid-template-columns:1fr 1fr}
 }
+
+/* ---------- Cabeçalho PC: sem sobreposição (1024–1920, logado ou não) ---------- */
+@media(min-width:641px){
+header{grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto)}
+.logo{min-width:0}
+.logo-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav#main-nav{min-width:0;flex-wrap:wrap}
+.header-right{min-width:0}
+.account-btn{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+/* 1701–1920: linha única compacta — sem selo de dados e busca só ícone */
+@media(min-width:641px) and (max-width:1920px){
+  header{gap:12px}
+  .data-updated{display:none}
+  .global-search-btn span,.global-search-btn kbd{display:none}
+  .global-search-btn{padding:7px 10px}
+  nav#main-nav button{padding:9px 10px}
+  .logo{font-size:14.5px}
+}
+/* 641–1700: duas linhas — logo+ações em cima, navegação inteira embaixo */
+@media(min-width:641px) and (max-width:1700px){
+  header{grid-template-columns:minmax(0,1fr) auto;row-gap:0;padding-bottom:6px}
+  nav#main-nav{grid-column:1/-1;order:3;justify-content:center;flex-wrap:nowrap;padding:6px 2px 2px}
+  .header-right{justify-self:end}
+  .global-search-btn span{display:inline}
+  .global-search-btn kbd{display:inline-block}
+  .nav-more-menu{right:0;left:auto}
+}
+@media(min-width:641px) and (max-width:1280px){
+  .global-search-btn kbd{display:none}
+}
