@@ -1462,3 +1462,28 @@ body.reduce-motion .tool-card:hover,body.reduce-motion .card:hover{transform:non
 .meta-hero{display:flex;gap:11px;align-items:center;background:rgba(255,255,255,.05);border-radius:10px;padding:9px}
 .meta-hero img{width:50px;height:50px;border-radius:9px;object-fit:cover}
 .meta-hero span{display:grid}.meta-hero small{opacity:.8}
+
+/* Cabeçalho: Entrar sempre inteiro — espaço reservado à direita,
+   navegação rola no meio em vez de espremer os controles */
+header{grid-template-columns:auto minmax(0,1fr) auto;gap:14px}
+nav#main-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+  min-width:0;justify-self:stretch;justify-content:flex-start;padding:2px}
+nav#main-nav::-webkit-scrollbar{display:none}
+nav#main-nav button{flex:none;white-space:nowrap}
+.header-right{flex:none;min-width:max-content}
+.account-btn{flex:none;min-width:max-content;max-width:180px;min-height:34px;
+  padding:7px 16px;line-height:1.2}
+.global-search-btn,.icon-head{flex:none}
+@media(max-width:1500px){.data-updated{display:none}}
+@media(max-width:1280px){.global-search-btn kbd{display:none}}
+@media(max-width:900px){
+  header{grid-template-columns:minmax(0,1fr) auto}
+  nav#main-nav{grid-column:1/-1;order:3}
+  .header-right{min-width:0}
+  .account-btn{max-width:130px;padding-inline:13px}
+}
+@media(max-width:560px){
+  .global-search-btn span{display:none}
+  .account-btn{max-width:112px;padding-inline:11px}
+}
+@media(max-width:640px){#profile-btn{display:none}.header-right{gap:5px}}
