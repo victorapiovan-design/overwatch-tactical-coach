@@ -1,3 +1,3 @@
 { "name": "overwatch-tactical-coach", "version": "1.0.0", "private": true,
-  "description": "OVERWATCH TACTICAL COACH — board tatico, mapas, high grounds, herois e estrategias",
+  "description": "NEXUS MERIDIAN — central tatica multi-jogo: mapas, herois, composicoes, academia e estrategias",
   "engines": { "node": ">=20" }, "scripts": { "start": "node server.js" } }

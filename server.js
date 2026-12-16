@@ -1,4 +1,4 @@
-// OVERWATCH TACTICAL COACH — servidor Node puro (zero dependencias).
+// NEXUS MERIDIAN — servidor Node puro (zero dependencias).
 // Persistencia JSON no DATA_DIR (volume Railway): estrategias, composicoes,
 // analises do Coach, replays, equipes e progresso da Academia.
 const http = require("http"), fs = require("fs"), path = require("path"), crypto = require("crypto");
@@ -149,7 +149,7 @@ function ownerOf(req){
   return null;}
 const authRequired=res=>json(res,401,{error:"entre na sua conta para ver e salvar seus dados",code:"auth_required"});
 
-// ===== API pública v1 do Tactical Coach =====
+// ===== API pública v1 do Nexus Meridian =====
 // API própria sobre os dados DESTA ferramenta (heróis, mapas, estratégias e
 // replays registrados manualmente) + estatísticas públicas de perfil via
 // OverFast API. NÃO acessa replay interno da Blizzard: não existe API pública
@@ -202,7 +202,7 @@ function pageParams(url,total){
   return {limit,offset,total};
 }
 const API_DOC={
-  name:"Overwatch Tactical Coach API", version:"v1",
+  name:"Nexus Meridian API", version:"v1",
   disclaimer:"API própria da ferramenta. Não acessa replay interno da Blizzard (não existe API pública oficial de replay); replays aqui são códigos e momentos registrados manualmente. Estatísticas de perfil vêm da OverFast API (não oficial) e, como fonte alternativa, da página oficial de carreira da Blizzard; só perfis públicos.",
   auth:"Heróis, mapas, perfil público e patch são leitura pública. Dados pessoais (estratégias, replays, histórico) exigem sessão da conta (cookie) ou a API_KEY do servidor (dono técnico isolado); cada conta só enxerga os próprios dados. Cadastro/login em POST /api/auth/register e /api/auth/login.",
   endpoints:[
@@ -645,4 +645,4 @@ const server=http.createServer(async(req,res)=>{
   serveStatic(req,res,file,url);
  }catch(e){json(res,500,{error:String(e.message||e)});}
 });
-server.listen(PORT,()=>console.log(`Tactical Coach em http://localhost:${PORT} (dados em ${DATA_DIR})`));
+server.listen(PORT,()=>console.log(`Nexus Meridian em http://localhost:${PORT} (dados em ${DATA_DIR})`));
