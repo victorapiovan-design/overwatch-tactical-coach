@@ -8,27 +8,27 @@
 <meta name="application-name" content="Nexus Meridian">
 <meta name="theme-color" content="#0B0E14">
 <link rel="canonical" href="https://nexus-meridian.up.railway.app/">
-<link rel="icon" href="/brand/favicon.ico?v=2026-12-16-27" sizes="any">
-<link rel="icon" href="/brand/favicon-32.png?v=2026-12-16-27" type="image/png">
-<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=2026-12-16-27">
-<link rel="manifest" href="/manifest.webmanifest?v=2026-12-16-27">
+<link rel="icon" href="/brand/favicon.ico?v=2026-12-16-28" sizes="any">
+<link rel="icon" href="/brand/favicon-32.png?v=2026-12-16-28" type="image/png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=2026-12-16-28">
+<link rel="manifest" href="/manifest.webmanifest?v=2026-12-16-28">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nexus Meridian">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Nexus Meridian — Central tática multi-jogo">
 <meta property="og:description" content="Mapas, heróis, composições, academia e estratégias dos seus jogos em um só lugar.">
 <meta property="og:url" content="https://nexus-meridian.up.railway.app/">
-<meta property="og:image" content="https://nexus-meridian.up.railway.app/brand/og-image.png?v=2026-12-16-27">
+<meta property="og:image" content="https://nexus-meridian.up.railway.app/brand/og-image.png?v=2026-12-16-28">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo do Nexus Meridian e os seis jogos da central tática">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nexus Meridian — Central tática multi-jogo">
 <meta name="twitter:description" content="Mapas, heróis, composições, academia e estratégias dos seus jogos em um só lugar.">
-<meta name="twitter:image" content="https://nexus-meridian.up.railway.app/brand/og-image.png?v=2026-12-16-27">
+<meta name="twitter:image" content="https://nexus-meridian.up.railway.app/brand/og-image.png?v=2026-12-16-28">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Nexus Meridian","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":["pt-BR","en","es"],"description":"Central tática multi-jogo com mapas, heróis, composições, academia, Board editável e estratégias.","url":"https://nexus-meridian.up.railway.app/","image":"https://nexus-meridian.up.railway.app/brand/og-image.png","creator":{"@type":"Person","name":"Victor"}}</script>
-<link rel="stylesheet" href="/style.css?v=2026-12-16-27"></head>
+<link rel="stylesheet" href="/style.css?v=2026-12-16-28"></head>
 <body class="landing-mode">
-<header><div class="logo"><span class="logo-mark" aria-hidden="true"><img src="/brand/logo-mark.png?v=2026-12-16-27" alt=""></span><span class="logo-text" title="Trocar de jogo">NEXUS <span>MERIDIAN</span></span></div>
+<header><div class="logo"><span class="logo-mark" aria-hidden="true"><img src="/brand/logo-mark.png?v=2026-12-16-28" alt=""></span><span class="logo-text" title="Trocar de jogo">NEXUS <span>MERIDIAN</span></span></div>
 <nav id="main-nav" aria-label="Navegação principal">
 <button data-view="home" class="active">Início</button><button data-view="library">Mapas</button>
 <button data-view="heroes">Heróis</button>
@@ -65,16 +65,19 @@
 <button id="settings-close">Fechar</button>
 </div></div></header>
 
-<main id="view-landing">
-<section class="landing-hero" aria-labelledby="landing-title">
+<main id="view-landing" class="arcane-home">
+<section class="landing-hero arcane-hero" aria-labelledby="landing-title">
+<canvas id="meridian-particles" aria-hidden="true"></canvas>
+<div class="arcane-sky" aria-hidden="true"><i class="constellation c1"></i><i class="constellation c2"></i><i class="arcane-circuit circuit-a"></i><i class="arcane-circuit circuit-b"></i><i class="hero-gear gear-a"></i><i class="hero-gear gear-b"></i><i class="hero-gear gear-c"></i></div>
 <div class="landing-gridlines" aria-hidden="true"></div>
-<div class="landing-coords landing-coords-a" aria-hidden="true">000°<span></span>045°<span></span>090°</div>
-<div class="landing-coords landing-coords-b" aria-hidden="true">LAT 37.7749<br>LON 122.4194</div>
+<div class="landing-coords landing-coords-a" aria-hidden="true">MERIDIAN CORE<span></span>ARCANE ENGINE</div>
+<div class="landing-coords landing-coords-b" aria-hidden="true">SYS.ONLINE<br>06 UNIVERSOS</div>
 <div class="landing-copy">
-<p class="landing-kicker"><span>FIG. 01</span> Rede tática multi-jogo</p>
+<p class="landing-kicker"><span>FIG. 01</span> The Arcane Magitech Command Center</p>
 <h1 id="landing-title" class="landing-wordmark"><span>NEXUS</span><span class="landing-wordmark-sub">MERIDIAN</span></h1>
 <p class="landing-manifesto"><strong>Seis campos de batalha.</strong> Um meridiano.</p>
-<p class="landing-tagline">Mapas vistos de cima, rotas desenhadas à mão e o time montado antes da primeira luta. Escolha um nó da rede e entre direto no estudo.</p>
+<p class="landing-tagline">Uma rede de inteligência, estratégia e conhecimento competitivo. Conecte-se aos seus universos, prepare suas estratégias e desenvolva sua visão de jogo.</p>
+<div class="landing-cta-row"><button class="arcane-btn arcane-btn-primary" type="button" data-enter-selected>Acessar o Nexus</button><a class="arcane-btn" href="#escolha-jogo">Explorar universos</a></div>
 <ul class="landing-points">
 <li><span>01</span>Board editável com rotas, pins e camadas</li>
 <li><span>02</span>Composições e academia de cada jogo</li>
@@ -86,86 +89,76 @@
 <div><dt>1</dt><dd>Board para todos</dd></div>
 </dl>
 </div>
-<div class="landing-emblem" aria-hidden="true">
-<svg class="landing-rings" viewBox="0 0 640 640" focusable="false">
-<circle class="ring ring-outer" cx="320" cy="320" r="302"/>
-<circle class="ring ring-ticks" cx="320" cy="320" r="278"/>
-<circle class="ring ring-inner" cx="320" cy="320" r="218"/>
+<div class="landing-emblem meridian-core" id="meridian-core" aria-label="Meridian Core: selecione um universo">
+<div class="core-aura" aria-hidden="true"></div>
+<svg class="landing-rings core-rings" viewBox="0 0 640 640" focusable="false" aria-hidden="true">
+<circle class="ring ring-outer" cx="320" cy="320" r="302"/><circle class="ring ring-ticks" cx="320" cy="320" r="278"/>
+<circle class="ring ring-copper" cx="320" cy="320" r="248"/><circle class="ring ring-inner" cx="320" cy="320" r="218"/>
 <path class="ring-axis" d="M320 8v624M8 320h624M99 99l442 442M541 99L99 541"/>
-<circle class="ring-dot" cx="320" cy="42" r="5"/><circle class="ring-dot" cx="598" cy="320" r="5"/>
-<circle class="ring-dot" cx="320" cy="598" r="5"/><circle class="ring-dot" cx="42" cy="320" r="5"/>
+<circle class="core-link link-ow" cx="320" cy="320" r="266"/><circle class="core-link link-dl" cx="320" cy="320" r="238"/>
+<circle class="core-link link-fn" cx="320" cy="320" r="210"/>
 </svg>
-<img class="landing-logo" src="/brand/logo.png?v=2026-12-16-27" alt="">
-<span class="landing-node node-ow" style="--ga:#F59E0B"><i></i>OW</span>
-<span class="landing-node node-dl" style="--ga:#C8A24A"><i></i>DL</span>
-<span class="landing-node node-fn" style="--ga:#38BDF8"><i></i>FN</span>
-<span class="landing-node node-mr" style="--ga:#F87171"><i></i>MR</span>
-<span class="landing-node node-lol" style="--ga:#0AC8B9"><i></i>LoL</span>
-<span class="landing-node node-dbd" style="--ga:#E11D48"><i></i>DBD</span>
-<span class="landing-emblem-caption">MERIDIAN RING // SYS.ONLINE</span>
+<div class="core-gear core-gear-a" aria-hidden="true"></div><div class="core-gear core-gear-b" aria-hidden="true"></div><div class="core-gear core-gear-c" aria-hidden="true"></div>
+<div class="rune-ring" aria-hidden="true"><span style="--a:0deg">ᚱ</span><span style="--a:30deg">ᚨ</span><span style="--a:60deg">ᛗ</span><span style="--a:90deg">ᛟ</span><span style="--a:120deg">ᚦ</span><span style="--a:150deg">ᛚ</span><span style="--a:180deg">ᚱ</span><span style="--a:210deg">ᚨ</span><span style="--a:240deg">ᛗ</span><span style="--a:270deg">ᛟ</span><span style="--a:300deg">ᚦ</span><span style="--a:330deg">ᛚ</span></div>
+<i class="core-crystal crystal-a" aria-hidden="true"></i><i class="core-crystal crystal-b" aria-hidden="true"></i><i class="core-crystal crystal-c" aria-hidden="true"></i>
+<img class="landing-logo" src="/brand/logo.png?v=2026-12-16-28" alt="Símbolo NM do Nexus Meridian">
+<button type="button" class="landing-node node-ow" data-select-game="overwatch" style="--ga:#F59E0B" aria-pressed="false"><i></i>OW</button>
+<button type="button" class="landing-node node-dl" data-select-game="deadlock" style="--ga:#C8A24A" aria-pressed="false"><i></i>DL</button>
+<button type="button" class="landing-node node-fn" data-select-game="fortnite" style="--ga:#38BDF8" aria-pressed="false"><i></i>FN</button>
+<button type="button" class="landing-node node-mr" data-select-game="marvel" style="--ga:#F87171" aria-pressed="false"><i></i>MR</button>
+<button type="button" class="landing-node node-lol" data-select-game="lol" style="--ga:#0AC8B9" aria-pressed="false"><i></i>LoL</button>
+<button type="button" class="landing-node node-dbd" data-select-game="dbd" style="--ga:#E11D48" aria-pressed="false"><i></i>DBD</button>
+<span class="landing-emblem-caption">MERIDIAN CORE // AWAKENING</span>
 </div>
 <aside class="landing-account" aria-label="Conta">
-<div class="landing-account-mark" aria-hidden="true"><img src="/brand/logo-mark.png?v=2026-12-16-27" alt=""></div>
+<div class="landing-account-mark" aria-hidden="true"><img src="/brand/logo-mark.png?v=2026-12-16-28" alt=""></div>
 <div id="landing-account-box"></div>
 </aside>
-<a class="landing-scroll" href="#escolha-jogo"><span>Role para escolher</span><i aria-hidden="true"></i></a>
+<a class="landing-scroll" href="#escolha-jogo"><span>Explorar universos</span><i aria-hidden="true"></i></a>
 </section>
 <div class="landing-ticker" aria-hidden="true"><div class="landing-ticker-track">
 <span>OVERWATCH</span><i>◆</i><span>DEADLOCK</span><i>◆</i><span>FORTNITE</span><i>◆</i><span>MARVEL RIVALS</span><i>◆</i><span>LEAGUE OF LEGENDS</span><i>◆</i><span>DEAD BY DAYLIGHT</span><i>◆</i>
 <span>OVERWATCH</span><i>◆</i><span>DEADLOCK</span><i>◆</i><span>FORTNITE</span><i>◆</i><span>MARVEL RIVALS</span><i>◆</i><span>LEAGUE OF LEGENDS</span><i>◆</i><span>DEAD BY DAYLIGHT</span><i>◆</i>
 </div></div>
 <section class="landing-picker" id="escolha-jogo" aria-labelledby="landing-picker-title">
-<div class="landing-head"><div><p class="landing-kicker"><span>FIG. 02</span> Selecione o meridiano</p><h2 id="landing-picker-title">Onde você vai jogar hoje?</h2></div><p>Clique em um card para entrar na central daquele jogo.</p></div>
-<div class="landing-games" role="list">
-<button class="landing-card" role="listitem" data-pick-game="overwatch" style="--ga:#F59E0B;--pos:50% 42%">
-<span class="landing-card-media"><img src="/maps/kings-row-thumb.webp?v=2026-12-16-27" alt="" loading="eager"></span>
-<span class="landing-card-shade" aria-hidden="true"></span>
-<span class="landing-card-top"><span class="landing-card-index">01</span><span class="tag">Hero shooter · 5v5 e 6v6</span></span>
-<span class="landing-card-side" aria-hidden="true">KING'S ROW — 51.5074° N</span>
-<span class="landing-card-body"><b>Overwatch</b>
-<span class="landing-card-desc">66 mapas, 55 heróis, high grounds, kits, spawns e callouts no Board.</span>
-<span class="landing-card-meta">Mapas · Heróis · Composições · Academia</span><span class="landing-card-cta">Entrar no mapa <i aria-hidden="true">→</i></span></span></button>
-<button class="landing-card" role="listitem" data-pick-game="deadlock" style="--ga:#C8A24A;--pos:50% 38%">
-<span class="landing-card-media"><img src="/games-assets/deadlock/cursed-apple.webp?v=2026-12-16-27" alt="" loading="lazy"></span>
-<span class="landing-card-shade" aria-hidden="true"></span>
-<span class="landing-card-top"><span class="landing-card-index">02</span><span class="tag">MOBA de tiro · 6v6</span></span>
-<span class="landing-card-side" aria-hidden="true">CURSED APPLE — 3 LANES</span>
-<span class="landing-card-body"><b>Deadlock</b>
-<span class="landing-card-desc">Cursed Apple em 12 modelos de mapa, 44 heróis e 173 itens da loja.</span>
-<span class="landing-card-meta">Mapas · Heróis · Composições · Academia</span><span class="landing-card-cta">Entrar no mapa <i aria-hidden="true">→</i></span></span></button>
-<button class="landing-card" role="listitem" data-pick-game="fortnite" style="--ga:#38BDF8;--pos:50% 45%">
-<span class="landing-card-media"><img src="/games-assets/fortnite/map/barrier-bay-aerial.webp?v=2026-12-16-27" alt="" loading="lazy"></span>
-<span class="landing-card-shade" aria-hidden="true"></span>
-<span class="landing-card-top"><span class="landing-card-index">03</span><span class="tag">Battle Royale · Season 1</span></span>
-<span class="landing-card-side" aria-hidden="true">BARRIER BAY — QUEDA LIVRE</span>
-<span class="landing-card-body"><b>Fortnite</b>
-<span class="landing-card-desc">Barrier Bay com baús, cofres, bosses, armas e rotações de queda.</span>
-<span class="landing-card-meta">Mapas · Itens · Loadout · Academia</span><span class="landing-card-cta">Entrar no mapa <i aria-hidden="true">→</i></span></span></button>
-<button class="landing-card" role="listitem" data-pick-game="marvel" style="--ga:#F87171;--pos:50% 42%">
-<span class="landing-card-media"><img src="/games-assets/marvel/mapa-tokyo-2099-shin-shibuya.webp?v=2026-12-16-27" alt="" loading="lazy"></span>
-<span class="landing-card-shade" aria-hidden="true"></span>
-<span class="landing-card-top"><span class="landing-card-index">04</span><span class="tag">Hero shooter · 6v6</span></span>
-<span class="landing-card-side" aria-hidden="true">TOKYO 2099 — SHIN-SHIBUYA</span>
-<span class="landing-card-body"><b>Marvel Rivals</b>
-<span class="landing-card-desc">55 mapas e locais com planta, 56 heróis, kits médicos e flancos.</span>
-<span class="landing-card-meta">Mapas · Heróis · Composições · Academia</span><span class="landing-card-cta">Entrar no mapa <i aria-hidden="true">→</i></span></span></button>
-<button class="landing-card" role="listitem" data-pick-game="lol" style="--ga:#0AC8B9;--pos:50% 40%">
-<span class="landing-card-media"><img src="/games-assets/lol/mapa-rift-objetivos.webp?v=2026-12-16-27" alt="" loading="lazy"></span>
-<span class="landing-card-shade" aria-hidden="true"></span>
-<span class="landing-card-top"><span class="landing-card-index">05</span><span class="tag">MOBA · 5v5</span></span>
-<span class="landing-card-side" aria-hidden="true">SUMMONER'S RIFT — 5 PAPÉIS</span>
-<span class="landing-card-body"><b>League of Legends</b>
-<span class="landing-card-desc">Summoner's Rift e ARAM, 173 campeões, itens, runas e objetivos.</span>
-<span class="landing-card-meta">Mapas · Campeões · Composições · Academia</span><span class="landing-card-cta">Entrar no mapa <i aria-hidden="true">→</i></span></span></button>
-<button class="landing-card" role="listitem" data-pick-game="dbd" style="--ga:#E11D48;--pos:50% 42%">
-<span class="landing-card-media"><img src="/games-assets/dbd/mapas/coal-tower.webp?v=2026-12-16-27" alt="" loading="lazy"></span>
-<span class="landing-card-shade" aria-hidden="true"></span>
-<span class="landing-card-top"><span class="landing-card-index">06</span><span class="tag">Horror assimétrico · 1v4</span></span>
-<span class="landing-card-side" aria-hidden="true">MACMILLAN ESTATE — FOG</span>
-<span class="landing-card-body"><b>Dead by Daylight</b>
-<span class="landing-card-desc">47 mapas com callouts clock, 45 killers, 55 survivors, perks, itens e árvore de habilidades.</span>
-<span class="landing-card-meta">Mapas · Personagens · Habilidades · Composições</span><span class="landing-card-cta">Entrar no mapa <i aria-hidden="true">→</i></span></span></button>
+<div class="landing-head"><div><p class="landing-kicker"><span>FIG. 02</span> Holographic Game Worlds</p><h2 id="landing-picker-title">Seis universos projetados</h2></div><p>Selecione um holograma para sincronizar o Meridian Core e ver os dados reais da central.</p></div>
+<div class="landing-games holo-worlds" role="list">
+<article class="landing-card holo-world" role="listitem" data-game-card="overwatch" style="--ga:#F59E0B;--pos:50% 42%">
+<button type="button" class="holo-select" data-select-game="overwatch" aria-pressed="false" aria-label="Selecionar Overwatch"><span class="landing-card-media"><img src="/maps/kings-row-thumb.webp?v=2026-12-16-28" alt="" loading="eager"></span><span class="landing-card-shade" aria-hidden="true"></span><span class="holo-scan" aria-hidden="true"></span><span class="landing-card-top"><span class="landing-card-index">01</span><span class="tag">Hero shooter · 5v5 e 6v6</span></span><span class="landing-card-side" aria-hidden="true">KING'S ROW — CIDADE FUTURISTA</span><span class="landing-card-body"><b>Overwatch</b><span class="landing-card-desc">66 mapas, 55 heróis, high grounds, kits, spawns e callouts no Board.</span><span class="landing-card-meta">Mapas · Heróis · Composições · Academia</span></span><span class="holo-base" aria-hidden="true"></span></button>
+<button type="button" class="landing-card-cta holo-enter" data-enter-game="overwatch">Acessar central <i aria-hidden="true">→</i></button></article>
+<article class="landing-card holo-world" role="listitem" data-game-card="deadlock" style="--ga:#C8A24A;--pos:50% 38%">
+<button type="button" class="holo-select" data-select-game="deadlock" aria-pressed="false" aria-label="Selecionar Deadlock"><span class="landing-card-media"><img src="/games-assets/deadlock/cursed-apple.webp?v=2026-12-16-28" alt="" loading="lazy"></span><span class="landing-card-shade" aria-hidden="true"></span><span class="holo-scan" aria-hidden="true"></span><span class="landing-card-top"><span class="landing-card-index">02</span><span class="tag">MOBA de tiro · 6v6</span></span><span class="landing-card-side" aria-hidden="true">CURSED APPLE — CIDADE OCULTA</span><span class="landing-card-body"><b>Deadlock</b><span class="landing-card-desc">Cursed Apple em 12 modelos de mapa, 44 heróis e 173 itens da loja.</span><span class="landing-card-meta">Mapas · Heróis · Composições · Academia</span></span><span class="holo-base" aria-hidden="true"></span></button>
+<button type="button" class="landing-card-cta holo-enter" data-enter-game="deadlock">Acessar central <i aria-hidden="true">→</i></button></article>
+<article class="landing-card holo-world" role="listitem" data-game-card="fortnite" style="--ga:#38BDF8;--pos:50% 45%">
+<button type="button" class="holo-select" data-select-game="fortnite" aria-pressed="false" aria-label="Selecionar Fortnite"><span class="landing-card-media"><img src="/games-assets/fortnite/map/barrier-bay-aerial.webp?v=2026-12-16-28" alt="" loading="lazy"></span><span class="landing-card-shade" aria-hidden="true"></span><span class="holo-scan" aria-hidden="true"></span><span class="landing-card-top"><span class="landing-card-index">03</span><span class="tag">Battle Royale · Season 1</span></span><span class="landing-card-side" aria-hidden="true">BARRIER BAY — ILHA FLUTUANTE</span><span class="landing-card-body"><b>Fortnite</b><span class="landing-card-desc">Barrier Bay com baús, cofres, bosses, armas e rotações de queda.</span><span class="landing-card-meta">Mapas · Itens · Loadout · Academia</span></span><span class="holo-base" aria-hidden="true"></span></button>
+<button type="button" class="landing-card-cta holo-enter" data-enter-game="fortnite">Acessar central <i aria-hidden="true">→</i></button></article>
+<article class="landing-card holo-world" role="listitem" data-game-card="marvel" style="--ga:#F87171;--pos:50% 42%">
+<button type="button" class="holo-select" data-select-game="marvel" aria-pressed="false" aria-label="Selecionar Marvel Rivals"><span class="landing-card-media"><img src="/games-assets/marvel/mapa-tokyo-2099-shin-shibuya.webp?v=2026-12-16-28" alt="" loading="lazy"></span><span class="landing-card-shade" aria-hidden="true"></span><span class="holo-scan" aria-hidden="true"></span><span class="landing-card-top"><span class="landing-card-index">04</span><span class="tag">Hero shooter · 6v6</span></span><span class="landing-card-side" aria-hidden="true">TOKYO 2099 — ARENA CÓSMICA</span><span class="landing-card-body"><b>Marvel Rivals</b><span class="landing-card-desc">55 mapas e locais com planta, 56 heróis, kits médicos e flancos.</span><span class="landing-card-meta">Mapas · Heróis · Composições · Academia</span></span><span class="holo-base" aria-hidden="true"></span></button>
+<button type="button" class="landing-card-cta holo-enter" data-enter-game="marvel">Acessar central <i aria-hidden="true">→</i></button></article>
+<article class="landing-card holo-world" role="listitem" data-game-card="lol" style="--ga:#0AC8B9;--pos:50% 40%">
+<button type="button" class="holo-select" data-select-game="lol" aria-pressed="false" aria-label="Selecionar League of Legends"><span class="landing-card-media"><img src="/games-assets/lol/mapa-rift-objetivos.webp?v=2026-12-16-28" alt="" loading="lazy"></span><span class="landing-card-shade" aria-hidden="true"></span><span class="holo-scan" aria-hidden="true"></span><span class="landing-card-top"><span class="landing-card-index">05</span><span class="tag">MOBA · 5v5</span></span><span class="landing-card-side" aria-hidden="true">SUMMONER'S RIFT — RUNETERRA</span><span class="landing-card-body"><b>League of Legends</b><span class="landing-card-desc">Summoner's Rift e ARAM, 173 campeões, itens, runas e objetivos.</span><span class="landing-card-meta">Mapas · Campeões · Composições · Academia</span></span><span class="holo-base" aria-hidden="true"></span></button>
+<button type="button" class="landing-card-cta holo-enter" data-enter-game="lol">Acessar central <i aria-hidden="true">→</i></button></article>
+<article class="landing-card holo-world" role="listitem" data-game-card="dbd" style="--ga:#E11D48;--pos:50% 42%">
+<button type="button" class="holo-select" data-select-game="dbd" aria-pressed="false" aria-label="Selecionar Dead by Daylight"><span class="landing-card-media"><img src="/games-assets/dbd/mapas/coal-tower.webp?v=2026-12-16-28" alt="" loading="lazy"></span><span class="landing-card-shade" aria-hidden="true"></span><span class="holo-scan" aria-hidden="true"></span><span class="landing-card-top"><span class="landing-card-index">06</span><span class="tag">Horror assimétrico · 1v4</span></span><span class="landing-card-side" aria-hidden="true">MACMILLAN ESTATE — NÉVOA</span><span class="landing-card-body"><b>Dead by Daylight</b><span class="landing-card-desc">47 mapas com callouts clock, 45 killers, 55 survivors, perks, itens e árvore de habilidades.</span><span class="landing-card-meta">Mapas · Personagens · Habilidades · Composições</span></span><span class="holo-base" aria-hidden="true"></span></button>
+<button type="button" class="landing-card-cta holo-enter" data-enter-game="dbd">Acessar central <i aria-hidden="true">→</i></button></article>
 </div>
+<aside class="game-detail-panel" id="game-detail-panel" aria-live="polite"></aside>
+</section>
+<section class="command-center" id="command-center" aria-labelledby="command-title">
+<div class="landing-head"><div><p class="landing-kicker"><span>FIG. 03</span> Command Center</p><h2 id="command-title">Central de operações</h2></div><p id="command-greeting">Sua próxima vitória começa aqui.</p></div>
+<div class="command-grid">
+<article class="command-card command-quick"><p class="about-kicker">Acessos rápidos</p><h3 id="command-selected">Universo sincronizado</h3><div class="command-actions">
+<button type="button" data-command-view="maps"><b>Mapas</b><span>Explorar arenas e plantas</span></button>
+<button type="button" data-command-view="board"><b>Tactical Board</b><span>Rotas, pins e estratégias</span></button>
+<button type="button" data-command-view="academy"><b>Academia</b><span>Guias e fundamentos</span></button></div></article>
+<article class="command-card" id="continue-card"></article>
+<article class="command-card" id="workspace-card"></article>
+<article class="command-card command-activity" id="activity-card"></article>
+</div>
+</section>
+<section class="knowledge-archive" id="knowledge-archive" aria-labelledby="archive-title">
+<div class="landing-head"><div><p class="landing-kicker"><span>FIG. 04</span> Nexus Archive</p><h2 id="archive-title">Biblioteca de conhecimento</h2></div><p>Guias reais de cada central, projetados como arquivos arcanos.</p></div>
+<div class="archive-grid" id="archive-grid"></div>
 </section>
 <section id="sobre-nos" class="about" aria-labelledby="about-title">
 <div class="section-head about-head"><div><p class="banner-eyebrow">Sobre nós</p><h2 id="about-title">A história do Nexus Meridian</h2></div><p>Um projeto de fã criado para estudar mapas, posicionamento e decisões de partida.</p></div>
@@ -181,7 +174,7 @@
 <p class="about-note">Projeto independente de fã, sem afiliação oficial com Blizzard, Valve, Epic Games, NetEase, Marvel, Riot Games ou Behaviour Interactive. As fontes e os créditos das imagens ficam indicados no site; quando uma posição é aproximada ou um dado não foi publicado oficialmente, isso também é sinalizado.</p>
 </section>
 <footer class="site-footer">
-<div class="footer-brand"><img src="/brand/logo.png?v=2026-12-16-27" alt="Nexus Meridian"><p>Central tática multi-jogo criada por Victor em colaboração com a ASTRA. Projeto independente de fã, sem afiliação oficial com as empresas dos jogos.</p></div>
+<div class="footer-brand"><img src="/brand/logo.png?v=2026-12-16-28" alt="Nexus Meridian"><p>Central tática multi-jogo criada por Victor em colaboração com a ASTRA. Projeto independente de fã, sem afiliação oficial com as empresas dos jogos.</p></div>
 <nav class="footer-col" aria-label="Institucional"><h3>Institucional</h3><a href="/#sobre-nos" data-about-link>Sobre nós</a><a href="/contato.html">Contato</a><a href="/api.html">Documentação da API</a></nav>
 <nav class="footer-col" aria-label="Legal"><h3>Legal</h3><a href="/termos.html">Termos de uso</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html#imagens">Imagens e marcas dos jogos</a></nav>
 <div class="footer-col"><h3>Créditos</h3><p>Imagens e dados de fontes oficiais e da comunidade, com crédito indicado no site. Posições táticas podem ser aproximadas e são sinalizadas.</p></div>
@@ -198,8 +191,8 @@
 <div class="hero-actions"><button class="primary" data-go-home="library">Explorar mapas</button>
 <button class="banner-secondary" data-go-home="heroes">Consultar heróis</button></div>
 </div>
-<div class="banner-art" aria-hidden="true"><img src="/maps/kings-row-thumb.webp?v=2026-12-16-27" alt="">
-<div class="banner-heroes"><img src="/heroes/tracer.webp?v=2026-12-16-27" alt=""><img src="/heroes/d-va.webp?v=2026-12-16-27" alt=""><img src="/heroes/ana.webp?v=2026-12-16-27" alt=""></div></div>
+<div class="banner-art" aria-hidden="true"><img src="/maps/kings-row-thumb.webp?v=2026-12-16-28" alt="">
+<div class="banner-heroes"><img src="/heroes/tracer.webp?v=2026-12-16-28" alt=""><img src="/heroes/d-va.webp?v=2026-12-16-28" alt=""><img src="/heroes/ana.webp?v=2026-12-16-28" alt=""></div></div>
 </section>
 <div class="home-stats" id="home-stats" aria-label="Indicadores da base de dados"></div>
 
@@ -289,11 +282,11 @@
 </main>
 <main id="view-games" hidden><div id="games-root"></div></main>
 <footer class="site-footer">
-<div class="footer-brand"><img src="/brand/logo.png?v=2026-12-16-27" alt="Nexus Meridian"><p>Central tática multi-jogo criada por Victor em colaboração com a ASTRA. Projeto independente de fã, sem afiliação oficial com as empresas dos jogos.</p></div>
+<div class="footer-brand"><img src="/brand/logo.png?v=2026-12-16-28" alt="Nexus Meridian"><p>Central tática multi-jogo criada por Victor em colaboração com a ASTRA. Projeto independente de fã, sem afiliação oficial com as empresas dos jogos.</p></div>
 <nav class="footer-col" aria-label="Institucional"><h3>Institucional</h3><a href="/#sobre-nos" data-about-link>Sobre nós</a><a href="/contato.html">Contato</a><a href="/api.html">Documentação da API</a></nav>
 <nav class="footer-col" aria-label="Legal"><h3>Legal</h3><a href="/termos.html">Termos de uso</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html#imagens">Imagens e marcas dos jogos</a></nav>
 <div class="footer-col"><h3>Créditos</h3><p>Imagens e dados de fontes oficiais e da comunidade, com crédito indicado no site. Posições táticas podem ser aproximadas e são sinalizadas.</p></div>
 <p class="footer-bottom">© 2026 Nexus Meridian. Overwatch, Deadlock, Fortnite, Marvel Rivals, League of Legends, Dead by Daylight e suas marcas pertencem aos respectivos proprietários.</p>
 </footer>
-<script src="/site-config.js?v=2026-12-16-27"></script><script src="/i18n.js?v=2026-12-16-27"></script><script src="/auth.js?v=2026-12-16-27"></script><script src="/app.js?v=2026-12-16-27"></script><script src="/modules.js?v=2026-12-16-27"></script><script src="/parity.js?v=2026-12-16-27"></script><script src="/tactics.js?v=2026-12-16-27"></script><script src="/qr.js?v=2026-12-16-27"></script><script src="/player.js?v=2026-12-16-27"></script><script src="/mega.js?v=2026-12-16-27"></script><script src="/games.js?v=2026-12-16-27"></script>
+<script src="/site-config.js?v=2026-12-16-28"></script><script src="/i18n.js?v=2026-12-16-28"></script><script src="/auth.js?v=2026-12-16-28"></script><script src="/app.js?v=2026-12-16-28"></script><script src="/modules.js?v=2026-12-16-28"></script><script src="/parity.js?v=2026-12-16-28"></script><script src="/tactics.js?v=2026-12-16-28"></script><script src="/qr.js?v=2026-12-16-28"></script><script src="/player.js?v=2026-12-16-28"></script><script src="/mega.js?v=2026-12-16-28"></script><script src="/games.js?v=2026-12-16-28"></script>
 </body></html>

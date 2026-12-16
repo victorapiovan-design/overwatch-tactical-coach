@@ -1372,7 +1372,7 @@ function go(v){view=v;query="";filter="Todos";selected=null;
  $$("#main-nav button[data-view]").forEach(b=>b.classList.toggle("active",
   b.dataset.view===({home:"home",maps:"library",board:"library",heroes:"heroes",academy:"academy",strategies:"strategies",comps:"comps",skills:"skills"}[v])));
  render();window.scrollTo(0,0);}
-async function load(){if(DB)return DB;const v=window.ASSET_V||"2026-12-16-27";
+async function load(){if(DB)return DB;const v=window.ASSET_V||"2026-12-16-28";
  const [r,ra]=await Promise.all([fetch("/data/games.json?v="+v),fetch("/games-assets/manifest.json?v="+v).catch(()=>null)]);
  if(!r.ok)throw new Error("games.json "+r.status);DB=await r.json();
  if(ra&&ra.ok)ASSETS=await ra.json().catch(()=>({}));return DB;}
@@ -1389,7 +1389,7 @@ function closeOverlays(){
   .forEach(el=>el.remove());
 }
 function resetGameState(){view="home";query="";filter="Todos";selected=null;closeOverlays();}
-function applyGame(){
+function applyGame(targetView="home"){
  const seq=++switchSeq;
  resetGameState();
  document.body.dataset.game=game;
@@ -1413,24 +1413,69 @@ function applyGame(){
  if(game==="overwatch"){
   const gr=root();if(gr)gr.innerHTML="";
   const gv=$("#view-games");if(gv)gv.hidden=true;
-  const h=$('#main-nav button[data-view="home"]');
-  if(h)h.click();else $$("main").forEach(m=>m.hidden=m.id!=="view-home");
+  const owView={home:"home",maps:"library",board:"library",heroes:"heroes",academy:"academy",strategies:"strategies",comps:"comps",teams:"teams"}[targetView]||"home";
+  if(typeof show==="function")show(owView);else $$("main").forEach(m=>m.hidden=m.id!=="view-home");
   return;
  }
  $$("main").forEach(m=>m.hidden=m.id!=="view-games");
  if(root())root().innerHTML='<section class="panel">Carregando dados do jogo…</section>';
- load().then(()=>{if(seq===switchSeq&&game!=="overwatch")go("home");})
+ load().then(()=>{if(seq===switchSeq&&game!=="overwatch")go(targetView);})
   .catch(()=>{if(seq!==switchSeq||game==="overwatch")return;
-   go("home");root().innerHTML='<section class="panel">Não foi possível carregar os dados deste jogo.</section>';});}
+   go(targetView);root().innerHTML='<section class="panel">Não foi possível carregar os dados deste jogo.</section>';});}
 
-/* ---------- página inicial: login + escolha do jogo ---------- */
+/* ---------- homepage Arcane Magitech: Core, hologramas e Command Center ---------- */
+const LANDING_GAMES={
+ overwatch:{name:"Overwatch",accent:"#F59E0B",category:"Hero shooter · 5v5 e 6v6",maps:"66",mapsLabel:"mapas",chars:"55",charsLabel:"heróis",guides:32,tools:"Mapas · Heróis · Composições · Academia · Board"},
+ deadlock:{name:"Deadlock",accent:"#C8A24A",category:"MOBA de tiro · 6v6",maps:"12",mapsLabel:"modelos da Cursed Apple",chars:"44",charsLabel:"heróis",guides:13,tools:"Mapas · Heróis · Itens · Composições · Board"},
+ fortnite:{name:"Fortnite",accent:"#38BDF8",category:"Battle Royale · Season 1",maps:"14",mapsLabel:"locais em Barrier Bay",chars:"Itens",charsLabel:"armas e utilidades",guides:7,tools:"Mapas · Itens · Loadout · Academia · Board"},
+ marvel:{name:"Marvel Rivals",accent:"#F87171",category:"Hero shooter · 6v6",maps:"55",mapsLabel:"mapas e locais",chars:"56",charsLabel:"heróis",guides:12,tools:"Mapas · Heróis · Composições · Academia · Board"},
+ lol:{name:"League of Legends",accent:"#0AC8B9",category:"MOBA · 5v5",maps:"10",mapsLabel:"mapas e modos",chars:"173",charsLabel:"campeões",guides:10,tools:"Mapas · Campeões · Itens · Composições · Board"},
+ dbd:{name:"Dead by Daylight",accent:"#E11D48",category:"Horror assimétrico · 1v4",maps:"47",mapsLabel:"mapas",chars:"100",charsLabel:"killers e survivors",guides:10,tools:"Mapas · Personagens · Habilidades · Composições · Board"}};
+let landingSelected=LANDING_GAMES[game]?game:"overwatch";
+const landingReduced=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("reduce-motion");
+function landingCounts(g){
+ const strategies=storeGet("otc-game-strategies",{})[g]?.length||0;
+ const comps=storeGet("otc-game-comps",{})[g]?.length||0;
+ const boards=Object.keys(storeGet("otc-game-boards",{})).filter(k=>k.startsWith(g+"|")).length;
+ const notes=storeGet("otc-game-notes-"+g,[])?.length||0;
+ const activity=storeGet("otc-activity",{});
+ const owStrategies=g==="overwatch"?(activity.strategies?.length||0):0;
+ return{strategies:strategies+owStrategies,comps,boards,notes};}
+function renderGameDetail(){
+ const panel=$("#game-detail-panel");if(!panel)return;
+ const g=LANDING_GAMES[landingSelected],c=landingCounts(landingSelected),last=localStorage.getItem("otc-game");
+ panel.style.setProperty("--ga",g.accent);
+ panel.innerHTML=`<div class="game-detail-grid">
+  <div class="game-detail-main"><p class="landing-kicker"><span>SYNC</span> ${esc(g.category)}</p><h3>${esc(g.name)}</h3><p>${esc(g.tools)}</p></div>
+  <div class="game-detail-stat"><b>${esc(g.maps)}</b><span>${esc(g.mapsLabel)}</span></div>
+  <div class="game-detail-stat"><b>${esc(g.chars)}</b><span>${esc(g.charsLabel)}</span></div>
+  <div class="game-detail-stat"><b>${c.strategies+c.comps+c.boards}</b><span>estratégias, comps e Boards neste navegador</span></div>
+  <div class="game-detail-stat"><b>${last===landingSelected?"Atual":"—"}</b><span>${last===landingSelected?"último universo acessado":"sem registro de acesso neste navegador"}</span></div>
+  <button type="button" class="arcane-btn arcane-btn-primary" data-enter-game="${landingSelected}">Acessar central</button></div>`;
+ bindLandingEnter(panel);
+ if(window.applyI18n)window.applyI18n();}
+function selectLandingGame(g,focusPanel=false){
+ if(!LANDING_GAMES[g])return;landingSelected=g;
+ const core=$("#meridian-core");if(core){core.style.setProperty("--selected",LANDING_GAMES[g].accent);core.dataset.selected=g;}
+ $$("[data-select-game]").forEach(b=>{const on=b.dataset.selectGame===g;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
+ $$("[data-game-card]").forEach(card=>card.classList.toggle("selected",card.dataset.gameCard===g));
+ const selected=$("#command-selected");if(selected)selected.textContent=LANDING_GAMES[g].name+" sincronizado";
+ renderGameDetail();
+ if(focusPanel)$("#game-detail-panel")?.scrollIntoView({behavior:landingReduced()?"auto":"smooth",block:"nearest"});}
+function enterLandingGame(g,targetView="home"){
+ if(!LANDING_GAMES[g])return;selectLandingGame(g);
+ if(landingReduced()){pickGame(g,targetView);return;}
+ document.body.classList.add("landing-entering");
+ setTimeout(()=>{document.body.classList.remove("landing-entering");pickGame(g,targetView);},430);}
+function bindLandingEnter(scope=document){
+ scope.querySelectorAll("[data-enter-game]").forEach(b=>b.onclick=()=>enterLandingGame(b.dataset.enterGame));}
 function renderLandingAccount(){
  const box=$("#landing-account-box");if(!box)return;
  const user=window.OTC_ACCOUNT;
  if(user&&user.id){
   box.innerHTML=`<p class="banner-eyebrow">Sua conta</p><h3>Olá, ${esc(user.name||"")}</h3>
   <p class="muted">${esc(user.email||"")}</p>
-  <p class="muted">Você já está conectado: estratégias, composições e Boards ficam salvos e isolados na sua conta. Escolha um jogo abaixo para continuar.</p>
+  <p class="muted">Você já está conectado: estratégias, composições e Boards ficam salvos e isolados na sua conta. Escolha um universo para continuar.</p>
   <div class="landing-account-actions"><button class="primary" id="landing-my-account">Minha conta</button></div>`;
   const b=$("#landing-my-account");if(b)b.onclick=()=>window.openAccount&&window.openAccount();
  }else{
@@ -1444,39 +1489,100 @@ function renderLandingAccount(){
   const li=$("#landing-login");if(li)li.onclick=()=>window.openAccount&&window.openAccount("login");
   const rg=$("#landing-register");if(rg)rg.onclick=()=>window.openAccount&&window.openAccount("register");
   const gu=$("#landing-guest");if(gu)gu.onclick=()=>{
-   document.querySelector("#escolha-jogo")?.scrollIntoView({behavior:"smooth",block:"start"});
-   document.querySelector("[data-pick-game]")?.focus({preventScroll:true});};
+   document.querySelector("#escolha-jogo")?.scrollIntoView({behavior:landingReduced()?"auto":"smooth",block:"start"});
+   document.querySelector("[data-select-game]")?.focus({preventScroll:true});};
  }
+ renderCommandCenter();
  if(window.applyI18n)window.applyI18n();}
-
+function renderCommandCenter(){
+ const greet=$("#command-greeting"),user=window.OTC_ACCOUNT;
+ const hour=new Date().getHours(),period=hour<12?"Bom dia":hour<18?"Boa tarde":"Boa noite";
+ if(greet)greet.textContent=`${period}, ${user?.name||"jogador"}. Sua próxima vitória começa aqui.`;
+ const last=LANDING_GAMES[localStorage.getItem("otc-game")]?localStorage.getItem("otc-game"):"overwatch";
+ const activity=storeGet("otc-activity",{}),recentMap=activity.maps?.[0],recentHero=activity.heroes?.[0],recentStrategy=activity.strategies?.[0];
+ const cont=$("#continue-card");
+ if(cont)cont.innerHTML=`<p class="about-kicker">Continue de onde parou</p><h3>${esc(LANDING_GAMES[last].name)}</h3>
+  ${recentMap||recentHero||recentStrategy?`<ul class="activity-list">
+   ${recentMap?`<li><span>Mapa: ${esc(recentMap.name)}</span><small>${esc(recentMap.sub||"")}</small></li>`:""}
+   ${recentHero?`<li><span>Personagem: ${esc(recentHero.name)}</span><small>${esc(recentHero.sub||"")}</small></li>`:""}
+   ${recentStrategy?`<li><span>Estratégia: ${esc(recentStrategy.name)}</span><small>${esc(recentStrategy.sub||"")}</small></li>`:""}</ul>`
+  :`<div class="empty-state">Nenhuma atividade registrada ainda. Entre em um universo e o seu ponto de retorno aparecerá aqui.</div>`}
+  <div class="workspace-actions" style="margin-top:16px"><button type="button" data-continue-game="${last}"><b>Continuar</b><span>${esc(LANDING_GAMES[last].name)} →</span></button></div>`;
+ const totals=Object.keys(LANDING_GAMES).reduce((a,g)=>{const c=landingCounts(g);a.strategies+=c.strategies;a.comps+=c.comps;a.boards+=c.boards;a.notes+=c.notes;return a;},{strategies:0,comps:0,boards:0,notes:0});
+ const ws=$("#workspace-card");
+ if(ws)ws.innerHTML=`<p class="about-kicker">Workspace</p><h3>Seu espaço pessoal</h3>
+  <div class="workspace-stats"><div><b>${totals.strategies}</b><span>estratégias</span></div><div><b>${totals.comps}</b><span>composições</span></div>
+  <div><b>${totals.boards}</b><span>Boards</span></div><div><b>${totals.notes}</b><span>anotações</span></div></div>
+  <div class="workspace-actions"><button type="button" data-workspace-view="strategies"><b>Minhas estratégias</b><span>Abrir →</span></button>
+  <button type="button" data-workspace-view="comps"><b>Minhas composições</b><span>Abrir →</span></button>
+  <button type="button" data-workspace-teams="1"><b>Equipes</b><span>Overwatch →</span></button></div>`;
+ const items=[...(activity.maps||[]).map(x=>({...x,type:"Mapa"})),...(activity.heroes||[]).map(x=>({...x,type:"Personagem"})),
+  ...(activity.strategies||[]).map(x=>({...x,type:"Estratégia"})),...(activity.replays||[]).map(x=>({...x,type:"Replay"}))]
+  .sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,6);
+ const act=$("#activity-card");
+ if(act)act.innerHTML=`<p class="about-kicker">Atividade e inteligência</p><h3>Registros recentes</h3>
+  ${items.length?`<ul class="activity-list">${items.map(x=>`<li><span>${esc(x.type)}: ${esc(x.name)}</span><small>${x.at?new Date(x.at).toLocaleDateString(document.documentElement.lang||"pt-BR"):""}</small></li>`).join("")}</ul>`
+  :`<div class="empty-state">Nenhum mapa, personagem, estratégia ou replay registrado neste navegador ainda.</div>`}`;
+ const archive=$("#archive-grid");
+ if(archive)archive.innerHTML=Object.entries(LANDING_GAMES).map(([key,g])=>`<button type="button" class="archive-card" data-archive-game="${key}" style="--ga:${g.accent}">
+  <span>Academia · ${esc(g.category)}</span><b>${esc(g.name)}</b><span>${esc(g.tools)}</span><strong>${g.guides}</strong><span>guias e aulas</span></button>`).join("");
+ $$("[data-continue-game]").forEach(b=>b.onclick=()=>enterLandingGame(b.dataset.continueGame));
+ $$("[data-workspace-view]").forEach(b=>b.onclick=()=>enterLandingGame(landingSelected,b.dataset.workspaceView));
+ $$("[data-workspace-teams]").forEach(b=>b.onclick=()=>enterLandingGame("overwatch","teams"));
+ $$("[data-archive-game]").forEach(b=>b.onclick=()=>enterLandingGame(b.dataset.archiveGame,"academy"));}
+function initLandingParticles(){
+ const canvas=$("#meridian-particles");if(!canvas||canvas.dataset.ready||landingReduced())return;canvas.dataset.ready="1";
+ const ctx=canvas.getContext("2d");let w=0,h=0,raf=0,visible=true,particles=[];
+ const resize=()=>{const r=canvas.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.6);
+  w=r.width;h=r.height;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);
+  const count=Math.min(76,Math.max(34,Math.round(w/22)));
+  particles=Array.from({length:count},(_,i)=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.8,
+   vx:(Math.random()-.5)*.16,vy:-.08-Math.random()*.22,c:i%5===0?"214,107,239":i%7===0?"197,139,72":"81,221,243",a:.24+Math.random()*.58}));};
+ const draw=()=>{if(!visible||document.hidden){raf=requestAnimationFrame(draw);return;}
+  ctx.clearRect(0,0,w,h);for(const p of particles){p.x+=p.vx;p.y+=p.vy;if(p.y<-4){p.y=h+4;p.x=Math.random()*w}if(p.x<-4)p.x=w+4;if(p.x>w+4)p.x=-4;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(${p.c},${p.a})`;ctx.shadowBlur=9;ctx.shadowColor=`rgba(${p.c},.9)`;ctx.fill();}
+  raf=requestAnimationFrame(draw);};
+ resize();addEventListener("resize",resize,{passive:true});
+ if("IntersectionObserver" in window)new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(canvas);
+ draw();}
 function initLandingMotion(){
- const hero=$(".landing-hero");if(!hero||hero.dataset.motion)return;hero.dataset.motion="1";
- const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
- if(reduced||document.body.classList.contains("reduce-motion"))return;
+ const hero=$(".landing-hero");if(!hero)return;
+ if(!hero.dataset.awakened){hero.dataset.awakened="1";
+  if(!landingReduced()&&!sessionStorage.getItem("nm-meridian-awakened")){
+   hero.classList.add("awakening");sessionStorage.setItem("nm-meridian-awakened","1");
+   setTimeout(()=>hero.classList.remove("awakening"),3000);}}
+ initLandingParticles();
+ if(hero.dataset.motion||landingReduced())return;hero.dataset.motion="1";
  let raf=0;
  hero.addEventListener("pointermove",e=>{
   if(e.pointerType==="touch")return;
   const r=hero.getBoundingClientRect();
-  const x=((e.clientX-r.left)/r.width-.5)*14,y=((e.clientY-r.top)/r.height-.5)*10;
+  const x=((e.clientX-r.left)/r.width-.5)*18,y=((e.clientY-r.top)/r.height-.5)*13;
   cancelAnimationFrame(raf);
   raf=requestAnimationFrame(()=>{hero.style.setProperty("--mx",x.toFixed(1)+"px");hero.style.setProperty("--my",y.toFixed(1)+"px");});
  });
  hero.addEventListener("pointerleave",()=>{hero.style.setProperty("--mx","0px");hero.style.setProperty("--my","0px");});
 }
+function initLanding(){
+ $$("[data-select-game]").forEach(b=>b.onclick=()=>selectLandingGame(b.dataset.selectGame));
+ bindLandingEnter();
+ $$("[data-enter-selected]").forEach(b=>b.onclick=()=>enterLandingGame(landingSelected));
+ $$("[data-command-view]").forEach(b=>b.onclick=()=>enterLandingGame(landingSelected,b.dataset.commandView));
+ selectLandingGame(landingSelected);renderCommandCenter();}
 function showLanding(){
  closeOverlays();
  document.body.classList.add("landing-mode");
  $$("main").forEach(m=>m.hidden=m.id!=="view-landing");
  document.title=(window.SITE_CONFIG?.name||"Nexus Meridian").toUpperCase();
  if(location.hash!=="#jogos")history.replaceState(null,"","#jogos");
- renderLandingAccount();initLandingMotion();window.scrollTo(0,0);}
-function pickGame(g){
+ initLanding();renderLandingAccount();initLandingMotion();window.scrollTo(0,0);}
+function pickGame(g,targetView="home"){
  if(!GAMES[g])return;
  game=g;localStorage.setItem("otc-game",game);
  document.body.classList.remove("landing-mode");
  const landing=$("#view-landing");if(landing)landing.hidden=true;
  if(location.hash==="#jogos")history.replaceState(null,"",location.pathname+location.search);
- applyGame();}
+ applyGame(targetView);}
 /* intercepta a navegação quando outro jogo está ativo */
 document.addEventListener("click",e=>{
  if(game==="overwatch")return;
@@ -1487,7 +1593,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("DOMContentLoaded",()=>{
  const sel=$("#game-switch");if(sel){sel.value=game;sel.onchange=()=>pickGame(sel.value);}
  document.body.dataset.game=game;
- $$("[data-pick-game]").forEach(b=>b.onclick=()=>pickGame(b.dataset.pickGame));
+ initLanding();
  $$("[data-about-link]").forEach(a=>a.onclick=e=>{e.preventDefault();showLanding();history.replaceState(null,"","#sobre-nos");document.querySelector("#sobre-nos")?.scrollIntoView({behavior:"smooth",block:"start"});});
  const logoEl=$(".logo");if(logoEl){logoEl.title="Trocar de jogo";logoEl.onclick=showLanding;}
  // Link publico de estrategia (/s/token) abre direto no Board, sem landing.

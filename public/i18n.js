@@ -373,3 +373,32 @@ Object.assign(window.OTC_I18N?.dict||{}, {
 "Montar esta comp":{en:"Use this comp",es:"Usar esta comp"},
 "Callouts clock (1–12 + centro)":{en:"Clock callouts (1–12 + center)",es:"Callouts clock (1–12 + centro)"},
 });
+
+Object.assign(window.OTC_I18N?.dict||{}, {
+"Uma rede de inteligência, estratégia e conhecimento competitivo. Conecte-se aos seus universos, prepare suas estratégias e desenvolva sua visão de jogo.":{en:"A network of competitive intelligence, strategy and knowledge. Connect to your universes, prepare your strategies and develop your game vision.",es:"Una red de inteligencia, estrategia y conocimiento competitivo. Conéctate a tus universos, prepara tus estrategias y desarrolla tu visión de juego."},
+"Acessar o Nexus":{en:"Access the Nexus",es:"Acceder al Nexus"},
+"Explorar universos":{en:"Explore universes",es:"Explorar universos"},
+"Seis universos projetados":{en:"Six projected universes",es:"Seis universos proyectados"},
+"Selecione um holograma para sincronizar o Meridian Core e ver os dados reais da central.":{en:"Select a hologram to sync the Meridian Core and view the center's real data.",es:"Selecciona un holograma para sincronizar el Meridian Core y ver los datos reales de la central."},
+"Acessar central":{en:"Access center",es:"Acceder a la central"},
+"Central de operações":{en:"Operations center",es:"Centro de operaciones"},
+"Acessos rápidos":{en:"Quick access",es:"Accesos rápidos"},
+"Explorar arenas e plantas":{en:"Explore arenas and layouts",es:"Explorar arenas y planos"},
+"Rotas, pins e estratégias":{en:"Routes, pins and strategies",es:"Rutas, pines y estrategias"},
+"Guias e fundamentos":{en:"Guides and fundamentals",es:"Guías y fundamentos"},
+"Continue de onde parou":{en:"Continue where you left off",es:"Continúa donde lo dejaste"},
+"Nenhuma atividade registrada ainda. Entre em um universo e o seu ponto de retorno aparecerá aqui.":{en:"No activity recorded yet. Enter a universe and your return point will appear here.",es:"Aún no hay actividad registrada. Entra en un universo y tu punto de regreso aparecerá aquí."},
+"Continuar":{en:"Continue",es:"Continuar"},
+"Seu espaço pessoal":{en:"Your personal space",es:"Tu espacio personal"},
+"Minhas estratégias":{en:"My strategies",es:"Mis estrategias"},
+"Minhas composições":{en:"My compositions",es:"Mis composiciones"},
+"Atividade e inteligência":{en:"Activity and intelligence",es:"Actividad e inteligencia"},
+"Registros recentes":{en:"Recent records",es:"Registros recientes"},
+"Nenhum mapa, personagem, estratégia ou replay registrado neste navegador ainda.":{en:"No map, character, strategy or replay recorded in this browser yet.",es:"Aún no hay mapas, personajes, estrategias ni repeticiones registrados en este navegador."},
+"Biblioteca de conhecimento":{en:"Knowledge library",es:"Biblioteca de conocimiento"},
+"Guias reais de cada central, projetados como arquivos arcanos.":{en:"Real guides from each center, projected as arcane archives.",es:"Guías reales de cada central, proyectadas como archivos arcanos."},
+"guias e aulas":{en:"guides and lessons",es:"guías y lecciones"},
+"estratégias, comps e Boards neste navegador":{en:"strategies, comps and Boards in this browser",es:"estrategias, comps y Boards en este navegador"},
+"último universo acessado":{en:"last accessed universe",es:"último universo accedido"},
+"sem registro de acesso neste navegador":{en:"no access record in this browser",es:"sin registro de acceso en este navegador"}
+});
