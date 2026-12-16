@@ -82,4 +82,4 @@ Persistência JSON no volume `/data` (estratégias, composições, análises, eq
 com camadas clock/objetivos/estruturas, composições de survivors + builds
 recomendadas, aba Habilidades (árvore Bloodweb/prestige por personagem) e
 Academia. Dados gerados por `scripts/build-dbd.py`; teste em `test-dbd.js`.
-Cache: `2026-12-16-31`. DBD: vista de cima renderizada como padrão (SamoelColt + ortogonais u/DrBabyhead), callouts clock como alternativa. Assets em 4 partes (`assets.zip.part-aa`…`ad`).
+Cache: `2026-12-16-32`. DBD: só mapas reais da web (ortogonais u/DrBabyhead, renderizados SamoelColt, callouts Hens333), sem recriação; variante só com arquivo exato no manifesto. Ferramentas+ adaptadas ao jogo selecionado (treino/meta/comunidade só Overwatch). Assets em 5 partes (`assets.zip.part-aa`…`ae`).
