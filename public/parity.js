@@ -334,8 +334,13 @@ if("serviceWorker" in navigator){
 }
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;
- const b=document.createElement("button");b.textContent="Instalar app";
- b.onclick=async()=>{deferredInstall.prompt();};$("#main-nav")?.appendChild(b);});
+ if(document.querySelector("#install-app-btn"))return;
+ const b=document.createElement("button");b.id="install-app-btn";b.textContent="Instalar app";
+ b.onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();
+  const r=await deferredInstall.userChoice.catch(()=>null);
+  if(r?.outcome==="accepted"){b.remove();deferredInstall=null;}};
+ $("#main-nav")?.appendChild(b);});
+window.addEventListener("appinstalled",()=>{document.querySelector("#install-app-btn")?.remove();deferredInstall=null;});
 const _renderTeams=renderTeams;
 renderTeams=async function(){await _renderTeams();
  const root=$("#teams-root");if(root&&!$("#multi-note")){
