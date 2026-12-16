@@ -362,6 +362,11 @@ async function profileProxy(res,rawTag,forceRefresh=false){
       `${OVERFAST_BASE}/players?name=${encodeURIComponent(name)}`);
     return d.notFound?[]:(d.results||[]); };
   let tag=input, found=null;
+  const partialBody=(note)=>({battletag:tag,privacy:"unknown",partial:true,
+    summary:{username:tag.replace(/-\d{3,7}$/,""),avatar:null,title:null,competitive:null,last_updated_at:null},
+    stats:null,statsNote:note,
+    source:"BattleTag declarada; aguardando publicação do perfil público na Blizzard/OverFast",
+    note:"Não inclui partidas nem replays: a Blizzard não publica API de replay."});
   try{
     if(!/-\d{3,7}$/.test(input)){ // só o nome: resolve pela busca
       const results=await search(input);
@@ -374,7 +379,9 @@ async function profileProxy(res,rawTag,forceRefresh=false){
         if(bz.length===1&&bz[0].url){ const body=await blizzardProfile(bz[0].url);
           if(body){ body.battletag=input; profileCache.set(input,{at:Date.now(),body});
             return json(res,200,{...body,cached:false}); } }
-        return apiError(res,404,"perfil não encontrado na OverFast nem na página oficial da Blizzard; confira o nome e o número da BattleTag e deixe o perfil público no jogo (Opções > Social > Visibilidade do perfil de carreira)"); }
+        const partial=partialBody("BattleTag conectada pelo nome informado. Para rank e estatísticas, informe a BattleTag completa (Nome#1234), deixe o perfil público no jogo e use Atualizar.");
+        profileCache.set(input,{at:Date.now(),ttl:5*60*1000,body:partial});
+        return json(res,200,{...partial,cached:false}); }
     }
     const get=suffix=>ofetch(`${OVERFAST_BASE}/players/${encodeURIComponent(tag)}${suffix}`);
     let summary=await get("/summary");
@@ -440,8 +447,11 @@ async function profileProxy(res,rawTag,forceRefresh=false){
     if(/-\d{3,7}$/.test(tag)){ const body=await blizzardProfile(tag);
       if(body){ profileCache.set(input,{at:Date.now(),body});
         return json(res,200,{...body,cached:false}); } }
-    return apiError(res,502,"falha ao consultar a OverFast API e a página oficial da Blizzard; tente de novo em instantes",
-    {detail:String(e.message||e)}); }
+    // Falha transitória (timeout/5xx/429) NUNCA vira erro para o usuário:
+    // conecta parcial pela BattleTag declarada, sem inventar rank/stats.
+    const partial=partialBody("BattleTag conectada. A OverFast e a página oficial da Blizzard não responderam agora, então rank e estatísticas ficam pendentes — use Atualizar em alguns minutos para tentar de novo.");
+    profileCache.set(input,{at:Date.now(),ttl:5*60*1000,body:partial});
+    return json(res,200,{...partial,cached:false}); }
 }
 
 const PATCH_URL=process.env.PATCH_NOTES_URL||"https://overwatch.blizzard.com/en-us/news/patch-notes/live/";
