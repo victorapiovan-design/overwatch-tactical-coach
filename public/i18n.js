@@ -326,3 +326,26 @@ Object.assign(window.OTC_I18N?.dict||{}, {
 "A especificação completa é construída em fases e o site ganha endereço público próprio.":{en:"The complete specification is built in phases and the site gets its own public address.",es:"La especificación completa se construye por fases y el sitio obtiene su propia dirección pública."},
 "Contas pessoais, expansão para cinco jogos, página inicial e o nome Nexus Meridian.":{en:"Personal accounts, expansion to five games, home page, and the Nexus Meridian name.",es:"Cuentas personales, expansión a cinco juegos, página inicial y el nombre Nexus Meridian."},
 "Projeto independente de fã, sem afiliação oficial com Blizzard, Valve, Epic Games, NetEase, Marvel ou Riot Games. As fontes e os créditos das imagens ficam indicados no site; quando uma posição é aproximada ou um dado não foi publicado oficialmente, isso também é sinalizado.":{en:"An independent fan project, with no official affiliation with Blizzard, Valve, Epic Games, NetEase, Marvel, or Riot Games. Sources and image credits are shown on the site; when a position is approximate or data has not been officially published, that is also marked.",es:"Proyecto independiente de fan, sin afiliación oficial con Blizzard, Valve, Epic Games, NetEase, Marvel o Riot Games. Las fuentes y los créditos de las imágenes se indican en el sitio; cuando una posición es aproximada o un dato no fue publicado oficialmente, también se señala."}}});
+
+Object.assign(window.OTC_I18N?.dict||{}, {
+"Termos de uso":{en:"Terms of use",es:"Términos de uso"},
+"Privacidade":{en:"Privacy",es:"Privacidad"},
+"Contato":{en:"Contact",es:"Contacto"},
+"Institucional":{en:"Institutional",es:"Institucional"},
+"Legal":{en:"Legal",es:"Legal"},
+"Créditos":{en:"Credits",es:"Créditos"},
+"Documentação da API":{en:"API documentation",es:"Documentación de la API"},
+"Imagens e marcas dos jogos":{en:"Game images and trademarks",es:"Imágenes y marcas de los juegos"},
+"Central tática multi-jogo criada por Victor em colaboração com a ASTRA. Projeto independente de fã, sem afiliação oficial com as empresas dos jogos.":{en:"Multi-game tactical center created by Victor in collaboration with ASTRA. An independent fan project, with no official affiliation with the game companies.",es:"Central táctica multijuego creada por Victor en colaboración con ASTRA. Proyecto independiente de fan, sin afiliación oficial con las empresas de los juegos."},
+"Imagens e dados de fontes oficiais e da comunidade, com crédito indicado no site. Posições táticas podem ser aproximadas e são sinalizadas.":{en:"Images and data from official and community sources, credited on the site. Tactical positions may be approximate and are marked.",es:"Imágenes y datos de fuentes oficiales y de la comunidad, con crédito indicado en el sitio. Las posiciones tácticas pueden ser aproximadas y se señalan."},
+"Esqueci minha senha":{en:"Forgot my password",es:"Olvidé mi contraseña"},
+"Recuperar senha":{en:"Recover password",es:"Recuperar contraseña"},
+"Definir nova senha":{en:"Set a new password",es:"Definir una nueva contraseña"},
+"Enviar link de recuperação":{en:"Send recovery link",es:"Enviar enlace de recuperación"},
+"Salvar nova senha":{en:"Save new password",es:"Guardar nueva contraseña"},
+"Voltar para entrar":{en:"Back to sign in",es:"Volver a iniciar sesión"},
+"Página não encontrada":{en:"Page not found",es:"Página no encontrada"},
+"Você saiu do meridiano.":{en:"You left the meridian.",es:"Saliste del meridiano."},
+"Voltar ao início":{en:"Back to home",es:"Volver al inicio"},
+"Relatar problema":{en:"Report a problem",es:"Reportar un problema"}
+});

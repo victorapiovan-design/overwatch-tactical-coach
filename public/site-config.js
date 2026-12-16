@@ -7,7 +7,10 @@
    ============================================================ */
 window.SITE_CONFIG = {
   name: "Nexus Meridian",
-  tagline: "Mapas, heróis, composições e estratégias dos seus jogos em um só lugar."
+  tagline: "Mapas, heróis, composições e estratégias dos seus jogos em um só lugar.",
+  contactUrl: "https://github.com/victorapiovan-design/overwatch-tactical-coach/issues",
+  logo: "/brand/logo.png",
+  logoMark: "/brand/logo-mark.png"
 };
 (function () {
   const cfg = window.SITE_CONFIG;

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://overwatch-tactical-coach-production.up.railway.app/sitemap.xml

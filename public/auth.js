@@ -87,6 +87,15 @@ function modalHtml(mode) {
     <button id="auth-close">Fechar</button></div>`;
   const guestTotal = guestCounts ? Object.values(guestCounts).reduce((a,b)=>a+b,0) : 0;
   const hasLocal = Object.keys(PERSONAL).some(k => rawGet.call(localStorage,k) != null);
+  if (mode === "forgot" || mode === "reset") return `<h3>${mode === "reset" ? "Definir nova senha" : "Recuperar senha"}</h3>
+    <p class="muted">${mode === "reset" ? "Use o link recebido para definir uma nova senha. Depois disso, as sessões antigas serão encerradas." : "Informe o e-mail da conta. Se a recuperação por e-mail estiver ativa, enviaremos um link temporário; por segurança, a resposta é a mesma exista ou não uma conta com esse e-mail."}</p>
+    <form id="auth-recovery-form" class="player-form">
+      ${mode === "reset" ? `<input id="auth-reset-password" type="password" placeholder="Nova senha (8+ caracteres)" autocomplete="new-password" required aria-label="Nova senha">` :
+      `<input id="auth-recovery-email" type="email" placeholder="E-mail da conta" autocomplete="email" required aria-label="E-mail da conta">`}
+      <button class="primary" type="submit">${mode === "reset" ? "Salvar nova senha" : "Enviar link de recuperação"}</button>
+    </form>
+    <p id="auth-msg" class="muted" role="status"></p>
+    <div class="player-form"><button id="auth-back-login">Voltar para entrar</button><button id="auth-close">Fechar</button></div>`;
   return `<h3>${mode === "register" ? "Criar conta" : "Entrar"}</h3>
     <p class="muted">Cada conta é pessoal e única: seus dados não se misturam com os de ninguém. Sem conta, você usa o modo convidado, com dados só neste navegador.</p>
     <form id="auth-form" class="player-form">
@@ -96,6 +105,7 @@ function modalHtml(mode) {
         autocomplete="${mode==="register"?"new-password":"current-password"}" required aria-label="Senha">
       ${(guestTotal || hasLocal) ? `<label class="auth-claim"><input type="checkbox" id="auth-claim" checked>
         Trazer para minha conta os dados do modo convidado${guestTotal?` (${guestTotal} itens no servidor)`:""}</label>` : ""}
+      ${mode === "login" ? `<button class="auth-forgot" id="auth-forgot" type="button">Esqueci minha senha</button>` : ""}
       <button class="primary" type="submit">${mode === "register" ? "Criar minha conta" : "Entrar"}</button>
     </form>
     <p id="auth-msg" class="muted" role="status"></p>
@@ -115,6 +125,28 @@ function openAccount(mode = "login") {
   box.innerHTML = `<div class="auth-card panel">${modalHtml(mode)}</div>`;
   const msg = t => { const m = box.querySelector("#auth-msg"); if (m) m.textContent = t; };
   box.querySelector("#auth-close").onclick = () => box.remove();
+  const forgot = box.querySelector("#auth-forgot");
+  if (forgot) forgot.onclick = () => openAccount("forgot");
+  const backLogin = box.querySelector("#auth-back-login");
+  if (backLogin) backLogin.onclick = () => openAccount("login");
+  const recoveryForm = box.querySelector("#auth-recovery-form");
+  if (recoveryForm) recoveryForm.onsubmit = async e => {
+    e.preventDefault();
+    try {
+      if (mode === "reset") {
+        const token = new URLSearchParams(location.search).get("reset_token") || "";
+        await authFetch("/api/auth/reset-password", {token,
+          password: box.querySelector("#auth-reset-password").value});
+        history.replaceState(null, "", location.pathname + location.hash);
+        msg("Senha redefinida. Entre com a nova senha.");
+        setTimeout(() => openAccount("login"), 900);
+      } else {
+        const data = await authFetch("/api/auth/forgot-password",
+          {email: box.querySelector("#auth-recovery-email").value});
+        msg(data.message || "Se houver uma conta com esse e-mail, o link será enviado.");
+      }
+    } catch (err) { msg(err.message); }
+  };
   const toggle = box.querySelector("#auth-toggle");
   if (toggle) toggle.onclick = () => openAccount(mode === "register" ? "login" : "register");
   const logout = box.querySelector("#auth-logout");
@@ -152,6 +184,11 @@ function openAccount(mode = "login") {
   box.querySelector("input")?.focus();
 }
 window.openAccount = openAccount;
+if (new URLSearchParams(location.search).has("reset_token")) {
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", () => openAccount("reset"));
+  else openAccount("reset");
+}
 function mountButton() {
   const right = document.querySelector(".header-right");
   if (!right || document.querySelector("#account-btn")) return;
