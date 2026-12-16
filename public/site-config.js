@@ -2,11 +2,12 @@
 /* ============================================================
    NOME DO SITE — Nexus Meridian (escolhido pelo Victor em 16/12/2026).
    É a fonte principal: título da aba, logo, página inicial e rodapés
-   leem daqui. (Exceção: manifest.webmanifest e os <title> de
-   api.html/overlay.html são arquivos estáticos — atualizar junto.)
+   leem daqui. (Exceção: manifest.webmanifest, <title> de api.html/overlay.html e
+   canonical/OG/robots/sitemap são estáticos — atualizar junto.)
    ============================================================ */
 window.SITE_CONFIG = {
   name: "Nexus Meridian",
+  url: "https://nexus-meridian.up.railway.app",
   tagline: "Mapas, heróis, composições e estratégias dos seus jogos em um só lugar.",
   contactUrl: "https://github.com/victorapiovan-design/overwatch-tactical-coach/issues",
   logo: "/brand/logo.png",
