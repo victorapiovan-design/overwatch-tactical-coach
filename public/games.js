@@ -16,6 +16,8 @@ const GAMES={
   heroSub:"Armas e itens da temporada + 64 armas dos arquivos do jogo.",mapSub:"Barrier Bay / Baía da Barreira: locais, baús, rotas e rotações."},
  marvel:{name:"Marvel Rivals",accent:"#F87171",accent2:"#38BDF8",tag:"Hero shooter 6v6 · Season 11.5",heroesLabel:"Heróis",kicker:"Heróis, flancos e objetivos",homeTitle:"Monte sua equipe de heróis",homeText:"Plantas, kits médicos, rotas e composições 6v6 com identidade própria.",
   heroSub:"56 heróis por função, com habilidades resumidas.",mapSub:"50 subáreas com planta vista de cima, foto do local, rotas e kits médicos."},
+ dbd:{name:"Dead by Daylight",accent:"#E11D48",accent2:"#7F1D1D",tag:"Horror assimétrico 1v4 · Patch 10.3.2",heroesLabel:"Personagens",heroStat:"Killers, survivors e perks",kicker:"Névoa, ganchos e geradores",homeTitle:"Sobreviva à névoa",homeText:"Mapas com callouts clock, killers, survivors, perks, itens e árvore de habilidades de cada personagem.",
+  heroSub:"45 killers, 55 survivors, 330 perks, itens, add-ons e offerings.",mapSub:"47 mapas em 22 realms, com layout top-down/callouts e Board editável."},
  lol:{name:"League of Legends",accent:"#0AC8B9",accent2:"#C8AA6E",tag:"MOBA 5v5 · Patch 26.24",heroesLabel:"Campeões",heroStat:"Campeões e itens",kicker:"Draft, selva e objetivos épicos",homeTitle:"Leia o Rift antes do draft",homeText:"Campeões, itens, rotas, buffs e objetivos para planejar os cinco papéis.",
   heroSub:"173 campeões, itens lendários e 109 componentes/consumíveis.",mapSub:"Summoner's Rift e ARAM: rotas, selva, objetivos e timers."}};
 let game=localStorage.getItem("otc-game")||"overwatch"; if(!GAMES[game])game="overwatch";
@@ -143,6 +145,9 @@ function galleryOf(it){
   if(it.img)gal.push({name:"Arte do mapa",img:it.img});
  }else if(game==="lol"){
   gal=ms.filter(m=>m.name!==it.name&&m.img).map(m=>({name:m.name,img:m.img,target:m.name}));
+ }else if(game==="dbd"){
+  gal=ms.filter(m=>m.tag&&m.tag===it.tag&&m.name!==it.name&&m.img)
+   .map(m=>({name:m.name,img:m.img,target:m.name}));
  }
  return gal.filter(g=>g.img).slice(0,8);}
 function mapPattern(it){
@@ -189,6 +194,7 @@ function bindBack(render){const b=$("#game-back");if(b)b.onclick=()=>{selected=n
 
 /* ---------- normalização por jogo ---------- */
 function heroesOf(){
+ if(game==="dbd")return dbdHeroes();
  if(game==="deadlock")return [...(DB.deadlock.herois.lista||[]).map(h=>
   item(h.nome||h.name,h.tipo_valve_pt_br||"",h,h.fontes,"","herois")),
   ...(DB.deadlock.itens_lista||[]).map(i=>item(i.nome,"Item · "+i.categoria,
@@ -214,6 +220,7 @@ function heroesOf(){
   return [...guns,...special,...arquivo].filter(x=>x.name);}
  return[];}
 function mapsOf(){
+ if(game==="dbd")return dbdMaps();
  if(game==="deadlock"){const m=DB.deadlock.mapa;
   return [item(m.nome,"Mapa único · 3 lanes",m,DB.deadlock.fontes_gerais,"","mapas")];}
  if(game==="marvel")return [...(DB.marvel.mapas_core_6v6||[]),...(DB.marvel.mapas_outros_arcade_evento_social||[])]
@@ -240,6 +247,7 @@ function mapsOf(){
   return [main,...locs];}
  return[];}
 function academyOf(){
+ if(game==="dbd")return (DB.dbd.academia||[]).map(a=>item(a.nome,a.tag,[{title:"Detalhes",lines:a.linhas}],DB.dbd.fontes));
  if(game==="deadlock")return [...Object.entries(DB.deadlock.mapa||{})
    .filter(([k])=>k!=="nome"&&k!=="variantes").map(([k,v])=>item(label(k),"Guia do mapa",v)),
   item("Itens da loja — 156 + 17 lendários","Loja",DB.deadlock.itens_loja),
@@ -285,7 +293,7 @@ function academyOf(){
   item("Locais nomeados da ilha","Mapas",[{title:"Locais",
    lines:(DB.fortnite.map.named_locations||[]).map(l=>l.name_pt||l.name_en)}],DB.fortnite.sources)];
  return[];}
-function allSources(){return game==="deadlock"?DB.deadlock.fontes_gerais:game==="marvel"?DB.marvel.fontes:game==="lol"?DB.lol.fontes:DB.fortnite.sources;}
+function allSources(){return game==="dbd"?DB.dbd.fontes:game==="deadlock"?DB.deadlock.fontes_gerais:game==="marvel"?DB.marvel.fontes:game==="lol"?DB.lol.fontes:DB.fortnite.sources;}
 function sentSources(){return (DB[game]&&DB[game].fontes_enviadas)||[];}
 function sentSourcesHtml(){const list=sentSources();if(!list.length)return"";
  const drive=DB[game].pasta_drive_enviada;
@@ -295,7 +303,7 @@ function sentSourcesHtml(){const list=sentSources();if(!list.length)return"";
  <div class="sent-sources">${list.map(s=>`<div class="sent-source${s.nota?" has-note":""}">
   <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.rotulo)} ↗</a>
   <span class="muted">${esc(s.url)}</span>${s.nota?`<p class="source-note">⚠ ${esc(s.nota)}</p>`:""}</div>`).join("")}</div></section>`;}
-function uncertainties(){return game==="deadlock"?DB.deadlock.incertezas_globais:game==="fortnite"?DB.fortnite.uncertainties_and_conflicts:game==="lol"?DB.lol.meta.incertezas_gerais:(DB.marvel.meta||{}).incertezas_gerais;}
+function uncertainties(){return game==="dbd"?DB.dbd.meta.incertezas_gerais:game==="deadlock"?DB.deadlock.incertezas_globais:game==="fortnite"?DB.fortnite.uncertainties_and_conflicts:game==="lol"?DB.lol.meta.incertezas_gerais:(DB.marvel.meta||{}).incertezas_gerais;}
 
 /* ---------- variantes de mapa (modelos da web, pessoa escolhe) ---------- */
 const V=(label,file,credit,desc)=>({label,file,credit,desc});
@@ -336,6 +344,13 @@ function variantsOf(it){
   V("Ilha sem rótulos","map/barrier-bay.webp","Epic Games via fortnite-api.com","Mapa oficial limpo — baús e POIs vêm nas camadas do Board."),
   V("POIs rotulados (EN)","map/barrier-bay-pois.webp","Epic Games via fortnite-api.com","Locais nomeados escritos no mapa."),
   V("Arte aérea oficial","map/barrier-bay-aerial.webp","Epic Games","Vista aérea da ilha.")];
+ if(game==="dbd"){
+  const vs=[];
+  const call=imgFor("callouts",it.name),planta=imgFor("plantas",it.name);
+  if(call)vs.push(V("Callouts clock (top-down)","callouts/"+slugify(it.name)+".webp","Layout clock de Hens333 (hens333.com/callouts), imagens de Lethiuh","Mapa dividido como relógio: 12 no topo (main building), 6 embaixo. Tiles, pallets e spawns variam por partida."));
+  if(planta)vs.push(V("Outline / planta","plantas/"+slugify(it.name)+".webp","Dead by Daylight Wiki (wiki.gg) · arte © Behaviour Interactive","Contorno do mapa."));
+  if(it.img)vs.push(V("Arte do mapa (IconMap)",null,it.credit||"Dead by Daylight Wiki · © Behaviour Interactive","Arte oficial do mapa."));
+  return vs.length?vs:[V("Mapa",null,it.credit||"","")];}
  if(game==="marvel"&&it.planta)return [
   V("Planta vista de cima",null,it.plantaCredit,"Planta do mapa."),
   V("Foto do local","__img__",it.credit,"Arte/foto do local.")];
@@ -481,6 +496,7 @@ function integratedLayers(it){
    {id:"veiculos",label:"Veículos e mobilidade",on:false,pts:[
      P(.68,.625,"Veículos/posto relatados — Burdies","🚗","#34D399"),P(.175,.285,"Barcos — Biters Bay","⛵","#34D399"),
      P(.34,.60,"Rio p/ rotação de barco — Hungry Heights","⛵","#34D399")]}];}
+ if(game==="dbd")return dbdLayers(it);
  if(game==="deadlock")return deadlockLayers(it);
  if(game==="lol"&&/Summoner/.test(it.name))return[
   {id:"objetivos",label:"Objetivos épicos",on:true,pts:[
@@ -509,7 +525,8 @@ let boardMap=null,board=null,boardTool="move",boardPin=null,boardMarker="kit",
 const MARKERS={deadlock:[["kit","✚ Cura"],["loja","🛒 Loja"],["objetivo","◎ Objetivo"],["perigo","⚠ Perigo"],["ward","👁 Visão"]],
  marvel:[["kit","✚ Kit médico"],["objetivo","◎ Objetivo"],["flanco","➤ Flanco"],["perigo","⚠ Perigo"]],
  fortnite:[["bau","🧰 Baú"],["raro","⭐ Baú raro"],["cofre","🔐 Cofre"],["boss","👑 Boss"],["veiculo","🚗 Veículo"],["perigo","⚠ Perigo"]],
- lol:[["ward","👁 Sentinela"],["objetivo","◎ Objetivo"],["buff","🔵 Buff"],["perigo","⚠ Perigo"]]};
+ lol:[["ward","👁 Sentinela"],["objetivo","◎ Objetivo"],["buff","🔵 Buff"],["perigo","⚠ Perigo"]],
+ dbd:[["gerador","⚙ Gerador"],["gancho","🪝 Gancho"],["pallet","🪵 Pallet"],["janela","🪟 Janela"],["totem","🕯 Totem"],["bau","🧰 Baú"],["portao","🚪 Portão de saída"],["escotilha","🕳 Escotilha"],["porao","⬇ Porão"],["perigo","⚠ Perigo"]]};
 const TOOLS=[["move","✋ Mover"],["select","⬚ Selecionar"],["pen","🖊 Caneta"],["pencil","✏️ Lápis"],
  ["marker","🖍 Marcador"],["eraser","🧽 Borracha"],["line","╱ Linha"],["arrow","➤ Seta"],
  ["curved","↪ Seta curva"],["rect","▭ Retângulo"],["circle","◯ Círculo"],["polygon","⬠ Polígono"],
@@ -527,7 +544,7 @@ function loadBoard(){const all=storeGet("otc-game-boards",{});
 function saveBoard(){const all=storeGet("otc-game-boards",{});all[boardKey()]=board;storeSet("otc-game-boards",all);}
 function pushUndo(){boardUndo.push(JSON.stringify(board));if(boardUndo.length>60)boardUndo.shift();boardRedo=[];}
 function bindBoardBtn(){const b=$("#game-open-board");if(b)b.onclick=()=>{boardMap=selected;loadBoard();view="board";render();window.scrollTo(0,0);};}
-function boardPalette(){return heroesOf().filter(h=>h.img&&!(h.tag||"").startsWith("Item"));}
+function boardPalette(){return heroesOf().filter(h=>h.img&&!(h.tag||"").startsWith("Item")&&!(h.tag||"").startsWith("Perk")&&!(h.tag||"").startsWith("Add-on")&&!(h.tag||"").startsWith("Offering"));}
 function hubHtml(palette){
  if(boardHub==="camadas"){const integ=integratedLayers(boardMap);
   const rows=[["pins","Pins ("+board.pins.length+")"],["drawings","Desenhos ("+board.drawings.length+")"],
@@ -539,7 +556,7 @@ function hubHtml(palette){
    <p class="muted">Pontos integrados lidos do mapa oficial e dos relatos — posições aproximadas, clique num ponto para ver o detalhe.</p>
    <div id="gb-info" class="muted"></div>`;}
  if(boardHub==="herois"){const shown=palette.filter(h=>h.name.toLowerCase().includes(palQuery.toLowerCase()));
-  return `<h3>${game==="fortnite"?"Itens (pins)":"Heróis (pins)"}</h3>
+  return `<h3>${game==="fortnite"?"Itens (pins)":game==="dbd"?"Killers e survivors (pins)":"Heróis (pins)"}</h3>
    <div class="chips"><button class="chip ${boardTeam==="ally"?"on":""}" data-gbteam="ally">Aliado</button>
    <button class="chip ${boardTeam==="enemy"?"on":""}" data-gbteam="enemy">Inimigo</button></div>
    <input id="gb-pal-search" type="search" placeholder="Buscar…" value="${esc(palQuery)}">
@@ -991,9 +1008,10 @@ async function exportBoardPdf(img){const c=await boardCanvas(img);
 /* ---------- telas ---------- */
 function renderHome(){const g=GAMES[game],hs=heroesOf(),ms=mapsOf(),ac=academyOf();
  const featured=ms.find(m=>m.img)||ms[0];
- const roster=hs.filter(h=>h.img&&!(h.tag||"").startsWith("Item")).slice(0,8);
+ const roster=hs.filter(h=>h.img&&!(h.tag||"").startsWith("Item")&&!(h.tag||"").startsWith("Perk")&&!(h.tag||"").startsWith("Add-on")&&!(h.tag||"").startsWith("Offering")).slice(0,8);
  const toolMedia={maps:featured?.img,heroes:roster[0]?.img,comps:roster[1]?.img||featured?.img,academy:ms.find(m=>m.img&&m!==featured)?.img||featured?.img};
- const tools=[["maps","Mapas",g.mapSub,"Board editável"],["heroes",g.heroesLabel,g.heroSub,"Fichas completas"],["comps",game==="fortnite"?"Loadout":"Composições",game==="fortnite"?"Monte seu inventário de 5 slots e salve na conta.":"Monte o time com imagens e salve na conta.","Salvar na conta"],["academy","Academia","Guias, rotas e fundamentos do jogo atual.",ac.length+" guias"]];
+ const tools=[["maps","Mapas",g.mapSub,"Board editável"],["heroes",g.heroesLabel,g.heroSub,"Fichas completas"],["comps",game==="fortnite"?"Loadout":"Composições",game==="dbd"?"Melhor comp de 4 survivors + killer e builds por função.":game==="fortnite"?"Monte seu inventário de 5 slots e salve na conta.":"Monte o time com imagens e salve na conta.","Salvar na conta"],["academy","Academia","Guias, rotas e fundamentos do jogo atual.",ac.length+" guias"]];
+ if(game==="dbd")tools.splice(2,0,["skills","Habilidades","Árvore de cada personagem: perks únicos, prestige, itens e add-ons.","Bloodweb"]);
  root().innerHTML=`<section class="home-banner game-banner game-home-hero">
  <div class="banner-copy"><p class="banner-eyebrow">${esc(g.kicker||g.tag)}</p><h1>${esc(g.homeTitle||g.name)}</h1>
  <p class="game-home-lead">${esc(g.homeText||"")}</p><p>${esc(g.mapSub)} ${esc(g.heroSub)}</p>
@@ -1027,8 +1045,9 @@ function renderList(kind){
  const isHero=kind==="heroes",items=isHero?heroesOf():mapsOf();
  if(selected){root().innerHTML=head(isHero?GAMES[game].heroesLabel:"Mapas","")+detail(selected);
   bindBack(()=>renderList(kind));bindBoardBtn();bindGallery(kind);return;}
- const roles=["Todos",...new Set(items.map(x=>x.tag).filter(Boolean))].slice(0,14);
- const shown=items.filter(x=>(filter==="Todos"||x.tag===filter)&&x.search.includes(query.toLowerCase()));
+ const roles=game==="dbd"&&isHero?["Todos","Killer","Survivor","Perk","Item","Add-on","Offering"]
+  :["Todos",...new Set(items.map(x=>x.tag).filter(Boolean))].slice(0,14);
+ const shown=items.filter(x=>(filter==="Todos"||x.tag===filter||String(x.tag).startsWith(filter+" ·"))&&x.search.includes(query.toLowerCase()));
  root().innerHTML=head(isHero?GAMES[game].heroesLabel:"Mapas",isHero?GAMES[game].heroSub:GAMES[game].mapSub)+`<p class="game-result-count">${shown.length} resultado(s)</p>`+toolbar(roles)+
   `<div class="game-list game-list-${isHero?"heroes":"maps"}">`+cards(shown,cardHtml)+`</div>`+(isHero?"":sentSourcesHtml());
  bindToolbar(()=>renderList(kind));
@@ -1048,6 +1067,8 @@ const COMP_CONF={
   sub:"Time de 6. Monte com Vanguarda, Duelistas e Estrategistas e salve na sua conta."},
  lol:{title:"Composições",unit:"campeões",slots:["Top","Jungle","Mid","ADC","Suporte"],
   sub:"Time de 5 por posição. A posição habitual é relatada no patch; flex é permitido e sinalizado."},
+ dbd:{title:"Composições",unit:"survivors + killer",slots:["Survivor 1 — gen rusher","Survivor 2 — looper / chase","Survivor 3 — altruísta / resgate","Survivor 4 — suporte / info","Killer (oponente ou seu)"],
+  sub:"Melhor comp de survivors por função + o killer. Survivor não muda stats: a comp é de perks e funções — veja as builds recomendadas abaixo e salve na conta."},
  fortnite:{title:"Loadout",unit:"itens",slots:["Slot 1 — arma principal","Slot 2 — arma secundária","Slot 3 — mobilidade / especial","Slot 4 — cura / utilidade","Slot 5 — livre"],
   sub:"Inventário de 5 slots: armas e itens da temporada. Armas de arquivo são sinalizadas."}};
 function compPool(){
@@ -1058,6 +1079,8 @@ function compPool(){
  if(game==="lol")return (DB.lol.campeoes||[]).map(c=>({name:c.nome,role:c.posicao||"",meta:c.classe||"",
    img:imgFor("campeoes",c.nome)}));
  if(game==="fortnite")return heroesOf().map(x=>({name:x.name,role:x.tag,meta:x.summary,img:x.img}));
+ if(game==="dbd")return [...(DB.dbd.survivors||[]).map(x=>({name:x.nome,role:"Survivor",meta:x.funcao+" · "+(x.perks||[]).join(", "),img:imgFor("survivors",x.nome)})),
+  ...(DB.dbd.killers||[]).map(x=>({name:x.nome,role:"Killer",meta:x.poder,img:imgFor("killers",x.nome)}))];
  return[];}
 function compEnsure(){const n=COMP_CONF[game].slots.length;
  if(compSlots.length!==n)compSlots=Array(n).fill(null);
@@ -1081,6 +1104,15 @@ function compEval(pool){
  if(game==="lol")compSlots.forEach((n,i)=>{if(!n)return;const x=byName[n];
   if(x&&!String(x.role).split("/").includes(COMP_CONF.lol.slots[i]))
    notes.push("⚠ "+n+" fora da posição habitual ("+x.role+") em "+COMP_CONF.lol.slots[i]+" — flex sinalizado.");});
+ if(game==="dbd"){
+  const surv=compSlots.slice(0,4).filter(Boolean).length;
+  const killer=compSlots[4];
+  if(surv&&surv<4)notes.push("⚠ Faltam survivors: a trial é 4 survivors contra 1 killer.");
+  if(surv===4)notes.push("Time de survivors completo: cubra gen, chase, resgate e info (veja builds recomendadas).");
+  if(killer){const k=(DB.dbd.killers||[]).find(x=>x.nome===killer);
+   if(k)notes.push("Contra "+killer+" ("+k.poder+"): velocidade "+k.velocidade+", terror radius "+k.terror+".");}
+  else if(surv)notes.push("Escolha o killer no slot 5 para ver poder, velocidade e terror radius.");
+ }
  if(game==="fortnite"){
   const guns=picked.filter(x=>x.role==="Armas").length;
   const arquivo=picked.filter(x=>String(x.role).startsWith("Arquivo")).length;
@@ -1144,7 +1176,170 @@ function renderComps(){
   all[game].splice(+b.dataset.compdel,1);storeSet("otc-game-comps",all);renderComps();});
  $$("[data-compopen]").forEach(b=>b.onclick=()=>{const c=saved[+b.dataset.compopen];
   compSlots=conf.slots.map((_,i)=>(c.slots||[])[i]||null);compSel=0;renderComps();window.scrollTo(0,0);});
+ if(game==="dbd"){const rec=document.createElement("div");rec.innerHTML=dbdRecommendedHtml();
+  root().appendChild(rec);
+  $$("[data-dbdcomp]").forEach(b=>b.onclick=()=>{const c=DB.dbd.comps_recomendadas[+b.dataset.dbdcomp];
+   compSlots=[...c.survivors.map(x=>x.nome),c.killer||null].slice(0,5);
+   while(compSlots.length<5)compSlots.push(null);compSel=0;renderComps();window.scrollTo(0,0);});}
  if(window.applyI18n)window.applyI18n();}
+
+
+/* ---------- Dead by Daylight ---------- */
+function dbdPerkImg(name){return imgFor("perks",name);}
+function dbdHeroes(){
+ const D=DB.dbd,out=[];
+ for(const k of D.killers||[])out.push(item(k.nome,"Killer",[
+  {title:"Resumo",lines:[k.nome+(k.nome_real?" ("+k.nome_real+")":"")+" — poder "+k.poder+", velocidade "+k.velocidade+", terror radius "+k.terror+"."]},
+  {title:"Poder",lines:[k.poder]},
+  ...(k.descricao_en?[{title:"Descrição do poder (EN)",lines:[k.descricao_en]}]:[]),
+  {title:"Stats",lines:["Velocidade: "+k.velocidade,"Terror radius: "+k.terror,"Altura: "+k.altura,
+   ...(k.dificuldade?["Dificuldade: "+k.dificuldade+"/5"]:[]),"Arma: "+k.arma]},
+  {title:"Perks únicas",lines:[...(k.perks||[]),...(k.perks_nota?[k.perks_nota]:[])]},
+  {title:"Add-ons do poder ("+(k.addons||[]).length+")",lines:k.addons||[]},
+  {title:"Capítulo",lines:[k.capitulo+(k.licenciado?" (licenciado)":"")]},
+  ...(k.origem?[{title:"Origem",lines:[k.origem]}]:[]),
+  {title:"Árvore de habilidades",lines:["Abra a aba Habilidades e escolha "+k.nome+" para ver a árvore: perks únicos por prestige, add-ons e offerings."]}
+ ].filter(sec=>sec.lines.length),D.fontes,k.nome_real+" "+k.poder,"killers"));
+ for(const s of D.survivors||[])out.push(item(s.nome,"Survivor",[
+  {title:"Resumo",lines:[s.nome+" — "+s.funcao+". Perks únicas: "+(s.perks||[]).join(", ")+"."]},
+  {title:"Função",lines:[s.funcao]},
+  {title:"Perks únicas",lines:[...(s.perks||[]),...(s.perks_nota?[s.perks_nota]:[])]},
+  {title:"Capítulo",lines:[s.capitulo+(s.licenciado?" (licenciado)":"")]},
+  ...(s.origem?[{title:"Origem",lines:[s.origem]}]:[]),
+  {title:"Nota",lines:["Survivor não muda stats: o que muda é quais perks únicas ele ensina (Prestige 1/2/3 libera Tier I/II/III para todos)."]},
+  {title:"Árvore de habilidades",lines:["Abra a aba Habilidades e escolha "+s.nome+" para ver a árvore: perks únicos por prestige, itens e add-ons."]}
+ ].filter(sec=>sec.lines.length),D.fontes,s.funcao,"survivors"));
+ for(const p of D.perks||[])out.push(item(p.nome,"Perk · "+p.lado,[
+  {title:"Resumo",lines:["Perk de "+p.lado.toLowerCase()+" de "+p.dono+
+   (p.prestige?". Prestige "+p.prestige+" do dono libera o Tier "+["I","II","III"][p.prestige-1]+" para todos.":" (geral, na Bloodweb de todos).")]},
+  ...(p.valores&&p.valores.length?[{title:"Valores por tier",lines:[p.valores.join(" / ")]}]:[]),
+  ...(p.tags&&p.tags.length?[{title:"Tags",lines:[p.tags.join(", ")]}]:[]),
+  ...(p.descricao_en?[{title:"Descrição oficial (EN)",lines:[p.descricao_en]}]:[])
+ ].filter(sec=>sec.lines.length),D.fontes,p.dono+" "+(p.tags||[]).join(" "),"perks"));
+ for(const i of D.itens||[])out.push(item(i.nome,"Item · "+i.categoria,[
+  {title:"Resumo",lines:[i.categoria+" · raridade "+i.raridade+"."]},
+  ...(i.descricao_en?[{title:"Descrição oficial (EN)",lines:[i.descricao_en]}]:[])
+ ].filter(sec=>sec.lines.length),D.fontes,i.categoria,"itens"));
+ for(const a of D.addons||[])out.push(item(a.nome,"Add-on · "+a.lado,[
+  {title:"Resumo",lines:["Add-on de "+a.dono+" · raridade "+a.raridade+". Até 2 add-ons equipados; consumível ao fim da trial."]},
+  ...(a.descricao_en?[{title:"Descrição oficial (EN)",lines:[a.descricao_en]}]:[])
+ ].filter(sec=>sec.lines.length),D.fontes,a.dono,"addons"));
+ for(const o of D.offerings||[])out.push(item(o.nome,"Offering",[
+  {title:"Resumo",lines:["Offering ("+o.lado+") · raridade "+o.raridade+". 1 por jogador por trial, consumível."]},
+  ...(o.descricao_en?[{title:"Descrição oficial (EN)",lines:[o.descricao_en]}]:[])
+ ].filter(sec=>sec.lines.length),D.fontes,o.lado,"offerings"));
+ return out;}
+function dbdMaps(){
+ const D=DB.dbd;
+ return (D.mapas||[]).map(m=>item(m.nome,m.realm,[
+  {title:"Resumo",lines:[m.nome+" — realm "+m.realm+" ("+m.tipo.toLowerCase()+"), "+m.tamanho+
+   (m.landmark?", landmark: "+m.landmark:"")+". "+m.status+"."]},
+  {title:"Realm",lines:[m.realm+(m.local?" · "+m.local:"")]},
+  {title:"Tipo e tamanho",lines:[m.tipo+" · "+m.tamanho+" · "+m.variacoes+" variação(ões) catalogada(s)"]},
+  ...(m.landmark?[{title:"Main building / landmark",lines:[m.landmark]}]:[]),
+  {title:"Callouts clock",lines:["Abra no Board editável: o layout top-down divide o mapa como um relógio (12 no topo/main building, 6 embaixo, centro no meio). Ex.: “gen do 9”, “pallet do 3”, “shack no 7”."]},
+  {title:"O que varia por partida",lines:["Tiles, pallets, janelas, geradores, ganchos, totens, baús, porão (main building ou shack) e portões têm spawns com regras e aleatoriedade: o layout mostra a estrutura e os callouts, não uma trial garantida. Use as camadas do Board para marcar o que você viu e desenhar rotas."]},
+  {title:"Status",lines:[m.status]}
+ ].filter(sec=>sec.lines.length),D.fontes,m.realm+" "+m.tipo,"mapas"))
+  .map(it=>{if(!it.img)it.img=imgFor("callouts",it.name);return it;});}
+function dbdLayers(it){
+ const clock=[];
+ const pos={12:[.5,.07],1:[.72,.12],2:[.88,.28],3:[.93,.5],4:[.88,.72],5:[.72,.88],6:[.5,.93],
+  7:[.28,.88],8:[.12,.72],9:[.07,.5],10:[.12,.28],11:[.28,.12]};
+ for(const[h,[x,y]]of Object.entries(pos))
+  clock.push(P(x,y,"Callout "+h+"h"+(h==="12"?" (topo / main building)":h==="6"?" (embaixo)":""),
+   "🕐","#F1F4F9","Sistema clock: fale a hora para o time saber a região do mapa."));
+ clock.push(P(.5,.5,"Centro do mapa (mid)","◎","#E11D48","Referência central dos callouts."));
+ return[
+  {id:"dbd-clock",label:"Callouts clock (1–12 + centro)",on:true,pts:clock},
+  {id:"dbd-objetivos",label:"Objetivos (geradores/portões/escotilha — posições variam)",on:false,pts:[
+   P(.5,.18,"Gerador — região possível (spawn varia)","⚙","#F59E0B","7 geradores por trial, 5 para ligar. Spawns seguem regras por tile; marque os reais com o marcador."),
+   P(.18,.5,"Gerador — região possível","⚙","#F59E0B","Evite deixar os 3 últimos juntos (3-gen)."),
+   P(.82,.5,"Gerador — região possível","⚙","#F59E0B",""),
+   P(.5,.82,"Gerador — região possível","⚙","#F59E0B",""),
+   P(.08,.08,"Portão de saída — canto possível","🚪","#34D399","2 portões, em lados opostos na maioria dos mapas; abrem após os 5 geradores."),
+   P(.92,.92,"Portão de saída — canto possível","🚪","#34D399",""),
+   P(.5,.62,"Escotilha — surge p/ último survivor","🕳","#A78BFA","Posição aleatória; chave reabre a escotilha fechada.")]},
+  {id:"dbd-estruturas",label:"Estruturas (main building, shack, porão)",on:false,pts:[
+   P(.5,.12,"Main building (referência do 12h)","🏠","#38BDF8","Na maioria dos mapas o 12h é o main building. Porão pode ficar aqui ou na shack."),
+   P(.15,.85,"Shack (cabana) — pallet forte + janela","🛖","#38BDF8","Posição varia por mapa; confirme no layout de callouts."),
+   P(.5,.3,"Porão — main building ou shack","⬇","#F87171","4 ganchos no porão; resgate aqui é o mais perigoso.")]},
+  {id:"dbd-recursos",label:"Recursos (ganchos, totens, baús)",on:false,pts:[
+   P(.35,.35,"Ganchos — espalhados pelo mapa","🪝","#F87171","Estágios: 1º gancho, 2º (struggle) e sacrifício. Resgate com proteção anti-túnel."),
+   P(.65,.65,"Totens — 5 por trial (hex/dull)","🕯","#A78BFA","Hex perks vivem num totem aceso; abençoar vira Boon."),
+   P(.65,.35,"Baús — item aleatório","🧰","#F59E0B","Chave/perks de baú melhoram o loot.")]},
+  {id:"dbd-rotas",label:"Rotas de chase (looping)",on:false,pts:[
+   P(.3,.5,"Loop / tile forte — pallet + janela","🪵","#34D399","Encadeie tiles sem gastar pallet cedo; olhe para trás (check) nas curvas."),
+   P(.7,.5,"Loop / tile forte — pallet + janela","🪵","#34D399","Use a ferramenta Rota do Board para desenhar sua rota de chase.")]}];}
+/* Árvore de habilidades (Bloodweb/prestige) por personagem */
+let skillChar=null,skillQuery="";
+function renderSkills(){
+ const D=DB.dbd;
+ const chars=[...(D.killers||[]).map(k=>({nome:k.nome,lado:"Killer",img:imgFor("killers",k.nome),data:k})),
+              ...(D.survivors||[]).map(s=>({nome:s.nome,lado:"Survivor",img:imgFor("survivors",s.nome),data:s}))];
+ if(!skillChar||!chars.some(c=>c.nome===skillChar))skillChar="The Trapper";
+ const cur=chars.find(c=>c.nome===skillChar);
+ const perkByName=Object.fromEntries((D.perks||[]).map(p=>[p.nome,p]));
+ const own=(cur.data.perks||[]).map(n=>perkByName[n]).filter(Boolean)
+  .sort((a,b)=>(a.prestige||9)-(b.prestige||9));
+ const general=(D.perks||[]).filter(p=>p.lado===cur.lado&&String(p.dono).startsWith("Geral"));
+ const consumables=cur.lado==="Killer"
+  ?(D.addons||[]).filter(a=>a.dono===cur.nome)
+  :(D.itens||[]).slice(0,24);
+ const node=(img,title,sub,tier)=>`<button class="dbd-node" data-skillperk="${esc(title)}">
+   ${img?`<img src="${esc(img)}" alt="" loading="lazy">`:""}<span><b>${esc(title)}</b><small>${esc(sub)}</small></span>
+   ${tier?`<span class="dbd-tier">${[1,2,3].map(i=>`<i class="${i<=tier?"on":""}"></i>`).join("")}</span>`:""}</button>`;
+ const shown=chars.filter(c=>c.nome.toLowerCase().includes(skillQuery.toLowerCase()));
+ root().innerHTML=head("Habilidades","Árvore de cada personagem como no jogo: Bloodweb, prestige e perks únicos. Escolha o personagem.")+
+ `<section class="panel"><div class="toolbar"><input id="skill-search" type="search" placeholder="Buscar personagem…" value="${esc(skillQuery)}" aria-label="Buscar personagem"></div>
+ <div class="comp-picker">${shown.map(c=>`<button class="comp-pick ${c.nome===skillChar?"used":""}" data-skillchar="${esc(c.nome)}">
+  ${c.img?`<img src="${esc(c.img)}" alt="" loading="lazy">`:""}<span>${esc(c.nome)}</span><small>${esc(c.lado)}</small></button>`).join("")}</div></section>
+ <section class="panel"><div class="dbd-trunk">${cur.img?`<img src="${esc(cur.img)}" alt="">`:""}
+  <h3>${esc(cur.nome)}</h3><p class="muted">${cur.lado==="Killer"
+   ?"Poder: "+esc(cur.data.poder)+" · "+esc(cur.data.velocidade)+" · terror "+esc(cur.data.terror)
+   :esc(cur.data.funcao)+" · survivor não muda stats, só ensina perks"}</p>
+  <div class="dbd-milestones"><span>Nível 1–50: Bloodweb (3 anéis)</span><span>Slots de perk: níveis 5 · 10 · 15</span>
+  <span>Prestige 1/2/3: libera Tier I/II/III das perks únicas p/ todos</span><span>Prestige até 100</span>
+  <span>Custos: 2.000–5.000 BP por nó</span></div></div>
+ <div class="dbd-tree">
+  <div class="dbd-branch"><h4>🌿 Perks únicas (ramos da árvore)</h4>
+   ${own.map(p=>node(dbdPerkImg(p.nome),p.nome,"Prestige "+(p.prestige||"?")+" libera Tier "+["I","II","III"][(p.prestige||1)-1]+" · valores "+(p.valores||[]).join("/"),p.prestige)).join("")||'<p class="muted">Sem perks únicas catalogadas.</p>'}
+   <p class="muted">Antes era teachable nos níveis 30/35/40; hoje é Prestige 1/2/3 do dono.</p></div>
+  <div class="dbd-branch"><h4>🌐 Perks gerais de ${cur.lado.toLowerCase()} (${general.length})</h4>
+   ${general.slice(0,14).map(p=>node(dbdPerkImg(p.nome),p.nome,"Geral — aparece na Bloodweb de todos",0)).join("")}
+   ${general.length>14?`<p class="muted">+ ${general.length-14} na aba Personagens (filtro Perk).</p>`:""}</div>
+  <div class="dbd-branch"><h4>${cur.lado==="Killer"?"🧪 Add-ons do poder ("+consumables.length+")":"🧰 Itens (consumíveis)"}</h4>
+   ${consumables.slice(0,20).map(a=>node(imgFor(cur.lado==="Killer"?"addons":"itens",a.nome),a.nome,
+     (a.raridade||"")+(a.categoria?" · "+a.categoria:""),0)).join("")}
+   <p class="muted">${cur.lado==="Killer"?"Até 2 add-ons equipados; somem ao fim da trial.":"1 item por trial + até 2 add-ons; offering é 1 por jogador."}</p></div>
+  <div class="dbd-branch"><h4>🕯 Offerings e progressão</h4>
+   <p class="muted">Offerings: Bloodpoints, mapa/realm, sorte, névoa, ganchos/baús${cur.lado==="Killer"?", Mori e Ward":" e Ward (protege o item)"}. Veja todas na aba Personagens (filtro Offering).</p>
+   <p class="muted">Shrine of Secrets: toda semana 2 perks de survivor + 2 de killer por Iridescent Shards, sem precisar do personagem.</p>
+   <p class="muted">A Entidade come nós da Bloodweb a partir do nível 10 — pegue a perk que você quer antes que ela coma o outro ramo.</p></div>
+ </div>${sources(D.fontes)}</section>`;
+ const si=$("#skill-search");if(si)si.oninput=()=>{skillQuery=si.value;renderSkills();
+  const n=$("#skill-search");n.focus();n.setSelectionRange(n.value.length,n.value.length);};
+ $$("[data-skillchar]").forEach(b=>b.onclick=()=>{skillChar=b.dataset.skillchar;renderSkills();});
+ $$("[data-skillperk]").forEach(b=>b.onclick=()=>{go("heroes");
+  selected=heroesOf().find(h=>h.name===b.dataset.skillperk);render();window.scrollTo(0,0);});
+ if(window.applyI18n)window.applyI18n();}
+function dbdRecommendedHtml(){
+ const D=DB.dbd;
+ const perkImg=n=>{const i=dbdPerkImg(n);return i?`<img src="${esc(i)}" alt="" title="${esc(n)}" loading="lazy" style="width:38px;height:38px;object-fit:contain">`:"";};
+ const comps=(D.comps_recomendadas||[]).map((c,i)=>`<section class="panel game-card">
+  <span class="tag">${esc(c.tag)}</span><h3>${esc(c.nome)}</h3><p class="muted">${esc(c.resumo)}</p>
+  ${c.survivors.map(s=>`<p><b>${esc(s.funcao)}:</b> ${esc(s.nome)}<br>${s.perks.map(perkImg).join("")}
+   <span class="muted">${esc(s.perks.join(" · "))}</span><br><span class="muted">${esc(s.porque)}</span></p>`).join("")}
+  <button class="primary" data-dbdcomp="${i}">Montar esta comp</button></section>`).join("");
+ const builds=(D.builds_recomendadas||[]).map(b=>`<section class="panel game-card">
+  <span class="tag">${esc(b.lado)}</span><h3>${esc(b.nome)}</h3>
+  <p>${b.perks.map(perkImg).join("")}<br><span class="muted">${esc(b.perks.join(" · "))}</span></p>
+  <p class="muted">${esc(b.porque)}</p></section>`).join("");
+ return `<div class="section-head"><h2>Melhores comps de survivors (meta 10.3.2)</h2>
+  <p>Survivor não muda stats: a comp é função + perks. Fontes na ficha e na Academia.</p></div>
+  <div class="game-list">${comps}</div>
+  <div class="section-head"><h2>Builds recomendadas</h2><p>Survivor por função e killer meta (slowdown).</p></div>
+  <div class="game-list">${builds}</div>`;}
 
 function renderStrategies(){
  const all=storeGet("otc-game-strategies",{});const saved=all[game]||[];
@@ -1170,14 +1365,14 @@ function renderStrategies(){
   boardUndo=[];boardRedo=[];routeDraft=null;selPin=null;selDraw=new Set();boardView={scale:1,x:0,y:0};boardLayers={pins:true,routes:true,markers:true,drawings:true};for(const l of integratedLayers(boardMap))boardLayers[l.id]=l.on;saveBoard();view="board";render();window.scrollTo(0,0);});}
 function render(){if(game==="overwatch")return;root().dataset.game=game;root().dataset.view=view;
  if(!DB){root().innerHTML='<section class="panel">Carregando dados do jogo…</section>';return;}
- ({home:renderHome,maps:()=>renderList("maps"),heroes:()=>renderList("heroes"),academy:renderAcademy,strategies:renderStrategies,board:renderBoard,comps:renderComps}[view]||renderHome)();
+ ({home:renderHome,maps:()=>renderList("maps"),heroes:()=>renderList("heroes"),academy:renderAcademy,strategies:renderStrategies,board:renderBoard,comps:renderComps,skills:renderSkills}[view]||renderHome)();
  if(window.applyI18n)window.applyI18n();}
 function go(v){view=v;query="";filter="Todos";selected=null;
  $$("main").forEach(m=>m.hidden=m.id!=="view-games");
  $$("#main-nav button[data-view]").forEach(b=>b.classList.toggle("active",
-  b.dataset.view===({home:"home",maps:"library",board:"library",heroes:"heroes",academy:"academy",strategies:"strategies",comps:"comps"}[v])));
+  b.dataset.view===({home:"home",maps:"library",board:"library",heroes:"heroes",academy:"academy",strategies:"strategies",comps:"comps",skills:"skills"}[v])));
  render();window.scrollTo(0,0);}
-async function load(){if(DB)return DB;const v=window.ASSET_V||"2026-12-16-26";
+async function load(){if(DB)return DB;const v=window.ASSET_V||"2026-12-16-27";
  const [r,ra]=await Promise.all([fetch("/data/games.json?v="+v),fetch("/games-assets/manifest.json?v="+v).catch(()=>null)]);
  if(!r.ok)throw new Error("games.json "+r.status);DB=await r.json();
  if(ra&&ra.ok)ASSETS=await ra.json().catch(()=>({}));return DB;}
@@ -1214,6 +1409,7 @@ function applyGame(){
   b.style.display=game!=="overwatch"&&owOnly?"none":"";
   b.classList.remove("active");});
  const more=$(".nav-more");if(more)more.style.display=game!=="overwatch"?"none":"";
+ const skillsBtn=$("#nav-skills");if(skillsBtn)skillsBtn.hidden=game!=="dbd";
  if(game==="overwatch"){
   const gr=root();if(gr)gr.innerHTML="";
   const gv=$("#view-games");if(gv)gv.hidden=true;
@@ -1285,7 +1481,7 @@ function pickGame(g){
 document.addEventListener("click",e=>{
  if(game==="overwatch")return;
  const b=e.target.closest("#main-nav button[data-view]");if(!b)return;
- const map={home:"home",library:"maps",heroes:"heroes",academy:"academy",strategies:"strategies",comps:"comps"};
+ const map={home:"home",library:"maps",heroes:"heroes",academy:"academy",strategies:"strategies",comps:"comps",skills:"skills"};
  if(map[b.dataset.view]){e.preventDefault();e.stopPropagation();go(map[b.dataset.view]);}
 },true);
 document.addEventListener("DOMContentLoaded",()=>{

@@ -9,7 +9,7 @@ const PERSONAL = {
   "otc-ult-tracker":"ultTracker","otc-custom":"customLayers","otc-activity":"activity",
   "otc-tierlist":"tierList","otc-matches":null,"otc-layers":null,"otc-prefs":null,"otc-clip":null,
   "otc-patch-dismissed":null,"otc-game-strategies":"gameStrategies","otc-game-boards":"gameBoards","otc-game-comps":"gameComps",
-  "otc-game-notes-deadlock":"gameNotesDeadlock","otc-game-notes-fortnite":"gameNotesFortnite","otc-game-notes-marvel":"gameNotesMarvel","otc-game-notes-lol":"gameNotesLol"};
+  "otc-game-notes-deadlock":"gameNotesDeadlock","otc-game-notes-fortnite":"gameNotesFortnite","otc-game-notes-marvel":"gameNotesMarvel","otc-game-notes-lol":"gameNotesLol","otc-game-notes-dbd":"gameNotesDbd"};
 const rawGet = Storage.prototype.getItem, rawSet = Storage.prototype.setItem,
       rawRemove = Storage.prototype.removeItem;
 const cached = (() => { try { return JSON.parse(rawGet.call(localStorage,"otc-account")||"null"); }
