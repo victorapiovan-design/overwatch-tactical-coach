@@ -197,4 +197,6 @@ Object.assign(window.OTC_I18N?.dict||{}, {
 "Adicionar jogador":{en:"Add player",es:"Añadir jugador"},"Montar comp só com online":{en:"Build comp with online players only",es:"Armar composición solo con jugadores en línea"},
 "Vaga aberta":{en:"Open slot",es:"Cupo abierto"},"Ver patch notes oficiais":{en:"View official patch notes",es:"Ver notas oficiales del parche"},
 "Fechar":{en:"Close",es:"Cerrar"},"Atualizar":{en:"Refresh",es:"Actualizar"},"Excluir":{en:"Delete",es:"Eliminar"},
-"Partidas":{en:"Matches",es:"Partidas"},"Resultados":{en:"Results",es:"Resultados"}});
+"Partidas":{en:"Matches",es:"Partidas"},"Resultados":{en:"Results",es:"Resultados"},
+"Conectando…":{en:"Connecting…",es:"Conectando…"},"Atualizando…":{en:"Refreshing…",es:"Actualizando…"},
+"Conectando perfil…":{en:"Connecting profile…",es:"Conectando perfil…"}});

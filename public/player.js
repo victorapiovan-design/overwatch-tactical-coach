@@ -49,7 +49,7 @@ function profileHtml(){const tag=localStorage.getItem("otc-battletag")||"";
  <span class="muted">OverFast API · só perfil público</span></div>
  <form id="profile-form" class="player-form"><input id="profile-tag" value="${esc(tag)}"
  placeholder="BattleTag, ex.: FrostPiovan6#2971" aria-label="BattleTag">
- <button class="primary">Conectar perfil</button>
+ <button class="primary" id="profile-connect" type="submit">Conectar perfil</button>
  ${tag?`<button type="button" id="profile-refresh">Atualizar</button><button type="button" id="profile-off">Desconectar</button>`:""}</form>
  <div id="profile-body">${body}</div></section>`;}
 function historyHtml(){const wins=playerMatches.filter(x=>x.result==="win").length;
@@ -153,12 +153,23 @@ function renderPlayer(){const root=$("#player-root");if(!root)return;
  bindPlayer();}
 function bindPlayer(){
  $("#profile-form").onsubmit=async e=>{e.preventDefault();
-  const tag=$("#profile-tag").value.trim();if(!tag)return;
+  const tag=$("#profile-tag").value.replace(/\s+/g,"").trim();
+  const btn=$("#profile-connect");
+  if(!tag){$("#profile-body").innerHTML=`<p class="muted">Digite sua BattleTag, ex.: FrostPiovan6#2971, e toque em Conectar perfil.</p>`;
+   $("#profile-tag").focus();return;}
+  if(btn){btn.disabled=true;btn.textContent="Conectando…";}
   $("#profile-body").innerHTML=`<p class="muted">Conectando perfil…</p>`;
   try{playerProfile=await api("/api/v1/profile/"+encodeURIComponent(tag));
-   localStorage.setItem("otc-battletag",tag);renderPlayer();}
-  catch(err){$("#profile-body").innerHTML=`<p class="muted">Não foi possível conectar: ${esc(err.message)}. Confira a BattleTag e se o perfil existe.</p>`;}};
- const refresh=$("#profile-refresh");if(refresh)refresh.onclick=()=>{playerProfile=null;loadPlayerData().then(renderPlayer);};
+   localStorage.setItem("otc-battletag",playerProfile.battletag||tag);renderPlayer();}
+  catch(err){if(btn){btn.disabled=false;btn.textContent="Conectar perfil";}
+   $("#profile-body").innerHTML=`<p class="muted">Não foi possível conectar: ${esc(err.message)}</p>`;}};
+ const refresh=$("#profile-refresh");if(refresh)refresh.onclick=async()=>{
+  const tag=localStorage.getItem("otc-battletag");if(!tag)return;
+  refresh.disabled=true;refresh.textContent="Atualizando…";
+  try{playerProfile=await api("/api/v1/profile/"+encodeURIComponent(tag)+"?refresh=1");}
+  catch(err){$("#profile-body").innerHTML=`<p class="muted">Não foi possível atualizar: ${esc(err.message)}</p>`;
+   refresh.disabled=false;refresh.textContent="Atualizar";return;}
+  renderPlayer();};
  const off=$("#profile-off");if(off)off.onclick=()=>{localStorage.removeItem("otc-battletag");playerProfile=null;renderPlayer();};
  $("#match-form").onsubmit=async e=>{e.preventDefault();
   const item={date:$("#match-date").value,map:$("#match-map").value,
