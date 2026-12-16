@@ -8,7 +8,7 @@ const PERSONAL = {
   "otc-training-done":"trainingDone","otc-quiz":"quiz","otc-enemy-team":"enemyTeam",
   "otc-ult-tracker":"ultTracker","otc-custom":"customLayers","otc-activity":"activity",
   "otc-tierlist":"tierList","otc-matches":null,"otc-layers":null,"otc-prefs":null,"otc-clip":null,
-  "otc-patch-dismissed":null,"otc-game-strategies":"gameStrategies","otc-game-boards":"gameBoards",
+  "otc-patch-dismissed":null,"otc-game-strategies":"gameStrategies","otc-game-boards":"gameBoards","otc-game-comps":"gameComps",
   "otc-game-notes-deadlock":"gameNotesDeadlock","otc-game-notes-fortnite":"gameNotesFortnite","otc-game-notes-marvel":"gameNotesMarvel","otc-game-notes-lol":"gameNotesLol"};
 const rawGet = Storage.prototype.getItem, rawSet = Storage.prototype.setItem,
       rawRemove = Storage.prototype.removeItem;

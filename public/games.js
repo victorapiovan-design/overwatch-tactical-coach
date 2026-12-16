@@ -11,19 +11,19 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const GAMES={
  overwatch:{name:"Overwatch",accent:"#F59E0B",tag:"Central tática"},
  deadlock:{name:"Deadlock",accent:"#C8A24A",tag:"Nova York oculta · MOBA de tiro",heroesLabel:"Heróis",
-  heroSub:"44 heróis, 4 habilidades cada, e 156 itens da loja na Academia.",mapSub:"Cursed Apple: 3 lanes, jungle, urn, Mid-Boss, lojas e cura."},
+  heroSub:"44 heróis, 4 habilidades cada, e 173 itens da loja com imagem.",heroStat:"Heróis e itens",mapSub:"Cursed Apple: 3 lanes, jungle, urn, Mid-Boss, lojas e cura."},
  fortnite:{name:"Fortnite",accent:"#38BDF8",tag:"Battle Royale · Fortnite Infinite: Season 1",heroesLabel:"Itens",
-  heroSub:"Armas, itens, mobilidade e loot da temporada atual.",mapSub:"Barrier Bay / Baía da Barreira: locais, baús, rotas e rotações."},
+  heroSub:"Armas e itens da temporada + 64 armas dos arquivos do jogo.",mapSub:"Barrier Bay / Baía da Barreira: locais, baús, rotas e rotações."},
  marvel:{name:"Marvel Rivals",accent:"#F87171",tag:"Hero shooter 6v6 · Season 11.5",heroesLabel:"Heróis",
-  heroSub:"56 heróis por função, com habilidades resumidas.",mapSub:"18 mapas core 6v6 com rotas, flancos e kits médicos."},
+  heroSub:"56 heróis por função, com habilidades resumidas.",mapSub:"50 subáreas com planta vista de cima, foto do local, rotas e kits médicos."},
  lol:{name:"League of Legends",accent:"#0AC8B9",tag:"MOBA 5v5 · Patch 26.24",heroesLabel:"Campeões",heroStat:"Campeões e itens",
-  heroSub:"173 campeões com Passiva/Q/W/E/R e os itens da loja com ouro e stats.",mapSub:"Summoner's Rift e ARAM: rotas, selva, objetivos e timers."}};
+  heroSub:"173 campeões, itens lendários e 109 componentes/consumíveis.",mapSub:"Summoner's Rift e ARAM: rotas, selva, objetivos e timers."}};
 let game=localStorage.getItem("otc-game")||"overwatch"; if(!GAMES[game])game="overwatch";
 let DB=null,ASSETS={},view="home",query="",filter="Todos",selected=null,switchSeq=0;
 const root=()=>$("#games-root");
 const slugify=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function assetKey(a,name){const sl=slugify(name);if(a[sl]||a[name])return a[sl]?sl:name;
- const k=Object.keys(a).filter(k=>sl.endsWith("-"+k)||sl===k).sort((x,y)=>y.length-x.length)[0];return k||null;}
+ const k=Object.keys(a).filter(k=>sl.endsWith("-"+k)||sl===k||sl.includes(k)).sort((x,y)=>y.length-x.length)[0];return k||null;}
 function imgFor(kind,name){const a=(ASSETS[game]||{})[kind]||{};const k=assetKey(a,name);const f=k?a[k]:null;
  return f?"/games-assets/"+game+"/"+f+"?v="+(window.ASSET_V||""):null;}
 function creditFor(kind,name){const a=((ASSETS[game]||{}).creditos||{})[kind]||{};const k=assetKey(a,name);return k?a[k]:null;}
@@ -31,7 +31,7 @@ function creditFor(kind,name){const a=((ASSETS[game]||{}).creditos||{})[kind]||{
 /* ---------- texto humano a partir do JSON (sem chaves cruas) ---------- */
 const SKIP=new Set(["fontes","sources","fonte","source","url","confidence","incertezas","uncertainties",
  "uncertainties_and_conflicts","id","slot","name_en","name_pt","nome","name","funcao","mode","modo",
- "fonte_relatorio_drive","habilidades_relatorio_drive","classe_arquivos_relatorio_drive",
+ "variantes","fonte_relatorio_drive","habilidades_relatorio_drive","classe_arquivos_relatorio_drive",
  "perk_relatorio_drive","dano_relatorio_drive","raridade_relatorio_drive","tipo","type","status"]);
 const LABELS={
  visao_geral:"Visão geral",resumo_pt_br:"Resumo",resumo:"Resumo",equipes:"Equipes",lanes:"Lanes",
@@ -73,7 +73,7 @@ const LABELS={
  named_locations_count:"Locais nomeados",chest_counts_note:"Nota sobre contagens de baús",
  vaults_and_ruins:"Cofres e ruínas",how_they_open:"Como abrem",infinity_vaults_reported:"Infinity Vaults relatados",
  infinite_ruins_towers_reported:"Infinite Ruins relatadas",smaller_landmarks_reported:"Marcos menores relatados",
- examples:"Exemplos",count:"Quantidade",uncertainty:"Incerteza",posicao:"Posição",classe:"Classe (Riot)",ouro:"Ouro",stats:"Stats",efeito:"Efeito",categoria:"Categoria",jogadores:"Jogadores",layout:"Layout",rotas_objetivos:"Rotas, áreas e objetivos",linhas:"Detalhes"};
+ examples:"Exemplos",count:"Quantidade",uncertainty:"Incerteza",posicao:"Posição",titulo:"Título",descricao_oficial_en:"Descrição oficial (EN)",vida_relatada:"Vida relatada",apelido_en:"Frase do herói (EN)",habilidades_detalhe:"Habilidades (detalhe)",habilidades_detalhe_en:"Habilidades (detalhe, EN)",stats_base:"Stats base",locais_42_html:"Locais nomeados (42 no mapa)",classe:"Classe (Riot)",ouro:"Ouro",stats:"Stats",efeito:"Efeito",categoria:"Categoria",jogadores:"Jogadores",layout:"Layout",rotas_objetivos:"Rotas, áreas e objetivos",linhas:"Detalhes"};
 const label=k=>LABELS[k]||k.replace(/_(pt_br|relatado|relatada|relatados|relatadas|reported|en)$/,"")
  .replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
 const isUrl=s=>typeof s==="string"&&/^https?:\/\//.test(s.trim());
@@ -128,31 +128,71 @@ function toolbar(filters){return `<div class="toolbar"><input id="game-search" t
 function bindToolbar(render){const i=$("#game-search");if(i)i.oninput=()=>{query=i.value;render();const n=$("#game-search");n.focus();n.setSelectionRange(n.value.length,n.value.length);};
  $$("[data-gfilter]").forEach(b=>b.onclick=()=>{filter=b.dataset.gfilter;render();});}
 function head(title,sub){return `<div class="page-head"><p class="eyebrow">${esc(GAMES[game].name)}</p><h2>${esc(title)}</h2><p class="page-sub">${esc(sub)}</p></div>`;}
+/* Padrão Marvel (referência Drive 16/12/2026): planta central + fotos dos
+   locais ao redor, ligadas por linhas; o Board abre sobre a planta. */
+function galleryOf(it){
+ const ms=mapsOf();let gal=[];
+ if(game==="marvel"){
+  if(it.img)gal.push({name:it.name+" — foto do local",img:it.img,target:it.name});
+  gal.push(...ms.filter(m=>m.tag&&m.tag===it.tag&&m.name!==it.name&&m.img)
+   .map(m=>({name:m.name,img:m.img,target:m.name})));
+ }else if(game==="fortnite"){
+  gal=ms.filter(m=>m.name!==it.name&&m.img).map(m=>({name:m.name,img:m.img,target:m.name}));
+ }else if(game==="deadlock"){
+  gal=((DB.deadlock.mapa||{}).variantes||[]).map(v=>({name:v.nome,img:imgFor("mapas",v.imagem),desc:v.descricao}));
+  if(it.img)gal.push({name:"Arte do mapa",img:it.img});
+ }else if(game==="lol"){
+  gal=ms.filter(m=>m.name!==it.name&&m.img).map(m=>({name:m.name,img:m.img,target:m.name}));
+ }
+ return gal.filter(g=>g.img).slice(0,8);}
+function mapPattern(it){
+ const planta=it.planta||it.img,credit=it.plantaCredit||it.credit,gal=galleryOf(it);
+ const half=Math.ceil(gal.length/2),left=gal.slice(0,half),right=gal.slice(half);
+ const card=(g,side)=>`<button class="map-loc ${side}" ${g.target?`data-gloc="${esc(g.target)}"`:"disabled"}
+  title="${esc(g.name)}"><img src="${esc(g.img)}" alt="" loading="lazy"><span>${esc(g.name)}</span></button>`;
+ return `<div class="map-pattern">
+  <div class="map-locs left">${left.map(g=>card(g,"left")).join("")}</div>
+  <figure class="map-planta"><figcaption class="map-planta-cap">Planta do mapa — vista de cima</figcaption>
+   <img src="${esc(planta)}" alt="Planta de ${esc(it.name)}">
+   ${credit?`<figcaption>Imagem: ${esc(credit)}</figcaption>`:""}
+   <button class="primary" id="game-open-board">Abrir no Board editável (na planta)</button></figure>
+  <div class="map-locs right">${right.map(g=>card(g,"right")).join("")}</div></div>
+  ${gal.length?`<p class="muted map-locs-note">Locais do mapa — clique numa foto para abrir o local.</p>`:""}`;}
 function detail(it){return `<section class="panel game-detail"><button class="ghost-btn" id="game-back">← Voltar</button>
  ${it.tag?`<span class="tag">${esc(it.tag)}</span>`:""}<h3>${esc(it.name)}</h3>
- ${it.img?`<figure class="game-figure"><img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">${it.credit?`<figcaption>Imagem: ${esc(it.credit)}</figcaption>`:""}</figure>`:""}
- ${it.kind==="mapas"&&it.img?`<p><button class="primary" id="game-open-board">Abrir no Board editável</button></p>`:""}
+ ${it.kind==="mapas"&&it.img?mapPattern(it):it.img?`<figure class="game-figure"><img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">${it.credit?`<figcaption>Imagem: ${esc(it.credit)}</figcaption>`:""}</figure>`:""}
  ${it.sections.map(s=>`<div class="game-section"><h4>${esc(s.title)}</h4>
   ${s.lines.length>1?`<ul>${s.lines.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p>${esc(s.lines[0]||"")}</p>`}</div>`).join("")}
  ${sources(it.src||allSources())}</section>`;}
+function bindGallery(kind){$$("[data-gloc]").forEach(b=>b.onclick=()=>{
+  const t=mapsOf().find(m=>m.name===b.dataset.gloc);if(t){selected=t;renderList(kind);window.scrollTo(0,0);}});}
 function bindBack(render){const b=$("#game-back");if(b)b.onclick=()=>{selected=null;render();};}
 
 /* ---------- normalização por jogo ---------- */
 function heroesOf(){
- if(game==="deadlock")return (DB.deadlock.herois.lista||[]).map(h=>
-  item(h.nome||h.name,h.tipo_valve_pt_br||"",h,h.fontes,"","herois"));
+ if(game==="deadlock")return [...(DB.deadlock.herois.lista||[]).map(h=>
+  item(h.nome||h.name,h.tipo_valve_pt_br||"",h,h.fontes,"","herois")),
+  ...(DB.deadlock.itens_lista||[]).map(i=>item(i.nome,"Item · "+i.categoria,
+   [{title:"Custo",lines:[i.custo]},{title:"Categoria",lines:[i.categoria]},
+    ...(i.descricao?[{title:"Descrição",lines:[i.descricao]}]:[])],null,"","itens"))];
  if(game==="marvel")return Object.entries(DB.marvel.herois_por_funcao||{}).flatMap(([role,list])=>
   list.map(h=>item(h.nome||h.name,role,h,h.fontes,"","herois")));
  if(game==="lol")return [...(DB.lol.campeoes||[]).map(c=>
    item(c.nome,(c.posicao||"").split("/")[0],c,DB.lol.fontes,c.classe+" "+c.posicao,"campeoes")),
-  ...(DB.lol.itens||[]).map(i=>item(i.nome,"Item · "+i.categoria,i,DB.lol.fontes,"","itens"))];
+  ...(DB.lol.itens||[]).map(i=>item(i.nome,"Item · "+i.categoria,i,DB.lol.fontes,"","itens")),
+  ...(DB.lol.itens_componentes||[]).map(i=>item(i.nome,"Item · "+i.categoria,i,DB.lol.fontes,"","itens"))];
  if(game==="fortnite"){const w=DB.fortnite.weapons||{};
   const guns=(w.guns||[]).map(x=>item(x.name||x.nome,"Armas",x,null,"","itens"));
   const special=[...(w.marvel_and_special||[]),...(w.unvaulted_items||[]),...(w.new_gizmos_reported||[]),
    ...((DB.fortnite.vehicles_and_mobility||{}).mobility_items||[])]
    .map(x=>typeof x==="string"?item(x,"Itens e mobilidade",[{title:"Resumo",lines:[x]}],null,"","itens")
      :item(x.name||x.nome||"Item","Itens e mobilidade",x,null,"","itens"));
-  return [...guns,...special].filter(x=>x.name);}
+  const arquivo=(DB.fortnite.itens_arquivo||[]).map(x=>item(x.nome,"Arquivo do jogo · "+x.tipo,
+   [{title:"Raridade",lines:[x.raridade]},{title:"Descrição",lines:[x.descricao].filter(Boolean)},
+    {title:"Stats",lines:[x.stats].filter(Boolean)},
+    {title:"Aviso",lines:["Arma dos arquivos do jogo (fn-api.cc) — pode não estar no loot atual da temporada."]}]
+   .filter(sec=>sec.lines.length),null,"","itens"));
+  return [...guns,...special,...arquivo].filter(x=>x.name);}
  return[];}
 function mapsOf(){
  if(game==="deadlock"){const m=DB.deadlock.mapa;
@@ -169,6 +209,7 @@ function mapsOf(){
    {title:"Rotas e rotações",lines:sectionsOf(DB.fortnite.rotations_and_routes).flatMap(s=>s.lines)},
    {title:"Veículos e mobilidade",lines:sectionsOf(DB.fortnite.vehicles_and_mobility).flatMap(s=>s.lines)},
    {title:"Bosses",lines:cleanLines(DB.fortnite.bosses)},
+   {title:"Locais nomeados (42 no mapa)",lines:cleanLines(m.locais_42_html)},
    {title:"Nota sobre contagens de baús",lines:cleanLines(m.chest_counts_note)}
   ].filter(s=>s.lines.length),DB.fortnite.sources,m.name_en,"mapas");
   const locs=(m.named_locations||[]).map(l=>item(l.name_pt||l.name_en||l.nome||"Local",
@@ -181,16 +222,49 @@ function mapsOf(){
  return[];}
 function academyOf(){
  if(game==="deadlock")return [...Object.entries(DB.deadlock.mapa||{})
-   .filter(([k])=>k!=="nome").map(([k,v])=>item(label(k),"Guia do mapa",v)),
-  item("Itens da loja — 156 + 17 lendários","Loja",DB.deadlock.itens_loja)];
+   .filter(([k])=>k!=="nome"&&k!=="variantes").map(([k,v])=>item(label(k),"Guia do mapa",v)),
+  item("Itens da loja — 156 + 17 lendários","Loja",DB.deadlock.itens_loja),
+  item("Heróis recomendados para iniciantes","Heróis",[{title:"Relatados pelos guias",lines:cleanLines(DB.deadlock.herois.recomendados_para_iniciantes_relatados)},
+   {title:"Nota",lines:["Recomendação relatada nas fontes da pesquisa — confira a ficha de cada herói antes de escolher."]} ],DB.deadlock.herois.fontes),
+  item("Kit universal — movimento e defesa","Fundamentos",[{title:"Todos os heróis",lines:cleanLines(DB.deadlock.herois.kit_universal_pt_br)}],DB.deadlock.herois.fontes),
+  item("Tipos de herói (sem fila de função)","Composições",[
+   {title:"Contagem relatada por tipo",lines:Object.entries(DB.deadlock.herois.contagem_por_tipo_relatada||{}).map(([k,v])=>k+": "+v)},
+   {title:"Como montar",lines:cleanLines(DB.deadlock.herois.nota_funcoes_pt_br)}],DB.deadlock.herois.fontes)];
  if(game==="marvel")return [...(DB.marvel.modos||[]).map(m=>item(m.nome,"Modo de jogo",m,m.fontes)),
-  item("Kits médicos (health packs)","Fundamentos",DB.marvel.health_packs_geral)];
- if(game==="lol")return (DB.lol.academia||[]).map(a=>
-  item(a.nome,"Academia",[{title:"Detalhes",lines:a.linhas}],a.fontes));
+  item("Kits médicos (health packs)","Fundamentos",DB.marvel.health_packs_geral),
+  item("Funções — Vanguarda, Duelista e Estrategista","Composições",
+   Object.entries(DB.marvel.herois_por_funcao||{}).map(([role,list])=>({title:role+" ("+list.length+")",
+    lines:[list.map(h=>h.nome).join(", ")]}))),
+  item("Mapas core 6v6 por modo","Mapas",(DB.marvel.modos||[]).filter(m=>(m.mapas_core||[]).length)
+   .map(m=>({title:m.nome,lines:m.mapas_core}))),
+  item("Mapas no competitivo da Season 11.5","Mapas",[{title:"Competitivo",
+   lines:(DB.marvel.mapas_core_6v6||[]).filter(m=>m.competitivo_11_5).map(m=>m.nome+" — "+m.modo)}])];
+ if(game==="lol"){const pos={},cls={};
+  for(const c of DB.lol.campeoes||[]){for(const x of String(c.posicao||"").split("/"))pos[x]=(pos[x]||0)+1;
+   cls[c.classe]=(cls[c.classe]||0)+1;}
+  return [...(DB.lol.academia||[]).map(a=>
+   item(a.nome,"Academia",[{title:"Detalhes",lines:a.linhas}],a.fontes)),
+   item("Posições — Top, Jungle, Mid, ADC e Suporte","Composições",[
+    {title:"Campeões por posição habitual (flex conta em mais de uma)",
+     lines:Object.entries(pos).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+": "+v)},
+    {title:"Nota",lines:["Posição habitual relatada no patch — não é classificação oficial da Riot; muitos campeões são flex."]}],DB.lol.fontes),
+   item("Classes dos campeões","Campeões",[{title:"Contagem por classe",
+    lines:Object.entries(cls).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+": "+v)}],DB.lol.fontes),
+   item("Mapas e modos","Mapas",(DB.lol.mapas||[]).map(m=>({title:m.nome,lines:[m.jogadores+" · "+m.modo]}))),
+   item("Itens lendários por categoria","Itens",Object.entries((DB.lol.itens||[]).reduce((a,i)=>{
+     (a[i.categoria]=a[i.categoria]||[]).push(i.nome);return a;},{}))
+    .map(([k,v])=>({title:k+" ("+v.length+")",lines:[v.join(", ")]})))];}
  if(game==="fortnite")return [item("Temporada atual","Temporada",DB.fortnite.season),
   item("Loot e baús","Loot",DB.fortnite.loot),
   item("Rotas e rotações","Rotação",DB.fortnite.rotations_and_routes),
-  item("Veículos e mobilidade","Mobilidade",DB.fortnite.vehicles_and_mobility)];
+  item("Veículos e mobilidade","Mobilidade",DB.fortnite.vehicles_and_mobility),
+  item("Bosses e drops relatados","Bosses",[{title:"Bosses",lines:cleanLines(DB.fortnite.bosses)}],DB.fortnite.sources),
+  item("Arsenal da temporada — resumo","Armas",[
+   {title:"Resumo do arsenal",lines:cleanLines(DB.fortnite.weapons.pool_summary)},
+   {title:"Hotfix de 10/12/2026",lines:cleanLines(DB.fortnite.weapons.hotfix_2026_12_10_summary)},
+   {title:"Nota sobre dano e raridade",lines:cleanLines(DB.fortnite.weapons.note)}],DB.fortnite.sources),
+  item("Locais nomeados da ilha","Mapas",[{title:"Locais",
+   lines:(DB.fortnite.map.named_locations||[]).map(l=>l.name_pt||l.name_en)}],DB.fortnite.sources)];
  return[];}
 function allSources(){return game==="deadlock"?DB.deadlock.fontes_gerais:game==="marvel"?DB.marvel.fontes:game==="lol"?DB.lol.fontes:DB.fortnite.sources;}
 function sentSources(){return (DB[game]&&DB[game].fontes_enviadas)||[];}
@@ -365,7 +439,7 @@ function renderHome(){const g=GAMES[game],hs=heroesOf(),ms=mapsOf();
   <div class="stat-card"><b>${academyOf().length}</b><span>Guias na Academia</span></div>
   <div class="stat-card"><b>${(allSources()||[]).length+sentSources().length}</b><span>Fontes consultadas</span></div></div>
  <div class="section-head"><h2>Ferramentas principais</h2><p>Mesmas opções do Overwatch, personalizadas para ${esc(g.name)}.</p></div>
- <div class="tools-primary">${[["maps","Mapas",g.mapSub],["heroes",g.heroesLabel,g.heroSub],["academy","Academia","Guias, rotas e fundamentos do jogo atual."]]
+ <div class="tools-primary">${[["maps","Mapas",g.mapSub],["heroes",g.heroesLabel,g.heroSub],["comps",game==="fortnite"?"Loadout":"Composições",game==="fortnite"?"Monte seu inventário de 5 slots e salve na conta.":"Monte o time com imagens e salve na conta."],["academy","Academia","Guias, rotas e fundamentos do jogo atual."]]
   .map(([v,t,d])=>`<button class="tool-card" data-ggo="${v}"><h3>${esc(t)}</h3><p>${esc(d)}</p></button>`).join("")}</div>
  <section class="panel"><h3>Fontes e limites</h3><p class="muted">Pesquisa de 16/12/2026 em fontes oficiais e de fãs das Américas, Europa e Ásia. Divergências são marcadas, nada é inventado.</p>
  ${(uncertainties()||[]).slice(-6).flatMap(u=>cleanLines(u)).map(u=>`<p class="muted">• ${esc(u)}</p>`).join("")}${sources(allSources())}</section>
@@ -378,7 +452,7 @@ function cardHtml(x){return `<button class="panel game-card" data-gname="${esc(x
 function renderList(kind){
  const isHero=kind==="heroes",items=isHero?heroesOf():mapsOf();
  if(selected){root().innerHTML=head(isHero?GAMES[game].heroesLabel:"Mapas","")+detail(selected);
-  bindBack(()=>renderList(kind));bindBoardBtn();return;}
+  bindBack(()=>renderList(kind));bindBoardBtn();bindGallery(kind);return;}
  const roles=["Todos",...new Set(items.map(x=>x.tag).filter(Boolean))].slice(0,14);
  const shown=items.filter(x=>(filter==="Todos"||x.tag===filter)&&x.search.includes(query.toLowerCase()));
  root().innerHTML=head(isHero?GAMES[game].heroesLabel:"Mapas",isHero?GAMES[game].heroSub:GAMES[game].mapSub)+toolbar(roles)+
@@ -390,6 +464,114 @@ function renderAcademy(){const items=academyOf();
  root().innerHTML=head("Academia","Guias do "+GAMES[game].name+" atual, com rotas e fundamentos.")+
   cards(items,cardHtml);
  $$("[data-gname]").forEach(b=>b.onclick=()=>{selected=items.find(x=>x.name===b.dataset.gname);renderAcademy();window.scrollTo(0,0);});}
+
+/* ---------- Composições (Deadlock/Marvel/LoL) e Loadout (Fortnite) ---------- */
+let compSlots=[],compSel=0,compQuery="",compFilter="Todos";
+const COMP_CONF={
+ deadlock:{title:"Composições",unit:"heróis",slots:["York — jogador 1","York — jogador 2","Broadway — jogador 1","Broadway — jogador 2","Greenwich — jogador 1","Greenwich — jogador 2"],
+  sub:"Time de 6, dupla por lane (2-2-2 no início). Sem fila de função: itens mudam o trabalho do herói."},
+ marvel:{title:"Composições",unit:"heróis",slots:["Vanguarda","Vanguarda / flex","Duelista","Duelista / flex","Estrategista","Estrategista / flex"],
+  sub:"Time de 6. Monte com Vanguarda, Duelistas e Estrategistas e salve na sua conta."},
+ lol:{title:"Composições",unit:"campeões",slots:["Top","Jungle","Mid","ADC","Suporte"],
+  sub:"Time de 5 por posição. A posição habitual é relatada no patch; flex é permitido e sinalizado."},
+ fortnite:{title:"Loadout",unit:"itens",slots:["Slot 1 — arma principal","Slot 2 — arma secundária","Slot 3 — mobilidade / especial","Slot 4 — cura / utilidade","Slot 5 — livre"],
+  sub:"Inventário de 5 slots: armas e itens da temporada. Armas de arquivo são sinalizadas."}};
+function compPool(){
+ if(game==="deadlock")return (DB.deadlock.herois.lista||[]).map(h=>({name:h.nome,role:h.tipo_valve_pt_br||"",
+   meta:h.funcao_pratica_pt_br||"",img:imgFor("herois",h.nome)}));
+ if(game==="marvel")return Object.entries(DB.marvel.herois_por_funcao||{}).flatMap(([role,list])=>
+   list.map(h=>({name:h.nome,role,meta:h.resumo_habilidades_pt_br_original||"",img:imgFor("herois",h.nome)})));
+ if(game==="lol")return (DB.lol.campeoes||[]).map(c=>({name:c.nome,role:c.posicao||"",meta:c.classe||"",
+   img:imgFor("campeoes",c.nome)}));
+ if(game==="fortnite")return heroesOf().map(x=>({name:x.name,role:x.tag,meta:x.summary,img:x.img}));
+ return[];}
+function compEnsure(){const n=COMP_CONF[game].slots.length;
+ if(compSlots.length!==n)compSlots=Array(n).fill(null);
+ if(compSel>=n)compSel=0;}
+function compEval(pool){
+ const byName=Object.fromEntries(pool.map(x=>[x.name,x]));
+ const picked=compSlots.map(n=>n?byName[n]:null).filter(Boolean);
+ const counts={};for(const x of picked)counts[x.role]=(counts[x.role]||0)+1;
+ const notes=[];
+ if(game==="marvel"){
+  const v=picked.filter(x=>x.role==="Vanguarda"||x.role==="Multi-funcao").length;
+  const e=picked.filter(x=>x.role==="Estrategista"||x.role==="Multi-funcao").length;
+  if(picked.length&&!v)notes.push("⚠ Sem Vanguarda: ninguém segura a linha de frente.");
+  if(picked.length&&!e)notes.push("⚠ Sem Estrategista: o time fica sem cura dedicada.");
+ }
+ if(game==="deadlock"){
+  const front=picked.filter(x=>/Lutador|Curandeiro/.test(x.role)).length;
+  if(picked.length>=4&&!front)notes.push("⚠ Sem Lutador/Curandeiro: pouca linha de frente e sustentação.");
+  if(picked.length===6)notes.push("Time completo: dupla por lane (York, Broadway, Greenwich).");
+ }
+ if(game==="lol")compSlots.forEach((n,i)=>{if(!n)return;const x=byName[n];
+  if(x&&!String(x.role).split("/").includes(COMP_CONF.lol.slots[i]))
+   notes.push("⚠ "+n+" fora da posição habitual ("+x.role+") em "+COMP_CONF.lol.slots[i]+" — flex sinalizado.");});
+ if(game==="fortnite"){
+  const guns=picked.filter(x=>x.role==="Armas").length;
+  const arquivo=picked.filter(x=>String(x.role).startsWith("Arquivo")).length;
+  if(picked.length&&!guns)notes.push("⚠ Nenhuma arma da temporada no loadout.");
+  if(arquivo)notes.push("⚠ "+arquivo+" arma(s) de arquivo do jogo — podem não estar no loot atual.");
+ }
+ if(picked.length&&picked.length<COMP_CONF[game].slots.length)
+  notes.push("Faltam "+(COMP_CONF[game].slots.length-picked.length)+" slot(s) para completar.");
+ if(picked.length===COMP_CONF[game].slots.length&&game!=="deadlock")notes.push("Completo ✓");
+ return {picked,counts,notes};}
+function renderComps(){
+ const conf=COMP_CONF[game];compEnsure();const pool=compPool();
+ const byName=Object.fromEntries(pool.map(x=>[x.name,x]));
+ const filters=["Todos",...new Set(pool.flatMap(x=>game==="lol"?String(x.role).split("/"):x.role?[x.role]:[]))].slice(0,12);
+ const shown=pool.filter(x=>(compFilter==="Todos"||(game==="lol"?String(x.role).split("/").includes(compFilter):x.role===compFilter))
+  &&(x.name+" "+x.role+" "+x.meta).toLowerCase().includes(compQuery.toLowerCase()));
+ const ev=compEval(pool);
+ const saved=(storeGet("otc-game-comps",{})[game])||[];
+ root().innerHTML=head(conf.title,conf.sub)+
+ `<section class="panel"><div class="comp-slots">${conf.slots.map((label,i)=>{
+   const x=compSlots[i]?byName[compSlots[i]]:null;
+   return `<button class="comp-slot ${compSel===i?"on":""} ${x?"filled":""}" data-compslot="${i}">
+    <span class="comp-slot-label">${esc(label)}</span>
+    ${x?`${x.img?`<img src="${esc(x.img)}" alt="">`:""}<b>${esc(x.name)}</b><span class="muted">${esc(x.role)}</span>`
+       :`<span class="comp-empty">+ Escolher</span>`}</button>`;}).join("")}</div>
+  <div class="comp-actions"><button class="ghost-btn" id="comp-clear-slot">Limpar slot</button>
+  <button class="ghost-btn" id="comp-clear">Limpar tudo</button>
+  <input id="comp-name" placeholder="Nome da ${game==="fortnite"?"loadout":"composição"}">
+  <button class="primary" id="comp-save">Salvar na conta</button></div>
+  <div class="comp-eval"><b>${ev.picked.length}/${conf.slots.length} ${conf.unit}</b>
+  ${Object.entries(ev.counts).map(([k,v])=>`<span class="tag">${esc(k)}: ${v}</span>`).join("")}
+  ${ev.notes.map(n=>`<p class="muted">${esc(n)}</p>`).join("")}</div></section>
+ <section class="panel"><h3>Escolher para: ${esc(conf.slots[compSel])}</h3>
+  <div class="toolbar"><input id="comp-search" type="search" placeholder="Buscar…" value="${esc(compQuery)}" aria-label="Buscar">
+  <div class="chips">${filters.map(f=>`<button class="chip ${compFilter===f?"on":""}" data-compfilter="${esc(f)}">${esc(f)}</button>`).join("")}</div></div>
+  <div class="comp-picker">${shown.map(x=>{const used=compSlots.includes(x.name);
+   return `<button class="comp-pick ${used?"used":""}" data-comppick="${esc(x.name)}" ${used?"disabled":""} title="${esc(x.meta)}">
+    ${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:""}<span>${esc(x.name)}</span><small>${esc(x.role)}</small></button>`;}).join("")
+   ||'<p class="muted">Nada encontrado.</p>'}</div></section>
+ <div class="section-head"><h2>${game==="fortnite"?"Loadouts salvas":"Composições salvas"}</h2><p>Salvas neste navegador e na sua conta quando logado.</p></div>`+
+ cards(saved,(c,i)=>`<section class="panel game-card"><h3>${esc(c.title)}</h3>
+  <div class="comp-saved-imgs">${(c.slots||[]).map(n=>{const x=n?byName[n]:null;
+   return x&&x.img?`<img src="${esc(x.img)}" alt="${esc(n)}" title="${esc(n)}">`:"";}).join("")}</div>
+  <p class="muted">${(c.slots||[]).filter(Boolean).join(" · ")||"Vazia"}</p>
+  <button class="primary" data-compopen="${i}">Abrir</button>
+  <button class="ghost-btn" data-compdel="${i}">Excluir</button></section>`);
+ $$("[data-compslot]").forEach(b=>b.onclick=()=>{compSel=+b.dataset.compslot;renderComps();});
+ $$("[data-compfilter]").forEach(b=>b.onclick=()=>{compFilter=b.dataset.compfilter;renderComps();});
+ const si=$("#comp-search");if(si)si.oninput=()=>{compQuery=si.value;renderComps();
+  const n=$("#comp-search");n.focus();n.setSelectionRange(n.value.length,n.value.length);};
+ $$("[data-comppick]").forEach(b=>b.onclick=()=>{compSlots[compSel]=b.dataset.comppick;
+  const next=compSlots.findIndex(x=>!x);if(next>=0)compSel=next;renderComps();});
+ $("#comp-clear-slot").onclick=()=>{compSlots[compSel]=null;renderComps();};
+ $("#comp-clear").onclick=()=>{compSlots=Array(conf.slots.length).fill(null);compSel=0;renderComps();};
+ $("#comp-save").onclick=()=>{if(!compSlots.some(Boolean)){alert("Escolha pelo menos um item do time.");return;}
+  const all=storeGet("otc-game-comps",{});all[game]=all[game]||[];
+  all[game].unshift({id:Date.now()+"",title:$("#comp-name").value.trim()||(conf.title+" — "+GAMES[game].name),
+   slots:[...compSlots],createdAt:new Date().toISOString()});
+  storeSet("otc-game-comps",all);renderComps();};
+ $$("[data-compdel]").forEach(b=>b.onclick=()=>{const all=storeGet("otc-game-comps",{});
+  all[game].splice(+b.dataset.compdel,1);storeSet("otc-game-comps",all);renderComps();});
+ $$("[data-compopen]").forEach(b=>b.onclick=()=>{const c=saved[+b.dataset.compopen];
+  compSlots=conf.slots.map((_,i)=>(c.slots||[])[i]||null);compSel=0;renderComps();window.scrollTo(0,0);});
+ if(window.applyI18n)window.applyI18n();}
+
 function renderStrategies(){
  const all=storeGet("otc-game-strategies",{});const saved=all[game]||[];
  const oldKey="otc-game-notes-"+game;let notes=storeGet(oldKey,[]);
@@ -414,14 +596,14 @@ function renderStrategies(){
   boardUndo=[];routeDraft=null;boardView={scale:1,x:0,y:0};saveBoard();view="board";render();window.scrollTo(0,0);});}
 function render(){if(game==="overwatch")return;
  if(!DB){root().innerHTML='<section class="panel">Carregando dados do jogo…</section>';return;}
- ({home:renderHome,maps:()=>renderList("maps"),heroes:()=>renderList("heroes"),academy:renderAcademy,strategies:renderStrategies,board:renderBoard}[view]||renderHome)();
+ ({home:renderHome,maps:()=>renderList("maps"),heroes:()=>renderList("heroes"),academy:renderAcademy,strategies:renderStrategies,board:renderBoard,comps:renderComps}[view]||renderHome)();
  if(window.applyI18n)window.applyI18n();}
 function go(v){view=v;query="";filter="Todos";selected=null;
  $$("main").forEach(m=>m.hidden=m.id!=="view-games");
  $$("#main-nav button[data-view]").forEach(b=>b.classList.toggle("active",
-  b.dataset.view===({home:"home",maps:"library",board:"library",heroes:"heroes",academy:"academy",strategies:"strategies"}[v])));
+  b.dataset.view===({home:"home",maps:"library",board:"library",heroes:"heroes",academy:"academy",strategies:"strategies",comps:"comps"}[v])));
  render();window.scrollTo(0,0);}
-async function load(){if(DB)return DB;const v=window.ASSET_V||"2026-12-16-14";
+async function load(){if(DB)return DB;const v=window.ASSET_V||"2026-12-16-16";
  const [r,ra]=await Promise.all([fetch("/data/games.json?v="+v),fetch("/games-assets/manifest.json?v="+v).catch(()=>null)]);
  if(!r.ok)throw new Error("games.json "+r.status);DB=await r.json();
  if(ra&&ra.ok)ASSETS=await ra.json().catch(()=>({}));return DB;}
@@ -446,11 +628,14 @@ function applyGame(){
  else document.documentElement.style.setProperty("--game-accent",GAMES[game].accent);
  document.title=game==="overwatch"?"OVERWATCH TACTICAL COACH":GAMES[game].name.toUpperCase()+" · TACTICAL COACH";
  const sel=$("#game-switch");if(sel)sel.value=game;
+ const compBtn=$('#main-nav button[data-view="comps"]');
+ if(compBtn)compBtn.textContent=game==="fortnite"?"Loadout":"Composições";
+ compSlots=[];compSel=0;compQuery="";compFilter="Todos";
  const heroBtn=$('#main-nav button[data-view="heroes"]');
  if(heroBtn)heroBtn.textContent=game==="overwatch"?"Heróis":GAMES[game].heroesLabel;
  const logo=$(".logo-text");if(logo)logo.innerHTML=game==="overwatch"?'OVERWATCH <span>TACTICAL COACH</span>':esc(GAMES[game].name.toUpperCase())+' <span>TACTICAL COACH</span>';
  $$("#main-nav button[data-view]").forEach(b=>{
-  const owOnly=["comps","replays","teams"].includes(b.dataset.view);
+  const owOnly=["replays","teams"].includes(b.dataset.view);
   b.style.display=game!=="overwatch"&&owOnly?"none":"";
   b.classList.remove("active");});
  const more=$(".nav-more");if(more)more.style.display=game!=="overwatch"?"none":"";
@@ -468,7 +653,7 @@ function applyGame(){
 document.addEventListener("click",e=>{
  if(game==="overwatch")return;
  const b=e.target.closest("#main-nav button[data-view]");if(!b)return;
- const map={home:"home",library:"maps",heroes:"heroes",academy:"academy",strategies:"strategies"};
+ const map={home:"home",library:"maps",heroes:"heroes",academy:"academy",strategies:"strategies",comps:"comps"};
  if(map[b.dataset.view]){e.preventDefault();e.stopPropagation();go(map[b.dataset.view]);}
 },true);
 document.addEventListener("DOMContentLoaded",()=>{
