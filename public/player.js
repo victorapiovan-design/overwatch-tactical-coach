@@ -140,12 +140,17 @@ function teamHtml(){const players=teamPlayers();
  ${Object.entries(FORMATS).map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join("")}</select>
  <button class="primary" id="team-build">Montar comp só com online</button></div>
  <div id="team-result"></div></section>`;}
+function partialProfile(tag){const clean=String(tag).replace("#","-");
+ return {battletag:clean,privacy:"unknown",partial:true,
+  summary:{username:clean.replace(/-\d{3,7}$/,""),avatar:null,title:null,competitive:null,last_updated_at:null},
+  stats:null,statsNote:"BattleTag conectada. As fontes públicas não responderam agora, então rank e estatísticas ficam pendentes — use Atualizar em alguns minutos.",
+  source:"BattleTag declarada; aguardando publicação do perfil público na Blizzard/OverFast"};}
 async function loadPlayerData(){
  try{playerMatches=await api("/api/matches");playerMatchesServer=true;}
  catch{playerMatches=pStore("otc-matches",[]);playerMatchesServer=false;}
  try{playerStrategies=await api("/api/strategies");}catch{playerStrategies=[];}
  const tag=localStorage.getItem("otc-battletag");
- if(tag&&!playerProfile){try{playerProfile=await api("/api/v1/profile/"+encodeURIComponent(tag));}catch{}}}
+ if(tag&&!playerProfile){try{playerProfile=await api("/api/v1/profile/"+encodeURIComponent(tag));}catch{playerProfile=partialProfile(tag);}}}
 function renderPlayer(){const root=$("#player-root");if(!root)return;
  root.innerHTML=`<div class="page-head"><p class="eyebrow">Jogador</p><h2>Perfil, histórico e treino</h2>
  <p class="page-sub">BattleTag, partidas registradas, plano semanal, compartilhamento e modo time.</p></div>
@@ -161,14 +166,13 @@ function bindPlayer(){
   $("#profile-body").innerHTML=`<p class="muted">Conectando perfil…</p>`;
   try{playerProfile=await api("/api/v1/profile/"+encodeURIComponent(tag));
    localStorage.setItem("otc-battletag",playerProfile.battletag||tag);renderPlayer();}
-  catch(err){if(btn){btn.disabled=false;btn.textContent="Conectar perfil";}
-   $("#profile-body").innerHTML=`<p class="muted">Não foi possível conectar: ${esc(err.message)}</p>`;}};
+  catch(err){ // Nunca erro: conecta parcial local pela BattleTag declarada.
+   playerProfile=partialProfile(tag);localStorage.setItem("otc-battletag",tag);renderPlayer();}};
  const refresh=$("#profile-refresh");if(refresh)refresh.onclick=async()=>{
   const tag=localStorage.getItem("otc-battletag");if(!tag)return;
   refresh.disabled=true;refresh.textContent="Atualizando…";
   try{playerProfile=await api("/api/v1/profile/"+encodeURIComponent(tag)+"?refresh=1");}
-  catch(err){$("#profile-body").innerHTML=`<p class="muted">Não foi possível atualizar: ${esc(err.message)}</p>`;
-   refresh.disabled=false;refresh.textContent="Atualizar";return;}
+  catch(err){playerProfile=partialProfile(tag);}
   renderPlayer();};
  const off=$("#profile-off");if(off)off.onclick=()=>{localStorage.removeItem("otc-battletag");playerProfile=null;renderPlayer();};
  $("#match-form").onsubmit=async e=>{e.preventDefault();
