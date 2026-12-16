@@ -105,7 +105,7 @@ function claimGuest(user){
 const guestCounts=()=>Object.fromEntries(COLLECTIONS.map(c=>[c,db[c].filter(x=>x.ownerId==="guest").length]));
 const PASSWORD_RESET_WEBHOOK_URL=process.env.PASSWORD_RESET_WEBHOOK_URL||"";
 const PASSWORD_RESET_WEBHOOK_SECRET=process.env.PASSWORD_RESET_WEBHOOK_SECRET||"";
-const SITE_URL=(process.env.SITE_URL||"https://overwatch-tactical-coach-production.up.railway.app").replace(/\/$/,"");
+const SITE_URL=(process.env.SITE_URL||"https://nexus-meridian.up.railway.app").replace(/\/$/,"");
 const passwordRecoveryEnabled=()=>!!PASSWORD_RESET_WEBHOOK_URL;
 async function deliverPasswordReset(user,token){
   // Sem provedor inventado: o responsável configura um webhook próprio
