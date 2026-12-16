@@ -275,7 +275,10 @@
    "distritos": "mapa-variante-distritos.webp",
    "broadway": "mapa-variante-broadway.webp",
    "greenwich": "mapa-variante-greenwich.webp",
-   "york": "mapa-variante-york.webp"
+   "york": "mapa-variante-york.webp",
+   "api-ruas": "mapa-api-ruas.webp",
+   "api-tuneis": "mapa-api-tuneis.webp",
+   "api-rat-tunnels": "mapa-api-rat-tunnels.webp"
   }
  },
  "marvel": {
