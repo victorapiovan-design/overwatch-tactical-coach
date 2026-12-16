@@ -82,4 +82,14 @@ Persistência JSON no volume `/data` (estratégias, composições, análises, eq
 com camadas clock/objetivos/estruturas, composições de survivors + builds
 recomendadas, aba Habilidades (árvore Bloodweb/prestige por personagem) e
 Academia. Dados gerados por `scripts/build-dbd.py`; teste em `test-dbd.js`.
-Cache: `2026-12-16-32`. DBD: só mapas reais da web (ortogonais u/DrBabyhead, renderizados SamoelColt, callouts Hens333), sem recriação; variante só com arquivo exato no manifesto. Ferramentas+ adaptadas ao jogo selecionado (treino/meta/comunidade só Overwatch). Assets em 5 partes (`assets.zip.part-aa`…`ae`).
+Cache: `2026-12-16-33`. DBD: só mapas reais da web (ortogonais u/DrBabyhead, renderizados SamoelColt, callouts Hens333), sem recriação; variante só com arquivo exato no manifesto. Ferramentas+ adaptadas ao jogo selecionado (treino/meta/comunidade só Overwatch). Assets em 5 partes (`assets.zip.part-aa`…`ae`).
+
+## Calculadora, counters e atualizações automáticas (16/12/2026)
+
+Ferramentas+ ganharam Calculadora de dano/build (por jogo, só números
+registrados + entradas do usuário), Counters (estimativa do Coach por
+função/parâmetros/traços) e Notícias. `GET /api/v1/updates` verifica a
+cada 6h as fontes oficiais dos 6 jogos (Blizzard, Riot Data Dragon,
+notícias oficiais no Steam para Deadlock/Marvel/DBD, MOTDs do Fortnite
+via espelho declarado) e alerta no site quando sai novidade posterior
+aos dados incorporados. Teste em `test-updates.js`.

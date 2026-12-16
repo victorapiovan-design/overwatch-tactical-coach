@@ -264,6 +264,7 @@ const API_DOC={
     "GET /api/v1/profile/:battletag  (ex.: FrostPiovan6-2971 ou FrostPiovan6%232971)",
     "GET|POST /api/v1/matches · PUT|DELETE /api/v1/matches/:id",
     "GET /api/v1/patch-status",
+    "GET /api/v1/updates  (notícias/patches oficiais dos 6 jogos + alerta de novidade)",
     "GET /api/v1/meta?platform=pc&gamemode=competitive&region=americas",
     "GET /api/community · POST /api/community · POST /api/community/:id/vote|fork",
     "GET /api/v1/openapi.json",
@@ -279,6 +280,7 @@ function openApiDoc(){ return {openapi:"3.0.3",
     ["/api/v1/strategies","Estratégias salvas"],["/api/v1/strategies/{id}","Estratégia por id"],
     ["/api/v1/profile/{battletag}","Estatísticas públicas via OverFast ou página oficial de carreira da Blizzard"],
     ["/api/v1/matches","Histórico de partidas"],["/api/v1/patch-status","Alerta de patch oficial"],
+    ["/api/v1/updates","Notícias e patches oficiais dos 6 jogos, com alerta quando sai novidade após os dados do site"],
   ].map(([path,summary])=>[path,{get:{summary,responses:{200:{description:"OK"}}}}]))}; }
 
 // Fonte alternativa REAL: página oficial de carreira da Blizzard (a mesma que
@@ -489,6 +491,66 @@ async function patchStatus(){
  const body={dataDate:base,latest,alert,error,
   source:"Patch notes oficiais da Blizzard",url:PATCH_URL};
  patchCache={at:Date.now(),body};return body;}
+/* ---------- Atualizações automáticas dos 6 jogos ----------
+   Fontes oficiais (ou espelho declarado): Blizzard patch notes (OW),
+   Data Dragon da Riot (LoL), notícias oficiais via Steam (Deadlock,
+   Marvel Rivals, DBD — feed "Community Announcements" dos estúdios) e
+   notícias do Fortnite via fortnite-api.com (espelho dos MOTDs da Epic,
+   declarado). Cache de 6h; alerta quando aparece novidade posterior à
+   data dos dados do site (baseline) — aí o site avisa que há atualização
+   nova para incorporar. Nada é inventado: sem resposta da fonte, o jogo
+   entra com error e sem itens. */
+const UPDATES_BASELINE={
+  overwatch:{label:"Patch nos dados do site",date:"2026-12-16"},
+  deadlock:{label:"City Never Sleeps",date:"2026-12-16"},
+  fortnite:{label:"Infinite Season 1 · v44.00",date:"2026-12-16"},
+  marvel:{label:"Season 11.5 · Version 20261211",date:"2026-12-16"},
+  lol:{label:"Patch 26.24 · Data Dragon 16.24.1",date:"2026-12-16",version:"16.24.1"},
+  dbd:{label:"Patch 10.3.2 · Bone Chill",date:"2026-12-16"}};
+let updatesCache=null;
+const updFetch=async url=>{const r=await fetch(url,{headers:{"user-agent":"nexus-meridian/1.0",accept:"application/json"},
+  signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error("fonte respondeu "+r.status);return r;};
+async function steamNews(appid,game,source){
+  const r=await updFetch(`https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=${appid}&count=20&maxlength=300`);
+  const d=await r.json();
+  return (d.appnews?.newsitems||[])
+    .filter(i=>/community announcements/i.test(i.feedlabel||""))
+    .slice(0,6).map(i=>({game,title:i.title,
+      date:new Date(i.date*1000).toISOString().slice(0,10),
+      url:i.url,source}));}
+async function gameUpdates(){
+  if(updatesCache&&Date.now()-updatesCache.at<6*3600*1000)return updatesCache.body;
+  const jobs={
+    overwatch:async()=>{const s=await patchStatus();
+      return s.latest?[{game:"overwatch",title:s.latest.title,date:s.latest.date,
+        url:s.latest.url,source:"Patch notes oficiais da Blizzard"}]:[];},
+    deadlock:()=>steamNews(1422450,"deadlock","Valve · notícias oficiais no Steam"),
+    marvel:()=>steamNews(2767030,"marvel","NetEase · notícias oficiais no Steam"),
+    dbd:()=>steamNews(381210,"dbd","Behaviour Interactive · notícias oficiais no Steam"),
+    lol:async()=>{const r=await updFetch("https://ddragon.leagueoflegends.com/api/versions.json");
+      const v=(await r.json())[0];
+      return [{game:"lol",title:`Data Dragon ${v} (patch atual da Riot)`,
+        date:v===UPDATES_BASELINE.lol.version?UPDATES_BASELINE.lol.date:new Date().toISOString().slice(0,10),
+        url:"https://www.leagueoflegends.com/pt-br/news/tags/patch-notes/",
+        source:"Riot · Data Dragon oficial",version:v}];},
+    fortnite:async()=>{const r=await updFetch("https://fortnite-api.com/v2/news/br");
+      const d=await r.json();const date=String(d.data?.date||"").slice(0,10);
+      return (d.data?.motds||[]).slice(0,6).map(m=>({game:"fortnite",title:m.title,
+        date,url:"https://www.fortnite.com/news",
+        source:"Epic · notícias do jogo via fortnite-api.com (espelho)"}));}};
+  const games={};let alert=false;const alerts=[];
+  await Promise.all(Object.entries(jobs).map(async([game,fn])=>{
+    try{const items=(await fn()).sort((a,b)=>b.date.localeCompare(a.date));
+      const base=UPDATES_BASELINE[game];
+      const fresh=items.filter(i=>i.date>base.date||
+        (game==="lol"&&i.version&&i.version!==base.version));
+      games[game]={baseline:base,items,fresh:fresh.length,error:null};
+      if(fresh.length){alert=true;alerts.push({game,count:fresh.length,latest:fresh[0]});}
+    }catch(e){games[game]={baseline:UPDATES_BASELINE[game],items:[],fresh:0,
+      error:String(e.message||e)};}}));
+  const body={checkedAt:new Date().toISOString(),alert,alerts,games,
+    note:"Verificação automática a cada 6h nas fontes oficiais. Alerta = saiu novidade depois da data dos dados do site; os dados são incorporados na próxima atualização do Nexus Meridian."};
+  updatesCache={at:Date.now(),body};return body;}
 // Meta atual: pick/win/ban rate oficiais da Blizzard via OverFast
 // (/heroes/stats), cache de 6h, fonte sempre declarada na resposta.
 const metaCache=new Map();
@@ -605,6 +667,7 @@ async function handleApiV1(req,res,url,p){
   if(seg[0]==="profile"&&seg[1]&&req.method==="GET")
     return profileProxy(res,seg[1],url.searchParams.get("refresh")==="1");
   if(seg[0]==="patch-status"&&req.method==="GET") return json(res,200,await patchStatus());
+  if(seg[0]==="updates"&&req.method==="GET") return json(res,200,await gameUpdates());
   if(seg[0]==="meta"&&req.method==="GET"){
     try{return json(res,200,await metaStats(url));}
     catch(e){return apiError(res,502,"meta indisponível no momento",{detail:String(e.message||e)});}}
