@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css?v=2026-12-16-8"><link rel="manifest" href="/manifest.webmanifest?v=2026-12-16-8"><meta name="theme-color" content="#0B0E14"><meta name="description" content="Board tático de Overwatch: mapas, high grounds, kits, spawns, callouts, heróis e estratégias."><link rel="icon" href="/maps/kings-row-thumb.webp?v=2026-12-16-8"></head>
+<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css?v=2026-12-16-9"><link rel="manifest" href="/manifest.webmanifest?v=2026-12-16-9"><meta name="theme-color" content="#0B0E14"><meta name="description" content="Board tático de Overwatch: mapas, high grounds, kits, spawns, callouts, heróis e estratégias."><link rel="icon" href="/maps/kings-row-thumb.webp?v=2026-12-16-9"></head>
 <body>
 <header><div class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span><span class="logo-text">OVERWATCH <span>TACTICAL COACH</span></span></div>
 <nav id="main-nav" aria-label="Navegação principal">
@@ -12,6 +12,9 @@
 <button data-view="strategies">Estratégias</button><div class="nav-more"><button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false"><span>Mais</span><svg class="ic nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-more-menu" hidden role="menu"><button data-view="scanner" role="menuitem">Scanner</button><button data-view="player" role="menuitem">Perfil</button><button data-view="mega" role="menuitem">Ferramentas+</button><button data-view="complab" role="menuitem">CompLab</button></div></div>
 </nav>
 <div class="header-right">
+<label class="game-switch-wrap"><span>Jogo</span><select id="game-switch" aria-label="Escolher o jogo">
+<option value="overwatch">Overwatch</option><option value="deadlock">Deadlock</option>
+<option value="fortnite">Fortnite</option><option value="marvel">Marvel Rivals</option></select></label>
 <a class="complab-head-btn" href="https://complab-ow.vercel.app/" target="_blank" rel="noopener noreferrer" title="Abrir o CompLab (site parceiro)">CompLab ↗</a>
 <span id="data-updated" class="data-updated" title="Data dos conjuntos de dados táticos e de heróis">Dados de 15/12/2026</span>
 <button id="global-search-btn" class="global-search-btn" title="Busca global (Ctrl+K)" aria-label="Busca global"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
@@ -45,8 +48,8 @@
 <div class="hero-actions"><button class="primary" data-go-home="library">Explorar mapas</button>
 <button class="banner-secondary" data-go-home="heroes">Consultar heróis</button></div>
 </div>
-<div class="banner-art" aria-hidden="true"><img src="/maps/kings-row-thumb.webp?v=2026-12-16-8" alt="">
-<div class="banner-heroes"><img src="/heroes/tracer.webp?v=2026-12-16-8" alt=""><img src="/heroes/d-va.webp?v=2026-12-16-8" alt=""><img src="/heroes/ana.webp?v=2026-12-16-8" alt=""></div></div>
+<div class="banner-art" aria-hidden="true"><img src="/maps/kings-row-thumb.webp?v=2026-12-16-9" alt="">
+<div class="banner-heroes"><img src="/heroes/tracer.webp?v=2026-12-16-9" alt=""><img src="/heroes/d-va.webp?v=2026-12-16-9" alt=""><img src="/heroes/ana.webp?v=2026-12-16-9" alt=""></div></div>
 </section>
 <div class="home-stats" id="home-stats" aria-label="Indicadores da base de dados"></div>
 
@@ -134,6 +137,7 @@
 <p><a class="primary complab-cta" href="https://complab-ow.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar complab-ow.vercel.app ↗</a></p>
 </section>
 </main>
+<main id="view-games" hidden><div id="games-root"></div></main>
 <footer>Projeto de fã, sem afiliação com a Blizzard. Imagens: StatBanana, Kamigame, wiki da comunidade e press oficial. Posições táticas aproximadas, com confiança indicada. <a href="/api.html">Documentação da API</a></footer>
-<script src="/i18n.js?v=2026-12-16-8"></script><script src="/auth.js?v=2026-12-16-8"></script><script src="/app.js?v=2026-12-16-8"></script><script src="/modules.js?v=2026-12-16-8"></script><script src="/parity.js?v=2026-12-16-8"></script><script src="/tactics.js?v=2026-12-16-8"></script><script src="/qr.js?v=2026-12-16-8"></script><script src="/player.js?v=2026-12-16-8"></script><script src="/mega.js?v=2026-12-16-8"></script>
+<script src="/i18n.js?v=2026-12-16-9"></script><script src="/auth.js?v=2026-12-16-9"></script><script src="/app.js?v=2026-12-16-9"></script><script src="/modules.js?v=2026-12-16-9"></script><script src="/parity.js?v=2026-12-16-9"></script><script src="/tactics.js?v=2026-12-16-9"></script><script src="/qr.js?v=2026-12-16-9"></script><script src="/player.js?v=2026-12-16-9"></script><script src="/mega.js?v=2026-12-16-9"></script><script src="/games.js?v=2026-12-16-9"></script>
 </body></html>
