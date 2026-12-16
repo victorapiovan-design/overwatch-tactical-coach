@@ -123,33 +123,76 @@ function openApiDoc(){ return {openapi:"3.0.3",
     ["/api/v1/profile/{battletag}","Estatísticas públicas via OverFast"],
     ["/api/v1/matches","Histórico de partidas"],["/api/v1/patch-status","Alerta de patch oficial"],
   ].map(([path,summary])=>[path,{get:{summary,responses:{200:{description:"OK"}}}}]))}; }
-async function profileProxy(res,rawTag){
-  const tag=decodeURIComponent(rawTag).replace("#","-").trim();
-  if(!/^[\p{L}\p{N}_.-]{2,32}-\d{3,7}$/u.test(tag))
-    return apiError(res,400,"battletag invalida; use Nome-1234 ou Nome#1234");
-  const hit=profileCache.get(tag);
-  if(hit&&Date.now()-hit.at<PROFILE_CACHE_MS)
+async function profileProxy(res,rawTag,forceRefresh=false){
+  // Aceita Nome#1234, Nome-1234 e só o nome (quando a busca acha um único).
+  const input=decodeURIComponent(rawTag).replace(/\s+/g,"").replace("#","-").trim();
+  if(!/^[\p{L}\p{N}_.-]{2,40}$/u.test(input))
+    return apiError(res,400,"BattleTag inválida; use Nome#1234");
+  const hit=forceRefresh?null:profileCache.get(input);
+  if(hit&&Date.now()-hit.at<(hit.ttl||PROFILE_CACHE_MS))
     return json(res,200,{...hit.body,cached:true});
-  const get=async suffix=>{ const r=await fetch(`${OVERFAST_BASE}/players/${encodeURIComponent(tag)}${suffix}`,
+  const ofetch=async url=>{ const r=await fetch(url,
       {headers:{accept:"application/json","user-agent":"overwatch-tactical-coach/1.0"},
-       signal:AbortSignal.timeout(10000)});
-    if(r.status===404) return {notFound:true};
+       signal:AbortSignal.timeout(15000)});
+    const data=await r.json().catch(()=>({}));
+    if(r.status===404) return {notFound:true,retryAfter:data.retry_after||data.error?.retry_after||null};
     if(!r.ok) throw new Error("OverFast respondeu "+r.status);
-    return r.json(); };
-  let summary;
-  try{ summary=await get("/summary"); }
-  catch(e){ return apiError(res,502,"falha ao consultar a OverFast API",{detail:String(e.message||e)}); }
-  if(summary.notFound) return apiError(res,404,"perfil nao encontrado");
-  const privacy=summary.privacy||"public";
-  let stats=null, statsNote=null;
-  if(privacy==="private"){ statsNote="perfil privado: estatisticas nao publicas"; }
-  else{ try{ const st=await get("/stats/summary"); stats=st.notFound?null:st; }
-        catch{ statsNote="estatisticas indisponiveis no momento"; } }
-  const body={battletag:tag,privacy,summary,stats,statsNote,
-    source:"OverFast API (nao oficial), dados publicos do perfil",
-    note:"Nao inclui partidas nem replays: a Blizzard nao publica API de replay."};
-  profileCache.set(tag,{at:Date.now(),body});
-  return json(res,200,{...body,cached:false});
+    return data; };
+  const search=async name=>{ const d=await ofetch(
+      `${OVERFAST_BASE}/players?name=${encodeURIComponent(name)}`);
+    return d.notFound?[]:(d.results||[]); };
+  let tag=input, found=null;
+  try{
+    if(!/-\d{3,7}$/.test(input)){ // só o nome: resolve pela busca
+      const results=await search(input);
+      const exact=results.filter(x=>x.name===input);
+      if(exact.length===1){ found=exact[0]; tag=found.player_id; }
+      else if(results.length===1){ found=results[0]; tag=found.player_id; }
+      else if(results.length>1)
+        return apiError(res,400,"vários jogadores com esse nome; informe a BattleTag completa, ex.: Nome#1234");
+      else return apiError(res,404,"perfil não encontrado; confira o nome e o número da BattleTag");
+    }
+    const get=suffix=>ofetch(`${OVERFAST_BASE}/players/${encodeURIComponent(tag)}${suffix}`);
+    let summary=await get("/summary");
+    if(summary.notFound){
+      // A OverFast pode achar o jogador na busca mas responder 404 no
+      // /summary (cache negativo dela, com retry_after). Nesse caso conecta
+      // com os dados públicos da busca, sem inventar rank/estatísticas.
+      if(!found){ const results=await search(tag);
+        found=results.find(x=>x.player_id===tag)||null; }
+      if(!found)
+        return apiError(res,404,"perfil não encontrado; confira o nome e o número da BattleTag",
+          summary.retryAfter?{retryAfter:summary.retryAfter}:{});
+      let stats=null;
+      try{ const st=await get("/stats/summary"); stats=st.notFound?null:st; }catch{}
+      const mins=summary.retryAfter?Math.max(1,Math.round(summary.retryAfter/60)):null;
+      const body={battletag:/-\d{3,7}$/.test(tag)?tag:input,
+        privacy:found.is_public===false?"private":"public",
+        summary:{username:found.name,avatar:found.avatar||null,
+          namecard:found.namecard||null,title:found.title||null,
+          competitive:null,last_updated_at:found.last_updated_at||null},
+        stats,partial:true,
+        statsNote:stats?null:"Perfil encontrado e conectado, mas a OverFast ainda não liberou rank e estatísticas dele"
+          +(mins?` (nova tentativa em ~${mins} min; use Atualizar depois).`:". Use Atualizar em alguns minutos."),
+        source:"OverFast API (não oficial), dados públicos do perfil",
+        note:"Não inclui partidas nem replays: a Blizzard não publica API de replay."};
+      // Cache curto: quando a OverFast liberar, Atualizar já traz o completo.
+      profileCache.set(input,{at:Date.now(),ttl:5*60*1000,body});
+      return json(res,200,{...body,cached:false});
+    }
+    const privacy=summary.privacy||"public";
+    let stats=null, statsNote=null;
+    if(privacy==="private"){ statsNote="perfil privado: estatísticas não públicas"; }
+    else{ try{ const st=await get("/stats/summary"); stats=st.notFound?null:st;
+          if(!stats)statsNote="estatísticas indisponíveis no momento"; }
+          catch{ statsNote="estatísticas indisponíveis no momento"; } }
+    const body={battletag:/-\d{3,7}$/.test(tag)?tag:input,privacy,summary,stats,statsNote,
+      source:"OverFast API (não oficial), dados públicos do perfil",
+      note:"Não inclui partidas nem replays: a Blizzard não publica API de replay."};
+    profileCache.set(input,{at:Date.now(),body});
+    return json(res,200,{...body,cached:false});
+  }catch(e){ return apiError(res,502,"falha ao consultar a OverFast API; tente de novo em instantes",
+    {detail:String(e.message||e)}); }
 }
 
 const PATCH_URL=process.env.PATCH_NOTES_URL||"https://overwatch.blizzard.com/en-us/news/patch-notes/live/";
@@ -224,7 +267,8 @@ async function handleApiV1(req,res,url,p){
     const pg=pageParams(url,list.length);
     return json(res,200,{...pg,data:list.slice(pg.offset,pg.offset+pg.limit)});
   }
-  if(seg[0]==="profile"&&seg[1]&&req.method==="GET") return profileProxy(res,seg[1]);
+  if(seg[0]==="profile"&&seg[1]&&req.method==="GET")
+    return profileProxy(res,seg[1],url.searchParams.get("refresh")==="1");
   if(seg[0]==="patch-status"&&req.method==="GET") return json(res,200,await patchStatus());
   if(seg[0]==="replays"||seg[0]==="strategies"||seg[0]==="matches"){
     const col=db[seg[0]];
