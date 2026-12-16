@@ -1,6 +1,7 @@
-# OVERWATCH TACTICAL COACH — versão Railway
+# NEXUS MERIDIAN — versão Railway
 
-Board tático de Overwatch hospedável fora do Muse: biblioteca de mapas,
+Central tática multi-jogo (Overwatch, Deadlock, Fortnite, Marvel Rivals,
+League of Legends e Dead by Daylight): biblioteca de mapas,
 camadas táticas (kits, spawns, objetivos, callouts, rotas, coberturas e
 **high grounds com área e filtro por parte**), paleta dos 55 heróis,
 desenho, estratégias salvas no servidor e exportação PNG/JSON.
@@ -17,7 +18,7 @@ a fatura da conta.
 1. Suba esta pasta para um repositório GitHub novo (ex.: `overwatch-tactical-coach`).
    ```bash
    cd overwatch-tactical-coach-railway
-   git init && git add . && git commit -m "Tactical Coach v1"
+   git init && git add . && git commit -m "Nexus Meridian v1"
    git remote add origin https://github.com/SEU-USUARIO/overwatch-tactical-coach.git
    git push -u origin main
    ```
@@ -72,3 +73,13 @@ Board com hub Ver/Montar/Analisar (Camadas, Lado, Heróis, Editor, Simular, Comp
 Mapa 1/2/3, filtro de high grounds por parte, editor completo, simulador com timeline/keyframes,
 Academia (32 aulas), Coach IA, Replay Center, Team Center, Scanner e exportações PNG/PDF/GIF/JSON.
 Persistência JSON no volume `/data` (estratégias, composições, análises, replays, equipes, progresso).
+
+## Dead by Daylight (16/12/2026, patch 10.3.2)
+
+6º jogo: 47 mapas em 22 realms com layout top-down/callouts clock
+(Hens333/Lethiuh, crédito no Board), 45 killers, 55 survivors, 330 perks,
+58 itens, 954 add-ons, 114 offerings (wiki oficial wiki.gg), Board editável
+com camadas clock/objetivos/estruturas, composições de survivors + builds
+recomendadas, aba Habilidades (árvore Bloodweb/prestige por personagem) e
+Academia. Dados gerados por `scripts/build-dbd.py`; teste em `test-dbd.js`.
+Cache: `2026-12-16-27`. Assets em 4 partes (`assets.zip.part-aa`…`ad`).

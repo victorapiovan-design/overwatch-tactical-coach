@@ -55,7 +55,7 @@ function readBody(req){return new Promise((resolve,reject)=>{let size=0;const ch
 // salt; sessão é token aleatório guardado só como hash, cookie HttpOnly.
 const API_KEY = process.env.API_KEY || "";
 const SESSION_DAYS=30, USER_DATA_KEYS=["pool","teamPlayers","battletag","trainingDone",
-  "quiz","enemyTeam","ultTracker","customLayers","activity","tierList","gameStrategies","gameBoards","gameComps","gameNotesDeadlock","gameNotesFortnite","gameNotesMarvel","gameNotesLol"];
+  "quiz","enemyTeam","ultTracker","customLayers","activity","tierList","gameStrategies","gameBoards","gameComps","gameNotesDeadlock","gameNotesFortnite","gameNotesMarvel","gameNotesLol","gameNotesDbd"];
 const publicUser=u=>u?{id:u.id,name:u.name,email:u.email,createdAt:u.createdAt}:null;
 function hashPassword(pw){const salt=crypto.randomBytes(16);
   const hash=crypto.scryptSync(String(pw),salt,64,{N:16384,r:8,p:1});
