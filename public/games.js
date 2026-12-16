@@ -1109,7 +1109,7 @@ function go(v){view=v;query="";filter="Todos";selected=null;
  $$("#main-nav button[data-view]").forEach(b=>b.classList.toggle("active",
   b.dataset.view===({home:"home",maps:"library",board:"library",heroes:"heroes",academy:"academy",strategies:"strategies",comps:"comps"}[v])));
  render();window.scrollTo(0,0);}
-async function load(){if(DB)return DB;const v=window.ASSET_V||"2026-12-16-24";
+async function load(){if(DB)return DB;const v=window.ASSET_V||"2026-12-16-25";
  const [r,ra]=await Promise.all([fetch("/data/games.json?v="+v),fetch("/games-assets/manifest.json?v="+v).catch(()=>null)]);
  if(!r.ok)throw new Error("games.json "+r.status);DB=await r.json();
  if(ra&&ra.ok)ASSETS=await ra.json().catch(()=>({}));return DB;}
@@ -1180,17 +1180,32 @@ function renderLandingAccount(){
   const li=$("#landing-login");if(li)li.onclick=()=>window.openAccount&&window.openAccount("login");
   const rg=$("#landing-register");if(rg)rg.onclick=()=>window.openAccount&&window.openAccount("register");
   const gu=$("#landing-guest");if(gu)gu.onclick=()=>{
-   document.querySelector(".landing-games")?.scrollIntoView({behavior:"smooth",block:"start"});
+   document.querySelector("#escolha-jogo")?.scrollIntoView({behavior:"smooth",block:"start"});
    document.querySelector("[data-pick-game]")?.focus({preventScroll:true});};
  }
  if(window.applyI18n)window.applyI18n();}
+
+function initLandingMotion(){
+ const hero=$(".landing-hero");if(!hero||hero.dataset.motion)return;hero.dataset.motion="1";
+ const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+ if(reduced||document.body.classList.contains("reduce-motion"))return;
+ let raf=0;
+ hero.addEventListener("pointermove",e=>{
+  if(e.pointerType==="touch")return;
+  const r=hero.getBoundingClientRect();
+  const x=((e.clientX-r.left)/r.width-.5)*14,y=((e.clientY-r.top)/r.height-.5)*10;
+  cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(()=>{hero.style.setProperty("--mx",x.toFixed(1)+"px");hero.style.setProperty("--my",y.toFixed(1)+"px");});
+ });
+ hero.addEventListener("pointerleave",()=>{hero.style.setProperty("--mx","0px");hero.style.setProperty("--my","0px");});
+}
 function showLanding(){
  closeOverlays();
  document.body.classList.add("landing-mode");
  $$("main").forEach(m=>m.hidden=m.id!=="view-landing");
  document.title=(window.SITE_CONFIG?.name||"Nexus Meridian").toUpperCase();
  if(location.hash!=="#jogos")history.replaceState(null,"","#jogos");
- renderLandingAccount();window.scrollTo(0,0);}
+ renderLandingAccount();initLandingMotion();window.scrollTo(0,0);}
 function pickGame(g){
  if(!GAMES[g])return;
  game=g;localStorage.setItem("otc-game",game);
