@@ -6,13 +6,20 @@ const PORT = process.env.PORT || 3000;
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const PUBLIC = path.join(__dirname, "public");
 const DB_FILE = path.join(DATA_DIR, "db.json");
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "";
 fs.mkdirSync(DATA_DIR, { recursive: true });
-const COLLECTIONS = ["strategies","compositions","analyses","replays","teams","sessions","matches"];
+const COLLECTIONS = ["strategies","compositions","analyses","replays","teams","sessions","matches","scrims","videoAnalyses"];
 const SHARES = {}; // token -> strategyId (persistido em db.shares)
-let db = { academy: { done:{}, attempts:{} }, shares: {} };
+let db = { academy: { done:{}, attempts:{} }, shares: {}, users: [], sessions: [],
+  userData: {}, academyByUser: {}, community: [] };
 COLLECTIONS.forEach(c => db[c] = []);
 try { const old = JSON.parse(fs.readFileSync(DB_FILE, "utf8")); db = { ...db, ...old }; } catch {}
+// Migração declarada: tudo que existia antes das contas pertence ao
+// "convidado" (guest). Ninguém vê esses dados logado até o dono resgatá-los
+// no cadastro/login (claimGuest), e aí eles mudam de dono de uma vez.
+db.community??=[]; db.users??=[]; db.sessions??=[]; db.userData??={}; db.academyByUser??={}; db.shares??={};
+COLLECTIONS.forEach(c=>{db[c]??=[];db[c].forEach(it=>{if(it&&!it.ownerId)it.ownerId="guest";});});
+if(!db.academyByUser.guest&&db.academy&&(Object.keys(db.academy.done||{}).length||Object.keys(db.academy.attempts||{}).length))
+  db.academyByUser.guest=db.academy;
 try { const legacy = JSON.parse(fs.readFileSync(path.join(DATA_DIR,"strategies.json"),"utf8"));
   if (legacy.strategies?.length && !db.strategies.length) db.strategies = legacy.strategies; } catch {}
 function saveDb(){ const t=DB_FILE+".tmp"; fs.writeFileSync(t, JSON.stringify(db)); fs.renameSync(t, DB_FILE); }
@@ -42,12 +49,111 @@ function readBody(req){return new Promise((resolve,reject)=>{let size=0;const ch
  req.on("data",c=>{size+=c.length;if(size>8e6){reject(new Error("grande demais"));req.destroy();}else chunks.push(c);});
  req.on("end",()=>{try{resolve(JSON.parse(Buffer.concat(chunks).toString()||"{}"));}catch{reject(new Error("json invalido"));}});});}
 
+// ===== Contas pessoais (cadastro/login/sessão) =====
+// Cada conta é única e isolada: perfil, histórico, estratégias, pool, times,
+// replays, composições, análises e Academia só do dono. Senha com scrypt +
+// salt; sessão é token aleatório guardado só como hash, cookie HttpOnly.
+const API_KEY = process.env.API_KEY || "";
+const SESSION_DAYS=30, USER_DATA_KEYS=["pool","teamPlayers","battletag","trainingDone",
+  "quiz","enemyTeam","ultTracker","customLayers","activity","tierList"];
+const publicUser=u=>u?{id:u.id,name:u.name,email:u.email,createdAt:u.createdAt}:null;
+function hashPassword(pw){const salt=crypto.randomBytes(16);
+  const hash=crypto.scryptSync(String(pw),salt,64,{N:16384,r:8,p:1});
+  return `scrypt$16384$8$1$${salt.toString("base64url")}$${hash.toString("base64url")}`;}
+function verifyPassword(pw,stored){try{const[,N,r,pp,salt,hash]=String(stored).split("$");
+  const want=Buffer.from(hash,"base64url");
+  const got=crypto.scryptSync(String(pw),Buffer.from(salt,"base64url"),want.length,
+    {N:Number(N),r:Number(r),p:Number(pp)});
+  return got.length===want.length&&crypto.timingSafeEqual(got,want);}catch{return false;}}
+const tokenHash=t=>crypto.createHash("sha256").update(String(t)).digest("hex");
+function parseCookies(req){const out={};
+  for(const part of String(req.headers.cookie||"").split(";")){
+    const i=part.indexOf("=");if(i>0)out[part.slice(0,i).trim()]=decodeURIComponent(part.slice(i+1).trim());}
+  return out;}
+function sessionUser(req){
+  const now=Date.now();
+  db.sessions=db.sessions.filter(x=>x.expiresAt>now);
+  const token=parseCookies(req).otc_session
+    ||String(req.headers.authorization||"").replace(/^Bearer\s+/i,"");
+  if(!token)return null;
+  const sess=db.sessions.find(x=>x.tokenHash===tokenHash(token));
+  return sess?db.users.find(u=>u.id===sess.userId)||null:null;}
+function startSession(req,res,user){
+  const token=crypto.randomBytes(32).toString("base64url");
+  db.sessions.push({id:crypto.randomUUID(),userId:user.id,tokenHash:tokenHash(token),
+    createdAt:Date.now(),expiresAt:Date.now()+SESSION_DAYS*864e5});
+  const secure=String(req.headers["x-forwarded-proto"]||"").includes("https");
+  res.setHeader("Set-Cookie",`otc_session=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${SESSION_DAYS*86400}${secure?"; Secure":""}`);}
+function endSession(req,res){
+  const token=parseCookies(req).otc_session;
+  if(token)db.sessions=db.sessions.filter(x=>x.tokenHash!==tokenHash(token));
+  res.setHeader("Set-Cookie","otc_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0");}
+const authAttempts=new Map();
+function authRateOk(req,email){
+  const ip=String(req.headers["x-forwarded-for"]||req.socket.remoteAddress||"?").split(",")[0].trim();
+  const key=ip+"|"+email,now=Date.now();
+  const arr=(authAttempts.get(key)||[]).filter(t=>now-t<10*60000);
+  arr.push(now);authAttempts.set(key,arr);return arr.length<=12;}
+function claimGuest(user){
+  let moved=0;
+  COLLECTIONS.forEach(c=>db[c].forEach(it=>{if(it.ownerId==="guest"){it.ownerId=user.id;moved++;}}));
+  if(db.academyByUser.guest&&!db.academyByUser[user.id]){
+    db.academyByUser[user.id]=db.academyByUser.guest;delete db.academyByUser.guest;moved++;}
+  if(db.userData.guest&&!db.userData[user.id]){
+    db.userData[user.id]=db.userData.guest;delete db.userData.guest;moved++;}
+  return moved;}
+const guestCounts=()=>Object.fromEntries(COLLECTIONS.map(c=>[c,db[c].filter(x=>x.ownerId==="guest").length]));
+async function handleAuth(req,res,p){
+  if(p==="/api/auth/me"&&req.method==="GET"){
+    const u=sessionUser(req);
+    return json(res,200,{user:publicUser(u),guest:u?null:guestCounts()});}
+  if(p==="/api/auth/logout"&&req.method==="POST"){endSession(req,res);saveDb();
+    return json(res,200,{ok:true});}
+  if((p==="/api/auth/register"||p==="/api/auth/login")&&req.method==="POST"){
+    const b=await readBody(req);
+    const email=String(b.email||"").trim().toLowerCase();
+    const password=String(b.password||"");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
+      return json(res,400,{error:"informe um e-mail válido"});
+    if(!authRateOk(req,email))
+      return json(res,429,{error:"muitas tentativas; espere alguns minutos"});
+    let user=db.users.find(u=>u.email===email);
+    if(p.endsWith("register")){
+      if(password.length<8)return json(res,400,{error:"a senha precisa de pelo menos 8 caracteres"});
+      if(user)return json(res,409,{error:"já existe uma conta com esse e-mail; faça login"});
+      user={id:crypto.randomUUID(),email,
+        name:String(b.name||"").trim().slice(0,60)||email.split("@")[0],
+        passwordHash:hashPassword(password),createdAt:new Date().toISOString()};
+      db.users.push(user);
+    }else if(!user||!verifyPassword(password,user.passwordHash))
+      return json(res,401,{error:"e-mail ou senha incorretos"});
+    const claimed=b.claimGuest?claimGuest(user):0;
+    startSession(req,res,user);saveDb();
+    return json(res,p.endsWith("register")?201:200,{user:publicUser(user),claimed});}
+  if(p==="/api/auth/password"&&req.method==="POST"){
+    const u=sessionUser(req);if(!u)return json(res,401,{error:"entre na sua conta",code:"auth_required"});
+    const b=await readBody(req);
+    if(!verifyPassword(String(b.current||""),u.passwordHash))
+      return json(res,401,{error:"senha atual incorreta"});
+    if(String(b.next||"").length<8)
+      return json(res,400,{error:"a nova senha precisa de pelo menos 8 caracteres"});
+    u.passwordHash=hashPassword(String(b.next));
+    db.sessions=db.sessions.filter(x=>x.userId!==u.id);
+    startSession(req,res,u);saveDb();return json(res,200,{ok:true});}
+  return json(res,404,{error:"rota nao existe"});}
+// Dono dos dados pessoais: sessão da conta, ou a API_KEY do servidor
+// (dono técnico "api", isolado das contas). Sem isso, nada pessoal.
+function ownerOf(req){
+  const u=sessionUser(req);if(u)return u.id;
+  if(API_KEY&&keyOk(req))return "api";
+  return null;}
+const authRequired=res=>json(res,401,{error:"entre na sua conta para ver e salvar seus dados",code:"auth_required"});
+
 // ===== API pública v1 do Tactical Coach =====
 // API própria sobre os dados DESTA ferramenta (heróis, mapas, estratégias e
 // replays registrados manualmente) + estatísticas públicas de perfil via
 // OverFast API. NÃO acessa replay interno da Blizzard: não existe API pública
 // oficial de replay; códigos/momentos aqui são registro manual do usuário.
-const API_KEY = process.env.API_KEY || "";
 const OVERFAST_BASE = (process.env.OVERFAST_API_URL || "https://overfast-api.tekrop.fr").replace(/\/$/,"");
 const BLIZZARD_BASE = (process.env.BLIZZARD_CAREER_URL || "https://overwatch.blizzard.com/en-us").replace(/\/$/,"");
 const PROFILE_CACHE_MS = 60*60*1000;
@@ -98,18 +204,21 @@ function pageParams(url,total){
 const API_DOC={
   name:"Overwatch Tactical Coach API", version:"v1",
   disclaimer:"API própria da ferramenta. Não acessa replay interno da Blizzard (não existe API pública oficial de replay); replays aqui são códigos e momentos registrados manualmente. Estatísticas de perfil vêm da OverFast API (não oficial) e, como fonte alternativa, da página oficial de carreira da Blizzard; só perfis públicos.",
-  auth:"Leitura pública. Se a variável API_KEY estiver definida no servidor, escrita (POST/PUT/DELETE) exige header x-api-key ou Authorization: Bearer.",
+  auth:"Heróis, mapas, perfil público e patch são leitura pública. Dados pessoais (estratégias, replays, histórico) exigem sessão da conta (cookie) ou a API_KEY do servidor (dono técnico isolado); cada conta só enxerga os próprios dados. Cadastro/login em POST /api/auth/register e /api/auth/login.",
   endpoints:[
     "GET /api/v1/heroes?role=Tank&q=ana&limit=50&offset=0",
     "GET /api/v1/heroes/:key",
     "GET /api/v1/maps?mode=Híbrido&q=paraiso",
     "GET /api/v1/maps/:slug",
+    "POST /api/auth/register · POST /api/auth/login · POST /api/auth/logout · GET /api/auth/me",
     "GET|POST /api/v1/replays · GET|PUT|DELETE /api/v1/replays/:id",
     "POST /api/v1/replays/:id/moments · PUT|DELETE /api/v1/replays/:id/moments/:momentId",
     "GET|POST /api/v1/strategies · GET|PUT|DELETE /api/v1/strategies/:id",
     "GET /api/v1/profile/:battletag  (ex.: FrostPiovan6-2971 ou FrostPiovan6%232971)",
     "GET|POST /api/v1/matches · PUT|DELETE /api/v1/matches/:id",
     "GET /api/v1/patch-status",
+    "GET /api/v1/meta?platform=pc&gamemode=competitive&region=americas",
+    "GET /api/community · POST /api/community · POST /api/community/:id/vote|fork",
     "GET /api/v1/openapi.json",
   ]};
 function openApiDoc(){ return {openapi:"3.0.3",
@@ -323,6 +432,78 @@ async function patchStatus(){
  const body={dataDate:base,latest,alert,error,
   source:"Patch notes oficiais da Blizzard",url:PATCH_URL};
  patchCache={at:Date.now(),body};return body;}
+// Meta atual: pick/win/ban rate oficiais da Blizzard via OverFast
+// (/heroes/stats), cache de 6h, fonte sempre declarada na resposta.
+const metaCache=new Map();
+async function metaStats(url){
+  const pick=(k,allowed,def)=>{const v=String(url.searchParams.get(k)||def).toLowerCase();
+    return allowed.includes(v)?v:def;};
+  const platform=pick("platform",["pc","console"],"pc");
+  const gamemode=pick("gamemode",["competitive","quickplay"],"competitive");
+  const region=pick("region",["americas","europe","asia"],"americas");
+  const tier=pick("tier",["all","bronze","silver","gold","platinum","diamond","master","grandmaster","champion"],"all");
+  const map=String(url.searchParams.get("map")||"all-maps").toLowerCase().replace(/[^a-z0-9-]/g,"")||"all-maps";
+  const key=[platform,gamemode,region,tier,map].join("|");
+  const hit=metaCache.get(key);
+  if(hit&&Date.now()-hit.at<6*3600*1000)return{...hit.body,cached:true};
+  const qs=new URLSearchParams({platform,gamemode,region});
+  if(tier!=="all")qs.set("tier",tier);
+  if(map!=="all-maps")qs.set("map",map);
+  const r=await fetch(`${OVERFAST_BASE}/heroes/stats?${qs}`,
+    {headers:{accept:"application/json","user-agent":"overwatch-tactical-coach/1.0"},
+     signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw new Error("OverFast respondeu "+r.status);
+  const rows=await r.json();
+  const body={platform,gamemode,region,tier,map,
+    heroes:(Array.isArray(rows)?rows:[]).map(x=>({hero:x.hero,
+      pickrate:x.pickrate??null,winrate:x.winrate??null,banrate:x.banrate??null}))
+      .sort((a,b)=>(b.pickrate||0)-(a.pickrate||0)),
+    fetchedAt:new Date().toISOString(),
+    source:"Taxas oficiais da Blizzard (página de hero rates) via OverFast API",
+    sourceUrl:"https://overwatch.blizzard.com/en-us/rates/",
+    note:"Pick/win/ban rate do patch atual; ban rate só no competitivo."};
+  metaCache.set(key,{at:Date.now(),body});
+  return{...body,cached:false};}
+// Biblioteca da comunidade: publicar é ato explícito do dono; leitura pública,
+// voto e fork exigem conta; apagar só o autor.
+const communityView=(it,me)=>({id:it.id,name:it.name,map:it.map,author:it.author,
+  createdAt:it.createdAt,votes:Object.keys(it.votes||{}).length,
+  votedByMe:!!(me&&it.votes?.[me]),mine:me===it.ownerId});
+async function handleCommunity(req,res,p){
+  const me=sessionUser(req)?.id||null;
+  const m=p.match(/^\/api\/community(?:\/([\w-]+)(\/(vote|fork))?)?$/);
+  if(!m)return json(res,404,{error:"rota nao existe"});
+  if(req.method==="GET"&&!m[1])
+    return json(res,200,[...db.community]
+      .sort((a,b)=>Object.keys(b.votes||{}).length-Object.keys(a.votes||{}).length)
+      .map(it=>communityView(it,me)));
+  if(!me)return authRequired(res);
+  if(req.method==="POST"&&!m[1]){
+    const b=await readBody(req);
+    const strat=db.strategies.find(x=>x.id===b.strategyId&&x.ownerId===me);
+    if(!strat)return json(res,404,{error:"estratégia não encontrada na sua conta"});
+    if(db.community.some(x=>x.strategyId===strat.id&&x.ownerId===me))
+      return json(res,409,{error:"essa estratégia já está publicada"});
+    const user=db.users.find(u=>u.id===me);
+    const it={id:crypto.randomUUID(),strategyId:strat.id,ownerId:me,
+      author:user?.name||"Jogador",name:strat.name,map:strat.map,state:strat.state,
+      votes:{},createdAt:new Date().toISOString()};
+    db.community.unshift(it);saveDb();return json(res,201,communityView(it,me));}
+  const it=db.community.find(x=>x.id===m[1]);
+  if(!it)return json(res,404,{error:"publicação não encontrada"});
+  if(req.method==="POST"&&m[3]==="vote"){
+    it.votes??={};
+    if(it.votes[me])delete it.votes[me];else it.votes[me]=1;
+    saveDb();return json(res,200,communityView(it,me));}
+  if(req.method==="POST"&&m[3]==="fork"){
+    const copy={id:crypto.randomUUID(),ownerId:me,name:it.name+" (comunidade)",
+      map:it.map,state:it.state,createdAt:new Date().toISOString()};
+    db.strategies.unshift(copy);saveDb();return json(res,201,copy);}
+  if(req.method==="DELETE"&&!m[3]){
+    if(it.ownerId!==me)return json(res,403,{error:"só o autor pode apagar a publicação"});
+    db.community=db.community.filter(x=>x.id!==it.id);saveDb();
+    return json(res,200,{ok:true});}
+  return json(res,405,{error:"metodo nao suportado"});}
 async function handleApiV1(req,res,url,p){
   res.setHeader("Access-Control-Allow-Origin","*");
   res.setHeader("Access-Control-Allow-Headers","content-type,x-api-key,authorization");
@@ -330,7 +511,11 @@ async function handleApiV1(req,res,url,p){
   if(req.method==="OPTIONS"){ res.writeHead(204); return res.end(); }
   if(!rateOk(req)) return apiError(res,429,"muitas requisicoes; tente de novo em 1 minuto");
   const write=req.method!=="GET";
-  if(write&&!keyOk(req)) return apiError(res,401,"chave de API necessaria (header x-api-key)");
+  const personal=["replays","strategies","matches"].includes(p.split("/").filter(Boolean)[2]);
+  if(personal&&!ownerOf(req))
+    return json(res,401,{error:"entre na sua conta para ver e salvar seus dados",code:"auth_required"});
+  if(write&&!personal&&!keyOk(req)&&!sessionUser(req))
+    return apiError(res,401,"chave de API necessaria (header x-api-key)");
   const seg=p.split("/").filter(Boolean).slice(2); // depois de api/v1
   if(!seg.length&&req.method==="GET") return json(res,200,API_DOC);
   if(seg[0]==="openapi.json"&&req.method==="GET") return json(res,200,openApiDoc());
@@ -363,17 +548,21 @@ async function handleApiV1(req,res,url,p){
   if(seg[0]==="profile"&&seg[1]&&req.method==="GET")
     return profileProxy(res,seg[1],url.searchParams.get("refresh")==="1");
   if(seg[0]==="patch-status"&&req.method==="GET") return json(res,200,await patchStatus());
+  if(seg[0]==="meta"&&req.method==="GET"){
+    try{return json(res,200,await metaStats(url));}
+    catch(e){return apiError(res,502,"meta indisponível no momento",{detail:String(e.message||e)});}}
   if(seg[0]==="replays"||seg[0]==="strategies"||seg[0]==="matches"){
-    const col=db[seg[0]];
+    const owner=ownerOf(req);
+    const col=db[seg[0]].filter(x=>x.ownerId===owner);
     if(!seg[1]){
       if(req.method==="GET"){ const pg=pageParams(url,col.length);
         return json(res,200,{...pg,data:col.slice(pg.offset,pg.offset+pg.limit)}); }
       if(req.method==="POST"){ const b=await readBody(req);
         if(seg[0]==="replays"&&!b.code&&!b.map)
           return apiError(res,400,"informe ao menos code ou map do replay");
-        const it={...b,id:crypto.randomUUID(),createdAt:new Date().toISOString(),
+        const it={...b,id:crypto.randomUUID(),ownerId:owner,createdAt:new Date().toISOString(),
           ...(seg[0]==="replays"?{moments:Array.isArray(b.moments)?b.moments:[]}:{})};
-        col.unshift(it); saveDb(); return json(res,201,it); }
+        db[seg[0]].unshift(it); saveDb(); return json(res,201,it); }
     }
     const it=col.find(x=>x.id===seg[1]);
     if(!it) return apiError(res,404,"nao encontrado");
@@ -395,9 +584,9 @@ async function handleApiV1(req,res,url,p){
     }
     if(req.method==="GET") return json(res,200,it);
     if(req.method==="PUT"){ const b=await readBody(req);
-      Object.assign(it,b,{id:seg[1],updatedAt:new Date().toISOString()});
+      Object.assign(it,b,{id:seg[1],ownerId:owner,updatedAt:new Date().toISOString()});
       saveDb(); return json(res,200,it); }
-    if(req.method==="DELETE"){ db[seg[0]]=col.filter(x=>x.id!==seg[1]); saveDb();
+    if(req.method==="DELETE"){ db[seg[0]]=db[seg[0]].filter(x=>!(x.id===seg[1]&&x.ownerId===owner)); saveDb();
       return json(res,200,{ok:true}); }
     return apiError(res,405,"metodo nao suportado");
   }
@@ -406,22 +595,33 @@ async function handleApiV1(req,res,url,p){
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,"http://x"), p=decodeURIComponent(url.pathname);
  try{
+  if(p.startsWith("/api/auth/")) return handleAuth(req,res,p);
+  if(p==="/api/community"||p.startsWith("/api/community/")) return handleCommunity(req,res,p);
   if(p==="/api/v1"||p.startsWith("/api/v1/")) return handleApiV1(req,res,url,p);
   if(p==="/healthz") return json(res,200,{ok:true,strategies:db.strategies.length,teams:db.teams.length,replays:db.replays.length});
-  if(p==="/api/academy"&&req.method==="GET") return json(res,200,db.academy);
-  if(p==="/api/academy"&&req.method==="PUT"){db.academy=await readBody(req);saveDb();return json(res,200,{ok:true});}
+  if(p==="/api/academy"){
+   const owner=ownerOf(req);if(!owner)return authRequired(res);
+   if(req.method==="GET")return json(res,200,db.academyByUser[owner]||{done:{},attempts:{}});
+   if(req.method==="PUT"){db.academyByUser[owner]=await readBody(req);saveDb();return json(res,200,{ok:true});}}
+  if(p==="/api/me/data"){
+   const owner=ownerOf(req);if(!owner)return authRequired(res);
+   if(req.method==="GET")return json(res,200,db.userData[owner]||{});
+   if(req.method==="PUT"){const b=await readBody(req);const cur=db.userData[owner]||{};
+    for(const k of USER_DATA_KEYS)if(k in b)cur[k]=b[k];
+    db.userData[owner]=cur;saveDb();return json(res,200,cur);}}
   const m=p.match(/^\/api\/(\w+)(?:\/([\w-]+))?$/);
   if(m&&COLLECTIONS.includes(m[1])){
-   const col=db[m[1]];
+   const owner=ownerOf(req);if(!owner)return authRequired(res);
+   const col=db[m[1]].filter(x=>x.ownerId===owner);
    if(req.method==="GET"&&!m[2]) return json(res,200,col);
    if(req.method==="GET"&&m[2]){const it=col.find(x=>x.id===m[2]);return it?json(res,200,it):json(res,404,{error:"nao encontrado"});}
-   if(req.method==="POST"&&!m[2]){const b=await readBody(req);const it={...b,id:crypto.randomUUID(),createdAt:new Date().toISOString()};col.unshift(it);saveDb();return json(res,201,it);}
-   if(req.method==="PUT"&&m[2]){const b=await readBody(req);const i=col.findIndex(x=>x.id===m[2]);if(i<0)return json(res,404,{error:"nao encontrado"});col[i]={...col[i],...b,id:m[2],updatedAt:new Date().toISOString()};saveDb();return json(res,200,col[i]);}
-   if(req.method==="DELETE"&&m[2]){if(ADMIN_TOKEN&&req.headers["x-admin-token"]!==ADMIN_TOKEN)return json(res,401,{error:"token necessario"});
-    db[m[1]]=col.filter(x=>x.id!==m[2]);saveDb();return json(res,200,{ok:true});}
+   if(req.method==="POST"&&!m[2]){const b=await readBody(req);const it={...b,id:crypto.randomUUID(),ownerId:owner,createdAt:new Date().toISOString()};db[m[1]].unshift(it);saveDb();return json(res,201,it);}
+   if(req.method==="PUT"&&m[2]){const b=await readBody(req);const i=db[m[1]].findIndex(x=>x.id===m[2]&&x.ownerId===owner);if(i<0)return json(res,404,{error:"nao encontrado"});db[m[1]][i]={...db[m[1]][i],...b,id:m[2],ownerId:owner,updatedAt:new Date().toISOString()};saveDb();return json(res,200,db[m[1]][i]);}
+   if(req.method==="DELETE"&&m[2]){db[m[1]]=db[m[1]].filter(x=>!(x.id===m[2]&&x.ownerId===owner));saveDb();return json(res,200,{ok:true});}
   }
   const sh=p.match(/^\/api\/strategies\/([\w-]+)\/share$/);
-  if(sh&&req.method==="POST"){const it=db.strategies.find(x=>x.id===sh[1]);
+  if(sh&&req.method==="POST"){const owner=ownerOf(req);if(!owner)return authRequired(res);
+   const it=db.strategies.find(x=>x.id===sh[1]&&x.ownerId===owner);
    if(!it)return json(res,404,{error:"nao encontrado"});
    let token=Object.keys(db.shares||{}).find(t=>db.shares[t]===sh[1]);
    if(!token){token=crypto.randomBytes(9).toString("base64url");db.shares=db.shares||{};db.shares[token]=sh[1];saveDb();}
@@ -430,7 +630,8 @@ const server=http.createServer(async(req,res)=>{
   if(pub){const id=(db.shares||{})[pub[1]];const it=db.strategies.find(x=>x.id===id);
    if(!it)return json(res,404,{error:"link nao encontrado"});
    if(req.method==="GET"&&!pub[2])return json(res,200,{name:it.name,map:it.map,state:it.state,createdAt:it.createdAt,readonly:true});
-   if(req.method==="POST"&&pub[2]){const copy={...it,id:crypto.randomUUID(),name:it.name+" (fork)",createdAt:new Date().toISOString()};
+   if(req.method==="POST"&&pub[2]){const owner=ownerOf(req);if(!owner)return authRequired(res);
+    const copy={...it,id:crypto.randomUUID(),ownerId:owner,name:it.name+" (fork)",createdAt:new Date().toISOString()};
     db.strategies.unshift(copy);saveDb();return json(res,201,copy);}}
   if(p.startsWith("/api/")) return json(res,404,{error:"rota nao existe"});
   let file=path.join(PUBLIC,p==="/"?"index.html":p);
