@@ -352,7 +352,29 @@
      "descricao": "Aos 10 min: acampamentos neutros, cofres, runas e urna de alma no mapa.",
      "imagem": "cursed-apple-0min"
     }
-   ]
+   ],
+   "timers_e_camadas_do_board": {
+    "resumo_pt_br": "No Board, escolha o modelo 'Completo interativo' e ligue as camadas: objetivos completos, callouts/distritos, lojas, Soul Urn/Rift/bridge buffs e 51 neutros/Sinner's já vêm ligados; cura (36 snacks), mobilidade, túneis/vents, 168 Buff Containers, 509 caixas e timers ligam nas Camadas. Posições exatas extraídas dos arquivos do jogo via Deadlock API (16/12/2026).",
+    "timers": [
+     "0:00 Mid-Boss vivo; troopers a cada 30s (25s aos 20:00; 20s e +50% HP aos 35:00)",
+     "2:00 camps pequenos (respawn 1:25) · 2:30 Healing Snacks (respawn 2:00) · 3:00 caixas/Buff Containers e Soul Well",
+     "5:00 camps médios (respawn 4:40–4:50) e bridge buffs (a cada 5:00) · 6:00 zipline boost",
+     "8:00 camps grandes (respawn 5:20–5:35) e Sinner's Sacrifice (respawn 5:00)",
+     "10:00 Soul Urn (a cada 5:00, alterna York/Greenwich) · ~11:00 Unstable Rift (~7min) · buffs permanentes nível 2 (nível 3 aos 30:00)",
+     "Mid-Boss respawn: 7:00 após 1ª morte, 6:00 após 2ª, 5:00 depois; 3 cristais Rejuvenator descem em 6,5s"
+    ],
+    "fontes": [
+     "https://api.deadlock-api.com/v1/assets/map",
+     "https://deadlockhandbook.com/map/map-overview/",
+     "https://deadlockitembuilder.com/timers",
+     "https://www.thecursedappleguide.com/map"
+    ],
+    "incertezas": [
+     "Respawn médio/grande diverge entre fontes de outubro (4:50/5:35) e novembro (4:40/5:20).",
+     "A API lista 9 lojas (1 de base); o jogo tem 10 (2 de base).",
+     "Contagens de caixas/estátuas variam por fonte/data (API: 431+78 caixas, 168 estátuas)."
+    ]
+   }
   },
   "herois": {
    "total": 44,
