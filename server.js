@@ -231,8 +231,24 @@ async function profileProxy(res,rawTag,forceRefresh=false){
       if(!found){ const body=await blizzardProfile(tag);
         if(body){ profileCache.set(input,{at:Date.now(),body});
           return json(res,200,{...body,cached:false}); }
-        return apiError(res,404,"perfil não encontrado na OverFast nem na página oficial da Blizzard; confira o nome e o número da BattleTag e deixe o perfil público no jogo (Opções > Social > Visibilidade do perfil de carreira)",
-          summary.retryAfter?{retryAfter:summary.retryAfter}:{}); }
+        // Causa real (16/12/2026, FrostPiovan6-2971): a Blizzard redireciona
+        // /career/<tag>/ para /career/<hash>/ mas responde 404 na página, e a
+        // busca oficial e a OverFast vêm vazias — o perfil de carreira ainda
+        // não foi PUBLICADO como público (propagação exige sair do jogo e às
+        // vezes jogar uma partida), mesmo com a opção marcada. Em vez de
+        // recusar a conexão, conecta parcial pela BattleTag declarada, sem
+        // inventar rank/stats, e Atualizar tenta de novo.
+        const mins=summary.retryAfter?Math.max(1,Math.round(summary.retryAfter/60)):null;
+        const partial={battletag:tag,privacy:"unknown",partial:true,
+          summary:{username:tag.replace(/-\d{3,7}$/,""),avatar:null,title:null,
+            competitive:null,last_updated_at:null},
+          stats:null,
+          statsNote:"BattleTag conectada, mas a Blizzard ainda não publicou o perfil de carreira como público (a página oficial responde 404 e a busca vem vazia). Confira Opções > Social > Visibilidade do perfil de carreira = Público, saia do jogo, jogue uma partida e use Atualizar"
+            +(mins?` (a OverFast libera nova checagem em ~${mins} min).`:"."),
+          source:"BattleTag declarada; aguardando publicação do perfil público na Blizzard/OverFast",
+          note:"Não inclui partidas nem replays: a Blizzard não publica API de replay."};
+        profileCache.set(input,{at:Date.now(),ttl:5*60*1000,body:partial});
+        return json(res,200,{...partial,cached:false}); }
       let stats=null;
       try{ const st=await get("/stats/summary"); stats=st.notFound?null:st; }catch{}
       const bz=await blizzardProfile(tag);
