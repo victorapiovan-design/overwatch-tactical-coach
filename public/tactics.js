@@ -817,7 +817,7 @@ async function shareCompCard({title="Estratégia",map="",ally=[],enemy=[],notes=
     grad.addColorStop(0,"rgba(17,21,29,1)");grad.addColorStop(1,"rgba(17,21,29,.25)");
     ctx.fillStyle=grad;ctx.fillRect(560,0,640,H);}}}
  ctx.fillStyle="#F99E1A";ctx.font="700 24px system-ui,sans-serif";
- ctx.fillText("OVERWATCH TACTICAL COACH",56,64);
+ ctx.fillText("NEXUS MERIDIAN",56,64);
  ctx.fillStyle="#E8EDF5";ctx.font="800 46px system-ui,sans-serif";
  let y=wrapCardText(ctx,t(title),56,122,760,52,2);
  ctx.fillStyle="#9AA5BD";ctx.font="500 24px system-ui,sans-serif";

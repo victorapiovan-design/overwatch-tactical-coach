@@ -28,7 +28,7 @@ function coachPdf(title,lines){
   add(`<< /Type /Pages /Kids [${pages.map((_,i)=>`${3+i*2} 0 R`).join(" ")}] /Count ${pages.length} >>`);
   pages.forEach((pg,i)=>{
     let content=`BT /F1 19 Tf 42 548 Td (${clean(title)}) Tj ET\n`;
-    content+=`BT /F1 10 Tf 42 528 Td (Overwatch Tactical Coach - relatorio do Coach) Tj ET\n`;
+    content+=`BT /F1 10 Tf 42 528 Td (Nexus Meridian - relatorio do Coach) Tj ET\n`;
     pg.forEach((ln,j)=>{content+=`BT /F1 12 Tf 42 ${500-j*15} Td (${clean(ln)}) Tj ET\n`;});
     add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >> /Contents ${4+i*2} 0 R >>`);
     add(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);});

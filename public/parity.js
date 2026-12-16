@@ -217,7 +217,7 @@ document.addEventListener("click",async e=>{const rp=window.__replayPick;if(!rp)
 // --- PDF completo: capa de texto + Board + etapas + composição ---
 exportPDF=async function(){const pages=[];
  const txt=(title,lines)=>pages.push({title:window.OTC_I18N?.t(title)||title,lines:lines.map(x=>window.OTC_I18N?.t(x)||x)});
- txt(`OVERWATCH TACTICAL COACH — ${cur.name}`,[`Modo: ${cur.mode} · Formato: ${FORMATS[format].label}`,
+ txt(`NEXUS MERIDIAN — ${cur.name}`,[`Modo: ${cur.mode} · Formato: ${FORMATS[format].label}`,
   `Lado: ${side} · Etapa: ${stages[stageIdx]?.name||"—"}`,
   `Pins aliados: ${pins.filter(p=>p.team==="ally").map(p=>heroByKey(p.hero)?.name||p.hero).join(", ")||"—"}`,
   `Pins inimigos: ${pins.filter(p=>p.team==="enemy").map(p=>heroByKey(p.hero)?.name||p.hero).join(", ")||"—"}`,

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css?v=2026-12-16-18"><link rel="manifest" href="/manifest.webmanifest?v=2026-12-16-18"><meta name="theme-color" content="#0B0E14"><meta name="description" content="Board tático de Overwatch: mapas, high grounds, kits, spawns, callouts, heróis e estratégias."><link rel="icon" href="/maps/kings-row-thumb.webp?v=2026-12-16-18"></head>
-<body>
-<header><div class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span><span class="logo-text">OVERWATCH <span>TACTICAL COACH</span></span></div>
+<title>NEXUS MERIDIAN</title><link rel="stylesheet" href="/style.css?v=2026-12-16-21"><link rel="manifest" href="/manifest.webmanifest?v=2026-12-16-21"><meta name="theme-color" content="#0B0E14"><meta name="description" content="Central tática multi-jogo: mapas, heróis, composições, academia e estratégias de Overwatch, Deadlock, Fortnite, Marvel Rivals e League of Legends."><link rel="icon" href="/maps/kings-row-thumb.webp?v=2026-12-16-21"></head>
+<body class="landing-mode">
+<header><div class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span><span class="logo-text" title="Trocar de jogo">TACTICAL <span>COACH</span></span></div>
 <nav id="main-nav" aria-label="Navegação principal">
 <button data-view="home" class="active">Início</button><button data-view="library">Mapas</button>
 <button data-view="heroes">Heróis</button>
@@ -40,17 +40,77 @@
 <button id="settings-close">Fechar</button>
 </div></div></header>
 
-<main id="view-home">
+<main id="view-landing">
+<section class="landing-hero">
+<div class="landing-brand">
+<p class="banner-eyebrow">Central tática multi-jogo</p>
+<h1 data-site-name>Nexus Meridian</h1>
+<p class="landing-tagline" data-site-tagline>Mapas, heróis, composições e estratégias dos seus jogos em um só lugar.</p>
+<ul class="landing-points">
+<li>Board editável com rotas, pins e camadas</li>
+<li>Composições e academia de cada jogo</li>
+<li>Suas estratégias salvas na sua conta</li>
+</ul>
+</div>
+<aside class="landing-account panel" aria-label="Conta">
+<div id="landing-account-box"></div>
+</aside>
+</section>
+<div class="section-head landing-head"><div><p class="banner-eyebrow">Escolha o jogo</p><h2>Onde você vai jogar hoje?</h2></div><p>Clique em um card para entrar na central daquele jogo.</p></div>
+<div class="landing-games" role="list">
+<button class="landing-card" role="listitem" data-pick-game="overwatch" style="--ga:#F59E0B">
+<span class="landing-card-media"><img src="/maps/kings-row-thumb.webp?v=2026-12-16-21" alt="" loading="eager"></span>
+<span class="landing-card-body"><span class="tag">Hero shooter · 5v5 e 6v6</span><b>Overwatch</b>
+<span class="landing-card-desc">66 mapas, 55 heróis, high grounds, kits, spawns e callouts no Board.</span>
+<span class="landing-card-meta">Mapas · Heróis · Composições · Academia</span><span class="landing-card-cta">Entrar →</span></span></button>
+<button class="landing-card" role="listitem" data-pick-game="deadlock" style="--ga:#C8A24A">
+<span class="landing-card-media"><img src="/games-assets/deadlock/cursed-apple.webp?v=2026-12-16-21" alt="" loading="lazy"></span>
+<span class="landing-card-body"><span class="tag">MOBA de tiro · 6v6</span><b>Deadlock</b>
+<span class="landing-card-desc">Cursed Apple em 12 modelos de mapa, 44 heróis e 173 itens da loja.</span>
+<span class="landing-card-meta">Mapas · Heróis · Composições · Academia</span><span class="landing-card-cta">Entrar →</span></span></button>
+<button class="landing-card" role="listitem" data-pick-game="fortnite" style="--ga:#38BDF8">
+<span class="landing-card-media"><img src="/games-assets/fortnite/map/barrier-bay-aerial.webp?v=2026-12-16-21" alt="" loading="lazy"></span>
+<span class="landing-card-body"><span class="tag">Battle Royale · Season 1</span><b>Fortnite</b>
+<span class="landing-card-desc">Barrier Bay com baús, cofres, bosses, armas e rotações de queda.</span>
+<span class="landing-card-meta">Mapas · Itens · Loadout · Academia</span><span class="landing-card-cta">Entrar →</span></span></button>
+<button class="landing-card" role="listitem" data-pick-game="marvel" style="--ga:#F87171">
+<span class="landing-card-media"><img src="/games-assets/marvel/mapa-tokyo-2099-shin-shibuya.webp?v=2026-12-16-21" alt="" loading="lazy"></span>
+<span class="landing-card-body"><span class="tag">Hero shooter · 6v6</span><b>Marvel Rivals</b>
+<span class="landing-card-desc">55 mapas e locais com planta, 56 heróis, kits médicos e flancos.</span>
+<span class="landing-card-meta">Mapas · Heróis · Composições · Academia</span><span class="landing-card-cta">Entrar →</span></span></button>
+<button class="landing-card" role="listitem" data-pick-game="lol" style="--ga:#0AC8B9">
+<span class="landing-card-media"><img src="/games-assets/lol/mapa-rift-objetivos.webp?v=2026-12-16-21" alt="" loading="lazy"></span>
+<span class="landing-card-body"><span class="tag">MOBA · 5v5</span><b>League of Legends</b>
+<span class="landing-card-desc">Summoner's Rift e ARAM, 173 campeões, itens, runas e objetivos.</span>
+<span class="landing-card-meta">Mapas · Campeões · Composições · Academia</span><span class="landing-card-cta">Entrar →</span></span></button>
+</div>
+<section id="sobre-nos" class="about" aria-labelledby="about-title">
+<div class="section-head about-head"><div><p class="banner-eyebrow">Sobre nós</p><h2 id="about-title">A história do Nexus Meridian</h2></div><p>Um projeto de fã criado para estudar mapas, posicionamento e decisões de partida.</p></div>
+<div class="about-grid">
+<article class="about-card about-card-wide"><p class="about-kicker">Como nasceu</p><h3>De mapas de Overwatch para uma central multi-jogo</h3><p>O Nexus Meridian começou em 14 de dezembro de 2026, quando Victor pediu mapas completos de Overwatch vistos de cima e uma ferramenta para as pessoas aprenderem a jogar, se posicionar e saber onde ficar em cada mapa.</p><p>No dia seguinte, a ideia virou uma especificação completa: biblioteca de mapas, Board editável, heróis, composições, simulador, academia, análise, replays, equipes e exportações. A ferramenta foi construída em fases, testada a cada etapa e publicada com endereço próprio em 15 de dezembro de 2026.</p><p>Em 16 de dezembro de 2026, o projeto ganhou contas pessoais, novas ferramentas e deixou de ser só de Overwatch: Deadlock, Fortnite, Marvel Rivals e League of Legends entraram no mesmo padrão, cada um com mapas, personagens ou itens, composições ou loadout, academia e Board editável. Nesse mesmo dia, Victor escolheu o nome Nexus Meridian e esta página inicial com login e escolha de jogo.</p></article>
+<article class="about-card"><p class="about-kicker">O nome</p><h3>Nexus + Meridian</h3><p>Nexus é o ponto de conexão: o lugar onde os cinco jogos se encontram em uma central só. Meridian remete ao meridiano, uma linha de referência usada em mapas. Juntos, os dois nomes representam conexão, orientação, rotas e leitura tática.</p></article>
+<article class="about-card"><p class="about-kicker">Propósito</p><h3>Entender o mapa antes da luta</h3><p>O objetivo é transformar informação espalhada em estudo prático: ver o mapa de cima, comparar modelos, ligar camadas, desenhar rotas, posicionar personagens, montar o time e salvar a estratégia para revisar depois.</p></article>
+<article class="about-card"><p class="about-kicker">Quem cria</p><h3>Victor e ASTRA</h3><p>O Nexus Meridian é um projeto criado e dirigido por Victor, que define as ideias, testa a ferramenta e decide o que entra ou sai. O desenvolvimento é feito em colaboração com a ASTRA, sua assistente pessoal de inteligência artificial, responsável por pesquisar fontes, construir, testar e corrigir o site a partir dessas decisões.</p></article>
+<article class="about-card"><p class="about-kicker">Os cinco jogos</p><h3>Um padrão, identidades próprias</h3><ul class="about-list"><li>Overwatch — 66 mapas e 55 heróis.</li><li>Deadlock — Cursed Apple, 44 heróis e itens da loja.</li><li>Fortnite — Barrier Bay, itens, baús e loadout.</li><li>Marvel Rivals — mapas com planta e 56 heróis.</li><li>League of Legends — Rift, ARAM e 173 campeões.</li></ul></article>
+<article class="about-card about-card-wide"><p class="about-kicker">Ferramentas</p><h3>O que dá para fazer aqui</h3><div class="about-tools"><span>Mapas e modelos sobrepostos</span><span>Board editável</span><span>Rotas, pins e camadas</span><span>Heróis, itens e campeões</span><span>Composições e loadout</span><span>Academia</span><span>Estratégias salvas na conta</span><span>Exportações</span></div><p>As ferramentas foram pensadas para funcionar no computador e no celular, com dados de cada conta separados dos dados das outras pessoas.</p></article>
+<article class="about-card about-card-wide"><p class="about-kicker">Linha do tempo</p><h3>Datas da criação</h3><ol class="about-timeline"><li><time datetime="2026-12-14">14/12/2026</time><span>Victor pede os mapas vistos de cima e propõe a ferramenta de posicionamento.</span></li><li><time datetime="2026-12-15">15/12/2026</time><span>A especificação completa é construída em fases e o site ganha endereço público próprio.</span></li><li><time datetime="2026-12-16">16/12/2026</time><span>Contas pessoais, expansão para cinco jogos, página inicial e o nome Nexus Meridian.</span></li></ol></article>
+</div>
+<p class="about-note">Projeto independente de fã, sem afiliação oficial com Blizzard, Valve, Epic Games, NetEase, Marvel ou Riot Games. As fontes e os créditos das imagens ficam indicados no site; quando uma posição é aproximada ou um dado não foi publicado oficialmente, isso também é sinalizado.</p>
+</section>
+<p class="landing-foot">Projeto de fã, sem afiliação com Blizzard, Valve, Epic, NetEase/Marvel ou Riot Games.</p>
+</main>
+
+<main id="view-home" hidden>
 <section class="home-banner" aria-label="Central tática">
 <div class="banner-copy">
-<p class="banner-eyebrow">Overwatch Tactical Coach</p>
+<p class="banner-eyebrow" data-site-name>Nexus Meridian</p>
 <h1>Central tática</h1>
 <p>Sua central de inteligência competitiva para Overwatch. Analise mapas, domine posicionamentos, estude heróis e prepare estratégias.</p>
 <div class="hero-actions"><button class="primary" data-go-home="library">Explorar mapas</button>
 <button class="banner-secondary" data-go-home="heroes">Consultar heróis</button></div>
 </div>
-<div class="banner-art" aria-hidden="true"><img src="/maps/kings-row-thumb.webp?v=2026-12-16-18" alt="">
-<div class="banner-heroes"><img src="/heroes/tracer.webp?v=2026-12-16-18" alt=""><img src="/heroes/d-va.webp?v=2026-12-16-18" alt=""><img src="/heroes/ana.webp?v=2026-12-16-18" alt=""></div></div>
+<div class="banner-art" aria-hidden="true"><img src="/maps/kings-row-thumb.webp?v=2026-12-16-21" alt="">
+<div class="banner-heroes"><img src="/heroes/tracer.webp?v=2026-12-16-21" alt=""><img src="/heroes/d-va.webp?v=2026-12-16-21" alt=""><img src="/heroes/ana.webp?v=2026-12-16-21" alt=""></div></div>
 </section>
 <div class="home-stats" id="home-stats" aria-label="Indicadores da base de dados"></div>
 
@@ -133,12 +193,12 @@
 <section class="panel"><h3>Treino</h3><p>Quizzes de decisão sobre a dupla de tanques, mistos e por comp, para treinar leitura de jogo.</p></section>
 <section class="panel"><h3>Salvas e glossário</h3><p>Comps salvas só no navegador e glossário dos termos do jogo em português: Dive, Brawl, peel, pocket, high ground, call e mais.</p></section>
 </div>
-<section class="panel"><h3>Como ele completa o Tactical Coach</h3>
-<p>O CompLab cobre o lado das <b>comps</b> — quais heróis combinar. O Tactical Coach cobre o lado dos <b>mapas</b> — camadas, vista de cima, high grounds e pins. Juntos, os dois se completam no estudo da partida.</p>
+<section class="panel"><h3>Como ele completa o <span data-site-name>Nexus Meridian</span></h3>
+<p>O CompLab cobre o lado das <b>comps</b> — quais heróis combinar. O <span data-site-name>Nexus Meridian</span> cobre o lado dos <b>mapas</b> — camadas, vista de cima, high grounds e pins. Juntos, os dois se completam no estudo da partida.</p>
 <p><a class="primary complab-cta" href="https://complab-ow.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar complab-ow.vercel.app ↗</a></p>
 </section>
 </main>
 <main id="view-games" hidden><div id="games-root"></div></main>
-<footer>Projeto de fã, sem afiliação com Blizzard, Valve, Epic, NetEase/Marvel ou Riot Games. Imagens: StatBanana, Kamigame, Deadlock Wiki, Marvel Rivals Wiki, fortnite-api.com/Fortnite.GG, Data Dragon da Riot, rivals.gs e press oficial — crédito em cada imagem. Posições táticas aproximadas, com confiança indicada. <a href="/api.html">Documentação da API</a></footer>
-<script src="/i18n.js?v=2026-12-16-18"></script><script src="/auth.js?v=2026-12-16-18"></script><script src="/app.js?v=2026-12-16-18"></script><script src="/modules.js?v=2026-12-16-18"></script><script src="/parity.js?v=2026-12-16-18"></script><script src="/tactics.js?v=2026-12-16-18"></script><script src="/qr.js?v=2026-12-16-18"></script><script src="/player.js?v=2026-12-16-18"></script><script src="/mega.js?v=2026-12-16-18"></script><script src="/games.js?v=2026-12-16-18"></script>
+<footer>Projeto de fã, sem afiliação com Blizzard, Valve, Epic, NetEase/Marvel ou Riot Games. Imagens: StatBanana, Kamigame, Deadlock Wiki, Marvel Rivals Wiki, fortnite-api.com/Fortnite.GG, Data Dragon da Riot, rivals.gs e press oficial — crédito em cada imagem. Posições táticas aproximadas, com confiança indicada. <a href="#sobre-nos" data-about-link>Sobre nós</a> · <a href="/api.html">Documentação da API</a></footer>
+<script src="/site-config.js?v=2026-12-16-21"></script><script src="/i18n.js?v=2026-12-16-21"></script><script src="/auth.js?v=2026-12-16-21"></script><script src="/app.js?v=2026-12-16-21"></script><script src="/modules.js?v=2026-12-16-21"></script><script src="/parity.js?v=2026-12-16-21"></script><script src="/tactics.js?v=2026-12-16-21"></script><script src="/qr.js?v=2026-12-16-21"></script><script src="/player.js?v=2026-12-16-21"></script><script src="/mega.js?v=2026-12-16-21"></script><script src="/games.js?v=2026-12-16-21"></script>
 </body></html>
