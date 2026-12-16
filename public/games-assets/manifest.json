@@ -102,7 +102,9 @@
     "cursed-apple": "Deadlock Wiki (deadlock.wiki) — arte de Deadlock © Valve · https://deadlock.wiki/File:Map_colored.png",
     "cursed-apple-nova-york-oculta-alternativa": "Deadlock Wiki (deadlock.wiki) — arte de Deadlock © Valve · https://deadlock.wiki/File:Map_colored.png"
    },
-   "itens": "Deadlock API (assets do cliente) + Deadlock Wiki (HTML 5 jogos, Drive 16/12/2026)"
+   "itens": "Deadlock API (assets do cliente) + Deadlock Wiki (HTML 5 jogos, Drive 16/12/2026)",
+   "variantes": "Gamecoach (gamecoach.gg) — uso livre com crédito e link",
+   "variantes-minimapa": "Deadlock Handbook (deadlockhandbook.com) · imagem © Valve"
   },
   "itens": {
    "extra-spirit": "itens/extra-spirit.webp",
@@ -261,6 +263,19 @@
    "armor-piercer": "itens/armor-piercer.webp",
    "infinite-rounds": "itens/infinite-rounds.webp",
    "haunting-shot": "itens/haunting-shot.webp"
+  },
+  "variantes": {
+   "objetivos": "mapa-variante-objetivos.webp",
+   "lojas": "mapa-variante-lojas.webp",
+   "lanes": "mapa-variante-lanes.webp",
+   "callouts": "mapa-variante-callouts.webp",
+   "minimapa": "mapa-variante-minimapa.webp",
+   "ruas": "mapa-variante-ruas.webp",
+   "tuneis": "mapa-variante-tuneis.webp",
+   "distritos": "mapa-variante-distritos.webp",
+   "broadway": "mapa-variante-broadway.webp",
+   "greenwich": "mapa-variante-greenwich.webp",
+   "york": "mapa-variante-york.webp"
   }
  },
  "marvel": {
@@ -1537,7 +1552,20 @@
    "mapas": {
     "summoner-s-rift": "Data Dragon oficial da Riot (v16.24.1) — arte de League of Legends © Riot Games · https://ddragon.leagueoflegends.com/cdn/16.24.1/img/map/map11.png",
     "howling-abyss-aram": "Data Dragon oficial da Riot (v16.24.1) — arte de League of Legends © Riot Games · https://ddragon.leagueoflegends.com/cdn/16.24.1/img/map/map12.png"
-   }
+   },
+   "variantes": "Gamecoach (gamecoach.gg) — uso livre com crédito e link"
+  },
+  "variantes": {
+   "rift-objetivos": "mapa-rift-objetivos.webp",
+   "rift-selva": "mapa-rift-selva.webp",
+   "rift-torres": "mapa-rift-torres.webp",
+   "rift-callouts": "mapa-rift-callouts.webp",
+   "rift-swiftplay": "mapa-rift-swiftplay.webp",
+   "rift-clash": "mapa-rift-clash.webp",
+   "abyss-aram": "mapa-abyss-aram.webp",
+   "abyss-torres": "mapa-abyss-torres.webp",
+   "abyss-callouts": "mapa-abyss-callouts.webp",
+   "abyss-mayhem": "mapa-abyss-mayhem.webp"
   }
  }
 }
