@@ -373,8 +373,14 @@ function bindStreamer(){
 
 /* ---------- Multi-jogo: tier, patches e comparador ---------- */
 let megaGamesDb=null,megaTierGame="deadlock",megaCompare=["overwatch|","deadlock|"];
-async function megaDb(){if(megaGamesDb)return megaGamesDb;
- try{const r=await fetch("/data/games.json?v="+(window.ASSET_V||""));megaGamesDb=r.ok?await r.json():{};}catch{megaGamesDb={};}
+/* Performance: usa o carregador por jogo (games.js) — baixa so o jogo da
+   aba aberta, nunca os 1,5 MB de todos. Comparador pede todos (loadAll). */
+async function megaDb(g){
+ try{
+  if(window.NexusData)megaGamesDb=g==="all"?await window.NexusData.loadAll()
+   :await window.NexusData.loadGame(g||megaGame());
+  else if(!megaGamesDb){const r=await fetch("/data/games.json?v="+(window.ASSET_V||""));megaGamesDb=r.ok?await r.json():{};}
+ }catch{megaGamesDb=megaGamesDb||{};}
  return megaGamesDb;}
 function megaChars(db,g){
  if(g==="overwatch")return (DATA.herois?.heroes||[]).map(h=>({name:h.name,tag:(typeof ROLE_PT!=="undefined"?ROLE_PT[h.role_official]:null)||h.role_official||"",summary:h.summary||h.description||"",raw:h}));
@@ -387,7 +393,7 @@ function megaChars(db,g){
   tag:x.funcao||x.funcao_pratica_pt_br||x.role||x.classe||x.tipo||x.tipo_valve_pt_br||x.tag||x.ammo||"",
   summary:x.resumo||x.descricao||x.summary||x.description||x.detail||"",raw:x})).filter(x=>x.name);}
 async function tierMultiHtml(){
- const db=await megaDb(),chars=megaChars(db,megaTierGame);
+ const db=await megaDb(megaTierGame),chars=megaChars(db,megaTierGame);
  const saved=megaStore("otc-tierlist-multi",{}),mine=saved[megaTierGame]||{};
  return `<section class="panel player-panel"><div class="panel-head"><h3>Tier list dos outros jogos</h3>
  <span class="muted">Monte a sua S–D; salva neste navegador</span></div>
@@ -459,7 +465,7 @@ function compareDetails(c){
  ${c.summary?`<p>${esc(String(c.summary).slice(0,500))}</p>`:""}
  <dl>${rows.map(([k,v])=>`<dt>${esc(k.replaceAll("_"," "))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;}
 async function compareHtml(){
- const db=await megaDb();
+ const db=await megaDb("all");
  const all=Object.keys(MEGA_GAMES).flatMap(g=>megaChars(db,g).map(c=>({g,...c})));
  const opts=sel=>all.map(c=>{const v=c.g+"|"+c.name;
   return `<option value="${esc(v)}" ${v===sel?"selected":""}>${esc(MEGA_GAMES[c.g])} · ${esc(c.name)}</option>`;}).join("");
@@ -636,7 +642,6 @@ async function renderMega(){const root=$("#mega-root");if(!root)return;
   const g=megaGame(),isOw=g==="overwatch";
   if(!isOw&&MEGA_OW_ONLY.has(megaTab))megaTab="video";
   if(megaTierGameFor!==g){megaTierGameFor=g;if(!isOw)megaTierGame=g;}
-  await megaDb();
   const visibleTabs=MEGA_TABS.filter(([k])=>isOw||!MEGA_OW_ONLY.has(k));
   const tabs=`<div class="chips mega-tabs">${visibleTabs.map(([k,l])=>
     `<button data-mega-tab="${k}" class="${megaTab===k?"on":""}">${l}</button>`).join("")}</div>`;

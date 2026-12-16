@@ -1,7 +1,7 @@
 "use strict";
 // Versao dos assets (cache-busting): ao trocar imagens/dados/JS/CSS, suba esta
 // revisao E o nome do cache em sw.js (otc-<versao>) no mesmo deploy.
-const ASSET_V="2026-12-16-33";
+const ASSET_V="2026-12-16-34";
 const vUrl=u=>u+(String(u).includes("?")?"&":"?")+"v="+ASSET_V;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // localStorage pode conter valor antigo/corrompido: nunca deixe um JSON
@@ -77,7 +77,10 @@ function loginPrompt(root,title){const el=$(root);if(!el)return;
  el.innerHTML=`<section class="panel"><h3>${title}</h3>
  <p class="muted">Entre na sua conta para ver e salvar os seus dados. Cada conta é pessoal e única: nada se mistura com os dados de outra pessoa.</p>
  <button class="primary" onclick="window.openAccount&&window.openAccount()">Entrar ou criar conta</button></section>`;}
-async function loadData(){const[p,c,h,he]=await Promise.all(["pontos","callouts","high-grounds","herois"].map(async n=>{
+let loadDataPromise=null;
+async function loadData(){if(loadDataPromise)return loadDataPromise;
+ loadDataPromise=loadDataOnce().catch(e=>{loadDataPromise=null;throw e;});return loadDataPromise;}
+async function loadDataOnce(){const[p,c,h,he]=await Promise.all(["pontos","callouts","high-grounds","herois"].map(async n=>{
   const r=await fetch(vUrl(`/data/${n}.json`));
   if(!r.ok)throw new Error(`Falha ao carregar ${n}.json (${r.status})`);
   return r.json();}));

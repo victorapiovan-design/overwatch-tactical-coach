@@ -1,15 +1,15 @@
 // Service worker — cache versionado junto com ASSET_V em app.js.
-// Ao trocar assets, suba a revisao nos dois lugares no mesmo deploy:
-// o SW novo instala, apaga os caches antigos, assume as paginas abertas
-// (skipWaiting + clients.claim) e a pagina recarrega uma vez (parity.js).
-const V="2026-12-16-33";
+// Performance: URL versionada (?v=) e imutavel -> cache-first, sem ir a rede
+// (revisita abre na hora). HTML/navegacao: rede primeiro. Resto sem versao:
+// stale-while-revalidate. Ao trocar assets, suba a revisao nos dois lugares.
+const V="2026-12-16-34";
 const C="otc-"+V;
-const CORE=["/","/style.css","/site-config.js","/i18n.js","/auth.js","/app.js","/modules.js","/parity.js","/tactics.js","/player.js","/mega.js","/games.js","/manifest.webmanifest","/brand/logo.png","/brand/logo-mark.png","/termos.html","/privacidade.html","/contato.html","/404.html"]
- .map(u=>u==="/"?u:u+"?v="+V);
+const CORE=["/style.css","/site-config.js","/auth.js","/app.js","/games.js",
+ "/manifest.webmanifest","/brand/logo-mark.png"]
+ .map(u=>u+"?v="+V);
 self.addEventListener("install",e=>e.waitUntil(
  caches.open(C)
-  // cache:"reload" ignora o cache HTTP antigo ao precachear
-  .then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:"reload"}))))
+  .then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:"reload"})))))
   .then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(
  caches.keys()
@@ -19,11 +19,16 @@ self.addEventListener("message",e=>{if(e.data==="SKIP_WAITING")self.skipWaiting(
 self.addEventListener("fetch",e=>{
  const u=new URL(e.request.url);
  if(e.request.method!=="GET"||u.origin!==location.origin||u.pathname.startsWith("/api/"))return;
- // Rede primeiro (conteudo sempre novo); cache so como reserva offline.
- // URLs versionadas (?v=) nunca colidem com as copias antigas sem versao.
- e.respondWith(fetch(e.request).then(r=>{
-   if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));}
-   return r;
-  }).catch(()=>caches.match(e.request,{ignoreSearch:true})
-   .then(hit=>hit||caches.match("/"))));
+ const put=r=>{if(r&&r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));}return r;};
+ if(u.searchParams.has("v")){ // imutavel: cache primeiro, rede so se faltar
+  e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(put)));
+  return;}
+ if(e.request.mode==="navigate"||u.pathname==="/"||u.pathname.endsWith(".html")){
+  e.respondWith(fetch(e.request).then(put)
+   .catch(()=>caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||caches.match("/"))));
+  return;}
+ // sem versao: serve do cache e atualiza em segundo plano
+ e.respondWith(caches.match(e.request).then(hit=>{
+  const net=fetch(e.request).then(put).catch(()=>hit);
+  return hit||net;}));
 });

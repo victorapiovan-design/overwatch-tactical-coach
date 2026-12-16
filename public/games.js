@@ -21,7 +21,7 @@ const GAMES={
  lol:{name:"League of Legends",accent:"#0AC8B9",accent2:"#C8AA6E",tag:"MOBA 5v5 · Patch 26.24",heroesLabel:"Campeões",heroStat:"Campeões e itens",kicker:"Draft, selva e objetivos épicos",homeTitle:"Leia o Rift antes do draft",homeText:"Campeões, itens, rotas, buffs e objetivos para planejar os cinco papéis.",
   heroSub:"173 campeões, itens lendários e 109 componentes/consumíveis.",mapSub:"Summoner's Rift e ARAM: rotas, selva, objetivos e timers."}};
 let game=localStorage.getItem("otc-game")||"overwatch"; if(!GAMES[game])game="overwatch";
-let DB=null,ASSETS={},view="home",query="",filter="Todos",selected=null,switchSeq=0;
+let DB={},ASSETS={},view="home",query="",filter="Todos",selected=null,switchSeq=0;
 const root=()=>$("#games-root");
 const slugify=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function assetKey(a,name){const sl=slugify(name);if(a[sl]||a[name])return a[sl]?sl:name;
@@ -1190,7 +1190,7 @@ function renderStrategies(){
   boardMap=mapsOf().find(m=>m.name===n.map)||mapsOf()[0];board={...emptyBoard(),...JSON.parse(JSON.stringify(n.board||{}))};
   boardUndo=[];boardRedo=[];routeDraft=null;selPin=null;selDraw=new Set();boardView={scale:1,x:0,y:0};boardLayers={pins:true,routes:true,markers:true,drawings:true};for(const l of integratedLayers(boardMap))boardLayers[l.id]=l.on;saveBoard();view="board";render();window.scrollTo(0,0);});}
 function render(){if(game==="overwatch")return;root().dataset.game=game;root().dataset.view=view;
- if(!DB){root().innerHTML='<section class="panel">Carregando dados do jogo…</section>';return;}
+ if(!DB[game]){root().innerHTML='<section class="panel">Carregando dados do jogo…</section>';return;}
  ({home:renderHome,maps:()=>renderList("maps"),heroes:()=>renderList("heroes"),academy:renderAcademy,strategies:renderStrategies,board:renderBoard,comps:renderComps,skills:renderSkills}[view]||renderHome)();
  if(window.applyI18n)window.applyI18n();}
 function go(v){view=v;query="";filter="Todos";selected=null;
@@ -1198,10 +1198,27 @@ function go(v){view=v;query="";filter="Todos";selected=null;
  $$("#main-nav button[data-view]").forEach(b=>b.classList.toggle("active",
   b.dataset.view===({home:"home",maps:"library",board:"library",heroes:"heroes",academy:"academy",strategies:"strategies",comps:"comps",skills:"skills"}[v])));
  render();window.scrollTo(0,0);}
-async function load(){if(DB)return DB;const v=window.ASSET_V||"2026-12-16-33";
- const [r,ra]=await Promise.all([fetch("/data/games.json?v="+v),fetch("/games-assets/manifest.json?v="+v).catch(()=>null)]);
- if(!r.ok)throw new Error("games.json "+r.status);DB=await r.json();
- if(ra&&ra.ok)ASSETS=await ra.json().catch(()=>({}));return DB;}
+/* Performance: carrega SO os dados/manifest do jogo aberto (antes eram
+   1,5 MB de todos os jogos + manifest inteiro). Cada jogo baixa uma vez,
+   comprimido e imutavel; hover/selecao na landing ja pre-carrega. */
+const loadPromises={};
+async function loadGame(g){
+ if(g==="overwatch"||DB[g])return DB;
+ if(loadPromises[g])return loadPromises[g];
+ const v=window.ASSET_V||"2026-12-16-34";
+ loadPromises[g]=(async()=>{
+  const [r,ra]=await Promise.all([
+   fetch("/data/games/"+g+".json?v="+v),
+   ASSETS[g]?Promise.resolve(null):fetch("/games-assets/manifest/"+g+".json?v="+v).catch(()=>null)]);
+  if(!r.ok)throw new Error(g+".json "+r.status);
+  DB[g]=await r.json();
+  if(ra&&ra.ok)ASSETS[g]=await ra.json().catch(()=>({}));
+  return DB;})().catch(e=>{delete loadPromises[g];throw e;});
+ return loadPromises[g];}
+async function load(){return loadGame(game);}
+window.NexusData={loadGame,
+ loadAll:async()=>{await Promise.all(Object.keys(GAMES).filter(g=>g!=="overwatch").map(g=>loadGame(g).catch(()=>null)));return DB;},
+ get db(){return DB;}};
 
 /* ---------- troca de jogo: limpa estado, tema e overlays ---------- */
 function closeOverlays(){
@@ -1281,7 +1298,7 @@ function renderGameDetail(){
  bindLandingEnter(panel);
  if(window.applyI18n)window.applyI18n();}
 function selectLandingGame(g,focusPanel=false){
- if(!LANDING_GAMES[g])return;landingSelected=g;
+ if(!LANDING_GAMES[g])return;landingSelected=g;if(g!=="overwatch")loadGame(g).catch(()=>{});
  const core=$("#meridian-core");if(core){core.style.setProperty("--selected",LANDING_GAMES[g].accent);core.dataset.selected=g;}
  $$("[data-select-game]").forEach(b=>{const on=b.dataset.selectGame===g;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
  $$("[data-game-card]").forEach(card=>card.classList.toggle("selected",card.dataset.gameCard===g));
@@ -1390,7 +1407,7 @@ function initLandingMotion(){
  hero.addEventListener("pointerleave",()=>{hero.style.setProperty("--mx","0px");hero.style.setProperty("--my","0px");});
 }
 function initLanding(){
- $$("[data-select-game]").forEach(b=>b.onclick=()=>selectLandingGame(b.dataset.selectGame));
+ $$("[data-select-game]").forEach(b=>{b.onclick=()=>selectLandingGame(b.dataset.selectGame);b.onpointerenter=()=>{const g=b.dataset.selectGame;if(g!=="overwatch")loadGame(g).catch(()=>{});};});
  bindLandingEnter();
  $$("[data-enter-selected]").forEach(b=>b.onclick=()=>enterLandingGame(landingSelected));
  $$("[data-command-view]").forEach(b=>b.onclick=()=>enterLandingGame(landingSelected,b.dataset.commandView));

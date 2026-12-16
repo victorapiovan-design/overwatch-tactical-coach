@@ -449,18 +449,18 @@ function syncPoolBadges(){
 // Busca global (Ctrl/Cmd+K): heróis, mapas, callouts e glossário agrupados.
 let globalSearchItems=null,globalSearchSel=0,globalSearchFlat=[],globalSearchExtra=[];
 const GS_GAMES={deadlock:"Deadlock",fortnite:"Fortnite",marvel:"Marvel Rivals",lol:"League of Legends",dbd:"Dead by Daylight"};
-fetch("/data/games.json?v="+(window.ASSET_V||"")).then(r=>r.ok?r.json():null).then(db=>{
- if(!db)return;const seen=new Set();
- const walk=(g,v,depth)=>{if(depth>5||!v)return;
-  if(Array.isArray(v)){v.forEach(x=>walk(g,x,depth+1));return;}
-  if(typeof v==="object"){const name=v.nome||v.name;
-   if(typeof name==="string"&&name.length>1&&name.length<80){
-    const key=g+"|"+name;if(!seen.has(key)){seen.add(key);
-     globalSearchExtra.push({group:GS_GAMES[g],kind:"game",game:g,key:name,title:name,
-      sub:GS_GAMES[g],hay:slug(name+" "+GS_GAMES[g])});}}
-   Object.values(v).forEach(x=>walk(g,x,depth+1));}};
- Object.keys(GS_GAMES).forEach(g=>walk(g,db[g],0));
- globalSearchItems=null;}).catch(()=>{});
+/* Performance: indice leve de nomes, buscado SO ao abrir a busca pela
+   primeira vez (antes: games.json inteiro de 1,5 MB a cada abertura). */
+let globalSearchLoaded=false;
+function loadGlobalSearchExtra(){
+ if(globalSearchLoaded)return;globalSearchLoaded=true;
+ fetch("/data/search-index.json?v="+(window.ASSET_V||"")).then(r=>r.ok?r.json():[]).then(items=>{
+  for(const [g,name] of items)globalSearchExtra.push({group:GS_GAMES[g],kind:"game",game:g,
+   key:name,title:name,sub:GS_GAMES[g],hay:slug(name+" "+GS_GAMES[g])});
+  globalSearchItems=null;
+  const input=document.querySelector(".gs-input");
+  if(input&&input.value)input.dispatchEvent(new Event("input"));
+ }).catch(()=>{globalSearchLoaded=false;});}
 function buildGlobalSearchIndex(){
  const items=[];
  (DATA.herois?.heroes||[]).forEach(h=>items.push({group:"Heróis",kind:"hero",key:h.key,
@@ -501,6 +501,7 @@ function openGlobalSearchResult(it){
    if(hit)el.scrollIntoView({block:"center"});});},60);}}
 function closeGlobalSearch(){document.querySelector("#global-search")?.remove();}
 function openGlobalSearch(){
+ loadGlobalSearchExtra();
  closeGlobalSearch();
  const ov=document.createElement("div");ov.id="global-search";ov.className="picker-overlay gs-overlay";
  ov.innerHTML=`<div class="picker gs-picker" role="dialog" aria-modal="true" aria-label="Busca global">
