@@ -63,7 +63,7 @@ exportar PNG/JSON e importar JSON, fichas dos 55 heróis com parâmetros
 de 5 bolinhas e dados oficiais Blizzard 2026.
 
 Falta portar (existe no Muse, não nesta v1): simulador com timeline/
-keyframes, Academia, Coach IA, Replay Center, Team Center, editor
+keyframes, Academia, Coach IA, Team Center, editor
 completo (formas/texto/rotas tipadas), comparador de composições,
 exportar PDF/GIF e seletor de submapa Mapa 1/2/3 com recorte
 (aqui o mapa de Controle abre na imagem composta).
@@ -71,8 +71,8 @@ exportar PDF/GIF e seletor de submapa Mapa 1/2/3 com recorte
 ## Ferramenta completa (paridade com o espaço Muse)
 Board com hub Ver/Montar/Analisar (Camadas, Lado, Heróis, Editor, Simular, Comparar, Coach, Exportar),
 Mapa 1/2/3, filtro de high grounds por parte, editor completo, simulador com timeline/keyframes,
-Academia (32 aulas), Coach IA, Replay Center, Team Center, Scanner e exportações PNG/PDF/GIF/JSON.
-Persistência JSON no volume `/data` (estratégias, composições, análises, replays, equipes, progresso).
+Academia (32 aulas), Coach IA, Team Center, Scanner e exportações PNG/PDF/GIF/JSON.
+Persistência JSON no volume `/data` (estratégias, composições, análises, equipes, progresso).
 
 ## Dead by Daylight (16/12/2026, patch 10.3.2)
 
@@ -82,4 +82,4 @@ Persistência JSON no volume `/data` (estratégias, composições, análises, re
 com camadas clock/objetivos/estruturas, composições de survivors + builds
 recomendadas, aba Habilidades (árvore Bloodweb/prestige por personagem) e
 Academia. Dados gerados por `scripts/build-dbd.py`; teste em `test-dbd.js`.
-Cache: `2026-12-16-28`. Assets em 4 partes (`assets.zip.part-aa`…`ad`).
+Cache: `2026-12-16-31`. DBD: vista de cima renderizada como padrão (SamoelColt + ortogonais u/DrBabyhead), callouts clock como alternativa. Assets em 4 partes (`assets.zip.part-aa`…`ad`).
