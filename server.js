@@ -8,7 +8,7 @@ const PUBLIC = path.join(__dirname, "public");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "";
 fs.mkdirSync(DATA_DIR, { recursive: true });
-const COLLECTIONS = ["strategies","compositions","analyses","replays","teams","sessions"];
+const COLLECTIONS = ["strategies","compositions","analyses","replays","teams","sessions","matches"];
 const SHARES = {}; // token -> strategyId (persistido em db.shares)
 let db = { academy: { done:{}, attempts:{} }, shares: {} };
 COLLECTIONS.forEach(c => db[c] = []);
@@ -41,9 +41,235 @@ const json=(res,code,obj)=>send(res,code,JSON.stringify(obj));
 function readBody(req){return new Promise((resolve,reject)=>{let size=0;const chunks=[];
  req.on("data",c=>{size+=c.length;if(size>8e6){reject(new Error("grande demais"));req.destroy();}else chunks.push(c);});
  req.on("end",()=>{try{resolve(JSON.parse(Buffer.concat(chunks).toString()||"{}"));}catch{reject(new Error("json invalido"));}});});}
+
+// ===== API pública v1 do Tactical Coach =====
+// API própria sobre os dados DESTA ferramenta (heróis, mapas, estratégias e
+// replays registrados manualmente) + estatísticas públicas de perfil via
+// OverFast API. NÃO acessa replay interno da Blizzard: não existe API pública
+// oficial de replay; códigos/momentos aqui são registro manual do usuário.
+const API_KEY = process.env.API_KEY || "";
+const OVERFAST_BASE = (process.env.OVERFAST_API_URL || "https://overfast-api.tekrop.fr").replace(/\/$/,"");
+const PROFILE_CACHE_MS = 60*60*1000;
+const profileCache = new Map(); // battletag -> {at, body}
+const rateBuckets = new Map(); // ip -> [timestamps]
+const slugify = s => String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function loadJsonCached(file){ try{ const st=fs.statSync(file);
+  if(loadJsonCached.c?.[file]?.mtime===st.mtimeMs) return loadJsonCached.c[file].data;
+  const data=JSON.parse(fs.readFileSync(file,"utf8"));
+  (loadJsonCached.c??={})[file]={mtime:st.mtimeMs,data}; return data; }catch{ return null; } }
+function heroesData(){ const d=loadJsonCached(path.join(PUBLIC,"data","herois.json"));
+  return { meta:d?._meta||null, heroes:d?.heroes||[] }; }
+function mapsData(){
+  // Catálogo canônico vive no app.js; lê dele para nunca divergir da interface.
+  let catalog=[];
+  try{ const app=fs.readFileSync(path.join(PUBLIC,"app.js"),"utf8");
+    const block=app.match(/const CATALOG=\[([\s\S]*?)\]\.map/);
+    if(block) catalog=[...block[1].matchAll(/\["([^"]+)","([^"]+)","([^"]+)"\]/g)]
+      .map(m=>({name:m[1],mode:m[2],kind:m[3],slug:slugify(m[1])}));
+  }catch{}
+  const pontos=loadJsonCached(path.join(PUBLIC,"data","pontos.json"))||{};
+  const callouts=loadJsonCached(path.join(PUBLIC,"data","callouts.json"))||{};
+  const hg=loadJsonCached(path.join(PUBLIC,"data","high-grounds.json"))?.mapas||{};
+  const galerias=loadJsonCached(path.join(PUBLIC,"data","galerias.json"))||{};
+  const count=v=>Array.isArray(v)?v.length:(v&&typeof v==="object"?Object.values(v).reduce((a,x)=>a+count(x),0):0);
+  return catalog.map(m=>({...m,
+    counts:{points:count(pontos[m.name]),callouts:count(callouts[m.name]),
+      highGrounds:count(hg[m.name]),galleryImages:count(galerias[m.name])},
+    images:{thumb:`/maps/${m.slug}-thumb.webp`,principal:`/maps/${m.slug}-principal.webp`}}));
+}
+function apiError(res,code,error,extra={}){ return json(res,code,{error,...extra}); }
+function keyOk(req){
+  if(!API_KEY) return true;
+  const given=String(req.headers["x-api-key"]||req.headers.authorization?.replace(/^Bearer\s+/i,"")||"");
+  const a=Buffer.from(given), b=Buffer.from(API_KEY);
+  return a.length===b.length && crypto.timingSafeEqual(a,b);
+}
+function rateOk(req,limit=60,windowMs=60000){
+  const ip=String(req.headers["x-forwarded-for"]||req.socket.remoteAddress||"?").split(",")[0].trim();
+  const now=Date.now(), arr=(rateBuckets.get(ip)||[]).filter(t=>now-t<windowMs);
+  arr.push(now); rateBuckets.set(ip,arr); return arr.length<=limit;
+}
+function pageParams(url,total){
+  const limit=Math.min(200,Math.max(1,parseInt(url.searchParams.get("limit"))||50));
+  const offset=Math.max(0,parseInt(url.searchParams.get("offset"))||0);
+  return {limit,offset,total};
+}
+const API_DOC={
+  name:"Overwatch Tactical Coach API", version:"v1",
+  disclaimer:"API própria da ferramenta. Não acessa replay interno da Blizzard (não existe API pública oficial de replay); replays aqui são códigos e momentos registrados manualmente. Estatísticas de perfil vêm da OverFast API (não oficial) e só de perfis públicos.",
+  auth:"Leitura pública. Se a variável API_KEY estiver definida no servidor, escrita (POST/PUT/DELETE) exige header x-api-key ou Authorization: Bearer.",
+  endpoints:[
+    "GET /api/v1/heroes?role=Tank&q=ana&limit=50&offset=0",
+    "GET /api/v1/heroes/:key",
+    "GET /api/v1/maps?mode=Híbrido&q=paraiso",
+    "GET /api/v1/maps/:slug",
+    "GET|POST /api/v1/replays · GET|PUT|DELETE /api/v1/replays/:id",
+    "POST /api/v1/replays/:id/moments · PUT|DELETE /api/v1/replays/:id/moments/:momentId",
+    "GET|POST /api/v1/strategies · GET|PUT|DELETE /api/v1/strategies/:id",
+    "GET /api/v1/profile/:battletag  (ex.: FrostPiovan6-2971 ou FrostPiovan6%232971)",
+    "GET|POST /api/v1/matches · PUT|DELETE /api/v1/matches/:id",
+    "GET /api/v1/patch-status",
+    "GET /api/v1/openapi.json",
+  ]};
+function openApiDoc(){ return {openapi:"3.0.3",
+  info:{title:API_DOC.name,version:"1.0.0",description:API_DOC.disclaimer},
+  paths:Object.fromEntries([
+    ["/api/v1/heroes","Lista heróis"],["/api/v1/heroes/{key}","Herói por chave"],
+    ["/api/v1/maps","Lista mapas"],["/api/v1/maps/{slug}","Mapa por slug"],
+    ["/api/v1/replays","Replays registrados manualmente"],
+    ["/api/v1/replays/{id}","Replay por id"],
+    ["/api/v1/replays/{id}/moments","Momentos de um replay"],
+    ["/api/v1/strategies","Estratégias salvas"],["/api/v1/strategies/{id}","Estratégia por id"],
+    ["/api/v1/profile/{battletag}","Estatísticas públicas via OverFast"],
+    ["/api/v1/matches","Histórico de partidas"],["/api/v1/patch-status","Alerta de patch oficial"],
+  ].map(([path,summary])=>[path,{get:{summary,responses:{200:{description:"OK"}}}}]))}; }
+async function profileProxy(res,rawTag){
+  const tag=decodeURIComponent(rawTag).replace("#","-").trim();
+  if(!/^[\p{L}\p{N}_.-]{2,32}-\d{3,7}$/u.test(tag))
+    return apiError(res,400,"battletag invalida; use Nome-1234 ou Nome#1234");
+  const hit=profileCache.get(tag);
+  if(hit&&Date.now()-hit.at<PROFILE_CACHE_MS)
+    return json(res,200,{...hit.body,cached:true});
+  const get=async suffix=>{ const r=await fetch(`${OVERFAST_BASE}/players/${encodeURIComponent(tag)}${suffix}`,
+      {headers:{accept:"application/json","user-agent":"overwatch-tactical-coach/1.0"},
+       signal:AbortSignal.timeout(10000)});
+    if(r.status===404) return {notFound:true};
+    if(!r.ok) throw new Error("OverFast respondeu "+r.status);
+    return r.json(); };
+  let summary;
+  try{ summary=await get("/summary"); }
+  catch(e){ return apiError(res,502,"falha ao consultar a OverFast API",{detail:String(e.message||e)}); }
+  if(summary.notFound) return apiError(res,404,"perfil nao encontrado");
+  const privacy=summary.privacy||"public";
+  let stats=null, statsNote=null;
+  if(privacy==="private"){ statsNote="perfil privado: estatisticas nao publicas"; }
+  else{ try{ const st=await get("/stats/summary"); stats=st.notFound?null:st; }
+        catch{ statsNote="estatisticas indisponiveis no momento"; } }
+  const body={battletag:tag,privacy,summary,stats,statsNote,
+    source:"OverFast API (nao oficial), dados publicos do perfil",
+    note:"Nao inclui partidas nem replays: a Blizzard nao publica API de replay."};
+  profileCache.set(tag,{at:Date.now(),body});
+  return json(res,200,{...body,cached:false});
+}
+
+const PATCH_URL=process.env.PATCH_NOTES_URL||"https://overwatch.blizzard.com/en-us/news/patch-notes/live/";
+let patchCache=null;
+function dataDate(){const dates=[heroesData().meta?.coletado_em,
+  loadJsonCached(path.join(PUBLIC,"data","high-grounds.json"))?._meta?.data].filter(Boolean).sort();
+ return dates[dates.length-1]||"2026-12-15";}
+async function patchStatus(){
+ if(patchCache&&Date.now()-patchCache.at<6*3600*1000)return patchCache.body;
+ const base=dataDate();let latest=null,error=null;
+ try{const now=new Date(),months=[now,new Date(now.getFullYear(),now.getMonth()-1,1)];
+  for(const d of months){const url=`${PATCH_URL}${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,"0")}/`;
+   const r=await fetch(url,{headers:{"user-agent":"overwatch-tactical-coach/1.0"},
+    signal:AbortSignal.timeout(10000)});
+   if(!r.ok)continue;const html=await r.text();
+   const text=html.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ")
+    .replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ");
+   const re=/(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\s+(Overwatch(?: 2)? Retail Patch Notes[^-–—]*[-–—]\s*[^.]{0,80})/g;
+   let m;const found=[];
+   while((m=re.exec(text))){const date=new Date(`${m[1]} ${m[2]}, ${m[3]} UTC`);
+    if(!isNaN(date))found.push({date:date.toISOString().slice(0,10),title:m[4].trim(),url,index:m.index});}
+   found.sort((a,b)=>b.date.localeCompare(a.date));
+   if(found.length){const f=found[0];let end=text.length;
+    const next=text.slice(f.index+20).search(/(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\s+Overwatch/);
+    if(next>0)end=f.index+20+next;
+    const section=text.slice(f.index,Math.min(end,f.index+30000));
+    const heroNames=heroesData().heroes.map(h=>h.name);
+    const mapNames=mapsData().map(x=>x.name);
+    latest={...f,heroes:heroNames.filter(n=>section.includes(n)),
+     maps:mapNames.filter(n=>section.includes(n)),
+     heroChanges:/Hero Updates|Hero Balance|Tank|Damage|Support/.test(section),
+     mapChanges:/Map Updates|Maps/.test(section)};break;}}
+ }catch(e){error=String(e.message||e);}
+ const alert=!!latest&&latest.date>base&&(latest.heroes.length||latest.maps.length||latest.heroChanges||latest.mapChanges);
+ const body={dataDate:base,latest,alert,error,
+  source:"Patch notes oficiais da Blizzard",url:PATCH_URL};
+ patchCache={at:Date.now(),body};return body;}
+async function handleApiV1(req,res,url,p){
+  res.setHeader("Access-Control-Allow-Origin","*");
+  res.setHeader("Access-Control-Allow-Headers","content-type,x-api-key,authorization");
+  res.setHeader("Access-Control-Allow-Methods","GET,POST,PUT,DELETE,OPTIONS");
+  if(req.method==="OPTIONS"){ res.writeHead(204); return res.end(); }
+  if(!rateOk(req)) return apiError(res,429,"muitas requisicoes; tente de novo em 1 minuto");
+  const write=req.method!=="GET";
+  if(write&&!keyOk(req)) return apiError(res,401,"chave de API necessaria (header x-api-key)");
+  const seg=p.split("/").filter(Boolean).slice(2); // depois de api/v1
+  if(!seg.length&&req.method==="GET") return json(res,200,API_DOC);
+  if(seg[0]==="openapi.json"&&req.method==="GET") return json(res,200,openApiDoc());
+  if(seg[0]==="heroes"&&req.method==="GET"){
+    const {heroes}=heroesData();
+    if(seg[1]){ const h=heroes.find(x=>x.key===seg[1]||slugify(x.name)===seg[1]);
+      return h?json(res,200,h):apiError(res,404,"heroi nao encontrado"); }
+    const role=(url.searchParams.get("role")||"").toLowerCase();
+    const q=(url.searchParams.get("q")||"").toLowerCase();
+    const list=heroes.filter(h=>(!role||String(h.role_official).toLowerCase()===role)
+      &&(!q||h.name.toLowerCase().includes(q)||h.key.includes(q)));
+    const pg=pageParams(url,list.length);
+    return json(res,200,{...pg,data:list.slice(pg.offset,pg.offset+pg.limit)});
+  }
+  if(seg[0]==="maps"&&req.method==="GET"){
+    const maps=mapsData();
+    if(seg[1]){ const m=maps.find(x=>x.slug===seg[1]);
+      if(!m) return apiError(res,404,"mapa nao encontrado");
+      const pontos=loadJsonCached(path.join(PUBLIC,"data","pontos.json"))||{};
+      const callouts=loadJsonCached(path.join(PUBLIC,"data","callouts.json"))||{};
+      const hg=loadJsonCached(path.join(PUBLIC,"data","high-grounds.json"))?.mapas||{};
+      return json(res,200,{...m,points:pontos[m.name]||[],callouts:callouts[m.name]||[],
+        highGrounds:hg[m.name]||[]}); }
+    const mode=(url.searchParams.get("mode")||"").toLowerCase();
+    const q=slugify(url.searchParams.get("q")||"");
+    const list=maps.filter(m=>(!mode||m.mode.toLowerCase()===mode)&&(!q||m.slug.includes(q)));
+    const pg=pageParams(url,list.length);
+    return json(res,200,{...pg,data:list.slice(pg.offset,pg.offset+pg.limit)});
+  }
+  if(seg[0]==="profile"&&seg[1]&&req.method==="GET") return profileProxy(res,seg[1]);
+  if(seg[0]==="patch-status"&&req.method==="GET") return json(res,200,await patchStatus());
+  if(seg[0]==="replays"||seg[0]==="strategies"||seg[0]==="matches"){
+    const col=db[seg[0]];
+    if(!seg[1]){
+      if(req.method==="GET"){ const pg=pageParams(url,col.length);
+        return json(res,200,{...pg,data:col.slice(pg.offset,pg.offset+pg.limit)}); }
+      if(req.method==="POST"){ const b=await readBody(req);
+        if(seg[0]==="replays"&&!b.code&&!b.map)
+          return apiError(res,400,"informe ao menos code ou map do replay");
+        const it={...b,id:crypto.randomUUID(),createdAt:new Date().toISOString(),
+          ...(seg[0]==="replays"?{moments:Array.isArray(b.moments)?b.moments:[]}:{})};
+        col.unshift(it); saveDb(); return json(res,201,it); }
+    }
+    const it=col.find(x=>x.id===seg[1]);
+    if(!it) return apiError(res,404,"nao encontrado");
+    if(seg[0]==="replays"&&seg[2]==="moments"){
+      it.moments=Array.isArray(it.moments)?it.moments:[];
+      if(req.method==="GET") return json(res,200,{total:it.moments.length,data:it.moments});
+      if(req.method==="POST"&&!seg[3]){ const b=await readBody(req);
+        const mo={...b,id:crypto.randomUUID(),createdAt:new Date().toISOString()};
+        it.moments.push(mo); it.updatedAt=new Date().toISOString(); saveDb();
+        return json(res,201,mo); }
+      const i=it.moments.findIndex(x=>x.id===seg[3]);
+      if(i<0) return apiError(res,404,"momento nao encontrado");
+      if(req.method==="PUT"){ const b=await readBody(req);
+        it.moments[i]={...it.moments[i],...b,id:seg[3]}; saveDb();
+        return json(res,200,it.moments[i]); }
+      if(req.method==="DELETE"){ it.moments.splice(i,1); saveDb();
+        return json(res,200,{ok:true}); }
+      return apiError(res,405,"metodo nao suportado");
+    }
+    if(req.method==="GET") return json(res,200,it);
+    if(req.method==="PUT"){ const b=await readBody(req);
+      Object.assign(it,b,{id:seg[1],updatedAt:new Date().toISOString()});
+      saveDb(); return json(res,200,it); }
+    if(req.method==="DELETE"){ db[seg[0]]=col.filter(x=>x.id!==seg[1]); saveDb();
+      return json(res,200,{ok:true}); }
+    return apiError(res,405,"metodo nao suportado");
+  }
+  return apiError(res,404,"rota nao existe",{docs:"/api.html"});
+}
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,"http://x"), p=decodeURIComponent(url.pathname);
  try{
+  if(p==="/api/v1"||p.startsWith("/api/v1/")) return handleApiV1(req,res,url,p);
   if(p==="/healthz") return json(res,200,{ok:true,strategies:db.strategies.length,teams:db.teams.length,replays:db.replays.length});
   if(p==="/api/academy"&&req.method==="GET") return json(res,200,db.academy);
   if(p==="/api/academy"&&req.method==="PUT"){db.academy=await readBody(req);saveDb();return json(res,200,{ok:true});}
