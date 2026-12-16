@@ -1487,3 +1487,11 @@ nav#main-nav button{flex:none;white-space:nowrap}
   .account-btn{max-width:112px;padding-inline:11px}
 }
 @media(max-width:640px){#profile-btn{display:none}.header-right{gap:5px}}
+
+/* CompLab: botão no canto superior + aba parceira */
+.complab-head-btn{flex:none;display:inline-flex;align-items:center;min-height:34px;padding:7px 14px;border-radius:999px;background:#7c3aed;color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.complab-head-btn:hover{background:#8b5cf6}
+.complab-hero{margin-bottom:16px}
+.complab-cta{display:inline-flex;align-items:center;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+.complab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px}
+@media(max-width:560px){.complab-head-btn{padding:6px 10px;font-size:13px}}

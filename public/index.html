@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css?v=2026-12-16-3"><link rel="manifest" href="/manifest.webmanifest?v=2026-12-16-3"><meta name="theme-color" content="#11151D"><meta name="description" content="Board tático de Overwatch: mapas, high grounds, kits, spawns, callouts, heróis e estratégias."><link rel="icon" href="/maps/kings-row-thumb.webp?v=2026-12-16-3"></head>
+<title>OVERWATCH TACTICAL COACH</title><link rel="stylesheet" href="/style.css?v=2026-12-16-4"><link rel="manifest" href="/manifest.webmanifest?v=2026-12-16-4"><meta name="theme-color" content="#11151D"><meta name="description" content="Board tático de Overwatch: mapas, high grounds, kits, spawns, callouts, heróis e estratégias."><link rel="icon" href="/maps/kings-row-thumb.webp?v=2026-12-16-4"></head>
 <body>
 <header><div class="logo">OVERWATCH <span>TACTICAL COACH</span></div>
 <nav id="main-nav" aria-label="Navegação principal">
@@ -9,9 +9,10 @@
 <button data-view="heroes">Heróis</button>
 <button data-view="comps">Composições</button><button data-view="academy">Academia</button>
 <button data-view="replays">Replays</button><button data-view="teams">Equipes</button>
-<button data-view="strategies">Estratégias</button><button data-view="scanner">Scanner</button><button data-view="player">Perfil</button><button data-view="mega">Ferramentas+</button>
+<button data-view="strategies">Estratégias</button><button data-view="scanner">Scanner</button><button data-view="player">Perfil</button><button data-view="mega">Ferramentas+</button><button data-view="complab">CompLab</button>
 </nav>
 <div class="header-right">
+<a class="complab-head-btn" href="https://complab-ow.vercel.app/" target="_blank" rel="noopener noreferrer" title="Abrir o CompLab (site parceiro)">CompLab ↗</a>
 <span id="data-updated" class="data-updated" title="Data dos conjuntos de dados táticos e de heróis">Dados de 15/12/2026</span>
 <button id="global-search-btn" class="global-search-btn" title="Busca global (Ctrl+K)" aria-label="Busca global"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
 <div class="lang-switch" role="group" aria-label="Idioma / Language / Idioma"><button type="button" data-lang="pt-BR" class="on" aria-pressed="true">PT-BR</button><button type="button" data-lang="en" aria-pressed="false">ENG</button><button type="button" data-lang="es" aria-pressed="false">ESP</button></div>
@@ -44,8 +45,8 @@
 <div class="hero-actions"><button class="primary" data-go-home="library">Explorar mapas</button>
 <button class="banner-secondary" data-go-home="heroes">Ver heróis</button></div>
 </div>
-<div class="banner-art" aria-hidden="true"><img src="/maps/kings-row-thumb.webp?v=2026-12-16-3" alt="">
-<div class="banner-heroes"><img src="/heroes/tracer.webp?v=2026-12-16-3" alt=""><img src="/heroes/d-va.webp?v=2026-12-16-3" alt=""><img src="/heroes/ana.webp?v=2026-12-16-3" alt=""></div></div>
+<div class="banner-art" aria-hidden="true"><img src="/maps/kings-row-thumb.webp?v=2026-12-16-4" alt="">
+<div class="banner-heroes"><img src="/heroes/tracer.webp?v=2026-12-16-4" alt=""><img src="/heroes/d-va.webp?v=2026-12-16-4" alt=""><img src="/heroes/ana.webp?v=2026-12-16-4" alt=""></div></div>
 </section>
 <div class="home-stats" id="home-stats" aria-label="Indicadores da base de dados"></div>
 
@@ -112,6 +113,27 @@
 <main id="view-scanner" hidden><div id="scanner-root"></div></main>
 <main id="view-player" hidden><div id="player-root"></div></main>
 <main id="view-mega" hidden><div id="mega-root"></div></main>
+<main id="view-complab" hidden>
+<div class="page-head"><p class="eyebrow">Site parceiro</p><h2>CompLab</h2>
+<p class="page-sub">Guia independente e didático de composições de Overwatch, gratuito e em português — feito por um amigo, sem vínculo com a Blizzard.</p></div>
+<section class="panel complab-hero">
+<h3>O que é o CompLab</h3>
+<p>Uma ferramenta de estudo e planejamento de comps nos formatos <b>5v5</b> e <b>6v6</b>: quais heróis combinam, como cada estilo funciona, qual comp responde a qual e qual comp cabe em cada mapa — com ênfase no 6v6 (2-2-2) e na dupla de tanques. Não precisa de conta nem login; tudo funciona direto no navegador, e os exemplos são didáticos, não o meta oficial.</p>
+<p><a class="primary complab-cta" href="https://complab-ow.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir o CompLab ↗</a></p>
+</section>
+<div class="complab-grid">
+<section class="panel"><h3>Montar time</h3><p>Montador de comps com espaços por função, troca de herói clicando na posição, filtros por função e estilo, sugestão de time e avaliação da comp e da dupla de tanques, com plano de jogo.</p></section>
+<section class="panel"><h3>Composições</h3><p>Guias dos 5 arquétipos — Dive, Brawl, Poke, Rush e Híbrida — com dificuldade, ritmo, formação, plano passo a passo, call pronta, pontos fortes e fracos, confrontos e mapas favoráveis.</p></section>
+<section class="panel"><h3>Counters</h3><p>Quem countera quem entre os arquétipos, com tabela 5x5 de confrontos: Dive pressiona Poke, Poke desgasta Brawl, Brawl segura Dive.</p></section>
+<section class="panel"><h3>Mapas</h3><p>Catálogo com cerca de 31 mapas, busca e filtro por modo, com a comp recomendada para cada mapa.</p></section>
+<section class="panel"><h3>Treino</h3><p>Quizzes de decisão sobre a dupla de tanques, mistos e por comp, para treinar leitura de jogo.</p></section>
+<section class="panel"><h3>Salvas e glossário</h3><p>Comps salvas só no navegador e glossário dos termos do jogo em português: Dive, Brawl, peel, pocket, high ground, call e mais.</p></section>
+</div>
+<section class="panel"><h3>Como ele completa o Tactical Coach</h3>
+<p>O CompLab cobre o lado das <b>comps</b> — quais heróis combinar. O Tactical Coach cobre o lado dos <b>mapas</b> — camadas, vista de cima, high grounds e pins. Juntos, os dois se completam no estudo da partida.</p>
+<p><a class="primary complab-cta" href="https://complab-ow.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar complab-ow.vercel.app ↗</a></p>
+</section>
+</main>
 <footer>Projeto de fã, sem afiliação com a Blizzard. Imagens: StatBanana, Kamigame, wiki da comunidade e press oficial. Posições táticas aproximadas, com confiança indicada. <a href="/api.html">Documentação da API</a></footer>
-<script src="/i18n.js?v=2026-12-16-3"></script><script src="/auth.js?v=2026-12-16-3"></script><script src="/app.js?v=2026-12-16-3"></script><script src="/modules.js?v=2026-12-16-3"></script><script src="/parity.js?v=2026-12-16-3"></script><script src="/tactics.js?v=2026-12-16-3"></script><script src="/qr.js?v=2026-12-16-3"></script><script src="/player.js?v=2026-12-16-3"></script><script src="/mega.js?v=2026-12-16-3"></script>
+<script src="/i18n.js?v=2026-12-16-4"></script><script src="/auth.js?v=2026-12-16-4"></script><script src="/app.js?v=2026-12-16-4"></script><script src="/modules.js?v=2026-12-16-4"></script><script src="/parity.js?v=2026-12-16-4"></script><script src="/tactics.js?v=2026-12-16-4"></script><script src="/qr.js?v=2026-12-16-4"></script><script src="/player.js?v=2026-12-16-4"></script><script src="/mega.js?v=2026-12-16-4"></script>
 </body></html>
