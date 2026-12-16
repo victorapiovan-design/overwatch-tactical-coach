@@ -9,14 +9,14 @@ const DB_FILE = path.join(DATA_DIR, "db.json");
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const COLLECTIONS = ["strategies","compositions","analyses","replays","teams","sessions","matches","scrims","videoAnalyses"];
 const SHARES = {}; // token -> strategyId (persistido em db.shares)
-let db = { academy: { done:{}, attempts:{} }, shares: {}, users: [], sessions: [],
+let db = { academy: { done:{}, attempts:{} }, shares: {}, users: [], sessions: [], passwordResets: [],
   userData: {}, academyByUser: {}, community: [] };
 COLLECTIONS.forEach(c => db[c] = []);
 try { const old = JSON.parse(fs.readFileSync(DB_FILE, "utf8")); db = { ...db, ...old }; } catch {}
 // Migração declarada: tudo que existia antes das contas pertence ao
 // "convidado" (guest). Ninguém vê esses dados logado até o dono resgatá-los
 // no cadastro/login (claimGuest), e aí eles mudam de dono de uma vez.
-db.community??=[]; db.users??=[]; db.sessions??=[]; db.userData??={}; db.academyByUser??={}; db.shares??={};
+db.community??=[]; db.users??=[]; db.sessions??=[]; db.passwordResets??=[]; db.userData??={}; db.academyByUser??={}; db.shares??={};
 COLLECTIONS.forEach(c=>{db[c]??=[];db[c].forEach(it=>{if(it&&!it.ownerId)it.ownerId="guest";});});
 if(!db.academyByUser.guest&&db.academy&&(Object.keys(db.academy.done||{}).length||Object.keys(db.academy.attempts||{}).length))
   db.academyByUser.guest=db.academy;
@@ -25,7 +25,7 @@ try { const legacy = JSON.parse(fs.readFileSync(path.join(DATA_DIR,"strategies.j
 function saveDb(){ const t=DB_FILE+".tmp"; fs.writeFileSync(t, JSON.stringify(db)); fs.renameSync(t, DB_FILE); }
 const MIME = {".html":"text/html; charset=utf-8",".js":"text/javascript",".css":"text/css",".json":"application/json",".webp":"image/webp",".png":"image/png",".jpg":"image/jpeg",".svg":"image/svg+xml",".ico":"image/x-icon",".webmanifest":"application/manifest+json"};
 function send(res,code,body,type="application/json",extra={}){
- res.writeHead(code,{"Content-Type":type,"Cache-Control":"no-store",...extra});res.end(body);}
+ res.writeHead(code,{"Content-Type":type,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin",...extra});res.end(body);}
 // Cache: HTML/sw.js/manifest nunca guardados (deploy novo aparece na hora);
 // JS/CSS/JSON revalidam via ETag; imagem COM ?v= e imutavel por 1 ano (a URL
 // muda a cada revisao); imagem SEM versao revalida sempre, nunca segura copia
@@ -40,10 +40,10 @@ function serveStatic(req,res,file,url){
  else if(type.startsWith("image/")&&url.searchParams.has("v"))
   cc="public, max-age=31536000, immutable";
  else cc="no-cache";
- const headers={"Content-Type":type,"Cache-Control":cc,"ETag":etag};
- if(req.headers["if-none-match"]===etag&&cc!=="no-cache, no-store, must-revalidate"){
+ const headers={"Content-Type":type,"Cache-Control":cc,"ETag":etag,"X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin"};
+ if((res.statusCode||200)===200&&req.headers["if-none-match"]===etag&&cc!=="no-cache, no-store, must-revalidate"){
   res.writeHead(304,headers);return res.end();}
- res.writeHead(200,headers);res.end(fs.readFileSync(file));}
+ res.writeHead(res.statusCode||200,headers);res.end(fs.readFileSync(file));}
 const json=(res,code,obj)=>send(res,code,JSON.stringify(obj));
 function readBody(req){return new Promise((resolve,reject)=>{let size=0;const chunks=[];
  req.on("data",c=>{size+=c.length;if(size>8e6){reject(new Error("grande demais"));req.destroy();}else chunks.push(c);});
@@ -103,7 +103,53 @@ function claimGuest(user){
     db.userData[user.id]=db.userData.guest;delete db.userData.guest;moved++;}
   return moved;}
 const guestCounts=()=>Object.fromEntries(COLLECTIONS.map(c=>[c,db[c].filter(x=>x.ownerId==="guest").length]));
+const PASSWORD_RESET_WEBHOOK_URL=process.env.PASSWORD_RESET_WEBHOOK_URL||"";
+const PASSWORD_RESET_WEBHOOK_SECRET=process.env.PASSWORD_RESET_WEBHOOK_SECRET||"";
+const SITE_URL=(process.env.SITE_URL||"https://overwatch-tactical-coach-production.up.railway.app").replace(/\/$/,"");
+const passwordRecoveryEnabled=()=>!!PASSWORD_RESET_WEBHOOK_URL;
+async function deliverPasswordReset(user,token){
+  // Sem provedor inventado: o responsável configura um webhook próprio
+  // (serviço de e-mail/automação escolhido por ele). Sem isso, nada é enviado.
+  const r=await fetch(PASSWORD_RESET_WEBHOOK_URL,{method:"POST",
+    headers:{"content-type":"application/json",
+      ...(PASSWORD_RESET_WEBHOOK_SECRET?{"authorization":"Bearer "+PASSWORD_RESET_WEBHOOK_SECRET}:{})},
+    body:JSON.stringify({type:"password_reset",email:user.email,name:user.name,
+      resetUrl:`${SITE_URL}/?reset_token=${encodeURIComponent(token)}`,
+      expiresInMinutes:30})});
+  if(!r.ok)throw new Error("falha ao entregar recuperação");}
 async function handleAuth(req,res,p){
+  if(p==="/api/auth/recovery-status"&&req.method==="GET")
+    return json(res,200,{enabled:passwordRecoveryEnabled()});
+  if(p==="/api/auth/forgot-password"&&req.method==="POST"){
+    const b=await readBody(req);
+    const email=String(b.email||"").trim().toLowerCase();
+    const generic="Se houver uma conta com esse e-mail e a recuperação estiver ativa, enviaremos um link temporário.";
+    if(!passwordRecoveryEnabled())
+      return json(res,200,{ok:true,enabled:false,
+        message:"A recuperação por e-mail ainda não está ativada neste site. Use a página de contato para pedir ajuda com a conta, sem enviar sua senha."});
+    if(!authRateOk(req,email))return json(res,429,{error:"muitas tentativas; espere alguns minutos"});
+    const user=db.users.find(u=>u.email===email);
+    if(user){
+      const token=crypto.randomBytes(32).toString("base64url");
+      db.passwordResets=db.passwordResets.filter(x=>x.userId!==user.id&&x.expiresAt>Date.now());
+      db.passwordResets.push({id:crypto.randomUUID(),userId:user.id,tokenHash:tokenHash(token),
+        createdAt:Date.now(),expiresAt:Date.now()+30*60000});
+      saveDb();
+      try{await deliverPasswordReset(user,token);}catch{
+        db.passwordResets=db.passwordResets.filter(x=>x.tokenHash!==tokenHash(token));saveDb();}
+    }
+    return json(res,200,{ok:true,enabled:true,message:generic});}
+  if(p==="/api/auth/reset-password"&&req.method==="POST"){
+    const b=await readBody(req);
+    if(String(b.password||"").length<8)
+      return json(res,400,{error:"a nova senha precisa de pelo menos 8 caracteres"});
+    const rec=db.passwordResets.find(x=>x.tokenHash===tokenHash(String(b.token||""))&&x.expiresAt>Date.now());
+    const user=rec&&db.users.find(u=>u.id===rec.userId);
+    if(!user)return json(res,400,{error:"link de recuperação inválido ou expirado; peça um novo"});
+    user.passwordHash=hashPassword(String(b.password));
+    db.passwordResets=db.passwordResets.filter(x=>x.userId!==user.id);
+    db.sessions=db.sessions.filter(x=>x.userId!==user.id);
+    saveDb();return json(res,200,{ok:true});}
   if(p==="/api/auth/me"&&req.method==="GET"){
     const u=sessionUser(req);
     return json(res,200,{user:publicUser(u),guest:u?null:guestCounts()});}
@@ -211,6 +257,7 @@ const API_DOC={
     "GET /api/v1/maps?mode=Híbrido&q=paraiso",
     "GET /api/v1/maps/:slug",
     "POST /api/auth/register · POST /api/auth/login · POST /api/auth/logout · GET /api/auth/me",
+    "GET /api/auth/recovery-status · POST /api/auth/forgot-password · POST /api/auth/reset-password",
     "GET|POST /api/v1/replays · GET|PUT|DELETE /api/v1/replays/:id",
     "POST /api/v1/replays/:id/moments · PUT|DELETE /api/v1/replays/:id/moments/:momentId",
     "GET|POST /api/v1/strategies · GET|PUT|DELETE /api/v1/strategies/:id",
@@ -640,6 +687,9 @@ const server=http.createServer(async(req,res)=>{
    // Só rotas de página caem no SPA. Asset ausente precisa ser 404:
    // devolver index.html para um .js/.json faz o navegador executar HTML
    // como script e pode deixar uma tela inteira em branco sem diagnóstico.
+   if(path.extname(p)===".html"){
+     const nf=path.join(PUBLIC,"404.html");
+     res.statusCode=404; return serveStatic(req,res,nf,url);}
    if(path.extname(p)) return send(res,404,"nao encontrado","text/plain");
    file=path.join(PUBLIC,"index.html");}
   serveStatic(req,res,file,url);
