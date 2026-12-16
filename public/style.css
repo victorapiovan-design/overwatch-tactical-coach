@@ -2051,3 +2051,148 @@ body[data-game="deadlock"]{--accent:#C8A24A}body[data-game="fortnite"]{--accent:
 .comp-saved-imgs{display:flex;gap:6px;flex-wrap:wrap}
 .comp-saved-imgs img{width:44px;height:44px;object-fit:cover;border-radius:8px}
 @media(max-width:640px){.comp-slots{grid-template-columns:repeat(2,1fr)}.comp-picker{grid-template-columns:repeat(3,1fr)}}
+
+/* Variantes de mapa + Board completo multi-jogo (paridade Overwatch) */
+.map-variant-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}
+.map-variant-bar label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted,#A0ADBD)}
+.map-planta-wrap{position:relative;display:block}
+.map-planta-wrap>img{width:100%;display:block}
+.map-planta-overlay{position:absolute;inset:0;height:100%;object-fit:fill;pointer-events:none}
+.gboard-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+.gboard-hub{background:var(--surface-2,#1C2635);border:1px solid var(--border,#293547);border-radius:14px;padding:12px;max-height:82vh;overflow:auto}
+.gboard-hub h3{margin-top:0}
+.gboard-hub label{display:block;margin:8px 0;font-size:13px}
+.gb-hub-tabs{margin-bottom:10px}
+.gb-layer-row{display:flex!important;gap:8px;align-items:center;border:1px solid #293547;border-radius:10px;padding:8px 10px}
+.gboard-palette.wrap{flex-wrap:wrap;overflow:visible;max-height:420px;overflow-y:auto}
+.gb-stage-row{display:flex;gap:6px;align-items:center;margin:6px 0}
+.gb-stage-row.on{outline:1px solid var(--game-accent,#F59E0B);border-radius:8px}
+.gb-pin-ed input{width:100%;margin:4px 0}
+.gboard-world>img{width:100%;height:100%;display:block}
+#gb-img2{position:absolute;inset:0;pointer-events:none}
+#gb-svg{position:absolute;inset:0;width:100%;height:100%}
+#gb-pins{position:absolute;inset:0}
+.gb-integrated{position:absolute;width:30px;height:30px;border-radius:50%;border:2px solid var(--pc,#38BDF8);
+ background:rgba(11,14,20,.82);font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;padding:0}
+.gb-integrated:hover{transform:translate(-50%,-50%) scale(1.25)!important;z-index:6}
+.gb-pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #38BDF8;
+ overflow:hidden;padding:0;cursor:grab;z-index:4;background:#111722}
+.gb-pin.sel{box-shadow:0 0 0 3px #F59E0B}
+.gb-pin img{width:100%;height:100%;object-fit:cover;display:block}
+.gb-ult{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:#F59E0B;color:#14100a;
+ font-size:9px;font-weight:900;padding:1px 4px;border-radius:4px}
+.gb-marker{position:absolute;background:rgba(11,14,20,.8);border:1px solid #293547;border-radius:50%;
+ width:30px;height:30px;font-size:15px;cursor:pointer;z-index:3;padding:0}
+.tool-grid{display:flex;flex-wrap:wrap;gap:6px}
+.gb-tool{font-size:12px}
+@media(max-width:900px){.gboard-layout{grid-template-columns:1fr}.gboard-hub{max-height:none}}
+
+/* Premium multi-jogo: Início, fichas, Composições e Academia (não altera Overwatch) */
+#games-root{--ga:var(--game-accent,#38BDF8)}
+#games-root .game-home-hero{overflow:hidden;border:1px solid color-mix(in srgb,var(--ga) 42%,#293547);border-top:4px solid var(--ga);background:radial-gradient(720px 360px at 12% 0%,color-mix(in srgb,var(--ga) 18%,transparent),transparent 62%),linear-gradient(135deg,#111722,#0B0E14 68%)}
+#games-root .game-home-hero .banner-copy h1{max-width:620px}
+#games-root .game-home-lead{font-size:18px!important;color:#F1F4F9!important;font-weight:650}
+#games-root .game-home-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#games-root .game-home-chips span{font-size:12px;font-weight:750;padding:6px 10px;border:1px solid color-mix(in srgb,var(--ga) 45%,#293547);border-radius:999px;background:rgba(11,14,20,.55);color:#DCE6F2}
+#games-root .game-home-art>img{object-fit:cover;filter:saturate(1.08)}
+#games-root .game-home-feature{position:absolute;z-index:3;left:20px;top:20px;max-width:78%;padding:12px 14px;border-radius:14px;background:rgba(11,14,20,.78);border:1px solid color-mix(in srgb,var(--ga) 55%,transparent);backdrop-filter:blur(8px)}
+#games-root .game-home-feature small{display:block;color:var(--ga);font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+#games-root .game-home-feature b{display:block;font-size:20px;line-height:1.15;margin:3px 0}
+#games-root .game-home-feature span{color:#A0ADBD;font-size:13px}
+#games-root .game-home-roster img{object-fit:contain;background:#111722;padding:3px}
+body[data-game="marvel"] #games-root .game-home-roster img,body[data-game="deadlock"] #games-root .game-home-roster img{object-fit:cover;object-position:top;padding:0}
+#games-root .game-home-stats .stat-card{border-top:3px solid var(--ga);min-height:112px}
+#games-root .game-home-stats .stat-card small{display:block;color:#718096;margin-top:5px}
+#games-root .game-section-head{align-items:end}
+#games-root .game-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#games-root .game-tool-card{padding:0!important;overflow:hidden;text-align:left;border:1px solid #293547;background:linear-gradient(180deg,#1C2635,#111722)}
+#games-root .game-tool-card:hover{border-color:var(--ga);transform:translateY(-3px)}
+#games-root .game-tool-media{display:grid;place-items:center;height:150px;overflow:hidden;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ga) 24%,transparent),#0B0E14 72%)}
+#games-root .game-tool-media img{width:100%;height:100%;object-fit:cover}
+#games-root .game-tool-media.kind-heroes img,#games-root .game-tool-media.kind-comps img{width:auto;max-width:88%;height:142px;object-fit:contain}
+body[data-game="marvel"] #games-root .game-tool-media.kind-heroes img,body[data-game="deadlock"] #games-root .game-tool-media.kind-heroes img,body[data-game="marvel"] #games-root .game-tool-media.kind-comps img,body[data-game="deadlock"] #games-root .game-tool-media.kind-comps img{width:100%;max-width:none;height:100%;object-fit:cover;object-position:top}
+#games-root .game-tool-body{display:block;padding:16px}
+#games-root .game-tool-body h3{font-size:20px;margin:10px 0 6px}
+#games-root .game-tool-body p{color:#A0ADBD;line-height:1.5;min-height:66px;margin:0 0 12px}
+#games-root .game-tool-body b{color:var(--ga)}
+#games-root .game-home-strip,#games-root .game-home-sources{margin-top:16px}
+#games-root .game-roster-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+#games-root .game-roster-strip button{border:1px solid #293547;background:#111722;color:inherit;border-radius:14px;padding:10px 6px;cursor:pointer;min-width:0}
+#games-root .game-roster-strip button:hover{border-color:var(--ga);transform:translateY(-2px)}
+#games-root .game-roster-strip span{display:grid;place-items:center;height:104px;overflow:hidden;border-radius:10px;background:radial-gradient(circle,color-mix(in srgb,var(--ga) 18%,transparent),#0B0E14 75%)}
+#games-root .game-roster-strip img{max-width:100%;max-height:104px;object-fit:contain}
+body[data-game="marvel"] #games-root .game-roster-strip img,body[data-game="deadlock"] #games-root .game-roster-strip img{width:100%;height:104px;object-fit:cover;object-position:top}
+#games-root .game-roster-strip b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:8px;font-size:13px}
+#games-root .game-roster-strip small{display:block;color:#A0ADBD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;margin-top:2px}
+/* Cards: imagem integral, sem esticar fonte pequena */
+#games-root .game-result-count{color:#A0ADBD;font-weight:700;margin:-6px 0 10px}
+#games-root .game-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));align-items:stretch}
+#games-root .game-list-heroes .game-grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+#games-root .game-card{padding:0!important;overflow:hidden;display:flex;flex-direction:column;border:1px solid #293547;background:linear-gradient(180deg,#1C2635,#111722);transition:transform .18s,border-color .18s,box-shadow .18s}
+#games-root .game-card:hover{border-color:var(--ga);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+#games-root .game-card-media{position:relative;display:grid;place-items:center;height:205px;overflow:hidden;background:radial-gradient(circle at 50% 32%,color-mix(in srgb,var(--ga) 22%,transparent),#0B0E14 74%)}
+#games-root .game-card-img{width:auto;max-width:92%;height:auto;max-height:196px;object-fit:contain;object-position:center;margin:0;border-radius:10px;background:transparent}
+#games-root .game-card.kind-mapas .game-card-media,#games-root .game-card.kind-locais .game-card-media{height:190px}
+#games-root .game-card.kind-mapas .game-card-img,#games-root .game-card.kind-locais .game-card-img{width:100%;max-width:none;height:100%;max-height:none;object-fit:cover;border-radius:0}
+body[data-game="marvel"] #games-root .game-card.kind-herois .game-card-img,body[data-game="deadlock"] #games-root .game-card.kind-herois .game-card-img{width:100%;max-width:none;height:205px;max-height:none;object-fit:cover;object-position:top;border-radius:0}
+body[data-game="lol"] #games-root .game-card.kind-campeoes .game-card-img{width:128px;height:128px}
+#games-root .game-card.kind-itens .game-card-media{height:165px}
+#games-root .game-card.kind-itens .game-card-img{max-width:128px;max-height:128px}
+body[data-game="lol"] #games-root .game-card.kind-itens .game-card-img{max-width:96px;max-height:96px}
+#games-root .game-card-placeholder{font-size:44px;font-weight:900;color:color-mix(in srgb,var(--ga) 72%,#718096)}
+#games-root .game-card-tag{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(11,14,20,.86);border:1px solid color-mix(in srgb,var(--ga) 55%,transparent)}
+#games-root .game-card-body{display:flex;flex-direction:column;gap:7px;padding:16px;flex:1}
+#games-root .game-card-body h3{font-size:19px;line-height:1.2;margin:0}
+#games-root .game-card-body p{line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#games-root .game-card-open{margin-top:auto;color:var(--ga);font-size:13px}
+/* Detalhe */
+#games-root .game-detail{padding:clamp(18px,3vw,34px);border-top:4px solid var(--ga);background:radial-gradient(680px 300px at 0 0,color-mix(in srgb,var(--ga) 13%,transparent),transparent 60%),#141B28}
+#games-root .game-detail-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#games-root .game-detail-head{margin:18px 0 22px;max-width:900px}
+#games-root .game-detail-head h3{font-size:clamp(32px,5vw,54px);line-height:1.02;margin:4px 0 10px;letter-spacing:-.025em}
+#games-root .game-detail-summary{font-size:16px;color:#C7D2E0;line-height:1.6;margin:0}
+#games-root .game-detail-layout{display:grid;grid-template-columns:minmax(250px,360px) minmax(0,1fr);gap:24px;align-items:start}
+#games-root .game-detail-visual{position:sticky;top:92px}
+#games-root .game-figure{margin:0;padding:14px;border:1px solid color-mix(in srgb,var(--ga) 45%,#293547);border-radius:18px;background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--ga) 20%,transparent),#0B0E14 76%)}
+#games-root .game-figure-stage{display:grid;place-items:center;min-height:260px;overflow:hidden;border-radius:13px}
+#games-root .game-figure img{width:auto;max-width:100%;height:auto;max-height:420px;object-fit:contain;display:block}
+body[data-game="marvel"] #games-root .game-figure.kind-herois img,body[data-game="deadlock"] #games-root .game-figure.kind-herois img{width:100%;height:430px;max-height:none;object-fit:cover;object-position:top}
+body[data-game="lol"] #games-root .game-figure.kind-campeoes img{width:192px;height:192px}
+#games-root .game-figure.kind-itens img{max-width:220px;max-height:220px}
+body[data-game="lol"] #games-root .game-figure.kind-itens img{max-width:144px;max-height:144px}
+#games-root .game-detail-mark{display:grid;place-items:center;min-height:300px;border-radius:18px;border:1px solid color-mix(in srgb,var(--ga) 45%,#293547);background:radial-gradient(circle,color-mix(in srgb,var(--ga) 24%,transparent),#0B0E14 72%);font-size:110px;font-weight:900;color:var(--ga)}
+#games-root .game-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#games-root .game-section{margin:0;padding:16px;border:1px solid #293547;border-radius:14px;background:rgba(23,31,44,.82);min-width:0}
+#games-root .game-section.lead{grid-column:1/-1;border-color:color-mix(in srgb,var(--ga) 48%,#293547)}
+#games-root .game-section h4{color:var(--ga);margin-bottom:9px}
+#games-root .game-section p,#games-root .game-section li{overflow-wrap:anywhere}
+#games-root .game-detail .game-sources{margin-top:22px;padding-top:16px;border-top:1px solid #293547}
+/* Academia */
+#games-root .game-academy-intro{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-left:4px solid var(--ga);margin-bottom:14px}
+#games-root .game-academy-intro b{font-size:24px;color:var(--ga)}
+#games-root .game-list-academy .game-card-media{height:118px}
+#games-root .game-list-academy .game-card-body p{-webkit-line-clamp:4}
+/* Composições / Loadout */
+#games-root .game-comp-builder,#games-root .game-comp-picker-panel{border-top:3px solid var(--ga);padding:20px}
+#games-root .game-comp-progress{height:8px;border-radius:999px;background:#0B0E14;overflow:hidden;margin-bottom:16px}
+#games-root .game-comp-progress span{display:block;height:100%;background:linear-gradient(90deg,var(--ga),#F1F4F9);transition:width .25s}
+#games-root .comp-slots{gap:12px}
+#games-root .comp-slot{position:relative;min-height:190px;padding:18px 10px 14px;background:radial-gradient(circle at 50% 25%,color-mix(in srgb,var(--ga) 16%,transparent),#111722 72%);overflow:hidden}
+#games-root .comp-slot:hover{border-color:var(--ga);transform:translateY(-2px)}
+#games-root .comp-slot-index{position:absolute;left:10px;top:10px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--ga);color:#0B0E14;font-weight:900;font-size:12px}
+#games-root .comp-slot img{width:auto;max-width:112px;height:104px;object-fit:contain;border-radius:12px;background:rgba(11,14,20,.45)}
+body[data-game="marvel"] #games-root .comp-slot img,body[data-game="deadlock"] #games-root .comp-slot img{width:104px;object-fit:cover;object-position:top}
+body[data-game="lol"] #games-root .comp-slot img{width:104px;height:104px}
+#games-root .comp-actions{margin-top:16px}
+#games-root .comp-eval{padding:13px;border:1px solid #293547;border-radius:12px;background:#111722}
+#games-root .comp-picker{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:11px;padding:2px}
+#games-root .comp-pick{min-height:142px;background:linear-gradient(180deg,#1C2635,#111722)}
+#games-root .comp-pick:hover:not(:disabled){transform:translateY(-2px)}
+#games-root .comp-pick img{width:auto;max-width:82px;height:76px;object-fit:contain;background:rgba(11,14,20,.4)}
+body[data-game="marvel"] #games-root .comp-pick img,body[data-game="deadlock"] #games-root .comp-pick img{width:76px;object-fit:cover;object-position:top}
+#games-root .game-saved-comp{padding:18px!important}
+#games-root .comp-saved-imgs img{width:52px;height:52px;object-fit:contain;background:#0B0E14}
+@media(max-width:1100px){#games-root .game-tools{grid-template-columns:repeat(2,minmax(0,1fr))}#games-root .game-roster-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:820px){#games-root .game-detail-layout{grid-template-columns:1fr}#games-root .game-detail-visual{position:static}#games-root .game-sections{grid-template-columns:1fr}#games-root .game-figure-stage{min-height:210px}}
+@media(max-width:640px){#games-root .game-tools{grid-template-columns:1fr}#games-root .game-tool-media{height:132px}#games-root .game-grid,#games-root .game-list-heroes .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#games-root .game-card-media{height:150px}#games-root .game-card-img{max-height:142px}body[data-game="marvel"] #games-root .game-card.kind-herois .game-card-img,body[data-game="deadlock"] #games-root .game-card.kind-herois .game-card-img{height:150px}#games-root .game-card-body{padding:12px}#games-root .game-card-body h3{font-size:16px}#games-root .game-card-body p{font-size:13px;-webkit-line-clamp:2}#games-root .game-roster-strip{grid-template-columns:repeat(4,minmax(0,1fr))}#games-root .game-roster-strip span{height:76px}#games-root .game-roster-strip img{max-height:76px}body[data-game="marvel"] #games-root .game-roster-strip img,body[data-game="deadlock"] #games-root .game-roster-strip img{height:76px}#games-root .comp-slot{min-height:164px}#games-root .comp-slot img{height:82px;max-width:92px}#games-root .game-home-feature{left:14px;top:14px}}
+@media(max-width:420px){#games-root .game-grid,#games-root .game-list-heroes .game-grid{grid-template-columns:1fr 1fr}#games-root .game-card-tag{font-size:10px;left:8px;top:8px}#games-root .game-roster-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
