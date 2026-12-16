@@ -82,4 +82,4 @@ Persistência JSON no volume `/data` (estratégias, composições, análises, re
 com camadas clock/objetivos/estruturas, composições de survivors + builds
 recomendadas, aba Habilidades (árvore Bloodweb/prestige por personagem) e
 Academia. Dados gerados por `scripts/build-dbd.py`; teste em `test-dbd.js`.
-Cache: `2026-12-16-27`. Assets em 4 partes (`assets.zip.part-aa`…`ad`).
+Cache: `2026-12-16-28`. Assets em 4 partes (`assets.zip.part-aa`…`ad`).
