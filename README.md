@@ -82,7 +82,7 @@ Persistência JSON no volume `/data` (estratégias, composições, análises, eq
 com camadas clock/objetivos/estruturas, composições de survivors + builds
 recomendadas, aba Habilidades (árvore Bloodweb/prestige por personagem) e
 Academia. Dados gerados por `scripts/build-dbd.py`; teste em `test-dbd.js`.
-Cache: `2026-12-16-36`. DBD: só mapas reais da web (ortogonais u/DrBabyhead, renderizados SamoelColt, callouts Hens333), sem recriação; variante só com arquivo exato no manifesto. Ferramentas+ adaptadas ao jogo selecionado (treino/meta/comunidade só Overwatch). Assets em 5 partes (`assets.zip.part-aa`…`ae`).
+Cache: `2026-12-16-37`. DBD: só mapas reais da web (ortogonais u/DrBabyhead, renderizados SamoelColt, callouts Hens333), sem recriação; variante só com arquivo exato no manifesto. Ferramentas+ adaptadas ao jogo selecionado (treino/meta/comunidade só Overwatch). Assets em 5 partes (`assets.zip.part-aa`…`ae`).
 
 ## Calculadora, counters e atualizações automáticas (16/12/2026)
 
@@ -103,3 +103,6 @@ por jogo (`public/data/games/<jogo>.json` + manifest por jogo, gerados por
 baixa so ele, com pre-carregamento ao selecionar na landing. Busca global
 usa indice leve de nomes, buscado ao abrir a busca. Teste:
 `test-performance.js`. Ao atualizar `games.json`/manifest, rode o split.
+
+## Valorant e Counter-Strike 2 (16/12/2026)
+Valorant patch 13.11: 18 mapas (13 padrão + 5 TDM; pool Abyss, Bind, Corrode, Haven, Lotus, Summit, Sunset), 300 callouts com coordenadas, 30 agentes, 21 armas, economia, composições, Academia e Board editável. CS2 Premier Season Five: 22 mapas (Active Duty Ancient, Anubis, Cache, Dust II, Inferno, Mirage, Nuke), 413 callouts, 36 armas, 9 utilitários/equipamentos, economia, composições CT/TR, Academia e Board. Imagens reais da web com créditos (Riot via valorant-api.com; Valve/GGSkins). Notícias automáticas dos 8 jogos.
