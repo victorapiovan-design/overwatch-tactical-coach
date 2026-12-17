@@ -18,6 +18,8 @@ const GAMES={
   heroSub:"56 heróis por função, com habilidades resumidas.",mapSub:"50 subáreas com planta vista de cima, foto do local, rotas e kits médicos."},
  dbd:{name:"Dead by Daylight",accent:"#E11D48",accent2:"#7F1D1D",tag:"Horror assimétrico 1v4 · Patch 10.3.2",heroesLabel:"Personagens",heroStat:"Killers, survivors e perks",kicker:"Névoa, ganchos e geradores",homeTitle:"Sobreviva à névoa",homeText:"Mapas reais da web vistos de cima e callouts clock (sem recriação), killers, survivors, perks, itens e árvore de habilidades de cada personagem.",
   heroSub:"45 killers, 55 survivors, 330 perks, itens, add-ons e offerings.",mapSub:"47 mapas em 22 realms, com layout top-down/callouts e Board editável."},
+ valorant:{name:"Valorant",accent:"#FF4655",accent2:"#0F1923",tag:"FPS tático 5v5 · Patch 13.11",heroesLabel:"Agentes e armas",heroStat:"Agentes e armas",kicker:"Mira, utilitários e executes",homeTitle:"Domine cada site",homeText:"Mapas vistos de cima com callouts, agentes, armas, economia, composições e Board de executes no mesmo padrão do Overwatch.",heroSub:"30 agentes, armas com preço e dano, economia e utilitários.",mapSub:"Pool competitivo e demais mapas: plantas vistas de cima, callouts, sites e Board editável."},
+ cs2:{name:"Counter-Strike 2",accent:"#F59E0B",accent2:"#1E3A5F",tag:"FPS tático 5v5 · Premier Season Five",heroesLabel:"Armas e utilitários",heroStat:"Armas e economia",kicker:"Economia, smokes e retakes",homeTitle:"Leia o round antes do buy",homeText:"Mapas Active Duty vistos de cima com callouts, armas, economia, utilitários, composições CT/TR e Board de táticas.",heroSub:"Armas com preço e dano, granadas, economia e funções CT/TR.",mapSub:"Active Duty e demais mapas: radares vistos de cima, callouts, sites e Board editável."},
  lol:{name:"League of Legends",accent:"#0AC8B9",accent2:"#C8AA6E",tag:"MOBA 5v5 · Patch 26.24",heroesLabel:"Campeões",heroStat:"Campeões e itens",kicker:"Draft, selva e objetivos épicos",homeTitle:"Leia o Rift antes do draft",homeText:"Campeões, itens, rotas, buffs e objetivos para planejar os cinco papéis.",
   heroSub:"173 campeões, itens lendários e 109 componentes/consumíveis.",mapSub:"Summoner's Rift e ARAM: rotas, selva, objetivos e timers."}};
 let game=localStorage.getItem("otc-game")||"overwatch"; if(!GAMES[game])game="overwatch";
@@ -152,6 +154,8 @@ function galleryOf(it){
   if(it.img)gal.push({name:"Arte do mapa",img:it.img});
  }else if(game==="lol"){
   gal=ms.filter(m=>m.name!==it.name&&m.img).map(m=>({name:m.name,img:m.img,target:m.name}));
+ }else if(game==="valorant"||game==="cs2"){
+  gal=ms.filter(m=>m.name!==it.name&&m.img).map(m=>({name:m.name,img:m.img,target:m.name}));
  }else if(game==="dbd"){
   gal=ms.filter(m=>m.tag&&m.tag===it.tag&&m.name!==it.name&&m.img)
    .map(m=>({name:m.name,img:m.img,target:m.name}));
@@ -209,6 +213,10 @@ function heroesOf(){
     ...(i.descricao?[{title:"Descrição",lines:[i.descricao]}]:[])],null,"","itens"))];
  if(game==="marvel")return Object.entries(DB.marvel.herois_por_funcao||{}).flatMap(([role,list])=>
   list.map(h=>item(h.nome||h.name,role,h,h.fontes,"","herois")));
+ if(game==="valorant")return [...(DB.valorant.agentes||[]).map(a=>item(a.nome,a.funcao||"Agente",a,DB.valorant.fontes,"","agentes")),
+  ...(DB.valorant.armas||[]).map(a=>item(a.nome,"Arma · "+(a.categoria||""),a,DB.valorant.fontes,"","armas"))];
+ if(game==="cs2")return [...(DB.cs2.armas||[]).map(a=>item(a.nome,"Arma · "+(a.categoria||""),a,DB.cs2.fontes,"","armas")),
+  ...(DB.cs2.utilitarios||[]).map(a=>item(a.nome,"Utilitário",a,DB.cs2.fontes,"","utilitarios"))];
  if(game==="lol")return [...(DB.lol.campeoes||[]).map(c=>
    item(c.nome,(c.posicao||"").split("/")[0],c,DB.lol.fontes,c.classe+" "+c.posicao,"campeoes")),
   ...(DB.lol.itens||[]).map(i=>item(i.nome,"Item · "+i.categoria,i,DB.lol.fontes,"","itens")),
@@ -232,6 +240,7 @@ function mapsOf(){
   return [item(m.nome,"Mapa único · 3 lanes",m,DB.deadlock.fontes_gerais,"","mapas")];}
  if(game==="marvel")return [...(DB.marvel.mapas_core_6v6||[]),...(DB.marvel.mapas_outros_arcade_evento_social||[])]
   .map(m=>item(m.nome,m.modo||"",m,m.fontes,"","mapas"));
+ if(game==="valorant"||game==="cs2")return (DB[game].mapas||[]).map(m=>item(m.nome,m.tag||"",m,DB[game].fontes,"","mapas"));
  if(game==="lol")return (DB.lol.mapas||[]).map(m=>item(m.nome,m.jogadores+" · "+m.modo,m,m.fontes,"","mapas"));
  if(game==="fortnite"){const m=DB.fortnite.map;
   const main=item(m.name_pt||m.name_en,"Battle Royale · mapa da temporada",[
@@ -254,6 +263,8 @@ function mapsOf(){
   return [main,...locs];}
  return[];}
 function academyOf(){
+ if(game==="valorant"||game==="cs2")return [...(DB[game].academia||[]).map(a=>item(a.nome,a.tag||"Academia",[{title:"Detalhes",lines:a.linhas||[]}],DB[game].fontes)),
+  ...(DB[game].comps_recomendadas||[]).map(c=>item(c.nome||c.titulo||"Composição recomendada","Composições",c,DB[game].fontes))];
  if(game==="dbd")return (DB.dbd.academia||[]).map(a=>item(a.nome,a.tag,[{title:"Detalhes",lines:a.linhas}],DB.dbd.fontes));
  if(game==="deadlock")return [...Object.entries(DB.deadlock.mapa||{})
    .filter(([k])=>k!=="nome"&&k!=="variantes").map(([k,v])=>item(label(k),"Guia do mapa",v)),
@@ -300,7 +311,7 @@ function academyOf(){
   item("Locais nomeados da ilha","Mapas",[{title:"Locais",
    lines:(DB.fortnite.map.named_locations||[]).map(l=>l.name_pt||l.name_en)}],DB.fortnite.sources)];
  return[];}
-function allSources(){return game==="dbd"?DB.dbd.fontes:game==="deadlock"?DB.deadlock.fontes_gerais:game==="marvel"?DB.marvel.fontes:game==="lol"?DB.lol.fontes:DB.fortnite.sources;}
+function allSources(){return (game==="valorant"||game==="cs2")?DB[game].fontes:game==="dbd"?DB.dbd.fontes:game==="deadlock"?DB.deadlock.fontes_gerais:game==="marvel"?DB.marvel.fontes:game==="lol"?DB.lol.fontes:DB.fortnite.sources;}
 function sentSources(){return (DB[game]&&DB[game].fontes_enviadas)||[];}
 function sentSourcesHtml(){const list=sentSources();if(!list.length)return"";
  const drive=DB[game].pasta_drive_enviada;
@@ -310,7 +321,7 @@ function sentSourcesHtml(){const list=sentSources();if(!list.length)return"";
  <div class="sent-sources">${list.map(s=>`<div class="sent-source${s.nota?" has-note":""}">
   <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.rotulo)} ↗</a>
   <span class="muted">${esc(s.url)}</span>${s.nota?`<p class="source-note">⚠ ${esc(s.nota)}</p>`:""}</div>`).join("")}</div></section>`;}
-function uncertainties(){return game==="dbd"?DB.dbd.meta.incertezas_gerais:game==="deadlock"?DB.deadlock.incertezas_globais:game==="fortnite"?DB.fortnite.uncertainties_and_conflicts:game==="lol"?DB.lol.meta.incertezas_gerais:(DB.marvel.meta||{}).incertezas_gerais;}
+function uncertainties(){return (game==="valorant"||game==="cs2")?(DB[game].meta||{}).incertezas_gerais:game==="dbd"?DB.dbd.meta.incertezas_gerais:game==="deadlock"?DB.deadlock.incertezas_globais:game==="fortnite"?DB.fortnite.uncertainties_and_conflicts:game==="lol"?DB.lol.meta.incertezas_gerais:(DB.marvel.meta||{}).incertezas_gerais;}
 
 /* ---------- variantes de mapa (modelos da web, pessoa escolhe) ---------- */
 const V=(label,file,credit,desc)=>({label,file,credit,desc});
@@ -370,6 +381,12 @@ function variantsOf(it){
   const porao=assetFileExact("topdown","porao ortogonal");
   if(porao)vs.push(V("Porão visto de cima (ortogonal)",porao,"Render top-down de u/DrBabyhead — Reddit r/deadbydaylight (post 1i2803z) · arte © Behaviour Interactive","Porão genérico: 4 ganchos, escada e baú. Fica no main building ou na shack."));
   if(it.img)vs.push(V("Arte do mapa (IconMap)",null,it.credit||"Dead by Daylight Wiki · © Behaviour Interactive","Arte oficial do mapa."));
+  return vs.length?vs:[V("Mapa",null,it.credit||"","")];}
+ if(game==="valorant"||game==="cs2"){
+  const vs=[];const call=assetFileExact("callouts",it.name),top=assetFileExact("mapas",it.name);
+  if(call)vs.push(V("Callouts (mapa visto de cima)",call,it.credit||"Fonte da comunidade indicada na ficha · arte © do estúdio","Planta/radar com nomes das posições para comunicação."));
+  if(top&&top!==call)vs.push(V("Mapa visto de cima (limpo)",top,it.credit||"Arte © do estúdio","Planta/radar limpo para desenhar rotas, smokes e executes por cima."));
+  if(it.img&&!vs.length)vs.push(V("Mapa",null,it.credit||"",""));
   return vs.length?vs:[V("Mapa",null,it.credit||"","")];}
  if(game==="marvel"&&it.planta)return [
   V("Planta vista de cima",null,it.plantaCredit,"Planta do mapa."),
@@ -469,6 +486,15 @@ function deadlockLayers(it){
     mk([.50,.25],"10:00 Soul Urn · ~11:00 Unstable Rift · buffs nível 2 (30:00 nível 3)","⏱","#F1F4F9","")]}
  ];}
 function integratedLayers(it){
+ if(game==="valorant"||game==="cs2"){
+  const m=(DB[game].mapas||[]).find(x=>x.nome===it.name)||{};
+  const pts=m.pontos_aproximados?.pontos||m.pontos||{};
+  const arr=Object.entries(pts).map(([label,v])=>P((v.x>1?v.x/100:v.x),(v.y>1?v.y/100:v.y),label,/site|bombsite/i.test(label)?"◆":/spawn/i.test(label)?"⌂":"📍",game==="valorant"?"#FF4655":"#F59E0B","Posição aproximada lida da planta/radar com callouts (±5–10%); não é coordenada oficial."));
+  const callObj=(m.callouts||[]).filter(c=>c&&typeof c==="object"&&isFinite(c.x)&&isFinite(c.y));
+  const call=(m.callouts||[]).filter(c=>typeof c==="string");
+  return [...(arr.length?[{id:"sites",label:"Sites, spawns e mid (aproximado)",on:true,pts:arr}]:[]),
+   ...(callObj.length?[{id:"callouts",label:"Callouts ("+callObj.length+")",on:true,pts:callObj.map(c=>P(c.x,c.y,c.nome,"📍",game==="valorant"?"#FF4655":"#F59E0B",(c.super_regiao||"")+" "+(c.regiao||"")))}]:[]),
+   ...(call.length?[{id:"callouts-lista",label:"Callouts do mapa ("+call.length+") — lista na ficha",on:false,pts:[]}]:[])];}
  if(game==="fortnite"&&/Barreira|Barrier/.test(it.name)){
   const pois=[
    ["Antenas Nevadas (Signal Summit)",0.478,0.133,48],
@@ -546,6 +572,8 @@ const MARKERS={deadlock:[["kit","✚ Cura"],["loja","🛒 Loja"],["objetivo","�
  marvel:[["kit","✚ Kit médico"],["objetivo","◎ Objetivo"],["flanco","➤ Flanco"],["perigo","⚠ Perigo"]],
  fortnite:[["bau","🧰 Baú"],["raro","⭐ Baú raro"],["cofre","🔐 Cofre"],["boss","👑 Boss"],["veiculo","🚗 Veículo"],["perigo","⚠ Perigo"]],
  lol:[["ward","👁 Sentinela"],["objetivo","◎ Objetivo"],["buff","🔵 Buff"],["perigo","⚠ Perigo"]],
+ valorant:[["spike","◆ Spike"],["smoke","☁ Smoke"],["flash","✦ Flash"],["molly","🔥 Molly"],["info","👁 Info"],["perigo","⚠ Perigo"]],
+ cs2:[["smoke","☁ Smoke"],["flash","✦ Flashbang"],["molotov","🔥 Molotov"],["he","💥 HE"],["bomba","◆ Bomba"],["perigo","⚠ Perigo"]],
  dbd:[["gerador","⚙ Gerador"],["gancho","🪝 Gancho"],["pallet","🪵 Pallet"],["janela","🪟 Janela"],["totem","🕯 Totem"],["bau","🧰 Baú"],["portao","🚪 Portão de saída"],["escotilha","🕳 Escotilha"],["porao","⬇ Porão"],["perigo","⚠ Perigo"]]};
 const TOOLS=[["move","✋ Mover"],["select","⬚ Selecionar"],["pen","🖊 Caneta"],["pencil","✏️ Lápis"],
  ["marker","🖍 Marcador"],["eraser","🧽 Borracha"],["line","╱ Linha"],["arrow","➤ Seta"],
@@ -1091,6 +1119,8 @@ const COMP_CONF={
   sub:"Time de 5 por posição. A posição habitual é relatada no patch; flex é permitido e sinalizado."},
  dbd:{title:"Composições",unit:"survivors + killer",slots:["Survivor 1 — gen rusher","Survivor 2 — looper / chase","Survivor 3 — altruísta / resgate","Survivor 4 — suporte / info","Killer (oponente ou seu)"],
   sub:"Melhor comp de survivors por função + o killer. Survivor não muda stats: a comp é de perks e funções — veja as builds recomendadas abaixo e salve na conta."},
+ valorant:{title:"Composições",unit:"agentes",slots:["Duelista — entrada","Iniciador — info/flash","Controlador — smokes","Sentinela — âncora/flanco","Flex / segundo iniciador"],sub:"Time de 5 por função. Cubra entrada, informação, smokes e âncora; salve na conta."},
+ cs2:{title:"Composições CT/TR",unit:"funções/armas",slots:["Entry — primeira entrada","Support — flashes e trades","AWPer — picks","Lurker — pressão/flanco","IGL / âncora — calls e site"],sub:"Cinco funções CT/TR: escolha a arma principal de cada função e veja o custo do buy."},
  fortnite:{title:"Loadout",unit:"itens",slots:["Slot 1 — arma principal","Slot 2 — arma secundária","Slot 3 — mobilidade / especial","Slot 4 — cura / utilidade","Slot 5 — livre"],
   sub:"Inventário de 5 slots: armas e itens da temporada. Armas de arquivo são sinalizadas."}};
 function compPool(){
@@ -1100,6 +1130,8 @@ function compPool(){
    list.map(h=>({name:h.nome,role,meta:h.resumo_habilidades_pt_br_original||"",img:imgFor("herois",h.nome)})));
  if(game==="lol")return (DB.lol.campeoes||[]).map(c=>({name:c.nome,role:c.posicao||"",meta:c.classe||"",
    img:imgFor("campeoes",c.nome)}));
+ if(game==="valorant")return (DB.valorant.agentes||[]).map(a=>({name:a.nome,role:a.funcao||"",meta:a.resumo||"",img:imgFor("agentes",a.nome)}));
+ if(game==="cs2")return (DB.cs2.armas||[]).map(a=>({name:a.nome,role:a.categoria||"",meta:(a.preco||"")+" · "+(a.resumo||""),img:imgFor("armas",a.nome),preco:a.preco}));
  if(game==="fortnite")return heroesOf().map(x=>({name:x.name,role:x.tag,meta:x.summary,img:x.img}));
  if(game==="dbd")return [...(DB.dbd.survivors||[]).map(x=>({name:x.nome,role:"Survivor",meta:x.funcao+" · "+(x.perks||[]).join(", "),img:imgFor("survivors",x.nome)})),
   ...(DB.dbd.killers||[]).map(x=>({name:x.nome,role:"Killer",meta:x.poder,img:imgFor("killers",x.nome)}))];
@@ -1135,6 +1167,10 @@ function compEval(pool){
    if(k)notes.push("Contra "+killer+" ("+k.poder+"): velocidade "+k.velocidade+", terror radius "+k.terror+".");}
   else if(surv)notes.push("Escolha o killer no slot 5 para ver poder, velocidade e terror radius.");
  }
+ if(game==="valorant"){const roles=new Set(picked.map(x=>x.role));
+  for(const r of ["Duelista","Iniciador","Controlador","Sentinela"])if(picked.length>=4&&![...roles].some(x=>String(x).includes(r)))notes.push("⚠ Sem "+r+" na composição.");}
+ if(game==="cs2"){const total=picked.reduce((a,x)=>a+(parseInt(String(x.preco||"").replace(/[^0-9]/g,""))||0),0);
+  if(total)notes.push("Custo das armas principais escolhidas: $"+total.toLocaleString("pt-BR")+" (sem colete, kit e granadas).");}
  if(game==="fortnite"){
   const guns=picked.filter(x=>x.role==="Armas").length;
   const arquivo=picked.filter(x=>String(x.role).startsWith("Arquivo")).length;
@@ -1203,6 +1239,11 @@ function renderComps(){
   $$("[data-dbdcomp]").forEach(b=>b.onclick=()=>{const c=DB.dbd.comps_recomendadas[+b.dataset.dbdcomp];
    compSlots=[...c.survivors.map(x=>x.nome),c.killer||null].slice(0,5);
    while(compSlots.length<5)compSlots.push(null);compSel=0;renderComps();window.scrollTo(0,0);});}
+ if((game==="valorant"||game==="cs2")&&(DB[game].comps_recomendadas||[]).length){
+  const rec=document.createElement("div");
+  rec.innerHTML=`<div class="section-head"><h2>Composições recomendadas</h2><p>Relatadas nas fontes da pesquisa; adapte ao mapa e ao seu time.</p></div>`+
+   DB[game].comps_recomendadas.map(c=>`<section class="panel"><h3>${esc(c.nome||c.titulo||"Composição")}</h3><p>${esc(c.descricao||c.resumo||"")}</p><p class="muted">${esc((c.agentes||c.funcoes||c.armas||[]).join(" · "))}</p></section>`).join("");
+  root().appendChild(rec);}
  if(window.applyI18n)window.applyI18n();}
 
 
@@ -1411,7 +1452,7 @@ async function fetchJsonRetry(urls,ms){
 async function loadGame(g){
  if(g==="overwatch"||DB[g])return DB;
  if(loadPromises[g])return loadPromises[g];
- const v=window.ASSET_V||"2026-12-16-36";
+ const v=window.ASSET_V||"2026-12-16-37";
  loadPromises[g]=(async()=>{
   /* Manifesto de imagens NAO bloqueia a tela: busca em paralelo com
      timeout proprio; se travar/falhar, o jogo abre sem ele e as
@@ -1486,8 +1527,12 @@ const LANDING_GAMES={
  deadlock:{name:"Deadlock",accent:"#C8A24A",category:"MOBA de tiro · 6v6",maps:"12",mapsLabel:"modelos da Cursed Apple",chars:"44",charsLabel:"heróis",guides:13,tools:"Mapas · Heróis · Itens · Composições · Board"},
  fortnite:{name:"Fortnite",accent:"#38BDF8",category:"Battle Royale · Season 1",maps:"14",mapsLabel:"locais em Barrier Bay",chars:"Itens",charsLabel:"armas e utilidades",guides:7,tools:"Mapas · Itens · Loadout · Academia · Board"},
  marvel:{name:"Marvel Rivals",accent:"#F87171",category:"Hero shooter · 6v6",maps:"55",mapsLabel:"mapas e locais",chars:"56",charsLabel:"heróis",guides:12,tools:"Mapas · Heróis · Composições · Academia · Board"},
+ valorant:{name:"Valorant",accent:"#FF4655",accent2:"#0F1923",tag:"FPS tático 5v5 · Patch 13.11",heroesLabel:"Agentes e armas",heroStat:"Agentes e armas",kicker:"Mira, utilitários e executes",homeTitle:"Domine cada site",homeText:"Mapas vistos de cima com callouts, agentes, armas, economia, composições e Board de executes no mesmo padrão do Overwatch.",heroSub:"30 agentes, armas com preço e dano, economia e utilitários.",mapSub:"Pool competitivo e demais mapas: plantas vistas de cima, callouts, sites e Board editável."},
+ cs2:{name:"Counter-Strike 2",accent:"#F59E0B",accent2:"#1E3A5F",tag:"FPS tático 5v5 · Premier Season Five",heroesLabel:"Armas e utilitários",heroStat:"Armas e economia",kicker:"Economia, smokes e retakes",homeTitle:"Leia o round antes do buy",homeText:"Mapas Active Duty vistos de cima com callouts, armas, economia, utilitários, composições CT/TR e Board de táticas.",heroSub:"Armas com preço e dano, granadas, economia e funções CT/TR.",mapSub:"Active Duty e demais mapas: radares vistos de cima, callouts, sites e Board editável."},
  lol:{name:"League of Legends",accent:"#0AC8B9",category:"MOBA · 5v5",maps:"10",mapsLabel:"mapas e modos",chars:"173",charsLabel:"campeões",guides:10,tools:"Mapas · Campeões · Itens · Composições · Board"},
- dbd:{name:"Dead by Daylight",accent:"#E11D48",category:"Horror assimétrico · 1v4",maps:"47",mapsLabel:"mapas",chars:"100",charsLabel:"killers e survivors",guides:10,tools:"Mapas · Personagens · Habilidades · Composições · Board"}};
+ dbd:{name:"Dead by Daylight",accent:"#E11D48",category:"Horror assimétrico · 1v4",maps:"47",mapsLabel:"mapas",chars:"100",charsLabel:"killers e survivors",guides:10,tools:"Mapas · Personagens · Habilidades · Composições · Board"},
+ valorant:{name:"Valorant",accent:"#FF4655",category:"FPS tático · 5v5",maps:"18",mapsLabel:"mapas",chars:"30",charsLabel:"agentes",guides:10,tools:"Mapas · Agentes · Armas · Composições · Board"},
+ cs2:{name:"Counter-Strike 2",accent:"#F59E0B",category:"FPS tático · 5v5",maps:"22",mapsLabel:"mapas",chars:"36",charsLabel:"armas",guides:8,tools:"Mapas · Armas · Economia · Composições · Board"}};
 let landingSelected=LANDING_GAMES[game]?game:"overwatch";
 const landingReduced=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("reduce-motion");
 function landingCounts(g){

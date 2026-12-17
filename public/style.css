@@ -2309,7 +2309,7 @@ body.landing-mode{background:#07090f}
 .landing-node i{width:7px;height:7px;border-radius:50%;background:var(--ga);box-shadow:0 0 0 0 color-mix(in srgb,var(--ga) 65%,transparent);animation:landing-pulse 2.6s ease-out infinite}
 @keyframes landing-pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .node-ow{left:7%;top:16%}.node-dl{right:4%;top:25%}.node-fn{right:9%;bottom:22%}
-.node-mr{left:3%;bottom:31%}.node-lol{left:43%;bottom:3%}.node-dbd{right:38%;top:2%}
+.node-mr{left:3%;bottom:31%}.node-lol{left:43%;bottom:3%}.node-dbd{right:38%;top:2%}.node-val{left:16%;top:4%}.node-cs2{right:14%;bottom:5%}
 .landing-emblem-caption{position:absolute;right:2%;bottom:8%;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:rgba(186,230,253,.55)}
 .landing-account{grid-column:1/-1;position:relative;z-index:4;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;
  margin-top:clamp(24px,3vw,42px);padding:20px 22px;border:1px solid rgba(103,232,249,.24);
@@ -2674,3 +2674,6 @@ input:focus,select:focus,textarea:focus{border-color:#51DDF3;box-shadow:0 0 0 3p
 table th{color:#51DDF3;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
 footer{border-top:1px solid color-mix(in srgb,var(--copper) 35%,transparent)}
 @media(prefers-reduced-motion:reduce){.card,.home-card,.tool-card{transition:none}}
+body[data-game="valorant"]{--accent:#FF4655;--accent2:#0F1923}body[data-game="cs2"]{--accent:#F59E0B;--accent2:#1E3A5F}
+body[data-game="valorant"] #games-root .game-card.kind-agentes .game-card-img{width:100%;max-width:none;height:205px;max-height:none;object-fit:cover;object-position:top;border-radius:0}
+body[data-game="valorant"] #games-root .game-figure.kind-agentes img{width:100%;height:430px;max-height:none;object-fit:cover;object-position:top}

@@ -448,7 +448,7 @@ function syncPoolBadges(){
 // ---------- Pacote de melhoria: busca global, counters, ult tracker, card PNG ----------
 // Busca global (Ctrl/Cmd+K): heróis, mapas, callouts e glossário agrupados.
 let globalSearchItems=null,globalSearchSel=0,globalSearchFlat=[],globalSearchExtra=[];
-const GS_GAMES={deadlock:"Deadlock",fortnite:"Fortnite",marvel:"Marvel Rivals",lol:"League of Legends",dbd:"Dead by Daylight"};
+const GS_GAMES={deadlock:"Deadlock",fortnite:"Fortnite",marvel:"Marvel Rivals",lol:"League of Legends",dbd:"Dead by Daylight",valorant:"Valorant",cs2:"Counter-Strike 2"};
 /* Performance: indice leve de nomes, buscado SO ao abrir a busca pela
    primeira vez (antes: games.json inteiro de 1,5 MB a cada abertura). */
 let globalSearchLoaded=false;
@@ -481,7 +481,7 @@ function globalSearchResults(q){
  const needle=slug(q||"");if(!needle)return[];
  if(!globalSearchItems||globalSearchItems.length<60)globalSearchItems=buildGlobalSearchIndex();
  const score=it=>it.hay.startsWith(needle)?0:it.hay.includes(" "+needle)?1:it.hay.includes(needle)?2:9;
- const caps={Heróis:6,Mapas:6,Callouts:8,Glossário:5,Deadlock:5,Fortnite:5,"Marvel Rivals":5,"League of Legends":5,"Dead by Daylight":5},seen={};
+ const caps={Heróis:6,Mapas:6,Callouts:8,Glossário:5,Deadlock:5,Fortnite:5,"Marvel Rivals":5,"League of Legends":5,"Dead by Daylight":5,Valorant:5,"Counter-Strike 2":5},seen={};
  return globalSearchItems.map(it=>[score(it),it]).filter(([s])=>s<9)
   .sort((a,b)=>a[0]-b[0]||a[1].title.localeCompare(b[1].title))
   .map(([,it])=>it).filter(it=>(seen[it.group]=(seen[it.group]||0)+1)<=caps[it.group]);}
@@ -514,7 +514,7 @@ function openGlobalSearch(){
  const draw=()=>{
   globalSearchFlat=globalSearchResults(input.value);
   globalSearchSel=Math.min(globalSearchSel,Math.max(0,globalSearchFlat.length-1));
-  if(!slug(input.value)){box.innerHTML=`<p class="muted gs-empty">Digite para buscar nos 6 jogos: heróis, mapas, itens, killers, callouts e glossário.</p>`;return;}
+  if(!slug(input.value)){box.innerHTML=`<p class="muted gs-empty">Digite para buscar nos 8 jogos: heróis, mapas, itens, killers, callouts e glossário.</p>`;return;}
   if(!globalSearchFlat.length){box.innerHTML=`<p class="muted gs-empty">Nada encontrado para essa busca.</p>`;return;}
   let lastGroup="",idx=-1;
   box.innerHTML=globalSearchFlat.map(it=>{idx++;
