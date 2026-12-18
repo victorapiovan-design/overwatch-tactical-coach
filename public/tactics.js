@@ -514,7 +514,7 @@ function openGlobalSearch(){
  const draw=()=>{
   globalSearchFlat=globalSearchResults(input.value);
   globalSearchSel=Math.min(globalSearchSel,Math.max(0,globalSearchFlat.length-1));
-  if(!slug(input.value)){box.innerHTML=`<p class="muted gs-empty">Digite para buscar nos 8 jogos: heróis, mapas, itens, killers, callouts e glossário.</p>`;return;}
+  if(!slug(input.value)){box.innerHTML=`<p class="muted gs-empty">Digite para buscar nos 9 jogos: heróis, mapas, itens, killers, callouts e glossário.</p>`;return;}
   if(!globalSearchFlat.length){box.innerHTML=`<p class="muted gs-empty">Nada encontrado para essa busca.</p>`;return;}
   let lastGroup="",idx=-1;
   box.innerHTML=globalSearchFlat.map(it=>{idx++;

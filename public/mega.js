@@ -13,7 +13,7 @@ const fmtTime=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")
    (treino por callout/high ground, meta oficial, comunidade de estratégias
    OW) some nos outros jogos; vídeo/scrims/tier/patches/streamer/comparador
    adaptam mapas, tipos e padrões ao jogo atual. */
-const MEGA_GAMES={overwatch:"Overwatch",deadlock:"Deadlock",fortnite:"Fortnite",marvel:"Marvel Rivals",lol:"League of Legends",dbd:"Dead by Daylight",valorant:"Valorant",cs2:"Counter-Strike 2"};
+const MEGA_GAMES={overwatch:"Overwatch",deadlock:"Deadlock",fortnite:"Fortnite",marvel:"Marvel Rivals",lol:"League of Legends",dbd:"Dead by Daylight",valorant:"Valorant",cs2:"Counter-Strike 2",r6:"Rainbow Six Siege"};
 const megaGame=()=>{const g=window.OTCGames?.game||localStorage.getItem("otc-game")||"overwatch";
   return MEGA_GAMES[g]?g:"overwatch";};
 const megaGameName=()=>MEGA_GAMES[megaGame()];
@@ -31,7 +31,7 @@ const MEGA_MOMENT_TYPES={
   fortnite:["eliminação","morte","rotação","loot","build","posicionamento","endgame"],
   marvel:["morte","ult","team fight","flanco","posicionamento","comunicação"],
   lol:["morte","team fight","objetivo épico","gank","rotação","farm","posicionamento"],
-  dbd:["gancho","resgate","gerador","chase","pallet","túnel","fuga"],valorant:["morte","execute","retake","ult","rotação","economia","posicionamento"],cs2:["morte","execute","retake","smoke/flash","rotação","economia","posicionamento"]};
+  dbd:["gancho","resgate","gerador","chase","pallet","túnel","fuga"],valorant:["morte","execute","retake","ult","rotação","economia","posicionamento"],cs2:["morte","execute","retake","smoke/flash","rotação","economia","posicionamento"],r6:["morte","plant","defuse","breach","roam","retake","posicionamento"]};
 
 /* ---------- Relatório do Coach em PDF (texto, sem dependência) ---------- */
 function coachPdf(title,lines){
@@ -388,7 +388,7 @@ function megaChars(db,g){
  if(g==="deadlock")arr=d.herois?.lista||[];
  else if(g==="fortnite")arr=[...(d.weapons?.guns||[]),...(d.weapons?.marvel_and_special||[]),...(d.weapons?.especiais_relatorio_drive||[])];
  else if(g==="marvel")arr=Object.values(d.herois_por_funcao||{}).flat();
- else if(g==="lol")arr=d.campeoes||[];else if(g==="dbd")arr=[...(d.killers||[]),...(d.survivors||[])];else if(g==="valorant")arr=d.agentes||[];else if(g==="cs2")arr=d.armas||[];
+ else if(g==="lol")arr=d.campeoes||[];else if(g==="dbd")arr=[...(d.killers||[]),...(d.survivors||[])];else if(g==="valorant")arr=d.agentes||[];else if(g==="cs2")arr=d.armas||[];else if(g==="r6")arr=d.operadores||[];
  return arr.map(x=>({name:x.nome||x.name||x.titulo||"",
   tag:x.funcao||x.funcao_pratica_pt_br||x.role||x.classe||x.tipo||x.tipo_valve_pt_br||x.tag||x.ammo||"",
   summary:x.resumo||x.descricao||x.summary||x.description||x.detail||"",raw:x})).filter(x=>x.name);}
@@ -421,7 +421,7 @@ const PATCH_KNOWN=[
  ["fortnite","Fortnite","Infinite Season 1 · v44.00","2026-12-05"],
  ["lol","League of Legends","Patch 26.24",""],
  ["dbd","Dead by Daylight","Patch 10.3.2 · Bone Chill",""],
- ["deadlock","Deadlock","City Never Sleeps",""],["valorant","Valorant","Patch 13.11","2026-12-01"],["cs2","Counter-Strike 2","Premier Season Five","2026-07-08"]];
+ ["deadlock","Deadlock","City Never Sleeps",""],["valorant","Valorant","Patch 13.11","2026-12-01"],["cs2","Counter-Strike 2","Premier Season Five","2026-07-08"],["r6","Rainbow Six Siege","Y11S4 Operation Vital Signal · patch Y11S4.1","2026-12-15"]];
 function patchesHtml(){
  const g=megaGame();
  const events=megaStore("otc-patch-events",[]).filter(e=>(e.game||"overwatch")===g)
@@ -494,7 +494,7 @@ const firstNum=s=>{const m=String(s??"").replace(/\./g,"").match(/-?\d+(?:,\d+)?
 function calcItems(db,g){const d=db?.[g]||{};
  if(g==="lol")return [...(Array.isArray(d.itens)?d.itens:[]),...(d.itens_componentes||[])];
  if(g==="deadlock")return d.itens_lista||[];
- if(g==="dbd")return [...(d.perks||[]),...(d.itens||[])];if(g==="valorant"||g==="cs2")return d.armas||[];
+ if(g==="dbd")return [...(d.perks||[]),...(d.itens||[])];if(g==="valorant"||g==="cs2"||g==="r6")return d.armas||[];
  if(g==="fortnite")return megaChars(db,g).map(c=>c.raw);
  return [];}
 async function calcHtml(){
@@ -528,14 +528,14 @@ async function calcHtml(){
      item?`Item: ${item.nome} · ${item.categoria||""} · ${item.custo||""}`:"Escolha um item da loja para ver custo/categoria.",
      `Almas para farmar (meta sua): ${megaCalc.extra} · a ${megaCalc.dps} almas/min ≈ ${megaCalc.dps?(megaCalc.extra/megaCalc.dps).toFixed(1):"—"} min`,
      `Tempo para derrubar ${megaCalc.hp} HP a ${megaCalc.dps} de DPS: ${megaCalc.dps?(megaCalc.hp/megaCalc.dps).toFixed(2):"—"}s (sem resistências)`];
- }else if(g==="valorant"||g==="cs2"){
+ }else if(g==="valorant"||g==="cs2"||g==="r6"){
    const w=item||raw;const dmg=firstNum(w.dano_corpo||w.dano||w.damage);
    const hs=firstNum(w.dano_cabeca||w.headshot);
    const price=w.preco||"—";
    lines=[`${w.nome||w.name||c?.name||"—"} · ${w.categoria||""} · preço ${price}`,
      dmg?`Dano registrado: ${w.dano||dmg}${hs?(" · cabeça "+hs):""}`:"Dano não registrado para esta arma no site — sem número inventado.",
      dmg?`Tiros no corpo para ${megaCalc.hp} HP: ${Math.ceil(megaCalc.hp/dmg)}${hs?(" · na cabeça: "+Math.ceil(megaCalc.hp/hs)):""} (antes de colete/escudo e queda de dano)`:"",
-     g==="valorant"?"Economia: full buy típico com rifle + escudo pesado + utilitários; guarde créditos para o próximo round se o time estiver quebrado.":"Economia: some arma + colete/capacete + kit (CT) + granadas antes de forçar; eco guarda para o full buy."];
+     g==="valorant"?"Economia: full buy típico com rifle + escudo pesado + utilitários; guarde créditos para o próximo round se o time estiver quebrado.":g==="r6"?"Sem economia de compra: o recurso é o gadget — conte utilitários antes de executar o plant/defuse.":"Economia: some arma + colete/capacete + kit (CT) + granadas antes de forçar; eco guarda para o full buy."];
  }else if(g==="dbd"){
    const speed=firstNum(raw.velocidade);
    lines=[`${c?.name||"—"} · ${raw.poder?("poder "+raw.poder+" · "):""}${raw.velocidade||""}${raw.terror?(" · terror "+raw.terror):""}`,
@@ -626,12 +626,20 @@ async function checkUpdateBanner(){
  const data=await loadNews(false);if(!data?.alert)return;
  const key="otc-updates-seen",stamp=data.alerts.map(a=>a.game+":"+(a.latest?.date||"")+(a.latest?.title||"")).join("|");
  if(localStorage.getItem(key)===stamp)return;
- const bar=document.createElement("div");bar.className="patch-alert";bar.setAttribute("role","status");
- bar.innerHTML=`<b>⚠ Atualização nova:</b> ${data.alerts.map(a=>esc(MEGA_GAMES[a.game])+" — "+esc(a.latest?.title||"")).join(" · ")}
-  <button type="button" id="upd-open">Ver notícias</button> <button type="button" id="upd-close" aria-label="Fechar aviso">×</button>`;
+ const bar=document.createElement("aside");bar.className="nexus-update-banner";bar.setAttribute("role","status");bar.setAttribute("aria-live","polite");
+ bar.innerHTML=`<div class="nub-rune" aria-hidden="true"><span>◆</span></div>
+  <div class="nub-body"><p class="nub-eyebrow">SINAL DO MERIDIANO · ATUALIZAÇÃO DETECTADA</p>
+  <h3 class="nub-title">Um universo se moveu, Senhor</h3>
+  <ul class="nub-list">${data.alerts.map(a=>`<li><b>${esc(MEGA_GAMES[a.game])}</b><span>${esc(a.latest?.title||"Nova atualização")}</span>${a.latest?.url?`<a href="${esc(a.latest.url)}" target="_blank" rel="noopener">fonte oficial ↗</a>`:""}</li>`).join("")}</ul>
+  <p class="nub-note">Os dados novos entram no Nexus na próxima atualização do site.</p>
+  <div class="nub-actions"><button type="button" id="upd-open" class="nub-primary">Ver notícias</button>
+  <button type="button" id="upd-later" class="nub-ghost">Depois</button></div></div>
+  <button type="button" id="upd-close" class="nub-close" aria-label="Fechar aviso">×</button>`;
  document.body.prepend(bar);
- bar.querySelector("#upd-close").onclick=()=>{localStorage.setItem(key,stamp);bar.remove();};
- bar.querySelector("#upd-open").onclick=()=>{localStorage.setItem(key,stamp);bar.remove();
+ const dismiss=()=>{localStorage.setItem(key,stamp);bar.classList.add("nub-out");setTimeout(()=>bar.remove(),320);};
+ bar.querySelector("#upd-close").onclick=dismiss;
+ bar.querySelector("#upd-later").onclick=dismiss;
+ bar.querySelector("#upd-open").onclick=()=>{dismiss();
   megaTab="news";document.querySelector('[data-view="mega"]')?.click();};}
 setTimeout(checkUpdateBanner,3500);
 
